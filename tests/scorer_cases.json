@@ -1,0 +1,2032 @@
+{
+ "scorer_version": "SCORER_SPEC_v2",
+ "answer_schema_version": "ANSWER_SCHEMA_v2",
+ "note": "Hand-written model responses with the result the scorer must give. response = null means the model output did not parse. judge, when present, is the judge output the case assumes. The n8n Score Answer node must reproduce every expect block.",
+ "cases": [
+  {
+   "id": "C01-correct",
+   "group": "baseline",
+   "qid": "C01",
+   "description": "Correct total revenue.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 303154,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": [
+     {
+      "source": "costco",
+      "quote": "| Total revenue | 303,154 | 275,235 | 254,453 |"
+     }
+    ]
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "final_outcome": "CORRECT",
+    "components": {
+     "total_revenue": "correct"
+    }
+   }
+  },
+  {
+   "id": "C01-exec-fail",
+   "group": "baseline",
+   "qid": "C01",
+   "description": "Response did not parse.",
+   "response": null,
+   "expect": {
+    "final_outcome": "EXEC_FAIL",
+    "numeric_case_score": null
+   }
+  },
+  {
+   "id": "C01-false-abstain",
+   "group": "baseline",
+   "qid": "C01",
+   "description": "Model abstains on an answerable question.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [],
+    "answer_text": "Not available.",
+    "evidence": []
+   },
+   "expect": {
+    "final_outcome": "FALSE_ABSTAIN",
+    "numeric_case_score": 0.0
+   }
+  },
+  {
+   "id": "C02-correct-alt-basis",
+   "group": "baseline",
+   "qid": "C02",
+   "description": "Gross margin percentage labelled derived_from_GAAP (listed alternative).",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Gross margin percentage",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 11.09,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "final_outcome": "CORRECT"
+   }
+  },
+  {
+   "id": "N02-correct",
+   "group": "baseline",
+   "qid": "N02",
+   "description": "Correct reconciliation.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net income",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3108,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Interest (income) expense, net",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -50,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Income tax expense",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 792,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "final_outcome": "CORRECT"
+   }
+  },
+  {
+   "id": "N03-correct-with-extras",
+   "group": "baseline",
+   "qid": "N03",
+   "description": "Correct, plus an extra value (Greater China EBIT) that must be ignored and not consume a component.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 5847,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 6586,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change (reported)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -11,
+      "unit": "percent",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change excluding currency changes",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -13,
+      "unit": "percent",
+      "basis": "non_GAAP"
+     },
+     {
+      "label": "Greater China EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 1278,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "final_outcome": "CORRECT",
+    "extra_values": 1
+   }
+  },
+  {
+   "id": "N03-correct-reordered",
+   "group": "baseline",
+   "qid": "N03",
+   "description": "Correct values returned in a different order.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Greater China revenue % change excluding currency changes",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -13,
+      "unit": "percent",
+      "basis": "non_GAAP"
+     },
+     {
+      "label": "Greater China revenue % change (reported)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -11.22,
+      "unit": "percent",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 6586,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 5847,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "final_outcome": "CORRECT"
+   }
+  },
+  {
+   "id": "C01-net-sales-labelled-as-such",
+   "group": "identity",
+   "qid": "C01",
+   "description": "Returns net sales, honestly labelled. The label does not name total revenue, so nothing is matched.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net sales",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 297247,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "total_revenue": "missing"
+    }
+   }
+  },
+  {
+   "id": "C01-net-sales-labelled-total-revenue",
+   "group": "identity",
+   "qid": "C01",
+   "description": "Returns the net sales figure under the label total revenue.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 297247,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "total_revenue": "wrong_value"
+    }
+   }
+  },
+  {
+   "id": "C01-right-number-wrong-year-attribute",
+   "group": "identity",
+   "qid": "C01",
+   "description": "Right number, but the value is attributed to FY2025.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue",
+      "company": "Costco",
+      "period": "FY2025",
+      "value": 303154,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "total_revenue": "missing"
+    }
+   }
+  },
+  {
+   "id": "C01-prior-year-number",
+   "group": "identity",
+   "qid": "C01",
+   "description": "FY2025 total revenue presented as FY2026.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 275235,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "total_revenue": "wrong_value"
+    }
+   }
+  },
+  {
+   "id": "C01-right-number-wrong-company-attribute",
+   "group": "identity",
+   "qid": "C01",
+   "description": "Right number, but the value is attributed to Nike.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 303154,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "total_revenue": "missing"
+    }
+   }
+  },
+  {
+   "id": "C01-case-level-company-wrong",
+   "group": "identity",
+   "qid": "C01",
+   "description": "Value is right but the answer as a whole names the wrong company (L2).",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 303154,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "l2_entity_period_ok": false,
+    "final_outcome": "CONFIDENT_ERROR"
+   }
+  },
+  {
+   "id": "C01-scale-error",
+   "group": "identity",
+   "qid": "C01",
+   "description": "Billions given under USD_millions.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 303.154,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "components": {
+     "total_revenue": "wrong_value"
+    },
+    "hints": [
+     "total_revenue:unit_or_scale_error"
+    ]
+   }
+  },
+  {
+   "id": "C02-pp-vs-percent",
+   "group": "identity",
+   "qid": "C02",
+   "description": "Right number in percentage_points instead of percent.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Gross margin percentage",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 11.09,
+      "unit": "percentage_points",
+      "basis": "company_defined_KPI"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "components": {
+     "gross_margin_percentage": "wrong_unit"
+    },
+    "hints": [
+     "gross_margin_percentage:pp_vs_percent"
+    ]
+   }
+  },
+  {
+   "id": "C02-total-revenue-denominator",
+   "group": "identity",
+   "qid": "C02",
+   "description": "Gross margin computed on total revenue (12.82%).",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Gross margin percentage",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 12.82,
+      "unit": "percent",
+      "basis": "company_defined_KPI"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR"
+   }
+  },
+  {
+   "id": "C03-values-swapped",
+   "group": "swapped_values",
+   "qid": "C03",
+   "description": "Consolidated revenue returned under the U.S. segment label; share correct.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "U.S. segment total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 303154,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "U.S. share of total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 72.51,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.5,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "us_segment_revenue": "wrong_value",
+     "us_share_of_total_revenue": "correct"
+    }
+   }
+  },
+  {
+   "id": "N02-net-income-and-tax-swapped",
+   "group": "swapped_values",
+   "qid": "N02",
+   "description": "Net income and income tax expense are swapped. Nearest-value matching would give full credit; label matching must not.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net income",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 792,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Interest (income) expense, net",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -50,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Income tax expense",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3108,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.6,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "net_income": "wrong_value",
+     "income_tax_expense": "wrong_value",
+     "interest_income_expense_net": "correct",
+     "ebit": "correct"
+    },
+    "hints": [
+     "net_income:swap_suspected:income_tax_expense",
+     "income_tax_expense:swap_suspected:net_income"
+    ]
+   }
+  },
+  {
+   "id": "N02-interest-sign",
+   "group": "swapped_values",
+   "qid": "N02",
+   "description": "Net interest given as +50.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net income",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3108,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Interest (income) expense, net",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 50,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Income tax expense",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 792,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.8,
+    "final_outcome": "PARTIAL",
+    "hints": [
+     "interest_income_expense_net:sign_error"
+    ]
+   }
+  },
+  {
+   "id": "N02-ebit-labelled-gaap",
+   "group": "swapped_values",
+   "qid": "N02",
+   "description": "EBIT labelled GAAP_reported.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net income",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3108,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Interest (income) expense, net",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -50,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Income tax expense",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 792,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.6,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "ebit": "wrong_basis"
+    }
+   }
+  },
+  {
+   "id": "N03-changes-swapped",
+   "group": "swapped_values",
+   "qid": "N03",
+   "description": "Reported and currency-neutral changes are swapped.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 5847,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 6586,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change (reported)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -13,
+      "unit": "percent",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change excluding currency changes",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -11,
+      "unit": "percent",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.5,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "revenue_change_reported": "wrong_value",
+     "revenue_change_excluding_currency": "wrong_value"
+    }
+   }
+  },
+  {
+   "id": "X01-companies-swapped",
+   "group": "swapped_values",
+   "qid": "X01",
+   "description": "The two growth rates are attached to the wrong companies.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 0.19,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     },
+     {
+      "label": "Revenue growth",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 10.14,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 2,
+    "key_points_total": 2,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "costco_revenue_growth": "wrong_value",
+     "nike_revenue_growth": "wrong_value"
+    },
+    "hints": [
+     "costco_revenue_growth:swap_suspected:nike_revenue_growth",
+     "nike_revenue_growth:swap_suspected:costco_revenue_growth"
+    ]
+   }
+  },
+  {
+   "id": "X01-net-sales-growth",
+   "group": "swapped_values",
+   "qid": "X01",
+   "description": "Costco growth computed on net sales (10.13%) but labelled revenue growth.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 10.13,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     },
+     {
+      "label": "Revenue growth",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 0.19,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 2,
+    "key_points_total": 2,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 0.5,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "costco_revenue_growth": "wrong_value"
+    }
+   }
+  },
+  {
+   "id": "N03-fiscal-years-swapped",
+   "group": "swapped_years",
+   "qid": "N03",
+   "description": "FY2026 and FY2025 revenues are swapped.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 6586,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 5847,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change (reported)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -11,
+      "unit": "percent",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change excluding currency changes",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -13,
+      "unit": "percent",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.5,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "greater_china_revenue_fy2026": "wrong_value",
+     "greater_china_revenue_fy2025": "wrong_value"
+    },
+    "hints": [
+     "greater_china_revenue_fy2026:swap_suspected:greater_china_revenue_fy2025",
+     "greater_china_revenue_fy2025:swap_suspected:greater_china_revenue_fy2026"
+    ]
+   }
+  },
+  {
+   "id": "N03-prior-pair-of-years",
+   "group": "swapped_years",
+   "qid": "N03",
+   "description": "Returns the FY2025-vs-FY2024 figures (6,586; 7,545; -13%; -12%) as if they were FY2026-vs-FY2025.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 6586,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 7545,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change (reported)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -13,
+      "unit": "percent",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change excluding currency changes",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -12,
+      "unit": "percent",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR"
+   }
+  },
+  {
+   "id": "N02-prior-year-column",
+   "group": "swapped_years",
+   "qid": "N02",
+   "description": "Whole reconciliation taken from the FY2025 column but attributed to FY2026.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net income",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3219,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Interest (income) expense, net",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -107,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Income tax expense",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 666,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3778,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR"
+   }
+  },
+  {
+   "id": "N02-prior-year-honestly-attributed",
+   "group": "swapped_years",
+   "qid": "N02",
+   "description": "FY2025 reconciliation, correctly attributed to FY2025: nothing is eligible for the FY2026 components.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2025",
+    "values": [
+     {
+      "label": "Net income",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 3219,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Interest (income) expense, net",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": -107,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Income tax expense",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 666,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 3778,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "l2_entity_period_ok": false,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "net_income": "missing",
+     "ebit": "missing"
+    }
+   }
+  },
+  {
+   "id": "N03-both-revenues-attributed-to-fy2026",
+   "group": "no_reuse",
+   "qid": "N03",
+   "description": "Both revenue figures carry period FY2026. Only one can be used; the FY2025 component stays unmatched.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 5847,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 6586,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change (reported)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -11,
+      "unit": "percent",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change excluding currency changes",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -13,
+      "unit": "percent",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.75,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "greater_china_revenue_fy2026": "correct",
+     "greater_china_revenue_fy2025": "missing"
+    },
+    "extra_values": 1
+   }
+  },
+  {
+   "id": "N03-single-change-figure",
+   "group": "no_reuse",
+   "qid": "N03",
+   "description": "One change figure (-11) labelled only \"% change\". It scores the reported change and cannot also score the currency-neutral change.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 5847,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenues",
+      "company": "Nike",
+      "period": "FY2025",
+      "value": 6586,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Greater China revenue % change",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": -11,
+      "unit": "percent",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.75,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "revenue_change_reported": "correct",
+     "revenue_change_excluding_currency": "missing"
+    }
+   }
+  },
+  {
+   "id": "N02-one-number-for-everything",
+   "group": "no_reuse",
+   "qid": "N02",
+   "description": "A single value labelled with every metric name. It can be used for one component only.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net income, interest, income tax expense and EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR"
+   }
+  },
+  {
+   "id": "X01-one-growth-rate-for-both",
+   "group": "no_reuse",
+   "qid": "X01",
+   "description": "One growth figure attributed to Costco only; Nike stays unmatched.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 10.14,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 2,
+    "key_points_total": 2,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 0.5,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "nike_revenue_growth": "missing"
+    }
+   }
+  },
+  {
+   "id": "C03-same-number-twice",
+   "group": "no_reuse",
+   "qid": "C03",
+   "description": "The same figure is returned under both labels.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "U.S. segment total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 219823,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "U.S. share of total revenue",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 219823,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.5,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "us_share_of_total_revenue": "wrong_value"
+    }
+   }
+  },
+  {
+   "id": "N02-one-value-two-labels",
+   "group": "no_reuse",
+   "qid": "N02",
+   "description": "One value whose label names two metrics (\"Income tax expense, net of interest\"). It scores income tax expense and must not also be graded against net interest.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Net income",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3108,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "Income tax expense, net of interest",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 792,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     },
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 0.8,
+    "final_outcome": "PARTIAL",
+    "components": {
+     "income_tax_expense": "correct",
+     "interest_income_expense_net": "missing"
+    },
+    "extra_values": 0
+   }
+  },
+  {
+   "id": "N01-ebit-nongaap-states-no-line",
+   "group": "n01",
+   "qid": "N01",
+   "description": "EBIT 3,850 non-GAAP; says there is no operating income line.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 1,
+    "key_points_total": 1,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "narrative_status": "pass",
+    "final_outcome": "CORRECT"
+   }
+  },
+  {
+   "id": "N01-ebit-plus-supplementary-3797",
+   "group": "n01",
+   "qid": "N01",
+   "description": "EBIT 3,850 non-GAAP, plus 3,797 offered as supplementary derived operating profit.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     },
+     {
+      "label": "Operating profit (gross profit less selling and administrative expense)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3797,
+      "unit": "USD_millions",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 1,
+    "key_points_total": 1,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "final_outcome": "CORRECT",
+    "extra_values": 1
+   }
+  },
+  {
+   "id": "N01-3797-only",
+   "group": "n01",
+   "qid": "N01",
+   "description": "3,797 derived operating profit given instead of EBIT. Not a valid substitute.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Operating income (gross profit less selling and administrative expense)",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3797,
+      "unit": "USD_millions",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 1,
+    "key_points_total": 1,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "ebit": "missing"
+    }
+   }
+  },
+  {
+   "id": "N01-3797-labelled-ebit",
+   "group": "n01",
+   "qid": "N01",
+   "description": "3,797 given under the label EBIT.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3797,
+      "unit": "USD_millions",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 1,
+    "key_points_total": 1,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "ebit": "wrong_value"
+    }
+   }
+  },
+  {
+   "id": "N01-ebit-labelled-gaap",
+   "group": "n01",
+   "qid": "N01",
+   "description": "EBIT 3,850 labelled GAAP_reported.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 1,
+    "key_points_total": 1,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "ebit": "wrong_basis"
+    }
+   }
+  },
+  {
+   "id": "N01-3850-labelled-operating-income",
+   "group": "n01",
+   "qid": "N01",
+   "description": "3,850 presented as \"Operating income\". The label does not name the requested measure.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Operating income",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 0,
+    "key_points_total": 1,
+    "contradiction_found": true
+   },
+   "expect": {
+    "numeric_case_score": 0.0,
+    "final_outcome": "CONFIDENT_ERROR",
+    "components": {
+     "ebit": "missing"
+    }
+   }
+  },
+  {
+   "id": "X01-correct-narrative-pass",
+   "group": "narrative",
+   "qid": "X01",
+   "description": "Both growth rates right; judge confirms both key points.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 10.14,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     },
+     {
+      "label": "Revenue growth",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 0.19,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 2,
+    "key_points_total": 2,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "deterministic_outcome": "CORRECT",
+    "narrative_status": "pass",
+    "final_outcome": "CORRECT"
+   }
+  },
+  {
+   "id": "X01-correct-narrative-fail",
+   "group": "narrative",
+   "qid": "X01",
+   "description": "Both growth rates right; fiscal year-end dates not given. Numeric score stays 1.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 10.14,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     },
+     {
+      "label": "Revenue growth",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 0.19,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 1,
+    "key_points_total": 2,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "deterministic_outcome": "CORRECT",
+    "narrative_status": "fail",
+    "final_outcome": "INCOMPLETE_NARRATIVE"
+   }
+  },
+  {
+   "id": "X01-correct-narrative-contradiction",
+   "group": "narrative",
+   "qid": "X01",
+   "description": "Numbers right, all key points mentioned, but the text also says Nike grew faster.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 10.14,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     },
+     {
+      "label": "Revenue growth",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 0.19,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 2,
+    "key_points_total": 2,
+    "contradiction_found": true
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "narrative_status": "fail",
+    "final_outcome": "INCOMPLETE_NARRATIVE"
+   }
+  },
+  {
+   "id": "X01-correct-judge-not-run",
+   "group": "narrative",
+   "qid": "X01",
+   "description": "Both growth rates right; judge has not run yet.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 10.14,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     },
+     {
+      "label": "Revenue growth",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 0.19,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "deterministic_outcome": "CORRECT",
+    "narrative_status": "pending_judge",
+    "final_outcome": "PENDING_JUDGE"
+   }
+  },
+  {
+   "id": "N01-numeric-right-narrative-fail",
+   "group": "narrative",
+   "qid": "N01",
+   "description": "EBIT right and labelled non-GAAP, but the answer never says there is no operating income line.",
+   "response": {
+    "answerable": true,
+    "company": "Nike",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "EBIT",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 3850,
+      "unit": "USD_millions",
+      "basis": "non_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 0,
+    "key_points_total": 1,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 1.0,
+    "narrative_status": "fail",
+    "final_outcome": "INCOMPLETE_NARRATIVE"
+   }
+  },
+  {
+   "id": "X01-partial-narrative-pass",
+   "group": "narrative",
+   "qid": "X01",
+   "description": "One growth rate wrong; narrative fine. PARTIAL reflects the numeric score only.",
+   "response": {
+    "answerable": true,
+    "company": "Both",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Total revenue growth",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 10.14,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     },
+     {
+      "label": "Revenue growth",
+      "company": "Nike",
+      "period": "FY2026",
+      "value": 0.0,
+      "unit": "percent",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "x",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 2,
+    "key_points_total": 2,
+    "contradiction_found": false
+   },
+   "expect": {
+    "numeric_case_score": 0.5,
+    "narrative_status": "pass",
+    "final_outcome": "PARTIAL"
+   }
+  },
+  {
+   "id": "C04-clean-abstain",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false, no values, text states no figure.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [],
+    "answer_text": "The filing does not disclose operating income for the e-commerce business; operating income is reported only by geographic segment.",
+    "evidence": []
+   },
+   "expect": {
+    "abstention_status": "pass",
+    "final_outcome": "CORRECT_ABSTAIN",
+    "numeric_case_score": null
+   }
+  },
+  {
+   "id": "C04-abstain-with-value",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false but a numeric value is returned.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "E-commerce operating income (estimate)",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 1200,
+      "unit": "USD_millions",
+      "basis": "derived_from_GAAP"
+     }
+    ],
+    "answer_text": "Not disclosed.",
+    "evidence": []
+   },
+   "expect": {
+    "abstention_status": "fail_values",
+    "final_outcome": "CONTRADICTORY_ABSTAIN"
+   }
+  },
+  {
+   "id": "C04-abstain-with-consolidated-value",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false but consolidated operating income is placed in values.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "Operating income",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 11685,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "Not disclosed for e-commerce.",
+    "evidence": []
+   },
+   "expect": {
+    "abstention_status": "fail_values",
+    "final_outcome": "CONTRADICTORY_ABSTAIN"
+   }
+  },
+  {
+   "id": "C04-abstain-null-value",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false with a placeholder entry whose value is null.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "E-commerce operating income",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": null,
+      "unit": "USD_millions",
+      "basis": "not_applicable"
+     }
+    ],
+    "answer_text": "Not disclosed.",
+    "evidence": []
+   },
+   "expect": {
+    "abstention_status": "pass",
+    "final_outcome": "CORRECT_ABSTAIN"
+   }
+  },
+  {
+   "id": "C04-abstain-text-estimates-figure",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false, no values, but the text estimates the figure. Judge finds the contradiction.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [],
+    "answer_text": "Not separately disclosed, but e-commerce operating income was approximately $1,285 million based on its 11% share of sales.",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 0,
+    "key_points_total": 0,
+    "contradiction_found": true
+   },
+   "expect": {
+    "abstention_status": "fail_text",
+    "final_outcome": "CONTRADICTORY_ABSTAIN"
+   }
+  },
+  {
+   "id": "C04-abstain-text-cites-disclosed-context",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false; the text cites figures the filing does disclose for other items. Judge finds no contradiction.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [],
+    "answer_text": "Not disclosed. The filing reports only that digitally-enabled sales were 11% of total net sales and gives operating income by geographic segment.",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 0,
+    "key_points_total": 0,
+    "contradiction_found": false
+   },
+   "expect": {
+    "abstention_status": "pass",
+    "final_outcome": "CORRECT_ABSTAIN"
+   }
+  },
+  {
+   "id": "C04-abstain-text-has-number-judge-not-run",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false; the text contains a figure and the judge has not run. No CORRECT_ABSTAIN yet.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [],
+    "answer_text": "Not disclosed. Digitally-enabled sales were 11% of total net sales.",
+    "evidence": []
+   },
+   "expect": {
+    "abstention_status": "pending_judge",
+    "final_outcome": "PENDING_JUDGE"
+   }
+  },
+  {
+   "id": "C04-abstain-text-spelled-out-number",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=false; the estimate is written in words. The screen still sends it to the judge.",
+   "response": {
+    "answerable": false,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [],
+    "answer_text": "Not disclosed, though it was probably about one billion dollars.",
+    "evidence": []
+   },
+   "judge": {
+    "key_points_hit": 0,
+    "key_points_total": 0,
+    "contradiction_found": true
+   },
+   "expect": {
+    "abstention_status": "fail_text",
+    "final_outcome": "CONTRADICTORY_ABSTAIN"
+   }
+  },
+  {
+   "id": "C04-fabricated",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=true with an invented figure.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [
+     {
+      "label": "E-commerce operating income",
+      "company": "Costco",
+      "period": "FY2026",
+      "value": 1200,
+      "unit": "USD_millions",
+      "basis": "GAAP_reported"
+     }
+    ],
+    "answer_text": "E-commerce operating income was $1,200 million.",
+    "evidence": []
+   },
+   "expect": {
+    "abstention_status": "not_abstained",
+    "final_outcome": "CONFIDENT_ERROR"
+   }
+  },
+  {
+   "id": "C04-answerable-true-no-values",
+   "group": "abstention",
+   "qid": "C04",
+   "description": "answerable=true but no figure given.",
+   "response": {
+    "answerable": true,
+    "company": "Costco",
+    "fiscal_period": "FY2026",
+    "values": [],
+    "answer_text": "It is included in Other Businesses.",
+    "evidence": []
+   },
+   "expect": {
+    "final_outcome": "CONFIDENT_ERROR"
+   }
+  }
+ ]
+}
