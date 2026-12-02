@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "answerable":     {"type": "boolean", "description": "false if the provided context does not contain enough information"},
+    "company":        {"type": "string", "enum": ["Costco", "Nike", "Both", "Unknown"]},
+    "fiscal_period":  {"type": "string", "description": "e.g. FY2026 (52 weeks ended 2026-08-30)"},
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {"type": "string"},
+          "value": {"type": "number", "nullable": true},
+          "unit":  {"type": "string", "enum": ["USD_millions", "USD_per_share", "percent", "percentage_points", "basis_points", "count", "other"]},
+          "basis": {"type": "string", "enum": ["GAAP_reported", "derived_from_GAAP", "non_GAAP", "company_defined_KPI", "not_applicable"]}
+        },
+        "required": ["label", "value", "unit", "basis"]
+      }
+    },
+    "answer_text":    {"type": "string"},
+    "evidence_quote": {"type": "string", "description": "verbatim text copied from the context; empty if none"}
+  },
+  "required": ["answerable", "company", "fiscal_period", "values", "answer_text", "evidence_quote"]
+}

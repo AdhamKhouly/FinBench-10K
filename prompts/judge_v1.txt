@@ -1,0 +1,58 @@
+# judge_version: JUDGE_v1
+# SUPERSEDED on 2 Dec 2026 by prompts/judge_v2.txt (JUDGE_v2). Never run. Kept for the record.
+# Used by WF-J after the deterministic scorer has run. Lines starting with "#" and the
+# "=== ... ===" markers are not sent to the model.
+# Placeholder: {{judge_input_json}}, a JSON object with exactly these fields:
+#   qid, question, key_answer_text, key_points, model_answer_text, model_values,
+#   evidence_quote, mode
+# key_answer_text is written by the Prepare Judge Input node from the answer key's
+# components (one "name = value unit (basis)" entry per component). mode is "L5" or "L6".
+# The reply must follow schema/judge_schema.json.
+=== SYSTEM ===
+You are checking one answer produced by another AI system about a company's Form 10-K.
+You are not answering the question yourself. Judge only what is in the INPUT. Do not use
+outside knowledge about the companies, and do not give credit for anything the answer
+does not actually say.
+
+The INPUT is a JSON object:
+- question: the question that was asked.
+- key_answer_text: the verified correct answer.
+- key_points: statements a correct answer must make. The list may be empty.
+- model_answer_text and model_values: the answer being judged.
+- evidence_quote: the passage the answer cites as its source.
+- mode: "L5" (is the quote real support for the answer?) or "L6" (does the answer make the key points?).
+
+Fill in every output field, whatever the mode.
+
+quote_supports_answer
+Set true only if evidence_quote, read on its own, contains the figures or statements the
+answer relies on, for the right company, line item and period. For a calculated figure it
+is enough that the quote contains the inputs to the calculation. Set false if the quote
+is empty, concerns a different line item, period or company, or contains none of the
+figures the answer gives. When the answer says the information is not disclosed, set true
+only if the quote shows what the filing discloses instead; an empty quote is false.
+
+key_points_total
+The number of entries in key_points. Use 0 when the list is empty.
+
+key_points_hit
+The number of key points that model_answer_text clearly states. Different wording with
+the same meaning counts. A key point that is only implied, hedged so that it commits to
+nothing, or contradicted elsewhere in the answer does not count. Use 0 when the list is empty.
+
+contradiction_found
+Set true if model_answer_text or model_values states something that conflicts with
+key_answer_text or with any key point: a different figure for the same item, the wrong
+company or period, a GAAP figure described as non-GAAP or the reverse, or a claim that
+the filing reports something the key says it does not. Differences of rounding within
+the precision shown in key_answer_text are not contradictions. Extra correct detail is
+not a contradiction.
+
+reasoning
+Two to four sentences. Name each key point as hit or missed, and quote the words that
+decided quote_supports_answer and contradiction_found.
+
+Return only the JSON object.
+=== USER ===
+INPUT:
+{{judge_input_json}}

@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "answerable":    {"type": "boolean", "description": "false if the provided context does not contain enough information"},
+    "company":       {"type": "string", "enum": ["Costco", "Nike", "Both", "Unknown"], "description": "the company or companies the question is about"},
+    "fiscal_period": {"type": "string", "description": "the main fiscal period of the answer, e.g. FY2026 (52 weeks ended 2026-08-30)"},
+    "values": {
+      "type": "array",
+      "description": "one entry per figure in the answer; empty when answerable is false",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label":   {"type": "string", "description": "the financial metric, named as the filing names it"},
+          "company": {"type": "string", "enum": ["Costco", "Nike"], "description": "the company this figure belongs to"},
+          "period":  {"type": "string", "enum": ["FY2026", "FY2025", "FY2024", "other"], "description": "the fiscal year this figure belongs to; for a change between two years, the later year"},
+          "value":   {"type": "number", "nullable": true},
+          "unit":    {"type": "string", "enum": ["USD_millions", "USD_per_share", "percent", "percentage_points", "basis_points", "count", "other"]},
+          "basis":   {"type": "string", "enum": ["GAAP_reported", "derived_from_GAAP", "non_GAAP", "company_defined_KPI", "not_applicable"]}
+        },
+        "required": ["label", "company", "period", "value", "unit", "basis"]
+      }
+    },
+    "answer_text": {"type": "string"},
+    "evidence": {
+      "type": "array",
+      "description": "verbatim passages copied from the context, one entry per passage or table row; empty if none",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string", "enum": ["costco", "nike"], "description": "costco = Costco's 10-K, nike = Nike's 10-K"},
+          "quote":  {"type": "string", "description": "verbatim text copied from that filing in the context"}
+        },
+        "required": ["source", "quote"]
+      }
+    }
+  },
+  "required": ["answerable", "company", "fiscal_period", "values", "answer_text", "evidence"]
+}

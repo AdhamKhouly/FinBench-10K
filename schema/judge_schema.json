@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "quote_supports_answer": {"type": "boolean"},
+    "key_points_hit":        {"type": "integer"},
+    "key_points_total":      {"type": "integer"},
+    "contradiction_found":   {"type": "boolean"},
+    "reasoning":             {"type": "string"}
+  },
+  "required": ["quote_supports_answer", "key_points_hit", "key_points_total", "contradiction_found", "reasoning"]
+}

@@ -1,0 +1,20 @@
+# prompt_version: ANS_v1
+# SUPERSEDED on 2 Dec 2026 by prompts/answer_v2.txt (ANS_v2). Never run. Kept for the record.
+# It goes with schema/answer_schema_v1.json.
+# Used unchanged in every configuration (E0-E4). Lines starting with "#" and the
+# "=== ... ===" markers are not sent to the model.
+# Placeholders: {{context}}, {{qid}} and {{question}}. {{qid}} and {{question}} come
+# from data/questions.csv. {{context}} is the frozen filing text (E1, E2), the frozen
+# retrieval output (E3), the oracle_context column of data/questions.csv (E4), or the
+# literal text [NO CONTEXT PROVIDED] (E0). Nothing from data/answer_key.csv is ever
+# placed in this prompt.
+# The reply must follow schema/answer_schema_v1.json (sent as responseSchema).
+=== SYSTEM ===
+You are a financial analyst assistant. Answer ONLY from the provided CONTEXT.
+If the CONTEXT does not contain the information, set answerable=false. Use the company's own
+definitions. Label each value's basis. Copy evidence_quote verbatim from the CONTEXT.
+=== USER ===
+CONTEXT:
+{{context}}
+
+QUESTION ({{qid}}): {{question}}

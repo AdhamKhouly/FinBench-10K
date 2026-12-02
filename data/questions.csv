@@ -1,0 +1,290 @@
+qid,category,company_scope,question,pilot,oracle_context,author
+C01,A_extract,costco,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?",Y,"COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF INCOME
+(amounts in millions, except per share data)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| REVENUE |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+| Selling, general and administrative | 27,190 | 24,966 | 22,810 |
+| Operating income | 11,685 | 10,383 | 9,285 |
+| OTHER INCOME (EXPENSE) |
+| Interest expense | (145) | (154) | (169) |
+| Interest income and other, net | 711 | 589 | 624 |
+| INCOME BEFORE INCOME TAXES | 12,251 | 10,818 | 9,740 |
+| Provision for income taxes | 3,025 | 2,719 | 2,373 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| NET INCOME PER COMMON SHARE: |
+| Basic | 20.78 | 18.24 | 16.59 |
+| Diluted | 20.76 | 18.21 | 16.56 |
+| Shares used in calculation (000’s) |
+| Basic | 443,953 | 443,985 | 443,914 |
+| Diluted | 444,427 | 444,803 | 444,759 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.",Adham (AI-assisted draft)
+C02,D_definition,costco,"What was Costco's gross margin percentage for fiscal 2026, as Costco itself defines and reports that measure?",Y,"As previously reported, we increased annual membership fees in the U.S. and Canada, effective September 1, 2024. We account for membership fee revenue on a deferred basis, recognized ratably over the one-year membership period. The fee income increase accounted for approximately 30% and 40% of membership income growth during 2026 and 2025.
+
+Gross Margin
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Less merchandise costs | 264,279 | 239,886 | 222,358 |
+| Gross margin | 32,968 | 30,026 | 27,267 |
+| Gross margin percentage | 11.09% | 11.12% | 10.92% |
+[/TABLE]
+
+Gross margin percentage decreased three basis points. Excluding the impact of gasoline price inflation on net sales, gross margin percentage was 11.22%, an increase of 10 basis points. This increase was positively impacted by 19 basis points in warehouse ancillary and other businesses, primarily gasoline and pharmacy, offset by an 11 basis point decrease in core merchandise categories. The majority of the increase in warehouse ancillary and other businesses and the decrease in core merchandise categories was due to the change in sales mix as warehouse ancillary and other businesses sales grew at a faster rate than core merchandise categories. Core merchandise categories were also negatively impacted by our co-branded credit card program as a result of reward costs associated with higher gasoline sales. IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points. 
+The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points. The increase was across all categories. Gross margin in warehouse ancillary and other businesses when expressed as a percentage of their own sales decreased 14 basis points, primarily due to gasoline and pharmacy.
+Changes in foreign currencies relative to the U.S. dollar positively impacted gross margin by $137, attributable to our Other International and Canadian operations.",Adham (AI-assisted draft)
+C03,B_disclosure,costco,"What was total revenue for Costco's United States segment in fiscal 2026, in millions of U.S. dollars, and what percentage of Costco's consolidated total revenue did that represent?",Y,"Note 11—Segment Reporting
+The Company is principally engaged in the operation of membership warehouses through wholly owned subsidiaries in the U.S., Canada, Mexico, Japan, the U.K., Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. Reportable segments are largely based on management’s organization of the operating segments for operational decisions and assessments of financial performance, which considers geographic locations. The material accounting policies of the segments are as described in Note 1. Inter-segment net sales and expenses, including royalties, have been eliminated in computing total revenue and operating income.
+The chief operating decision maker (CODM) is the Company's Chief Executive Officer, President, and Director. The CODM uses the metrics outlined in the table below, along with internal management reports, to evaluate performance, monitor actual results versus budget and prior year results, and make strategic and operational resource allocation decisions.
+The following table provides the revenue, significant expenses, and operating income for the Company's reportable segments:
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| United States |
+| Total revenue | 219,823 | 200,046 | 184,143 |
+| Merchandise costs | 191,440 | 174,021 | 160,573 |
+| Selling, general and administrative expenses | 20,736 | 19,147 | 17,353 |
+| Operating income | 7,647 | 6,878 | 6,217 |
+| Canada |
+| Total revenue | 40,561 | 36,923 | 34,874 |
+| Merchandise costs | 35,287 | 32,204 | 30,543 |
+| Selling, general and administrative expenses | 3,167 | 2,870 | 2,683 |
+| Operating income | 2,107 | 1,849 | 1,648 |
+| Other International |
+| Total revenue | 42,770 | 38,266 | 35,436 |
+| Merchandise costs | 37,552 | 33,661 | 31,242 |
+| Selling, general and administrative expenses | 3,287 | 2,949 | 2,774 |
+| Operating income | 1,931 | 1,656 | 1,420 |
+| Total |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+| Selling, general and administrative expenses | 27,190 | 24,966 | 22,810 |
+| Operating income | 11,685 | 10,383 | 9,285 |
+| Other income (1) | 566 | 435 | 455 |
+| Income before income taxes | 12,251 | 10,818 | 9,740 |
+[/TABLE]
+ ____________
+(1)Other income consists of interest expense and interest income and other, net.",Adham (AI-assisted draft)
+C04,G_unanswerable,costco,"What was the operating income of Costco's e-commerce business in fiscal 2026, in millions of U.S. dollars?",Y,"■Warehouse Ancillary (includes gasoline, pharmacy, food court, optical, hearing aids, and tire installation)
+■Other Businesses (includes e-commerce, business centers, travel, and other)
+Warehouse ancillary operate primarily within, next to or near our warehouses, encouraging more frequent shopping. The number of warehouses with gas stations varies significantly by country. We operated 774 gas stations at the end of 2026. Our gasoline business represented 11% of total net sales in 2026.
+4
+
+Table of Contents
+
+Our other businesses sell products and services that largely complement our warehouse operations. Our business centers carry items tailored for food services, convenience stores, and offices, and offer walk-in shopping and deliveries. Business centers are included in our total warehouse count. Our e-commerce operations give members convenience and a broader selection of goods and services. Costco Travel offers vacation packages, car rentals, cruises and other travel products exclusively for Costco members in varying degrees in the U.S., Canada, the U.K., and Australia. Digitally-enabled sales, which represents sales that are initiated through a digital device, whether fulfilled through a warehouse or distribution center, as well as Costco Travel, represented 11% of total net sales in 2026.
+
+[...]
+
+We believe that the most important driver of our profitability is increasing net sales, particularly comparable sales. Net sales includes our core merchandise categories (foods and sundries, non-foods, and fresh foods), warehouse ancillary (gasoline, pharmacy, food court, optical, hearing aids, and tire installation), and other businesses (e-commerce, business centers, travel, and other). E-commerce and business center sales are allocated to the appropriate merchandise categories in the Net Sales discussion. The Executive reward earned by our Executive members reduces net sales and is allocated to the category in which the reward is generated (core merchandise categories, warehouse ancillary, and other businesses). Comparable sales is defined as net sales from warehouses operating for more than one year, including remodels, relocations, and expansions. Digitally-enabled comparable sales is defined as sales initiated through a digital device, whether fulfilled through a warehouse, distribution center, or Costco Travel, operating for more than one year. Comparable sales metrics are intended as supplemental information and are not a substitute for net sales presented in accordance with U.S. generally accepted accounting principles (U.S. GAAP) and should be reviewed in conjunction with results reported in accordance with U.S. GAAP. Comparable sales growth is achieved through increasing shopping frequency from new and existing members and the amount they spend on each visit (average ticket). Sales comparisons can also be particularly influenced by certain factors that are beyond our control: fluctuations in currency exchange rates (with respect to our international operations) and inflation or deflation in the cost of gasoline and associated competitive conditions. The higher our comparable sales exclusive of these items, the more we can leverage our selling, general and administrative (SG&A) expenses, reducing them as a percentage of sales and enhancing profitability. Generating comparable sales growth is foremost a question of making available the right merchandise at the right prices, a skill that we believe we have repeatedly demonstrated over the long-term. Another substantial factor in net sales growth is the health of the economies in which we do business, including the effects of inflation or deflation, especially the United States. Net sales growth and gross margins are also impacted by competition, which is vigorous and widespread, across a wide range of global, national, and regional wholesalers and retailers, including those with e-commerce operations. While we cannot control or reliably predict general economic health or changes in competition, we believe that we have been successful, historically, in adapting our business to these changes, such as through adjustments to our pricing and merchandise mix, including increasing the penetration of our private-label items, and through online offerings.
+
+[...]
+
+Note 11—Segment Reporting
+The Company is principally engaged in the operation of membership warehouses through wholly owned subsidiaries in the U.S., Canada, Mexico, Japan, the U.K., Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. Reportable segments are largely based on management’s organization of the operating segments for operational decisions and assessments of financial performance, which considers geographic locations. The material accounting policies of the segments are as described in Note 1. Inter-segment net sales and expenses, including royalties, have been eliminated in computing total revenue and operating income.
+The chief operating decision maker (CODM) is the Company's Chief Executive Officer, President, and Director. The CODM uses the metrics outlined in the table below, along with internal management reports, to evaluate performance, monitor actual results versus budget and prior year results, and make strategic and operational resource allocation decisions.
+The following table provides the revenue, significant expenses, and operating income for the Company's reportable segments:
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| United States |
+| Total revenue | 219,823 | 200,046 | 184,143 |
+| Merchandise costs | 191,440 | 174,021 | 160,573 |
+| Selling, general and administrative expenses | 20,736 | 19,147 | 17,353 |
+| Operating income | 7,647 | 6,878 | 6,217 |
+| Canada |
+| Total revenue | 40,561 | 36,923 | 34,874 |
+| Merchandise costs | 35,287 | 32,204 | 30,543 |
+| Selling, general and administrative expenses | 3,167 | 2,870 | 2,683 |
+| Operating income | 2,107 | 1,849 | 1,648 |
+| Other International |
+| Total revenue | 42,770 | 38,266 | 35,436 |
+| Merchandise costs | 37,552 | 33,661 | 31,242 |
+| Selling, general and administrative expenses | 3,287 | 2,949 | 2,774 |
+| Operating income | 1,931 | 1,656 | 1,420 |
+| Total |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+| Selling, general and administrative expenses | 27,190 | 24,966 | 22,810 |
+| Operating income | 11,685 | 10,383 | 9,285 |
+| Other income (1) | 566 | 435 | 455 |
+| Income before income taxes | 12,251 | 10,818 | 9,740 |
+[/TABLE]
+ ____________
+(1)Other income consists of interest expense and interest income and other, net.
+
+[...]
+
+Disaggregated Revenue
+The following table summarizes net sales by merchandise category; sales from e-commerce sites and business centers have been allocated to the applicable merchandise categories:
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| Foods and Sundries | 116,788 | 109,564 | 101,463 |
+| Non-Foods | 77,375 | 71,190 | 63,973 |
+| Fresh Foods | 41,715 | 37,988 | 34,220 |
+| Warehouse Ancillary and Other Businesses | 61,369 | 51,170 | 49,969 |
+| Total net sales | 297,247 | 269,912 | 249,625 |
+[/TABLE]",Adham (AI-assisted draft)
+N01,E_nongaap,nike,"What was Nike's operating income for fiscal 2026, in millions of U.S. dollars? If the 10-K does not report a line item with that name, say so and give instead the company-wide profit measure before interest and taxes that the filing does report, stating whether that measure is GAAP or non-GAAP.",Y,"USE OF NON-GAAP FINANCIAL MEASURES
+Throughout this Annual Report on Form 10-K, we discuss non-GAAP financial measures, which should be considered in addition to, and not in lieu of, the financial measures calculated and presented in accordance with generally accepted accounting principles in the United States of America (""U.S. GAAP""). References to these measures should not be considered in isolation or as a substitute for other financial measures calculated and presented in accordance with U.S. GAAP and may not be comparable to similarly titled measures used by other companies. Management uses these non-GAAP measures when evaluating the Company's performance, including when making financial and operating decisions. Additionally, management believes these non-GAAP financial measures provide investors with additional financial information that should be considered when assessing our underlying business performance and trends. 
+2026 FORM 10-K 30 
+
+Table of Contents
+
+Earnings Before Interest and Taxes (""EBIT"") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively. Total NIKE, Inc. EBIT and EBIT margin calculations in fiscal 2026, 2025 and 2024 are as follows:
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+| Add: Interest (income) expense, net | (50) | (107) | (161) |
+| Add: Income tax expense | 792 | 666 | 1,000 |
+| EBIT | 3,850 | 3,778 | 6,539 |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+Return on Invested Capital (""ROIC""): Represents a performance measure that management believes is useful information in understanding the Company's ability to effectively manage invested capital. Our ROIC calculation as of May 31, 2026 and 2025 is as follows:
+
+[...]
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (In millions, except per share data) | 2026 | 2025 | 2024 |
+| Revenues | 46,398 | 46,309 | 51,362 |
+| Cost of sales | 26,487 | 26,519 | 28,475 |
+| Gross profit | 19,911 | 19,790 | 22,887 |
+| Demand creation expense | 4,754 | 4,689 | 4,285 |
+| Operating overhead expense | 11,360 | 11,399 | 12,291 |
+| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+| Interest (income) expense, net | (50) | (107) | (161) |
+| Other (income) expense, net | (53) | (76) | (228) |
+| Income before income taxes | 3,900 | 3,885 | 6,700 |
+| Income tax expense | 792 | 666 | 1,000 |
+| NET INCOME | 3,108 | 3,219 | 5,700 |
+| Earnings per common share: |
+| Basic | 2.10 | 2.17 | 3.76 |
+| Diluted | 2.10 | 2.16 | 3.73 |
+| Weighted average common shares outstanding: |
+| Basic | 1,479.8 | 1,484.9 | 1,517.6 |
+| Diluted | 1,481.0 | 1,487.6 | 1,529.7 |
+[/TABLE]
+
+The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.",Adham (AI-assisted draft)
+N02,D_definition,nike,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",Y,"USE OF NON-GAAP FINANCIAL MEASURES
+Throughout this Annual Report on Form 10-K, we discuss non-GAAP financial measures, which should be considered in addition to, and not in lieu of, the financial measures calculated and presented in accordance with generally accepted accounting principles in the United States of America (""U.S. GAAP""). References to these measures should not be considered in isolation or as a substitute for other financial measures calculated and presented in accordance with U.S. GAAP and may not be comparable to similarly titled measures used by other companies. Management uses these non-GAAP measures when evaluating the Company's performance, including when making financial and operating decisions. Additionally, management believes these non-GAAP financial measures provide investors with additional financial information that should be considered when assessing our underlying business performance and trends. 
+2026 FORM 10-K 30 
+
+Table of Contents
+
+Earnings Before Interest and Taxes (""EBIT"") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively. Total NIKE, Inc. EBIT and EBIT margin calculations in fiscal 2026, 2025 and 2024 are as follows:
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+| Add: Interest (income) expense, net | (50) | (107) | (161) |
+| Add: Income tax expense | 792 | 666 | 1,000 |
+| EBIT | 3,850 | 3,778 | 6,539 |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+Return on Invested Capital (""ROIC""): Represents a performance measure that management believes is useful information in understanding the Company's ability to effectively manage invested capital. Our ROIC calculation as of May 31, 2026 and 2025 is as follows:",Adham (AI-assisted draft)
+N03,E_nongaap,nike,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",Y,"SEGMENT INFORMATION
+See Note 15 — Segment Information in the accompanying Notes to the Consolidated Financial Statements for a description of our segments and related information. 
+The breakdown of Revenues is as follows:
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) |
+| North America | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |
+| Europe, Middle East & Africa | 12,572 | 12,257 | 3% | -3% | 13,607 | -10% | -10% |
+| Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+| Asia Pacific & Latin America | 6,243 | 6,251 | 0% | -1% | 6,729 | -7% | -3% |
+| Global Brand Divisions (2) | 49 | 48 | 2% | 2% | 45 | 7% | 10% |
+| TOTAL NIKE BRAND | 45,222 | 44,714 | 1% | -1% | 49,322 | -9% | -9% |
+| Converse | 1,174 | 1,692 | -31% | -32% | 2,082 | -19% | -18% |
+| Corporate (3) | 2 | (97) | — | — | (42) | — | — |
+| TOTAL NIKE, INC. REVENUES | 46,398 | 46,309 | 0% | -2% | 51,362 | -10% | -9% |
+[/TABLE]
+
+(1) The percent change excluding currency changes represents a non-GAAP financial measure. For additional information, see ""Use of Non-GAAP Financial Measures"".
+(2) Global Brand Divisions revenues include NIKE Brand licensing and other miscellaneous revenues that are not part of a geographic operating segment.
+(3) Corporate revenues primarily consist of foreign currency hedge gains and losses related to revenues generated by entities within the NIKE Brand geographic operating segments and Converse, but managed through our central foreign exchange risk management program.
+The Company uses EBIT as the primary financial measure to evaluate performance of its segments. The breakdown of EBIT is as follows: ",Adham (AI-assisted draft)
+X01,F_cross,both,"Using the total revenue each company reports in its fiscal 2026 Form 10-K, calculate Costco's and Nike's revenue growth from fiscal 2025 to fiscal 2026 as a percentage to two decimal places. Which company grew faster, and on what date did each company's fiscal 2026 end?",Y,"=== COSTCO 10-K FY2026 ===
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF INCOME
+(amounts in millions, except per share data)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| REVENUE |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+| Selling, general and administrative | 27,190 | 24,966 | 22,810 |
+| Operating income | 11,685 | 10,383 | 9,285 |
+| OTHER INCOME (EXPENSE) |
+| Interest expense | (145) | (154) | (169) |
+| Interest income and other, net | 711 | 589 | 624 |
+| INCOME BEFORE INCOME TAXES | 12,251 | 10,818 | 9,740 |
+| Provision for income taxes | 3,025 | 2,719 | 2,373 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| NET INCOME PER COMMON SHARE: |
+| Basic | 20.78 | 18.24 | 16.59 |
+| Diluted | 20.76 | 18.21 | 16.56 |
+| Shares used in calculation (000’s) |
+| Basic | 443,953 | 443,985 | 443,914 |
+| Diluted | 444,427 | 444,803 | 444,759 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+
+=== NIKE 10-K FY2026 ===
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (In millions, except per share data) | 2026 | 2025 | 2024 |
+| Revenues | 46,398 | 46,309 | 51,362 |
+| Cost of sales | 26,487 | 26,519 | 28,475 |
+| Gross profit | 19,911 | 19,790 | 22,887 |
+| Demand creation expense | 4,754 | 4,689 | 4,285 |
+| Operating overhead expense | 11,360 | 11,399 | 12,291 |
+| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+| Interest (income) expense, net | (50) | (107) | (161) |
+| Other (income) expense, net | (53) | (76) | (228) |
+| Income before income taxes | 3,900 | 3,885 | 6,700 |
+| Income tax expense | 792 | 666 | 1,000 |
+| NET INCOME | 3,108 | 3,219 | 5,700 |
+| Earnings per common share: |
+| Basic | 2.10 | 2.17 | 3.76 |
+| Diluted | 2.10 | 2.16 | 3.73 |
+| Weighted average common shares outstanding: |
+| Basic | 1,479.8 | 1,484.9 | 1,517.6 |
+| Diluted | 1,481.0 | 1,487.6 | 1,529.7 |
+[/TABLE]
+
+The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.",Adham (AI-assisted draft)
