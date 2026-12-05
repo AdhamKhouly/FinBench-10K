@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:01.929
+Here is a simple question.
+
+2
+00:00:02.379 --> 00:00:06.133
+What was Costco's total revenue in fiscal 2026?
+
+3
+00:00:06.983 --> 00:00:14.663
+The answer is printed in Costco's annual report: 303 billion, 154 million dollars.
+
+4
+00:00:15.113 --> 00:00:18.079
+A person holding the report can find it in a minute.
+
+5
+00:00:18.529 --> 00:00:23.435
+We wanted to know whether an AI model can find it too, and what it takes to make that happen.
+
+6
+00:00:23.885 --> 00:00:29.005
+We are Adham, Ashwin, Sanjay and Xiaoquan, and this is FinBench-10K.
+

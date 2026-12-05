@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.803
+The four misses came from just two questions.
+
+2
+00:00:03.253 --> 00:00:06.283
+The first asked for Costco's United States revenue.
+
+3
+00:00:06.733 --> 00:00:10.594
+The search returned eight chunks, and none of them held the segment table.
+
+4
+00:00:11.044 --> 00:00:14.585
+So the model said the information was not there, and declined.
+
+5
+00:00:15.035 --> 00:00:16.187
+All three times.
+
+6
+00:00:17.037 --> 00:00:18.147
+It did not guess.
+
+7
+00:00:18.597 --> 00:00:20.367
+The second was a Nike question.
+
+8
+00:00:20.817 --> 00:00:23.143
+Every figure was right in every repeat.
+
+9
+00:00:23.593 --> 00:00:27.667
+But once, the model labelled two lines as non-GAAP when they are GAAP.
+
+10
+00:00:28.517 --> 00:00:30.309
+Right numbers, wrong label.
+

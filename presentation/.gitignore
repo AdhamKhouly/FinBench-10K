@@ -1,0 +1,5 @@
+.venv-tts/
+tts-models/
+__pycache__/
+audio/_work/
+.lo-profile/

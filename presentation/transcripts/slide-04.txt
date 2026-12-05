@@ -1,0 +1,1 @@
+First, we asked the model with no document at all. Just the question. These filings came out after the model was trained, so it had never seen them. It declined all eight questions. One of the eight has no answer in the filing, so declining was right that once. That gives one correct out of eight. What matters more is what it did not do. It did not invent a single number.

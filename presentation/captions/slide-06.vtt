@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:01.566
+There is a middle path.
+
+2
+00:00:02.016 --> 00:00:03.957
+It is called retrieval, or RAG.
+
+3
+00:00:04.407 --> 00:00:08.439
+We cut the filing into small chunks, about a thousand characters each.
+
+4
+00:00:08.889 --> 00:00:12.281
+Costco's filing becomes 281 chunks.
+
+5
+00:00:12.731 --> 00:00:18.278
+Then a search step scores every chunk for how similar it is to the question, and keeps the top eight.
+
+6
+00:00:18.728 --> 00:00:20.477
+The model sees only those eight.
+
+7
+00:00:20.927 --> 00:00:25.535
+That is about 39 hundred tokens instead of 77 thousand.
+
+8
+00:00:26.385 --> 00:00:27.644
+The risk is simple.
+
+9
+00:00:28.094 --> 00:00:31.230
+If the right chunk is not picked, the model never sees it.
+

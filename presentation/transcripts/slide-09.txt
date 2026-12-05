@@ -1,0 +1,1 @@
+Here are the five experiments. E zero: no context. E one: the full filing. E three: retrieval, the top eight chunks. E four is an oracle. A person hand-picks the passage that holds the evidence, which shows the best that retrieval could do. And E two repeats the full filing with a larger model. Same prompt everywhere. One hundred and four runs were planned in total.

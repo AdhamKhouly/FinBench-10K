@@ -1,0 +1,1 @@
+That brings us to our research question. How does the way we give a language model a company's 10-K change its answers to financial questions? We compare four ways: nothing, the whole filing, retrieved passages, or a hand-picked excerpt. And we measure four things: accuracy, evidence, cost and speed. The model and the questions stay the same. Only the context changes.

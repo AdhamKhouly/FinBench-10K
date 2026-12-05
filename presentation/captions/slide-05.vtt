@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.526
+Next, we gave the model everything.
+
+2
+00:00:02.976 --> 00:00:05.941
+The entire filing, pasted in front of the question.
+
+3
+00:00:06.391 --> 00:00:08.226
+Same model, same questions.
+
+4
+00:00:09.076 --> 00:00:11.828
+This time it answered all 24 correctly.
+
+5
+00:00:12.278 --> 00:00:13.622
+But look at what we sent.
+
+6
+00:00:14.072 --> 00:00:18.445
+On average, more than 77 thousand tokens for a single question.
+
+7
+00:00:18.895 --> 00:00:23.354
+The median answer took over twelve seconds and cost about three and a half cents.
+
+8
+00:00:23.804 --> 00:00:25.575
+That is fine for one question.
+
+9
+00:00:26.025 --> 00:00:27.603
+It adds up for thousands.
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:01.502
+Now the results.
+
+2
+00:00:01.952 --> 00:00:05.365
+With no context, accuracy was twelve and a half percent.
+
+3
+00:00:05.815 --> 00:00:07.735
+That is the one correct refusal.
+
+4
+00:00:08.185 --> 00:00:10.532
+With the full filing, one hundred percent.
+
+5
+00:00:10.982 --> 00:00:14.801
+With retrieval, eighty-three percent, which is 20 of 24.
+
+6
+00:00:15.251 --> 00:00:18.323
+And with the hand-picked excerpt, one hundred percent again.
+
+7
+00:00:18.773 --> 00:00:20.351
+One more number matters here.
+
+8
+00:00:21.201 --> 00:00:25.660
+Across all eighty completed runs, the model made zero confident errors.
+
+9
+00:00:26.110 --> 00:00:28.051
+When it was not right, it declined.
+
