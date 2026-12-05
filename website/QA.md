@@ -1,0 +1,113 @@
+# QA record
+
+Run on 5 December 2026 on macOS (Apple silicon), Node 26.14.0, against the production build in `out/`
+served locally with `serve` on port 4173. Nothing below was run against a deployed site: the site has not
+been deployed.
+
+## Static checks
+
+| Check | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` (ESLint 9, `eslint-config-next` core-web-vitals + TypeScript) | 0 errors, 0 warnings |
+| Types | `npx tsc --noEmit` (strict, `noUncheckedIndexedAccess`) | 0 errors |
+| Build | `npm run build` (Next.js 16.5.0, static export) | Passed; 12 static routes generated |
+| Data | `npm run test:data` | 1 test passed: the dashboard's aggregation reproduces 2,520 values in 90 slices of `metrics.json` |
+
+Cost fields are compared with a tolerance of 0.000002 because per-run costs are stored rounded to six
+decimals; every other field must match exactly. The site shows costs to four decimals.
+
+## Browser tests (Playwright 1.65.2)
+
+`npx playwright test`: **150 tests, 142 passed, 8 skipped, 0 failed**, about 1.7 minutes.
+
+| Project | Engine | Viewport |
+|---|---|---|
+| chromium | Chromium (headless) | Desktop Chrome, 1280 x 720 |
+| firefox | Firefox (headless) | Desktop Firefox, 1280 x 720 |
+| webkit | WebKit (headless) | Desktop Safari, 1280 x 720 |
+| mobile-chrome | Chromium | Pixel 7 emulation |
+| mobile-safari | WebKit | iPhone 13 emulation |
+
+What the 30 tests per project cover:
+
+- Every route returns 200, has one `h1`, and logs no console error or uncaught exception, including after scrolling to the bottom.
+- No page scrolls sideways.
+- Primary navigation reaches all six pages (through the menu button on the mobile projects).
+- The skip link is the first focus stop; banner, main and footer landmarks exist.
+- Home shows 12.5%, 100%, 83.3%, 100% and the highlighted revenue row.
+- Reduced-motion emulation renders the static pipeline drawing, six listed steps and no canvas.
+- With motion allowed, the 3D canvas mounts when WebGL is available (it was, in all three engines' headless builds); otherwise the drawing is expected.
+- All internal links, download links, images, the first audio file, `og.png`, `sitemap.xml`, `robots.txt` and the icon return 200.
+- No page contains a spreadsheet link, an e-mail address or a `.edu` address.
+- Experiment Explorer: tabs change the panel; E1 shows the $303,154 answer; E3 shows the C03 "does not contain" answer and the N02 wrong-basis labels; E2 shows "1 of 24 completed", HTTP 429 and no measured-results block.
+- Results: the caveat is present; the accuracy chart's E2 row is a placeholder reading "1 of 24 completed" with no bar and no percentage; company, category, question and experiment filters change the grid and the figures (for example Nike: 3 questions, E3 8/9; Disclosure: E3 0/3); the empty state and reset work.
+- Methodology: the stage stepper changes the detail panel.
+- Presentation: next, previous, counter, progress bar, thumbnails, chapter buttons, URL update; keyboard (arrows, PageUp/PageDown, Space, Home/End, T, C, N, M); deep link `?slide=7`; touch swipe; fullscreen toggle; presenter notes; transcript text.
+- Audio: nothing plays before a click; **for every one of the 18 slides** the audio element loads that slide's file, `currentTime` advances after clicking Play, and changing slide pauses it; there is exactly one `<audio>` element; captions show the first cue after Play; speed 1.5x, seek and restart work; continuous play advances to slide 2 and plays its clip.
+
+Skipped tests (8), all by design:
+
+| Test | Skipped on | Why |
+|---|---|---|
+| Touch swipe | chromium, firefox, webkit | Touch projects only |
+| Keyboard control | mobile-chrome, mobile-safari | No hardware keyboard in the emulated devices |
+| Skip link focus order | webkit, mobile-chrome, mobile-safari | WebKit does not Tab to links by default; touch devices have no Tab key |
+
+No audio test was skipped: all 18 narration files were present.
+
+## Lighthouse 13.7.0 (headless Chrome 158, local server)
+
+| Preset | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---:|---:|---:|---:|---|---|---|
+| mobile | `/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 90 ms |
+| mobile | `/results/` | 98 | 100 | 100 | 100 | 0.8 s | 0 | 160 ms |
+| mobile | `/presentation/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 20 ms |
+| desktop | `/` | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
+| desktop | `/results/` | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| desktop | `/presentation/` | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+
+These are lab measurements on localhost with Lighthouse's simulated throttling, from one run each. They are
+not field data and a deployed site will score differently (network distance, caching headers). An earlier
+run in the same session gave 100 for mobile `/results/`; the score moves by a few points between runs.
+
+Problems Lighthouse found on the first pass, and what was changed:
+
+| Finding (first pass) | Fix |
+|---|---|
+| Home performance 71, total blocking time 2,350 ms: three.js loaded and compiled on page load | The 3D code is now fetched only when the pipeline section is within 800 px of the viewport |
+| Home accessibility 97: dimmed step text at 4.24:1 contrast | Inactive steps are dimmed less |
+| Presentation performance 89, LCP 3.7 s: the player was re-mounted after hydration to read `?slide=` | The player hydrates in place and reads the deep link afterwards |
+| Presentation: thumbnail buttons' `aria-label` did not match their visible text | The visible text is now the accessible name |
+
+## Visual review
+
+Screenshots in `docs/screenshots/website-<page>.png` (1440 x 900 at 2x, full page except the presentation),
+`website-<page>-mobile.png` (iPhone 13 viewport) and `website-<page>-mobile-full.png`. They are taken with
+reduced motion so the full-page captures are stable; the home page therefore shows the static pipeline
+drawing. All 18 slides were also captured and inspected at desktop and phone size, and the 3D scene was
+inspected step by step with motion on. Defects found and fixed this way: narrow bars and unequal bar tracks
+on chart slides, sideways page scroll on phones (wide tables and code inside grids, visually hidden text
+inside scrolling tables), slide content overlapping the footer on phones, the 3D scene too small and
+off-centre, a check mark drawn upside down.
+
+## Real and mocked
+
+- **Real:** all data (synced from `results/final/` and `frozen/`), the deck, the 18 MP3 files, the captions and the downloads. Audio playback was real playback in each headless engine (`currentTime` advancing), not a stub.
+- **Mocked or emulated:** phones are Playwright device emulations, not hardware. Touch swipes are synthetic touch events. In the continuous-play test the clip is moved to 0.6 s before its end instead of waiting for it to finish.
+
+## Not verified
+
+- Real iPhone and Android devices, and real Safari. iPhone Safari has no element fullscreen; the player then fills the window instead. That fallback path was exercised only through emulation.
+- Whether the native Fullscreen API engaged in headless browsers. The test checks that the player enters and leaves its fullscreen state, which passes through either the native API or the fallback.
+- Audio as heard by a person: loudness, pronunciation and caption timing against the voice were not listened to. The test checks that captions appear and change with playback time.
+- Screen readers (VoiceOver, NVDA). Accessibility was checked with Lighthouse/axe rules, keyboard use and markup review only.
+- Legacy browsers and Windows.
+- The site on Vercel. Open Graph and canonical URLs fall back to `http://localhost:4173` unless `NEXT_PUBLIC_SITE_URL` or Vercel's production URL is present at build time.
+- The contents of the PPTX and PDF downloads. They are copied as they are; the sync script's check for links, e-mail addresses and project ids covers text and JSON files only.
+- `docs/screenshots/n8n-*.png` did not exist at build time, so the methodology page shows the node diagrams rendered from the workflow files (labelled as not being editor screenshots) and a drawn stage diagram.
+
+## Known limits
+
+- Phones held upright get a taller slide (4:5) with stacked layouts; dense slides scroll inside the slide.
+- Slide builds are timed (or follow narration progress), not stepped by key press: Next always moves to the next slide.
+- The dashboard's experiment filter covers E0, E1, E3 and E4. E2 is always shown, as a completion count.

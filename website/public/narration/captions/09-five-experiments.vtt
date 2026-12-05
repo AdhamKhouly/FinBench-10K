@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:01.993
+Here are the five experiments.
+
+2
+00:00:02.443 --> 00:00:04.149
+E zero: no context.
+
+3
+00:00:04.599 --> 00:00:06.263
+E one: the full filing.
+
+4
+00:00:06.713 --> 00:00:09.103
+E three: retrieval, the top eight chunks.
+
+5
+00:00:09.953 --> 00:00:11.403
+E four is an oracle.
+
+6
+00:00:11.853 --> 00:00:17.933
+A person hand-picks the passage that holds the evidence, which shows the best that retrieval could do.
+
+7
+00:00:18.383 --> 00:00:21.775
+And E two repeats the full filing with a larger model.
+
+8
+00:00:22.225 --> 00:00:23.676
+Same prompt everywhere.
+
+9
+00:00:24.126 --> 00:00:26.857
+One hundred and four runs were planned in total.
+

@@ -1,0 +1,935 @@
+[
+ {
+  "slide": 1,
+  "id": "one-simple-question",
+  "title": "One simple question",
+  "audio": "/narration/audio/01-one-simple-question.mp3",
+  "captions": "/narration/captions/01-one-simple-question.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.929,
+    "text": "Here is a simple question."
+   },
+   {
+    "start": 2.379,
+    "end": 6.133,
+    "text": "What was Costco's total revenue in fiscal 2026?"
+   },
+   {
+    "start": 6.983,
+    "end": 14.663,
+    "text": "The answer is printed in Costco's annual report: 303 billion, 154 million dollars."
+   },
+   {
+    "start": 15.113,
+    "end": 18.079,
+    "text": "A person holding the report can find it in a minute."
+   },
+   {
+    "start": 18.529,
+    "end": 23.435,
+    "text": "We wanted to know whether an AI model can find it too, and what it takes to make that happen."
+   },
+   {
+    "start": 23.885,
+    "end": 29.005,
+    "text": "We are Adham, Ashwin, Sanjay and Xiaoquan, and this is FinBench-10K."
+   }
+  ],
+  "transcript": "Here is a simple question. What was Costco's total revenue in fiscal 2026? The answer is printed in Costco's annual report: 303 billion, 154 million dollars. A person holding the report can find it in a minute. We wanted to know whether an AI model can find it too, and what it takes to make that happen. We are Adham, Ashwin, Sanjay and Xiaoquan, and this is FinBench-10K.",
+  "duration_seconds": 29.61
+ },
+ {
+  "slide": 2,
+  "id": "why-it-matters",
+  "title": "A wrong financial number looks exactly like a right one",
+  "audio": "/narration/audio/02-why-it-matters.mp3",
+  "captions": "/narration/captions/02-why-it-matters.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.609,
+    "text": "Why does this matter?"
+   },
+   {
+    "start": 2.059,
+    "end": 5.877,
+    "text": "Because in finance, a wrong number looks exactly like a right one."
+   },
+   {
+    "start": 6.327,
+    "end": 15.821,
+    "text": "Costco's report also shows net sales of 297 billion dollars, and United States revenue of about 220 billion."
+   },
+   {
+    "start": 16.271,
+    "end": 17.359,
+    "text": "Both are real."
+   },
+   {
+    "start": 17.809,
+    "end": 19.665,
+    "text": "Both are in the same document."
+   },
+   {
+    "start": 20.115,
+    "end": 21.48,
+    "text": "Neither is the answer."
+   },
+   {
+    "start": 21.93,
+    "end": 25.279,
+    "text": "People lend, invest and report on figures like these."
+   },
+   {
+    "start": 26.129,
+    "end": 29.713,
+    "text": "So a confident wrong answer is worse than no answer at all."
+   }
+  ],
+  "transcript": "Why does this matter? Because in finance, a wrong number looks exactly like a right one. Costco's report also shows net sales of 297 billion dollars, and United States revenue of about 220 billion. Both are real. Both are in the same document. Neither is the answer. People lend, invest and report on figures like these. So a confident wrong answer is worse than no answer at all.",
+  "duration_seconds": 30.31
+ },
+ {
+  "slide": 3,
+  "id": "meet-the-filing",
+  "title": "The answer sits inside a very long document",
+  "audio": "/narration/audio/03-meet-the-filing.mp3",
+  "captions": "/narration/captions/03-meet-the-filing.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.142,
+    "text": "The report is called a 10-K."
+   },
+   {
+    "start": 2.592,
+    "end": 6.389,
+    "text": "Every public company in the United States files one each year."
+   },
+   {
+    "start": 6.839,
+    "end": 10.935,
+    "text": "It describes the business, the risks, and the full financial statements."
+   },
+   {
+    "start": 11.385,
+    "end": 12.367,
+    "text": "It is long."
+   },
+   {
+    "start": 12.817,
+    "end": 16.657,
+    "text": "Costco's runs to about 216 thousand characters."
+   },
+   {
+    "start": 17.107,
+    "end": 22.675,
+    "text": "A model counts that as roughly 54 thousand tokens, which are small pieces of words."
+   },
+   {
+    "start": 23.125,
+    "end": 24.789,
+    "text": "Nike's is almost twice that."
+   },
+   {
+    "start": 25.639,
+    "end": 30.119,
+    "text": "Somewhere inside, on one line of one table, is the number we asked for."
+   }
+  ],
+  "transcript": "The report is called a 10-K. Every public company in the United States files one each year. It describes the business, the risks, and the full financial statements. It is long. Costco's runs to about 216 thousand characters. A model counts that as roughly 54 thousand tokens, which are small pieces of words. Nike's is almost twice that. Somewhere inside, on one line of one table, is the number we asked for.",
+  "duration_seconds": 30.72
+ },
+ {
+  "slide": 4,
+  "id": "no-information",
+  "title": "With no filing, the model declined every question and invented nothing",
+  "audio": "/narration/audio/04-no-information.mp3",
+  "captions": "/narration/captions/04-no-information.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 3.422,
+    "text": "First, we asked the model with no document at all."
+   },
+   {
+    "start": 3.872,
+    "end": 5.067,
+    "text": "Just the question."
+   },
+   {
+    "start": 5.517,
+    "end": 9.783,
+    "text": "These filings came out after the model was trained, so it had never seen them."
+   },
+   {
+    "start": 10.233,
+    "end": 12.175,
+    "text": "It declined all eight questions."
+   },
+   {
+    "start": 12.625,
+    "end": 17.126,
+    "text": "One of the eight has no answer in the filing, so declining was right that once."
+   },
+   {
+    "start": 17.576,
+    "end": 19.453,
+    "text": "That gives one correct out of eight."
+   },
+   {
+    "start": 19.903,
+    "end": 22.186,
+    "text": "What matters more is what it did not do."
+   },
+   {
+    "start": 23.036,
+    "end": 24.935,
+    "text": "It did not invent a single number."
+   }
+  ],
+  "transcript": "First, we asked the model with no document at all. Just the question. These filings came out after the model was trained, so it had never seen them. It declined all eight questions. One of the eight has no answer in the filing, so declining was right that once. That gives one correct out of eight. What matters more is what it did not do. It did not invent a single number.",
+  "duration_seconds": 25.53
+ },
+ {
+  "slide": 5,
+  "id": "give-everything",
+  "title": "Given the whole filing, it answered all 24 correctly",
+  "audio": "/narration/audio/05-give-everything.mp3",
+  "captions": "/narration/captions/05-give-everything.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.526,
+    "text": "Next, we gave the model everything."
+   },
+   {
+    "start": 2.976,
+    "end": 5.941,
+    "text": "The entire filing, pasted in front of the question."
+   },
+   {
+    "start": 6.391,
+    "end": 8.226,
+    "text": "Same model, same questions."
+   },
+   {
+    "start": 9.076,
+    "end": 11.828,
+    "text": "This time it answered all 24 correctly."
+   },
+   {
+    "start": 12.278,
+    "end": 13.622,
+    "text": "But look at what we sent."
+   },
+   {
+    "start": 14.072,
+    "end": 18.445,
+    "text": "On average, more than 77 thousand tokens for a single question."
+   },
+   {
+    "start": 18.895,
+    "end": 23.354,
+    "text": "The median answer took over twelve seconds and cost about three and a half cents."
+   },
+   {
+    "start": 23.804,
+    "end": 25.575,
+    "text": "That is fine for one question."
+   },
+   {
+    "start": 26.025,
+    "end": 27.603,
+    "text": "It adds up for thousands."
+   }
+  ],
+  "transcript": "Next, we gave the model everything. The entire filing, pasted in front of the question. Same model, same questions. This time it answered all 24 correctly. But look at what we sent. On average, more than 77 thousand tokens for a single question. The median answer took over twelve seconds and cost about three and a half cents. That is fine for one question. It adds up for thousands.",
+  "duration_seconds": 28.2
+ },
+ {
+  "slide": 6,
+  "id": "relevant-part",
+  "title": "Retrieval sends only the passages that look relevant",
+  "audio": "/narration/audio/06-relevant-part.mp3",
+  "captions": "/narration/captions/06-relevant-part.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.566,
+    "text": "There is a middle path."
+   },
+   {
+    "start": 2.016,
+    "end": 3.957,
+    "text": "It is called retrieval, or RAG."
+   },
+   {
+    "start": 4.407,
+    "end": 8.439,
+    "text": "We cut the filing into small chunks, about a thousand characters each."
+   },
+   {
+    "start": 8.889,
+    "end": 12.281,
+    "text": "Costco's filing becomes 281 chunks."
+   },
+   {
+    "start": 12.731,
+    "end": 18.278,
+    "text": "Then a search step scores every chunk for how similar it is to the question, and keeps the top eight."
+   },
+   {
+    "start": 18.728,
+    "end": 20.477,
+    "text": "The model sees only those eight."
+   },
+   {
+    "start": 20.927,
+    "end": 25.535,
+    "text": "That is about 39 hundred tokens instead of 77 thousand."
+   },
+   {
+    "start": 26.385,
+    "end": 27.644,
+    "text": "The risk is simple."
+   },
+   {
+    "start": 28.094,
+    "end": 31.23,
+    "text": "If the right chunk is not picked, the model never sees it."
+   }
+  ],
+  "transcript": "There is a middle path. It is called retrieval, or RAG. We cut the filing into small chunks, about a thousand characters each. Costco's filing becomes 281 chunks. Then a search step scores every chunk for how similar it is to the question, and keeps the top eight. The model sees only those eight. That is about 39 hundred tokens instead of 77 thousand. The risk is simple. If the right chunk is not picked, the model never sees it.",
+  "duration_seconds": 31.83
+ },
+ {
+  "slide": 7,
+  "id": "research-question",
+  "title": "Our research question",
+  "audio": "/narration/audio/07-research-question.mp3",
+  "captions": "/narration/captions/07-research-question.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.398,
+    "text": "That brings us to our research question."
+   },
+   {
+    "start": 2.848,
+    "end": 8.992,
+    "text": "How does the way we give a language model a company's 10-K change its answers to financial questions?"
+   },
+   {
+    "start": 9.442,
+    "end": 15.351,
+    "text": "We compare four ways: nothing, the whole filing, retrieved passages, or a hand-picked excerpt."
+   },
+   {
+    "start": 15.801,
+    "end": 19.812,
+    "text": "And we measure four things: accuracy, evidence, cost and speed."
+   },
+   {
+    "start": 20.262,
+    "end": 22.566,
+    "text": "The model and the questions stay the same."
+   },
+   {
+    "start": 23.416,
+    "end": 25.144,
+    "text": "Only the context changes."
+   }
+  ],
+  "transcript": "That brings us to our research question. How does the way we give a language model a company's 10-K change its answers to financial questions? We compare four ways: nothing, the whole filing, retrieved passages, or a hand-picked excerpt. And we measure four things: accuracy, evidence, cost and speed. The model and the questions stay the same. Only the context changes.",
+  "duration_seconds": 25.74
+ },
+ {
+  "slide": 8,
+  "id": "our-benchmark",
+  "title": "Two filings, eight questions, each asked three times",
+  "audio": "/narration/audio/08-our-benchmark.mp3",
+  "captions": "/narration/captions/08-our-benchmark.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.953,
+    "text": "To answer that, we built a small benchmark."
+   },
+   {
+    "start": 3.403,
+    "end": 7.691,
+    "text": "Two filings, Costco and Nike, both for fiscal 2026."
+   },
+   {
+    "start": 8.141,
+    "end": 9.25,
+    "text": "Eight questions."
+   },
+   {
+    "start": 9.7,
+    "end": 11.087,
+    "text": "Some are simple lookups."
+   },
+   {
+    "start": 11.537,
+    "end": 14.161,
+    "text": "Some depend on how the company defines a measure."
+   },
+   {
+    "start": 14.611,
+    "end": 16.211,
+    "text": "One needs both filings."
+   },
+   {
+    "start": 16.661,
+    "end": 17.898,
+    "text": "And one is a trap."
+   },
+   {
+    "start": 18.748,
+    "end": 23.761,
+    "text": "It asks for a figure Costco does not disclose, so the right answer is to decline."
+   },
+   {
+    "start": 24.211,
+    "end": 28.649,
+    "text": "We asked every question three times, to see whether the answers stay the same."
+   }
+  ],
+  "transcript": "To answer that, we built a small benchmark. Two filings, Costco and Nike, both for fiscal 2026. Eight questions. Some are simple lookups. Some depend on how the company defines a measure. One needs both filings. And one is a trap. It asks for a figure Costco does not disclose, so the right answer is to decline. We asked every question three times, to see whether the answers stay the same.",
+  "duration_seconds": 29.25
+ },
+ {
+  "slide": 9,
+  "id": "five-experiments",
+  "title": "Five experiments, and only the context changes",
+  "audio": "/narration/audio/09-five-experiments.mp3",
+  "captions": "/narration/captions/09-five-experiments.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.993,
+    "text": "Here are the five experiments."
+   },
+   {
+    "start": 2.443,
+    "end": 4.149,
+    "text": "E zero: no context."
+   },
+   {
+    "start": 4.599,
+    "end": 6.263,
+    "text": "E one: the full filing."
+   },
+   {
+    "start": 6.713,
+    "end": 9.103,
+    "text": "E three: retrieval, the top eight chunks."
+   },
+   {
+    "start": 9.953,
+    "end": 11.403,
+    "text": "E four is an oracle."
+   },
+   {
+    "start": 11.853,
+    "end": 17.933,
+    "text": "A person hand-picks the passage that holds the evidence, which shows the best that retrieval could do."
+   },
+   {
+    "start": 18.383,
+    "end": 21.775,
+    "text": "And E two repeats the full filing with a larger model."
+   },
+   {
+    "start": 22.225,
+    "end": 23.676,
+    "text": "Same prompt everywhere."
+   },
+   {
+    "start": 24.126,
+    "end": 26.857,
+    "text": "One hundred and four runs were planned in total."
+   }
+  ],
+  "transcript": "Here are the five experiments. E zero: no context. E one: the full filing. E three: retrieval, the top eight chunks. E four is an oracle. A person hand-picks the passage that holds the evidence, which shows the best that retrieval could do. And E two repeats the full filing with a larger model. Same prompt everywhere. One hundred and four runs were planned in total.",
+  "duration_seconds": 27.46
+ },
+ {
+  "slide": 10,
+  "id": "how-it-works",
+  "title": "One pipeline runs every experiment the same way",
+  "audio": "/narration/audio/10-how-it-works.mp3",
+  "captions": "/narration/captions/10-how-it-works.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.035,
+    "text": "Here is how the system works."
+   },
+   {
+    "start": 2.485,
+    "end": 7.093,
+    "text": "We start from frozen copies of the two filings, so the text never changes."
+   },
+   {
+    "start": 7.543,
+    "end": 15.223,
+    "text": "Each question goes through a context step, which attaches nothing, the full filing, the retrieved chunks, or the oracle excerpt."
+   },
+   {
+    "start": 15.673,
+    "end": 18.895,
+    "text": "The request goes to a Gemini model on Vertex AI."
+   },
+   {
+    "start": 19.345,
+    "end": 22.054,
+    "text": "The model must reply in a fixed JSON format."
+   },
+   {
+    "start": 22.904,
+    "end": 24.696,
+    "text": "Then a scorer checks the reply."
+   },
+   {
+    "start": 25.146,
+    "end": 30.01,
+    "text": "All of it runs as three n8n workflows: prepare, run, and evaluate."
+   }
+  ],
+  "transcript": "Here is how the system works. We start from frozen copies of the two filings, so the text never changes. Each question goes through a context step, which attaches nothing, the full filing, the retrieved chunks, or the oracle excerpt. The request goes to a Gemini model on Vertex AI. The model must reply in a fixed JSON format. Then a scorer checks the reply. All of it runs as three n8n workflows: prepare, run, and evaluate.",
+  "duration_seconds": 30.61
+ },
+ {
+  "slide": 11,
+  "id": "how-we-judge",
+  "title": "The right number is not enough: we check six things",
+  "audio": "/narration/audio/11-how-we-judge.mp3",
+  "captions": "/narration/captions/11-how-we-judge.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.355,
+    "text": "How do we decide an answer is right?"
+   },
+   {
+    "start": 3.205,
+    "end": 5.04,
+    "text": "The number alone is not enough."
+   },
+   {
+    "start": 5.49,
+    "end": 6.834,
+    "text": "We check six things."
+   },
+   {
+    "start": 7.284,
+    "end": 8.159,
+    "text": "The value."
+   },
+   {
+    "start": 8.609,
+    "end": 9.526,
+    "text": "The unit."
+   },
+   {
+    "start": 9.976,
+    "end": 16.995,
+    "text": "The basis, meaning whether the figure follows official accounting rules, called GAAP, or is the company's own measure."
+   },
+   {
+    "start": 17.445,
+    "end": 19.066,
+    "text": "The company and the period."
+   },
+   {
+    "start": 19.516,
+    "end": 22.567,
+    "text": "Whether the quoted evidence really appears in the filing."
+   },
+   {
+    "start": 23.017,
+    "end": 25.235,
+    "text": "And whether the model declined when it should."
+   },
+   {
+    "start": 25.685,
+    "end": 27.349,
+    "text": "Most of this is plain code."
+   },
+   {
+    "start": 27.799,
+    "end": 31.49,
+    "text": "A second model acts as judge only for the narrative points."
+   }
+  ],
+  "transcript": "How do we decide an answer is right? The number alone is not enough. We check six things. The value. The unit. The basis, meaning whether the figure follows official accounting rules, called GAAP, or is the company's own measure. The company and the period. Whether the quoted evidence really appears in the filing. And whether the model declined when it should. Most of this is plain code. A second model acts as judge only for the narrative points.",
+  "duration_seconds": 32.09
+ },
+ {
+  "slide": 12,
+  "id": "accuracy-results",
+  "title": "Context made the answers possible: 12.5% with none, 100% with the full filing",
+  "audio": "/narration/audio/12-accuracy-results.mp3",
+  "captions": "/narration/captions/12-accuracy-results.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.502,
+    "text": "Now the results."
+   },
+   {
+    "start": 1.952,
+    "end": 5.365,
+    "text": "With no context, accuracy was twelve and a half percent."
+   },
+   {
+    "start": 5.815,
+    "end": 7.735,
+    "text": "That is the one correct refusal."
+   },
+   {
+    "start": 8.185,
+    "end": 10.532,
+    "text": "With the full filing, one hundred percent."
+   },
+   {
+    "start": 10.982,
+    "end": 14.801,
+    "text": "With retrieval, eighty-three percent, which is 20 of 24."
+   },
+   {
+    "start": 15.251,
+    "end": 18.323,
+    "text": "And with the hand-picked excerpt, one hundred percent again."
+   },
+   {
+    "start": 18.773,
+    "end": 20.351,
+    "text": "One more number matters here."
+   },
+   {
+    "start": 21.201,
+    "end": 25.66,
+    "text": "Across all eighty completed runs, the model made zero confident errors."
+   },
+   {
+    "start": 26.11,
+    "end": 28.051,
+    "text": "When it was not right, it declined."
+   }
+  ],
+  "transcript": "Now the results. With no context, accuracy was twelve and a half percent. That is the one correct refusal. With the full filing, one hundred percent. With retrieval, eighty-three percent, which is 20 of 24. And with the hand-picked excerpt, one hundred percent again. One more number matters here. Across all eighty completed runs, the model made zero confident errors. When it was not right, it declined.",
+  "duration_seconds": 28.65
+ },
+ {
+  "slide": 13,
+  "id": "efficiency-results",
+  "title": "Retrieval used 95% fewer input tokens and cost 81% less per call",
+  "audio": "/narration/audio/13-efficiency-results.mp3",
+  "captions": "/narration/captions/13-efficiency-results.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.099,
+    "text": "Accuracy is half the story."
+   },
+   {
+    "start": 2.549,
+    "end": 4.811,
+    "text": "The other half is what each answer costs."
+   },
+   {
+    "start": 5.261,
+    "end": 10.295,
+    "text": "Against the full filing, retrieval used ninety-five percent fewer input tokens."
+   },
+   {
+    "start": 10.745,
+    "end": 14.735,
+    "text": "It cost eighty-one percent less per call, roughly a fifth of the price."
+   },
+   {
+    "start": 15.185,
+    "end": 18.897,
+    "text": "And the median answer came back in eight seconds instead of twelve."
+   },
+   {
+    "start": 19.747,
+    "end": 21.944,
+    "text": "The price of that saving was accuracy."
+   },
+   {
+    "start": 22.394,
+    "end": 24.741,
+    "text": "Retrieval gave up almost seventeen points."
+   },
+   {
+    "start": 25.191,
+    "end": 26.769,
+    "text": "So where did those points go?"
+   }
+  ],
+  "transcript": "Accuracy is half the story. The other half is what each answer costs. Against the full filing, retrieval used ninety-five percent fewer input tokens. It cost eighty-one percent less per call, roughly a fifth of the price. And the median answer came back in eight seconds instead of twelve. The price of that saving was accuracy. Retrieval gave up almost seventeen points. So where did those points go?",
+  "duration_seconds": 27.37
+ },
+ {
+  "slide": 14,
+  "id": "where-rag-struggled",
+  "title": "Retrieval lost points on two questions, and never by guessing",
+  "audio": "/narration/audio/14-where-rag-struggled.mp3",
+  "captions": "/narration/captions/14-where-rag-struggled.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.803,
+    "text": "The four misses came from just two questions."
+   },
+   {
+    "start": 3.253,
+    "end": 6.283,
+    "text": "The first asked for Costco's United States revenue."
+   },
+   {
+    "start": 6.733,
+    "end": 10.594,
+    "text": "The search returned eight chunks, and none of them held the segment table."
+   },
+   {
+    "start": 11.044,
+    "end": 14.585,
+    "text": "So the model said the information was not there, and declined."
+   },
+   {
+    "start": 15.035,
+    "end": 16.187,
+    "text": "All three times."
+   },
+   {
+    "start": 17.037,
+    "end": 18.147,
+    "text": "It did not guess."
+   },
+   {
+    "start": 18.597,
+    "end": 20.367,
+    "text": "The second was a Nike question."
+   },
+   {
+    "start": 20.817,
+    "end": 23.143,
+    "text": "Every figure was right in every repeat."
+   },
+   {
+    "start": 23.593,
+    "end": 27.667,
+    "text": "But once, the model labelled two lines as non-GAAP when they are GAAP."
+   },
+   {
+    "start": 28.517,
+    "end": 30.309,
+    "text": "Right numbers, wrong label."
+   }
+  ],
+  "transcript": "The four misses came from just two questions. The first asked for Costco's United States revenue. The search returned eight chunks, and none of them held the segment table. So the model said the information was not there, and declined. All three times. It did not guess. The second was a Nike question. Every figure was right in every repeat. But once, the model labelled two lines as non-GAAP when they are GAAP. Right numbers, wrong label.",
+  "duration_seconds": 30.91
+ },
+ {
+  "slide": 15,
+  "id": "oracle-result",
+  "title": "With the right passage in hand, a short excerpt was enough",
+  "audio": "/narration/audio/15-oracle-result.mp3",
+  "captions": "/narration/captions/15-oracle-result.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.569,
+    "text": "The oracle experiment explains why."
+   },
+   {
+    "start": 3.019,
+    "end": 7.413,
+    "text": "Here a person picked the right passage by hand and gave the model only that."
+   },
+   {
+    "start": 7.863,
+    "end": 14.583,
+    "text": "The result was 24 out of 24, with under two thousand tokens and the lowest cost of any experiment."
+   },
+   {
+    "start": 15.033,
+    "end": 19.577,
+    "text": "So the model can answer from a short excerpt, as long as it is the right one."
+   },
+   {
+    "start": 20.427,
+    "end": 23.734,
+    "text": "Retrieval's loss sits in the search step, not in the model."
+   },
+   {
+    "start": 24.184,
+    "end": 25.699,
+    "text": "But this is an upper bound."
+   },
+   {
+    "start": 26.149,
+    "end": 29.455,
+    "text": "Nobody can deploy a person who already knows the answer."
+   }
+  ],
+  "transcript": "The oracle experiment explains why. Here a person picked the right passage by hand and gave the model only that. The result was 24 out of 24, with under two thousand tokens and the lowest cost of any experiment. So the model can answer from a short excerpt, as long as it is the right one. Retrieval's loss sits in the search step, not in the model. But this is an upper bound. Nobody can deploy a person who already knows the answer.",
+  "duration_seconds": 30.06
+ },
+ {
+  "slide": 16,
+  "id": "capacity-limitation",
+  "title": "The larger-model test did not complete, so we do not compare it",
+  "audio": "/narration/audio/16-capacity-limitation.mp3",
+  "captions": "/narration/captions/16-capacity-limitation.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.419,
+    "text": "One experiment did not go to plan."
+   },
+   {
+    "start": 2.869,
+    "end": 6.603,
+    "text": "E two was meant to test a larger model on the full filing."
+   },
+   {
+    "start": 7.053,
+    "end": 10.509,
+    "text": "Only one of the 24 planned runs returned an answer."
+   },
+   {
+    "start": 10.959,
+    "end": 18.383,
+    "text": "The other 23 came back with an error code, four two nine, which means the service had no capacity for our requests."
+   },
+   {
+    "start": 18.833,
+    "end": 20.817,
+    "text": "We did not swap in a different model."
+   },
+   {
+    "start": 21.267,
+    "end": 25.469,
+    "text": "One answer is not a sample, so we leave E two out of every comparison."
+   },
+   {
+    "start": 26.319,
+    "end": 28.666,
+    "text": "We cannot say whether a larger model helps."
+   }
+  ],
+  "transcript": "One experiment did not go to plan. E two was meant to test a larger model on the full filing. Only one of the 24 planned runs returned an answer. The other 23 came back with an error code, four two nine, which means the service had no capacity for our requests. We did not swap in a different model. One answer is not a sample, so we leave E two out of every comparison. We cannot say whether a larger model helps.",
+  "duration_seconds": 29.27
+ },
+ {
+  "slide": 17,
+  "id": "learned-and-limits",
+  "title": "What we learned, and how far it goes",
+  "audio": "/narration/audio/17-learned-and-limits.mp3",
+  "captions": "/narration/captions/17-learned-and-limits.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.609,
+    "text": "So what did we learn?"
+   },
+   {
+    "start": 2.059,
+    "end": 6.219,
+    "text": "Every correct figure came from the document, not from the model's memory."
+   },
+   {
+    "start": 6.669,
+    "end": 10.509,
+    "text": "Retrieval kept most of the accuracy for about a fifth of the cost."
+   },
+   {
+    "start": 10.959,
+    "end": 14.82,
+    "text": "And when it failed, it failed by declining, not by inventing."
+   },
+   {
+    "start": 15.67,
+    "end": 17.611,
+    "text": "But we should be clear about the limits."
+   },
+   {
+    "start": 18.061,
+    "end": 20.643,
+    "text": "This is eight questions, asked many times."
+   },
+   {
+    "start": 21.093,
+    "end": 23.162,
+    "text": "It is not eighty different questions."
+   },
+   {
+    "start": 23.612,
+    "end": 28.177,
+    "text": "And our answer key and our judge have not yet been checked by a second person."
+   }
+  ],
+  "transcript": "So what did we learn? Every correct figure came from the document, not from the model's memory. Retrieval kept most of the accuracy for about a fifth of the cost. And when it failed, it failed by declining, not by inventing. But we should be clear about the limits. This is eight questions, asked many times. It is not eighty different questions. And our answer key and our judge have not yet been checked by a second person.",
+  "duration_seconds": 28.78
+ },
+ {
+  "slide": 18,
+  "id": "final-takeaway",
+  "title": "Give the model the document, measure the search, keep a person in the loop",
+  "audio": "/narration/audio/18-final-takeaway.mp3",
+  "captions": "/narration/captions/18-final-takeaway.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 3.23,
+    "text": "Here is what we would tell a team that wants to use this."
+   },
+   {
+    "start": 3.68,
+    "end": 5.749,
+    "text": "First, give the model the document."
+   },
+   {
+    "start": 6.199,
+    "end": 8.887,
+    "text": "Context is what makes the answer possible."
+   },
+   {
+    "start": 9.337,
+    "end": 15.332,
+    "text": "Second, retrieval is about five times cheaper per call, but measure whether it finds the right passage."
+   },
+   {
+    "start": 15.782,
+    "end": 18.854,
+    "text": "Third, keep a human check on any figure that matters."
+   },
+   {
+    "start": 19.704,
+    "end": 23.117,
+    "text": "And last, when the passage is missing, a good model says so."
+   },
+   {
+    "start": 23.567,
+    "end": 25.359,
+    "text": "In our tests, this one did."
+   },
+   {
+    "start": 25.809,
+    "end": 26.641,
+    "text": "Thank you."
+   }
+  ],
+  "transcript": "Here is what we would tell a team that wants to use this. First, give the model the document. Context is what makes the answer possible. Second, retrieval is about five times cheaper per call, but measure whether it finds the right passage. Third, keep a human check on any figure that matters. And last, when the passage is missing, a good model says so. In our tests, this one did. Thank you.",
+  "duration_seconds": 27.24
+ }
+]

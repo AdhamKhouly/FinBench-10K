@@ -1,0 +1,40 @@
+{
+  "name": "finbench-10k-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-data.mjs",
+    "dev": "npm run sync && next dev",
+    "prebuild": "node scripts/sync-data.mjs",
+    "build": "next build",
+    "start": "serve out -l 4173 --no-clipboard",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:data": "node --test tests/unit/",
+    "test": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "motion": "^15.0.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "source": "Costco Wholesale Corporation, Form 10-K, fiscal 2026",
+ "heading": "CONSOLIDATED STATEMENTS OF INCOME",
+ "note": "(amounts in millions, except per share data)",
+ "line_number": 753,
+ "total_lines": 1732,
+ "highlight": "| Total revenue | 303,154 | 275,235 | 254,453 |",
+ "columns": [
+  "August 30, 2026",
+  "August 31, 2025",
+  "September 1, 2024"
+ ],
+ "rows": [
+  [
+   "REVENUE"
+  ],
+  [
+   "Net sales",
+   "297,247",
+   "269,912",
+   "249,625"
+  ],
+  [
+   "Membership fees",
+   "5,907",
+   "5,323",
+   "4,828"
+  ],
+  [
+   "Total revenue",
+   "303,154",
+   "275,235",
+   "254,453"
+  ],
+  [
+   "OPERATING EXPENSES"
+  ],
+  [
+   "Merchandise costs",
+   "264,279",
+   "239,886",
+   "222,358"
+  ],
+  [
+   "Selling, general and administrative",
+   "27,190",
+   "24,966",
+   "22,810"
+  ],
+  [
+   "Operating income",
+   "11,685",
+   "10,383",
+   "9,285"
+  ]
+ ]
+}

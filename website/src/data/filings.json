@@ -1,0 +1,30 @@
+[
+ {
+  "company": "Costco Wholesale Corporation",
+  "ticker": "COST",
+  "form": "10-K",
+  "fiscal_year": 2026,
+  "period_end": "2026-08-30",
+  "filing_date": "2026-10-07",
+  "accession_number": "0000909832-26-000093",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "text_chars": 216482,
+  "text_tables": 63,
+  "text_sha256": "f95e694c4e94cd9f1b1feee9a4b1a725ef616f0c46e5db35f6b025b7ba330672",
+  "approx_tokens": 54120
+ },
+ {
+  "company": "NIKE, Inc.",
+  "ticker": "NKE",
+  "form": "10-K",
+  "fiscal_year": 2026,
+  "period_end": "2026-05-31",
+  "filing_date": "2026-07-15",
+  "accession_number": "0000320187-26-000088",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
+  "text_chars": 380138,
+  "text_tables": 96,
+  "text_sha256": "b309448dc2293f434e420bdef7f3e21582f5c06702bd9422c609b2bf89e38f23",
+  "approx_tokens": 95034
+ }
+]

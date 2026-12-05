@@ -1,0 +1,306 @@
+[
+ {
+  "id": "WF-A",
+  "file": "workflows/WF-A-data-preparation.json",
+  "name": "WF-A Data Preparation",
+  "node_count": 17,
+  "nodes": [
+   {
+    "name": "When clicking 'Execute workflow'",
+    "type": "manualTrigger"
+   },
+   {
+    "name": "Data Prep Configuration",
+    "type": "set"
+   },
+   {
+    "name": "Ensure Retrieval Tab",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Load Manifest",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Questions",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Costco Filing",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Nike Filing",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Verify Inputs & Chunk Filings",
+    "type": "code"
+   },
+   {
+    "name": "Build Embedding Batches",
+    "type": "code"
+   },
+   {
+    "name": "Embedding Retrieval",
+    "type": "filter"
+   },
+   {
+    "name": "Lexical Retrieval",
+    "type": "filter"
+   },
+   {
+    "name": "Embed Texts (Vertex AI)",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Rank & Freeze Retrieval Contexts",
+    "type": "code"
+   },
+   {
+    "name": "Clear Retrieval Tab",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Retrieval Rows",
+    "type": "code"
+   },
+   {
+    "name": "Save Retrieval Contexts",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Data Preparation Report",
+    "type": "code"
+   }
+  ]
+ },
+ {
+  "id": "WF-B",
+  "file": "workflows/WF-B-benchmark-runner.json",
+  "name": "WF-B Benchmark Runner",
+  "node_count": 22,
+  "nodes": [
+   {
+    "name": "When clicking 'Execute workflow'",
+    "type": "manualTrigger"
+   },
+   {
+    "name": "Experiment Configuration",
+    "type": "set"
+   },
+   {
+    "name": "Load Manifest",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Questions",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Answer Prompt",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Answer Schema",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Costco Filing",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Nike Filing",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Assemble Contexts",
+    "type": "code"
+   },
+   {
+    "name": "Read Existing Results",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Read Retrieval Contexts",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Build Run Plan",
+    "type": "code"
+   },
+   {
+    "name": "Live Runs",
+    "type": "filter"
+   },
+   {
+    "name": "Dry Run",
+    "type": "filter"
+   },
+   {
+    "name": "Dry Run Preview",
+    "type": "code"
+   },
+   {
+    "name": "Loop Over Runs",
+    "type": "splitInBatches"
+   },
+   {
+    "name": "Start Timer",
+    "type": "code"
+   },
+   {
+    "name": "Call Vertex AI",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Parse & Validate Response",
+    "type": "code"
+   },
+   {
+    "name": "Save Benchmark Results",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Wait",
+    "type": "wait"
+   },
+   {
+    "name": "Run Summary",
+    "type": "code"
+   }
+  ]
+ },
+ {
+  "id": "WF-C",
+  "file": "workflows/WF-C-evaluation-analysis.json",
+  "name": "WF-C Evaluation and Analysis",
+  "node_count": 31,
+  "nodes": [
+   {
+    "name": "When clicking 'Execute workflow'",
+    "type": "manualTrigger"
+   },
+   {
+    "name": "Evaluation Configuration",
+    "type": "set"
+   },
+   {
+    "name": "Ensure Scored Results Tab",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Ensure Summary Tab",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Load Answer Key",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Costco Filing",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Nike Filing",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Judge Prompt",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Load Judge Schema",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Read Benchmark Results",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Read Previous Scores",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Read Retrieval Contexts",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Score Runs",
+    "type": "code"
+   },
+   {
+    "name": "Build Judge Requests",
+    "type": "code"
+   },
+   {
+    "name": "Judge Needed",
+    "type": "filter"
+   },
+   {
+    "name": "No Judge Needed",
+    "type": "filter"
+   },
+   {
+    "name": "Loop Over Judge Calls",
+    "type": "splitInBatches"
+   },
+   {
+    "name": "Start Judge Timer",
+    "type": "code"
+   },
+   {
+    "name": "Call Judge (Vertex AI)",
+    "type": "httpRequest"
+   },
+   {
+    "name": "Parse Judge Output",
+    "type": "code"
+   },
+   {
+    "name": "Wait",
+    "type": "wait"
+   },
+   {
+    "name": "Finalize Scores",
+    "type": "code"
+   },
+   {
+    "name": "Clear Scored Results",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Scored Rows",
+    "type": "code"
+   },
+   {
+    "name": "Save Scored Results",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Build Summary Tables",
+    "type": "code"
+   },
+   {
+    "name": "Clear Summary",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Summary Rows",
+    "type": "code"
+   },
+   {
+    "name": "Save Summary",
+    "type": "googleSheets"
+   },
+   {
+    "name": "Analysis Report",
+    "type": "code"
+   },
+   {
+    "name": "Report File",
+    "type": "convertToFile"
+   }
+  ]
+ }
+]

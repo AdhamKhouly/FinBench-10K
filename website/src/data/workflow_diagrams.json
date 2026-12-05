@@ -1,0 +1,23 @@
+[
+ {
+  "id": "WF-A",
+  "file": "WF-A-data-preparation.png",
+  "href": "/diagrams/WF-A-data-preparation.png",
+  "width": 3162,
+  "height": 675
+ },
+ {
+  "id": "WF-B",
+  "file": "WF-B-benchmark-runner.png",
+  "href": "/diagrams/WF-B-benchmark-runner.png",
+  "width": 3774,
+  "height": 949
+ },
+ {
+  "id": "WF-C",
+  "file": "WF-C-evaluation-analysis.png",
+  "href": "/diagrams/WF-C-evaluation-analysis.png",
+  "width": 6021,
+  "height": 759
+ }
+]

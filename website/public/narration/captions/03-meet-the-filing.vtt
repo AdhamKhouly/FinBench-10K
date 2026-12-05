@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.142
+The report is called a 10-K.
+
+2
+00:00:02.592 --> 00:00:06.389
+Every public company in the United States files one each year.
+
+3
+00:00:06.839 --> 00:00:10.935
+It describes the business, the risks, and the full financial statements.
+
+4
+00:00:11.385 --> 00:00:12.367
+It is long.
+
+5
+00:00:12.817 --> 00:00:16.657
+Costco's runs to about 216 thousand characters.
+
+6
+00:00:17.107 --> 00:00:22.675
+A model counts that as roughly 54 thousand tokens, which are small pieces of words.
+
+7
+00:00:23.125 --> 00:00:24.789
+Nike's is almost twice that.
+
+8
+00:00:25.639 --> 00:00:30.119
+Somewhere inside, on one line of one table, is the number we asked for.
+

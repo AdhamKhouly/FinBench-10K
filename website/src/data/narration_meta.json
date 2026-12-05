@@ -1,0 +1,10 @@
+{
+ "engine": "Kokoro TTS via kokoro-onnx (runs locally, no network at synthesis time)",
+ "model": "Kokoro-82M v1.0 (kokoro-v1.0.onnx + voices-v1.0.bin from the kokoro-onnx GitHub releases)",
+ "voice": "af_heart (stock synthetic American English voice shipped with the model; not a clone of any person)",
+ "speed": 0.95,
+ "licence": "Apache-2.0 (Kokoro-82M model weights); kokoro-onnx library MIT",
+ "audio_format": "MP3, mono, 44.1 kHz, 112 kbps, loudness-normalized (ffmpeg loudnorm I=-16 LUFS, TP=-1.5 dB)",
+ "total_duration_seconds": 523.63,
+ "total_duration_readable": "8 min 44 s"
+}

@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.419
+One experiment did not go to plan.
+
+2
+00:00:02.869 --> 00:00:06.603
+E two was meant to test a larger model on the full filing.
+
+3
+00:00:07.053 --> 00:00:10.509
+Only one of the 24 planned runs returned an answer.
+
+4
+00:00:10.959 --> 00:00:18.383
+The other 23 came back with an error code, four two nine, which means the service had no capacity for our requests.
+
+5
+00:00:18.833 --> 00:00:20.817
+We did not swap in a different model.
+
+6
+00:00:21.267 --> 00:00:25.469
+One answer is not a sample, so we leave E two out of every comparison.
+
+7
+00:00:26.319 --> 00:00:28.666
+We cannot say whether a larger model helps.
+

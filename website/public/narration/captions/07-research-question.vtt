@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.398
+That brings us to our research question.
+
+2
+00:00:02.848 --> 00:00:08.992
+How does the way we give a language model a company's 10-K change its answers to financial questions?
+
+3
+00:00:09.442 --> 00:00:15.351
+We compare four ways: nothing, the whole filing, retrieved passages, or a hand-picked excerpt.
+
+4
+00:00:15.801 --> 00:00:19.812
+And we measure four things: accuracy, evidence, cost and speed.
+
+5
+00:00:20.262 --> 00:00:22.566
+The model and the questions stay the same.
+
+6
+00:00:23.416 --> 00:00:25.144
+Only the context changes.
+
