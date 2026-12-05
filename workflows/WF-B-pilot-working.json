@@ -1,0 +1,812 @@
+{
+  "name": "FinBench-10K | WF-B Benchmark Runner",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -224
+      ],
+      "id": "1526221c-aee0-40bd-a010-7aff264ef6c1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ccbfd6bc-23b2-4ebc-a262-46e95a42c57b",
+              "name": "project_id",
+              "value": "YOUR_GCP_PROJECT_ID",
+              "type": "string"
+            },
+            {
+              "id": "5ad14a52-969a-437e-ac00-35249c7be2d7",
+              "name": "location",
+              "value": "global",
+              "type": "string"
+            },
+            {
+              "id": "820939fd-3346-4db0-88fc-76696d9bcb18",
+              "name": "experiment_id",
+              "value": "E1",
+              "type": "string"
+            },
+            {
+              "id": "4713e30f-6d04-4a84-938b-e2d08aeed1fe",
+              "name": "model_id",
+              "value": "gemini-3.8-flash",
+              "type": "string"
+            },
+            {
+              "id": "bc90d1a4-c4fc-442c-9b8f-5e9ecd477014",
+              "name": "run_number",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "6ceecc3f-928a-422b-a7e2-d4f6496ca0fb",
+              "name": "temperature",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "64aadac5-e659-4361-9a46-68f21e18c4aa",
+              "name": "max_output_tokens",
+              "value": 4096,
+              "type": "number"
+            },
+            {
+              "id": "1573f701-17a0-413d-9b6a-c2dd5ffa48c4",
+              "name": "question_filter",
+              "value": "C01",
+              "type": "string"
+            },
+            {
+              "id": "5305eb6d-7565-49a5-9b7f-3462c0cbf05b",
+              "name": "github_base_url",
+              "value": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4",
+              "type": "string"
+            },
+            {
+              "id": "bfe41885-241f-46bb-b651-8462de3c7c7a",
+              "name": "prompt_version",
+              "value": "v2",
+              "type": "string"
+            },
+            {
+              "id": "7f7ba78e-9fca-4388-8000-907b4ab7f480",
+              "name": "schema_version",
+              "value": "v2",
+              "type": "string"
+            },
+            {
+              "id": "a7874ba4-4328-4b92-bd2d-02a54bd11de9",
+              "name": "pilot_mode",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -240,
+        -224
+      ],
+      "id": "f017d4f9-79e8-41bd-a43c-8da12007a268",
+      "name": "Experiment Configuration"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.github_base_url + '/data/questions.csv' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -80,
+        -224
+      ],
+      "id": "0dea7379-02f2-4f1a-b19c-f2b28076e54d",
+      "name": "Load Questions"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "data",
+        "options": {
+          "fileName": "questions.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        -224
+      ],
+      "id": "e0b69cb5-6cf9-4702-886f-a90ad9eb5213",
+      "name": "Questions CSV File"
+    },
+    {
+      "parameters": {
+        "options": {
+          "delimiter": ",",
+          "encoding": "utf-8",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        -224
+      ],
+      "id": "b0248e4f-a472-4bf1-8132-967bb8dfbc09",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "bfca81b1-bbd4-45b5-8227-c7123527cd35",
+              "leftValue": "={{ $json.qid }}",
+              "rightValue": "={{ $('Experiment Configuration').first().json.question_filter }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        -224
+      ],
+      "id": "95745682-feaf-4efa-9799-d640833cfc9c",
+      "name": "Filter Questions"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/frozen/' + $json.company_scope + '_fy2026.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        656,
+        -224
+      ],
+      "id": "703015c8-aa53-4004-97d9-69af7ce38b5d",
+      "name": "Load Financial Filing"
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4/prompts/answer_v2.txt",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -352,
+        16
+      ],
+      "id": "b5e4622e-39c7-4dab-93fe-c5cad46518a5",
+      "name": "Load Answer Prompt"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/schema/answer_schema_' + $('Experiment Configuration').first().json.schema_version + '.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -496,
+        16
+      ],
+      "id": "a637e47b-cbbb-4616-8d3c-109bf80ea99d",
+      "name": "Load Answer Schema"
+    },
+    {
+      "parameters": {
+        "jsCode": "const config = $('Experiment Configuration').first().json;\nconst question = $('Filter Questions').first().json;\n\nconst filing = $('Load Financial Filing').first().json;\nconst schema = $('Load Answer Schema').first().json;\nconst prompt = $('Load Answer Prompt').first().json.data;\n\n// Validate the required inputs\nif (!question.qid || !question.question) {\n  throw new Error('Missing benchmark question');\n}\n\nif (typeof filing.data !== 'string' || !filing.data.trim()) {\n  throw new Error('Missing financial filing text');\n}\n\nif (typeof prompt !== 'string') {\n  throw new Error('Missing answer prompt');\n}\n\nif (!schema.properties || !schema.required) {\n  throw new Error('Invalid answer schema');\n}\n\n// Extract system and user instructions\nconst sections = prompt.match(\n  /=== SYSTEM ===\\s*([\\s\\S]*?)=== USER ===\\s*([\\s\\S]*)/\n);\n\nif (!sections) {\n  throw new Error('Invalid prompt template');\n}\n\nconst systemInstruction = sections[1].trim();\nconst userTemplate = sections[2].trim();\n\n// E1 uses the frozen financial filing as context\nif (config.experiment_id !== 'E1') {\n  throw new Error('This pilot currently supports E1 only');\n}\n\nconst context = filing.data;\n\n// Populate prompt placeholders\nconst replacements = {\n  context: context,\n  qid: question.qid,\n  question: question.question\n};\n\nconst userPrompt = userTemplate.replace(\n  /\\{\\{(context|qid|question)\\}\\}/g,\n  (_, key) => replacements[key]\n);\n\n// Construct the Vertex AI request\nconst requestBody = {\n  systemInstruction: {\n    parts: [\n      {\n        text: systemInstruction\n      }\n    ]\n  },\n  contents: [\n    {\n      role: 'user',\n      parts: [\n        {\n          text: userPrompt\n        }\n      ]\n    }\n  ],\n  generationConfig: {\n    temperature: Number(config.temperature),\n    maxOutputTokens: Number(config.max_output_tokens),\n    responseMimeType: 'application/json',\n    responseSchema: schema\n  }\n};\n\nreturn [\n  {\n    json: {\n      project_id: config.project_id,\n      location: config.location,\n      experiment_id: config.experiment_id,\n      model_id: config.model_id,\n      run_number: config.run_number,\n      prompt_version: config.prompt_version,\n      schema_version: config.schema_version,\n      qid: question.qid,\n      category: question.category,\n      company_scope: question.company_scope,\n      question: question.question,\n      context_characters: context.length,\n      request_body: requestBody\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        16
+      ],
+      "id": "ce5ea2ad-8abd-4134-aaf9-922e1854f377",
+      "name": "Build Model Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://aiplatform.googleapis.com/v1/projects/' + $json.project_id + '/locations/' + $json.location + '/publishers/google/models/' + $json.model_id + ':generateContent' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request_body }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -96,
+        16
+      ],
+      "id": "15755db0-c871-4909-8547-1c6b63e12299",
+      "name": "Call Vertex AI",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "FinBench-10K Temporary Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nconst request = $('Build Model Request').first().json;\n\nconst candidate = response.candidates?.[0];\nconst usage = response.usageMetadata || {};\n\nif (!candidate) {\n  throw new Error('No candidate returned by Vertex AI');\n}\n\n// Extract the model's answer, excluding reasoning parts\nconst rawText = (candidate.content?.parts || [])\n  .filter(part => typeof part.text === 'string' && !part.thought)\n  .map(part => part.text)\n  .join('\\n')\n  .trim();\n\nlet parsedAnswer = null;\nlet parseSuccess = false;\nlet parseError = null;\n\ntry {\n  const cleanedText = rawText\n    .replace(/^```(?:json)?\\s*/i, '')\n    .replace(/\\s*```$/, '')\n    .trim();\n\n  parsedAnswer = JSON.parse(cleanedText);\n  parseSuccess = true;\n\n} catch (error) {\n  parseError = error.message;\n}\n\nreturn [\n  {\n    json: {\n      // Experiment metadata\n      project_id: request.project_id,\n      experiment_id: request.experiment_id,\n      run_number: request.run_number,\n      model_id: request.model_id,\n      model_version: response.modelVersion || null,\n      prompt_version: request.prompt_version,\n      schema_version: request.schema_version,\n\n      // Question metadata\n      qid: request.qid,\n      category: request.category,\n      company_scope: request.company_scope,\n      question: request.question,\n      context_characters: request.context_characters,\n\n      // Model output\n      raw_answer: rawText,\n      parsed_answer: parsedAnswer,\n      parse_success: parseSuccess,\n      parse_error: parseError,\n      finish_reason: candidate.finishReason || null,\n\n      // Token consumption\n      input_tokens: usage.promptTokenCount ?? null,\n      output_tokens: usage.candidatesTokenCount ?? null,\n      thinking_tokens: usage.thoughtsTokenCount ?? null,\n      total_tokens: usage.totalTokenCount ?? null,\n      cached_tokens: usage.cachedContentTokenCount ?? null,\n\n      // Execution metadata\n      response_id: response.responseId || null,\n      timestamp: response.createTime || new Date().toISOString()\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        16
+      ],
+      "id": "a24cd679-4e2a-4b3f-88d1-3623eb86fd29",
+      "name": "Parse Model Response  Current step"
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nconst schema = $('Load Answer Schema').first().json;\n\nconst errors = [];\n\nfunction validate(value, rule, path = '$') {\n  if (!rule || typeof rule !== 'object') return;\n\n  const types = {\n    object: v => v !== null &&\n      typeof v === 'object' && !Array.isArray(v),\n    array: v => Array.isArray(v),\n    string: v => typeof v === 'string',\n    boolean: v => typeof v === 'boolean',\n    number: v => typeof v === 'number' &&\n      Number.isFinite(v),\n    integer: v => Number.isInteger(v),\n    null: v => v === null\n  };\n\n  if (rule.type) {\n    const allowed = Array.isArray(rule.type)\n      ? rule.type\n      : [rule.type];\n\n    const valid = allowed.some(\n      type => types[type]?.(value)\n    );\n\n    if (!valid) {\n      errors.push(`${path}: expected ${allowed.join(' or ')}`);\n      return;\n    }\n  }\n\n  if (rule.enum && !rule.enum.includes(value)) {\n    errors.push(`${path}: value outside allowed enum`);\n  }\n\n  if (value !== null &&\n      typeof value === 'object' &&\n      !Array.isArray(value)) {\n\n    for (const field of rule.required || []) {\n      if (!Object.prototype.hasOwnProperty.call(value, field)) {\n        errors.push(`${path}.${field}: required field missing`);\n      }\n    }\n\n    for (const [field, childRule] of\n      Object.entries(rule.properties || {})) {\n\n      if (Object.prototype.hasOwnProperty.call(value, field)) {\n        validate(value[field], childRule, `${path}.${field}`);\n      }\n    }\n\n    if (rule.additionalProperties === false) {\n      for (const field of Object.keys(value)) {\n        if (!(field in (rule.properties || {}))) {\n          errors.push(`${path}.${field}: unexpected field`);\n        }\n      }\n    }\n  }\n\n  if (Array.isArray(value)) {\n    if (rule.minItems !== undefined &&\n        value.length < rule.minItems) {\n      errors.push(`${path}: too few items`);\n    }\n\n    if (rule.maxItems !== undefined &&\n        value.length > rule.maxItems) {\n      errors.push(`${path}: too many items`);\n    }\n\n    if (rule.items) {\n      value.forEach((item, index) => {\n        validate(item, rule.items, `${path}[${index}]`);\n      });\n    }\n  }\n\n  if (typeof value === 'string') {\n    if (rule.minLength !== undefined &&\n        value.length < rule.minLength) {\n      errors.push(`${path}: string too short`);\n    }\n\n    if (rule.pattern &&\n        !new RegExp(rule.pattern).test(value)) {\n      errors.push(`${path}: pattern mismatch`);\n    }\n  }\n\n  if (typeof value === 'number') {\n    if (rule.minimum !== undefined &&\n        value < rule.minimum) {\n      errors.push(`${path}: below minimum`);\n    }\n\n    if (rule.maximum !== undefined &&\n        value > rule.maximum) {\n      errors.push(`${path}: above maximum`);\n    }\n  }\n}\n\nif (!result.parse_success) {\n  errors.push('Model response could not be parsed');\n} else {\n  validate(result.parsed_answer, schema);\n}\n\nreturn [{\n  json: {\n    ...result,\n    schema_valid: errors.length === 0,\n    schema_errors: errors,\n    schema_error_count: errors.length\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        16
+      ],
+      "id": "d0989eed-949a-4d31-979c-100070881515",
+      "name": "Validate Answer Schema"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/data/answer_key.csv' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        352,
+        16
+      ],
+      "id": "5ffb6c3f-b2a3-439e-8f84-70741ddc74be",
+      "name": "Load Answer Key"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "data",
+        "options": {
+          "fileName": "answer_key.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        16
+      ],
+      "id": "edacce98-a4ae-4932-9ce4-e2aeba805e66",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = $('Validate Answer Schema').first().json;\n\nconst rows = $input.all().map(item => item.json);\n\nconst key = rows.find(\n  row => row.qid === result.qid\n);\n\nif (!key) {\n  throw new Error(\n    `No answer key found for ${result.qid}`\n  );\n}\n\nreturn [{\n  json: {\n    ...result,\n    answer_key: {\n      qid: key.qid,\n      answerable:\n        String(key.answerable).toUpperCase() === 'TRUE',\n      expected_company: key.expected_company,\n      expected_period: key.expected_period,\n      components: JSON.parse(key.components || '[]'),\n      key_points: JSON.parse(key.key_points || '[]'),\n      evidence_quote_key: JSON.parse(\n        key.evidence_quote_key || '[]'\n      ),\n      evidence_location: key.evidence_location,\n      common_errors: JSON.parse(key.common_errors || '[]'),\n      status: key.status\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        256
+      ],
+      "id": "4b17a1f8-9d9f-4a8f-b075-c2bd99ac4621",
+      "name": "Match Answer Key"
+    },
+    {
+      "parameters": {
+        "options": {
+          "delimiter": ",",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        16
+      ],
+      "id": "25b7c151-eb65-4af8-815a-dff26200a61f",
+      "name": "Parse Answer Key"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\n\nreturn [{\n  json: {\n    experiment_id: r.experiment_id,\n    run_number: r.run_number,\n    model: r.model_id,\n    qid: r.qid,\n    category: r.category,\n    question: r.question,\n\n    model_answer: JSON.stringify(r.parsed_answer),\n    raw_answer: r.raw_answer,\n    answer_key: JSON.stringify(r.answer_key),\n\n    parse_success: r.parse_success,\n    schema_valid: r.schema_valid,\n\n    input_tokens: r.input_tokens,\n    output_tokens: r.output_tokens,\n    thinking_tokens: r.thinking_tokens,\n    total_tokens: r.total_tokens,\n\n    timestamp: r.timestamp\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        256
+      ],
+      "id": "a260f225-bd70-48a4-98a0-5e22d070ab09",
+      "name": "Prepare Benchmark Result"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Benchmark Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "experiment_id",
+              "displayName": "experiment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_number",
+              "displayName": "run_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model",
+              "displayName": "model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "qid",
+              "displayName": "qid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model_answer",
+              "displayName": "model_answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw_answer",
+              "displayName": "raw_answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answer_key",
+              "displayName": "answer_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "parse_success",
+              "displayName": "parse_success",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "schema_valid",
+              "displayName": "schema_valid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "displayName": "input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "displayName": "output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "thinking_tokens",
+              "displayName": "thinking_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_tokens",
+              "displayName": "total_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        256
+      ],
+      "id": "7f4c9d9c-f141-4a01-8ca6-34ed980a0f1b",
+      "name": "Save Benchmark Results",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Experiment Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Experiment Configuration": {
+      "main": [
+        [
+          {
+            "node": "Load Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Questions": {
+      "main": [
+        [
+          {
+            "node": "Questions CSV File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Questions CSV File": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Filter Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Questions": {
+      "main": [
+        [
+          {
+            "node": "Load Financial Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Financial Filing": {
+      "main": [
+        [
+          {
+            "node": "Load Answer Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Answer Schema": {
+      "main": [
+        [
+          {
+            "node": "Load Answer Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Answer Prompt": {
+      "main": [
+        [
+          {
+            "node": "Build Model Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Model Request": {
+      "main": [
+        [
+          {
+            "node": "Call Vertex AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Vertex AI": {
+      "main": [
+        [
+          {
+            "node": "Parse Model Response  Current step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Model Response  Current step": {
+      "main": [
+        [
+          {
+            "node": "Validate Answer Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Answer Schema": {
+      "main": [
+        [
+          {
+            "node": "Load Answer Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Answer Key": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Parse Answer Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Answer Key": {
+      "main": [
+        [
+          {
+            "node": "Match Answer Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match Answer Key": {
+      "main": [
+        [
+          {
+            "node": "Prepare Benchmark Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Benchmark Result": {
+      "main": [
+        [
+          {
+            "node": "Save Benchmark Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f0600a13-50e3-4f2c-9f3f-9e4768bcc9f3",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}

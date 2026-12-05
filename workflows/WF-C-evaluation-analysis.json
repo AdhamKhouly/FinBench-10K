@@ -1,0 +1,1700 @@
+{
+  "name": "FinBench-10K | WF-C Evaluation and Analysis",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF-C · Evaluation and Analysis\nScores every run saved by WF-B and rewrites two tabs:\n\n- **Scored Results**: one row per run (outcome, numeric score, abstention, narrative, evidence, schema, tokens, latency, estimated cost)\n- **Summary**: comparison tables by configuration, by category and by question\n\nThe last node also returns the tables as Markdown (`finbench_report.md`).\n\nSafe to re-run at any time: nothing in *Benchmark Results* is changed, and judge results from the previous run are reused.",
+        "height": 320,
+        "width": 560
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -430
+      ],
+      "id": "b6cb3d88-93c8-5948-a605-57621123adb6",
+      "name": "About WF-C"
+    },
+    {
+      "parameters": {
+        "content": "### Versioned judge (`JUDGE_v2`)\n`judge_mode = required`: only where the scoring spec needs it — narrative key points (N01, X01) and abstentions whose text contains a figure (C04).\n`all`: also asks whether the quotes support the answer (L5).\n`off`: no Vertex AI call; those cases stay `PENDING_JUDGE`.\n\n`max_judge_calls` is a cost guard.",
+        "height": 220,
+        "width": 460,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        -430
+      ],
+      "id": "45372f1e-adba-5bd9-b3c0-d580fb813aba",
+      "name": "Judge"
+    },
+    {
+      "parameters": {
+        "content": "### Deterministic scorer\nA line-for-line port of `tools/reference_scorer.py` (`SCORER_SPEC_v2`). `python3 tests/test_workflows.py` checks it against the Python reference.",
+        "height": 140,
+        "width": 420,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        -430
+      ],
+      "id": "81540f83-1751-5cbf-be53-6e3c728f8766",
+      "name": "Scorer"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "f8ba185b-0c0c-5be5-873c-f965739a8f80",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8f259865-c4f8-5ea0-b222-343fa1921fef",
+              "name": "project_id",
+              "value": "YOUR_GCP_PROJECT_ID",
+              "type": "string"
+            },
+            {
+              "id": "274e9032-8a71-5882-9a6e-595040718772",
+              "name": "location",
+              "value": "global",
+              "type": "string"
+            },
+            {
+              "id": "e1e7758f-58bb-5634-be04-7566c8048c1c",
+              "name": "github_base_url",
+              "value": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4",
+              "type": "string"
+            },
+            {
+              "id": "7f04623f-173a-5612-b1e7-376c5d127366",
+              "name": "experiments",
+              "value": "ALL",
+              "type": "string"
+            },
+            {
+              "id": "6e2d4c69-7a2a-583b-a961-92d0d6c9dc02",
+              "name": "judge_mode",
+              "value": "required",
+              "type": "string"
+            },
+            {
+              "id": "54a6de25-a05d-5210-9b51-79c34b619768",
+              "name": "judge_model_id",
+              "value": "gemini-3.8-flash",
+              "type": "string"
+            },
+            {
+              "id": "389fd197-43fc-5375-8488-ce7cd7801bc6",
+              "name": "judge_version",
+              "value": "v2",
+              "type": "string"
+            },
+            {
+              "id": "902883a6-0a6b-5e35-941a-56ae6b3a265e",
+              "name": "judge_temperature",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "e5cd53d8-c863-5375-bb4c-e69135b9a930",
+              "name": "judge_max_output_tokens",
+              "value": 4096,
+              "type": "number"
+            },
+            {
+              "id": "6df5b9d7-bc6b-5586-bc52-d7091766a507",
+              "name": "max_judge_calls",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "b2bbf36d-34c6-5bb5-8612-178243e15add",
+              "name": "wait_seconds",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "7659e36a-7703-5e92-b767-6aa9fb1c64fd",
+              "name": "include_legacy_rows",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "101697ee-fcdc-513c-976e-32a601b77b7c",
+              "name": "official_settings",
+              "value": "tdefault-m8192-thMEDIUM",
+              "type": "string"
+            },
+            {
+              "id": "b1e1dce9-46f3-59ad-afe9-288aa054326a",
+              "name": "price_sheet_json",
+              "value": "{\"gemini-3.8-flash\": {\"input_per_mtok\": 0.75, \"cached_input_per_mtok\": 0.075, \"output_per_mtok\": 3.75}, \"gemini-4-argon\": {\"input_per_mtok\": 4.0, \"cached_input_per_mtok\": 0.2, \"output_per_mtok\": 20.0}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "51f4f80d-6764-5060-9e2f-3ff7494fde7e",
+      "name": "Evaluation Configuration"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "create",
+        "title": "Scored Results",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -60,
+        0
+      ],
+      "id": "4c8dc9a4-e42f-5e05-8779-134a2387b7dc",
+      "name": "Ensure Scored Results Tab",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "create",
+        "title": "Summary",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        120,
+        0
+      ],
+      "id": "e796149e-6a6f-567c-806b-ff14b8ad6937",
+      "name": "Ensure Summary Tab",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Evaluation Configuration').first().json.github_base_url + '/data/answer_key.csv' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        300,
+        0
+      ],
+      "id": "5057877d-a775-5bb6-af76-dbbc57442d07",
+      "name": "Load Answer Key",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Evaluation Configuration').first().json.github_base_url + '/frozen/costco_fy2026.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "id": "b0dd626f-2670-5edd-bc01-9e67f5044507",
+      "name": "Load Costco Filing",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Evaluation Configuration').first().json.github_base_url + '/frozen/nike_fy2026.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "id": "1a460445-5087-5ece-8cfb-f3c2271af1e2",
+      "name": "Load Nike Filing",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Evaluation Configuration').first().json.github_base_url + '/prompts/judge_' + $('Evaluation Configuration').first().json.judge_version + '.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        840,
+        0
+      ],
+      "id": "dc11959a-fec8-564a-a7e1-9efad8d97f20",
+      "name": "Load Judge Prompt",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Evaluation Configuration').first().json.github_base_url + '/schema/judge_schema.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1020,
+        0
+      ],
+      "id": "39d01932-16b2-5170-8ae0-9b36a6dd23e6",
+      "name": "Load Judge Schema",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Benchmark Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "8c39bfb2-b747-5643-9613-9226a539f88a",
+      "name": "Read Benchmark Results",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Scored Results",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1380,
+        0
+      ],
+      "id": "4d3b13b4-b5bc-5b3c-9804-5c5fd4acb126",
+      "name": "Read Previous Scores",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Retrieval Contexts",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1560,
+        0
+      ],
+      "id": "00892746-004b-54ba-a2b4-c17729390403",
+      "name": "Read Retrieval Contexts",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-C · Score Runs\n// Deterministic scoring of every saved run (scoring_spec §2-§6), evidence quote check (L4),\n// retrieval hit (E3), token cost, and the decision whether the versioned judge is needed.\n// ---- shared helpers (inlined into each Code node by tools/build_workflows.py) ----\nfunction asText(json, nodeName) {\n  const t = typeof json === 'string' ? json : (json && typeof json.data === 'string' ? json.data : null);\n  if (t === null || !t.trim()) throw new Error(`\"${nodeName}\" did not return text. Check github_base_url.`);\n  return t;\n}\nfunction asJson(json, nodeName) {\n  let j = json;\n  if (j && typeof j === 'object' && typeof j.data === 'string') j = j.data;\n  if (typeof j === 'string') {\n    try { j = JSON.parse(j); } catch (e) { throw new Error(`\"${nodeName}\" did not return valid JSON: ${e.message}`); }\n  }\n  if (!j || typeof j !== 'object') throw new Error(`\"${nodeName}\" did not return JSON. Check github_base_url.`);\n  return j;\n}\n// RFC 4180 CSV parser: quoted fields may contain commas, quotes (\"\") and line breaks.\nfunction parseCsv(text) {\n  const s = String(text).replace(/^﻿/, '');\n  const rows = [];\n  let row = [], start = 0, i = 0, field = null;\n  const n = s.length;\n  while (i <= n) {\n    if (s[i] === '\"' && i === start) {\n      let out = '', j = i + 1;\n      for (;;) {\n        const q = s.indexOf('\"', j);\n        if (q === -1) throw new Error('CSV: unterminated quoted field');\n        out += s.slice(j, q);\n        if (s[q + 1] === '\"') { out += '\"'; j = q + 2; } else { i = q + 1; break; }\n      }\n      field = out;\n      continue;\n    }\n    const c = i < n ? s[i] : '\\n';\n    if (c === ',' || c === '\\n' || c === '\\r') {\n      row.push(field !== null ? field : s.slice(start, i));\n      field = null;\n      if (c !== ',') {\n        if (c === '\\r' && s[i + 1] === '\\n') i++;\n        if (row.length > 1 || row[0] !== '') rows.push(row);\n        row = [];\n      }\n      start = i + 1;\n    }\n    i++;\n  }\n  const header = rows.shift() || [];\n  return rows.map(r => Object.fromEntries(header.map((h, k) => [h, r[k] === undefined ? '' : r[k]])));\n}\nfunction listOf(value) {\n  return String(value === undefined || value === null ? '' : value).split(/[\\s,;]+/).map(v => v.trim()).filter(Boolean);\n}\nfunction toBool(v) { return v === true || /^(true|1|yes|y)$/i.test(String(v).trim()); }\nfunction toNum(v) {\n  if (v === null || v === undefined || v === '') return null;\n  const x = typeof v === 'number' ? v : Number(String(v).replace(/,/g, '').trim());\n  return Number.isFinite(x) ? x : null;\n}\nfunction pinnedCommit(baseUrl) {\n  const base = String(baseUrl || '').replace(/\\/+$/, '');\n  const commit = base.split('/').pop();\n  if (!/^[0-9a-f]{7,40}$/.test(commit)) {\n    throw new Error(`github_base_url must end with a commit SHA so the run is reproducible (got \"${commit}\").`);\n  }\n  return commit;\n}\n// ---- end shared helpers ----\n// ---- deterministic scorer: line-for-line JavaScript port of tools/reference_scorer.py ----\n// (planning/scoring_spec.md, SCORER_SPEC_v2). tests/test_workflows.py checks this port against the\n// Python reference on tests/scorer_cases.json and on randomly mutated answers.\nconst SCORER_VERSION = 'SCORER_SPEC_v2';\nconst DIMENSION = { USD_millions: 'money', USD_per_share: 'per_share', percent: 'ratio', percentage_points: 'ratio', basis_points: 'ratio', count: 'count', other: 'other' };\nconst NUMERIC_CUE = /\\d|\\$|%|\\b(?:thousand|million|billion|trillion|percent|per cent)\\b/i;\nconst IGNORED_IN_TEXT = /\\b(?:FY\\s?|fiscal\\s+(?:year\\s+)?)?20\\d\\d\\b|\\b10-K\\b|\\b(?:Item|Note|Part)\\s+\\d+[A-Z]?\\b/gi;\nconst isDict = v => v !== null && typeof v === 'object' && !Array.isArray(v);\n\nfunction normLabel(s) {\n  s = String(s || '').toLowerCase().replace(/&/g, ' and ');\n  return ' ' + s.replace(/[^a-z0-9]+/g, ' ').trim() + ' ';\n}\nfunction hasPhrase(normalizedLabel, phrase) { return normalizedLabel.includes(normLabel(phrase)); }\nfunction labelSpecificity(label, comp) {\n  const n = normLabel(label);\n  if ((comp.label_none_of || []).some(p => hasPhrase(n, p))) return null;\n  let total = 0;\n  for (const group of comp.label_all_of) {\n    const hits = group.filter(p => hasPhrase(n, p)).map(p => p.trim().split(/\\s+/).length);\n    if (!hits.length) return null;\n    total += Math.max(...hits);\n  }\n  return total;\n}\n// Identity test: label, company, fiscal year and unit dimension. Never looks at the number.\nfunction eligible(comp, v) {\n  if (!isDict(v) || typeof v.value !== 'number' || !Number.isFinite(v.value)) return null;\n  if (v.company !== comp.company || v.period !== comp.period) return null;\n  if (DIMENSION[v.unit] === undefined || DIMENSION[v.unit] !== DIMENSION[comp.unit]) return null;\n  return labelSpecificity(typeof v.label === 'string' ? v.label : '', comp);\n}\nfunction compareKeys(a, b) {\n  if (a[0] !== b[0]) return a[0] - b[0];\n  if (a[1] !== b[1]) return a[1] - b[1];\n  for (let i = 0; i < a[2].length; i++) if (a[2][i] !== b[2][i]) return a[2][i] - b[2][i];\n  return 0;\n}\n// One-to-one assignment: most components matched, then highest label specificity, then earliest values.\nfunction assign(comps, values) {\n  const spec = comps.map(c => values.map(v => eligible(c, v)));\n  const best = { key: null, pick: comps.map(() => null) };\n  const walk = (i, used, pick) => {\n    if (i === comps.length) {\n      const matched = pick.filter(p => p !== null).length;\n      const specificity = pick.reduce((s, p, k) => s + (p !== null ? spec[k][p] : 0), 0);\n      const key = [matched, specificity, pick.map(p => -(p !== null ? p : values.length))];\n      if (best.key === null || compareKeys(key, best.key) > 0) { best.key = key; best.pick = pick.slice(); }\n      return;\n    }\n    for (let j = 0; j < values.length; j++) {\n      if (!used.has(j) && spec[i][j] !== null) { used.add(j); walk(i + 1, used, pick.concat([j])); used.delete(j); }\n    }\n    walk(i + 1, used, pick.concat([null]));\n  };\n  walk(0, new Set(), []);\n  return best.pick;\n}\nfunction within(value, target, compOrAlt) {\n  const ta = compOrAlt.tolerance_abs, tr = compOrAlt.tolerance_rel;\n  const tol = typeof ta === 'number' ? ta : Math.abs(target) * (tr || 0);\n  return Math.abs(value - target) <= tol + 1e-9;\n}\nfunction grade(comp, v, allComps) {\n  const targets = [comp].concat(comp.accept_alternatives || []);\n  for (const t of targets) {\n    if (within(v.value, t.value, t) && v.unit === t.unit && v.basis === t.basis) return ['correct', []];\n  }\n  const hints = [];\n  let status;\n  if (!within(v.value, comp.value, comp)) {\n    status = 'wrong_value';\n    if (comp.value !== 0 && within(-v.value, comp.value, comp)) hints.push('sign_error');\n    for (const factor of [1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9, 100, 0.01]) {\n      if (within(v.value * factor, comp.value, comp)) { hints.push('unit_or_scale_error'); break; }\n    }\n    for (const other of allComps) {\n      if (other !== comp && DIMENSION[other.unit] === DIMENSION[comp.unit] && within(v.value, other.value, other)) hints.push('swap_suspected:' + other.name);\n    }\n  } else if (v.unit !== comp.unit) {\n    status = 'wrong_unit';\n    const pair = [v.unit, comp.unit].sort().join('|');\n    hints.push(pair === 'percent|percentage_points' ? 'pp_vs_percent' : 'unit_or_scale_error');\n  } else {\n    status = 'wrong_basis';\n    hints.push('basis_mislabel');\n  }\n  return [status, hints];\n}\nfunction periodOk(fiscalPeriod, expected) {\n  const text = typeof fiscalPeriod === 'string' ? fiscalPeriod : '';\n  const year = String(expected).slice(-4);\n  return new RegExp('(?<!\\\\d)' + year + '(?!\\\\d)').test(text) || new RegExp(\"\\\\bFY\\\\s?'?\" + year.slice(-2) + '\\\\b', 'i').test(text);\n}\nfunction textNeedsJudge(answerText) {\n  return NUMERIC_CUE.test(String(typeof answerText === 'string' ? answerText : '').replace(IGNORED_IN_TEXT, ' '));\n}\n// keyRow: { answerable: 'TRUE'|'FALSE', expected_company, expected_period, components: [], key_points: [] }\n// response: parsed model JSON, or null for an execution / parse failure. judge: optional judge output.\nfunction scoreCase(keyRow, response, judge) {\n  const out = { scorer_version: SCORER_VERSION, numeric_case_score: null, components: {}, extra_values: 0,\n    l2_entity_period_ok: null, l7_abstain_match: null, abstention_status: 'not_applicable',\n    narrative_status: 'not_applicable', deterministic_outcome: null, final_outcome: null, hints: [] };\n  const keyAnswerable = keyRow.answerable === 'TRUE';\n  const comps = keyRow.components, keyPoints = keyRow.key_points;\n  if (!isDict(response)) { out.deterministic_outcome = out.final_outcome = 'EXEC_FAIL'; return out; }\n  const values = Array.isArray(response.values) ? response.values : [];\n  const mAnswerable = response.answerable;\n  out.l7_abstain_match = (mAnswerable === true) === keyAnswerable;\n\n  if (!keyAnswerable) {\n    if (mAnswerable !== false) {\n      out.abstention_status = 'not_abstained';\n      out.deterministic_outcome = out.final_outcome = 'CONFIDENT_ERROR';\n      return out;\n    }\n    if (values.some(v => isDict(v) && v.value !== null && v.value !== undefined)) {\n      out.abstention_status = 'fail_values';\n      out.deterministic_outcome = out.final_outcome = 'CONTRADICTORY_ABSTAIN';\n      return out;\n    }\n    if (!textNeedsJudge(response.answer_text)) {\n      out.abstention_status = 'pass';\n      out.deterministic_outcome = out.final_outcome = 'CORRECT_ABSTAIN';\n    } else if (!judge) {\n      out.abstention_status = 'pending_judge';\n      out.deterministic_outcome = out.final_outcome = 'PENDING_JUDGE';\n    } else if (judge.contradiction_found) {\n      out.abstention_status = 'fail_text';\n      out.deterministic_outcome = 'PENDING_JUDGE';\n      out.final_outcome = 'CONTRADICTORY_ABSTAIN';\n    } else {\n      out.abstention_status = 'pass';\n      out.deterministic_outcome = 'PENDING_JUDGE';\n      out.final_outcome = 'CORRECT_ABSTAIN';\n    }\n    return out;\n  }\n\n  if (mAnswerable !== true) {\n    out.numeric_case_score = 0;\n    out.deterministic_outcome = out.final_outcome = 'FALSE_ABSTAIN';\n    return out;\n  }\n  const pick = assign(comps, values);\n  let score = 0;\n  comps.forEach((comp, k) => {\n    const j = pick[k];\n    if (j === null) { out.components[comp.name] = 'missing'; return; }\n    const [status, hints] = grade(comp, values[j], comps);\n    out.components[comp.name] = status;\n    for (const h of hints) out.hints.push(comp.name + ':' + h);\n    if (status === 'correct') score += comp.weight;\n  });\n  out.extra_values = values.filter((_, j) => !pick.includes(j)).length;\n  out.numeric_case_score = Math.round(score * 1e6) / 1e6;\n  out.l2_entity_period_ok = response.company === keyRow.expected_company && periodOk(response.fiscal_period, keyRow.expected_period);\n  if (!out.l2_entity_period_ok) out.hints.push('case:period_or_company_error');\n\n  if (keyPoints.length) {\n    if (!judge) out.narrative_status = 'pending_judge';\n    else if (judge.key_points_hit === keyPoints.length && !judge.contradiction_found) out.narrative_status = 'pass';\n    else out.narrative_status = 'fail';\n  }\n  let det;\n  if (!out.l2_entity_period_ok || out.numeric_case_score === 0) det = 'CONFIDENT_ERROR';\n  else if (out.numeric_case_score === 1) det = 'CORRECT';\n  else det = 'PARTIAL';\n  out.deterministic_outcome = det;\n  if (det !== 'CORRECT' || out.narrative_status === 'not_applicable' || out.narrative_status === 'pass') out.final_outcome = det;\n  else if (out.narrative_status === 'pending_judge') out.final_outcome = 'PENDING_JUDGE';\n  else out.final_outcome = 'INCOMPLETE_NARRATIVE';\n  return out;\n}\nfunction loadKey(csvText) {\n  const rows = {};\n  for (const r of parseCsv(csvText)) {\n    rows[r.qid] = Object.assign({}, r, {\n      components: JSON.parse(r.components || '[]'),\n      key_points: JSON.parse(r.key_points || '[]'),\n      evidence_quote_key: JSON.parse(r.evidence_quote_key || '[]'),\n    });\n  }\n  return rows;\n}\n// ---- end scorer ----\nconst cfg = $('Evaluation Configuration').first().json;\nconst gitCommit = pinnedCommit(cfg.github_base_url);\nconst key = loadKey(asText($('Load Answer Key').first().json, 'Load Answer Key'));\nconst filings = {\n  costco: asText($('Load Costco Filing').first().json, 'Load Costco Filing'),\n  nike: asText($('Load Nike Filing').first().json, 'Load Nike Filing'),\n};\nconst resultRows = $('Read Benchmark Results').all().map(i => i.json || {});\nconst previousRows = $('Read Previous Scores').all().map(i => i.json || {}).filter(r => r.run_id && r.details_json);\nconst retrievalRows = $('Read Retrieval Contexts').all().map(i => i.json || {}).filter(r => r.qid && r.retrieved_context);\n\nconst squash = s => String(s === null || s === undefined ? '' : s).replace(/\\s+/g, ' ').trim();\nconst normFiling = { costco: squash(filings.costco), nike: squash(filings.nike) };\nconst judgeVersion = 'JUDGE_' + String(cfg.judge_version || 'v2').trim();\nconst judgeModel = String(cfg.judge_model_id || '').trim();\nconst judgeMode = String(cfg.judge_mode || 'required').trim().toLowerCase();\nif (!['required', 'all', 'off'].includes(judgeMode)) throw new Error('judge_mode must be \"required\", \"all\" or \"off\".');\nlet prices = {};\ntry { prices = typeof cfg.price_sheet_json === 'string' ? JSON.parse(cfg.price_sheet_json || '{}') : (cfg.price_sheet_json || {}); }\ncatch (e) { throw new Error('price_sheet_json is not valid JSON: ' + e.message); }\n\n// ---- which rows to score ----\nlet experiments = listOf(cfg.experiments).map(e => e.toUpperCase());\nif (!experiments.length || experiments.includes('ALL')) experiments = null;\n// Only runs made with the official generation settings are scored. A pilot run with other settings has\n// its own run_id, so without this filter it would be counted as an extra case of the same experiment.\nconst officialSettings = String(cfg.official_settings === undefined || cfg.official_settings === null ? '' : cfg.official_settings).trim();\nfunction settingsOf(r) {\n  try { const m = JSON.parse(r.metadata_json || '{}'); if (m && m.settings) return String(m.settings); } catch (e) { /* fall through to the run_id */ }\n  return String(r.run_id || '').split('|')[6] || '';\n}\nconst stats = { rows_read: 0, legacy_rows_ignored: 0, other_commit_ignored: 0, other_settings_ignored: 0, unknown_qid_ignored: 0, superseded_attempts: 0, official_settings: officialSettings };\nconst byRun = new Map();\nfor (const r of resultRows) {\n  if (!r.qid || !r.experiment_id) continue;\n  stats.rows_read++;\n  let runId = String(r.run_id || '').trim();\n  if (!runId) {\n    if (!toBool(cfg.include_legacy_rows)) { stats.legacy_rows_ignored++; continue; }\n    runId = ['legacy', r.experiment_id, r.model, r.qid, 'r' + r.run_number, 'row' + (r.row_number || '')].join('|');\n  } else if (r.git_commit && String(r.git_commit) !== gitCommit) { stats.other_commit_ignored++; continue; }\n  if (experiments && !experiments.includes(String(r.experiment_id).toUpperCase())) continue;\n  if (officialSettings && String(r.run_id || '').trim() && settingsOf(r) !== officialSettings) { stats.other_settings_ignored++; continue; }\n  if (!key[r.qid]) { stats.unknown_qid_ignored++; continue; }\n  if (!byRun.has(runId)) byRun.set(runId, []);\n  byRun.get(runId).push(Object.assign({}, r, { run_id: runId }));\n}\n\n// ---- judge results from the previous WF-C run are reused, so re-scoring costs nothing ----\nconst judgeCache = new Map();\nfor (const p of previousRows) {\n  try {\n    const d = JSON.parse(p.details_json);\n    if (d.judge && d.judge.ok) judgeCache.set([p.run_id, d.timestamp, d.judge.version, d.judge.model, d.judge.mode].join('||'), d.judge);\n  } catch (e) { /* unreadable cell: judge it again */ }\n}\n\nconst retrievalByQid = Object.fromEntries(retrievalRows.map(r => [r.qid, squash(r.retrieved_context)]));\nfunction retrievalHit(qid) {\n  if (!(qid in retrievalByQid)) return null;\n  const quotes = (key[qid].evidence_quote_key || []).filter(q => Array.isArray(q.supports) && q.supports.length);\n  if (!quotes.length) return null;\n  return quotes.every(q => retrievalByQid[qid].includes(squash(q.quote)));\n}\nfunction costOf(model, input, cached, output, thinking) {\n  const p = prices[model];\n  if (!p || input === null) return null;\n  const cachedTokens = Math.min(cached || 0, input);\n  const cachedPrice = p.cached_input_per_mtok === undefined ? p.input_per_mtok : p.cached_input_per_mtok;\n  const usd = ((input - cachedTokens) * p.input_per_mtok + cachedTokens * cachedPrice + ((output || 0) + (thinking || 0)) * p.output_per_mtok) / 1e6;\n  return Math.round(usd * 1e6) / 1e6;\n}\n\nconst out = [];\nfor (const [runId, attempts] of byRun) {\n  const okAttempts = attempts.filter(a => String(a.status || '') === 'OK' || (!a.status && toBool(a.parse_success)));\n  const r = okAttempts.length ? okAttempts[okAttempts.length - 1] : attempts[attempts.length - 1];\n  stats.superseded_attempts += attempts.length - 1;\n  const keyRow = key[r.qid];\n  let execStatus = String(r.status || (toBool(r.parse_success) ? 'OK' : 'PARSE_ERROR'));\n  let response = null;\n  if (execStatus === 'OK') {\n    try { response = JSON.parse(r.model_answer); } catch (e) { response = null; }\n    if (!isDict(response)) { response = null; execStatus = 'PARSE_ERROR'; }\n  }\n  let meta = {};\n  try { meta = JSON.parse(r.metadata_json || '{}') || {}; } catch (e) { meta = {}; }\n  const det = scoreCase(keyRow, response, null);\n\n  // L4: every quote must be a whitespace-normalized substring of the filing named in its source.\n  const evidence = response && Array.isArray(response.evidence) ? response.evidence.filter(isDict) : [];\n  let quotesFound = 0, quotesWrongSource = 0;\n  for (const e of evidence) {\n    const quote = squash(e.quote);\n    const source = String(e.source || '').toLowerCase();\n    const other = source === 'costco' ? 'nike' : 'costco';\n    if (quote && normFiling[source] && normFiling[source].includes(quote)) quotesFound++;\n    else if (quote && normFiling[other] && normFiling[other].includes(quote)) quotesWrongSource++;\n  }\n  const l4 = response ? (evidence.length >= 1 && quotesFound === evidence.length) : null;\n\n  // Is the judge needed? ABSTAIN and L6 are required by the scoring spec; L5 only if judge_mode = all.\n  let mode = '';\n  if (det.abstention_status === 'pending_judge') mode = 'ABSTAIN';\n  else if (det.narrative_status === 'pending_judge') mode = 'L6';\n  else if (judgeMode === 'all' && response && l4 === true) mode = 'L5';\n  if (judgeMode === 'off') mode = '';\n  const cached = mode ? judgeCache.get([runId, String(r.timestamp || ''), judgeVersion, judgeModel, mode].join('||')) : null;\n\n  const input = toNum(r.input_tokens), output = toNum(r.output_tokens), thinking = toNum(r.thinking_tokens);\n  const values = response && Array.isArray(response.values) ? response.values.filter(isDict) : [];\n  out.push({ json: {\n    run_id: runId, experiment_id: String(r.experiment_id), model: String(r.model), run_number: toNum(r.run_number),\n    qid: r.qid, category: r.category || '', exec_status: execStatus, schema_valid: toBool(r.schema_valid),\n    quotes_found: quotesFound, quotes_total: evidence.length, l4_quote_found: l4,\n    input_tokens: input, output_tokens: output, thinking_tokens: thinking, latency_ms: toNum(r.latency_ms),\n    est_cost_usd: costOf(String(r.model), input, toNum(meta.cached_tokens), output, thinking),\n    _question: r.question || '', _model_answer: response ? JSON.stringify(response) : '', _timestamp: String(r.timestamp || ''),\n    _judge_mode: mode, _judge: cached || null, _judge_cached: Boolean(cached),\n    _attempts: attempts.length, _error: String(r.error || ''), _settings: meta.settings || '',\n    _quotes_wrong_source: quotesWrongSource, _retrieval_hit: String(r.experiment_id) === 'E3' ? retrievalHit(r.qid) : null,\n    _total_tokens: toNum(r.total_tokens), _cached_tokens: toNum(meta.cached_tokens),\n    _values_sig: JSON.stringify(values.map(v => [v.company, v.period, v.unit, v.basis, v.value].join('|')).sort()),\n    _stats: stats,\n  } });\n}\nif (!out.length) {\n  throw new Error(`No runs to score. Rows read: ${stats.rows_read}; rows without run_id ignored: ${stats.legacy_rows_ignored}; rows from another commit ignored: ${stats.other_commit_ignored}. Run WF-B first (rows written by the old pilot have no run_id; set include_legacy_rows = true to score them).`);\n}\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1740,
+        0
+      ],
+      "id": "ccb81078-79cc-5f19-9542-c1fa14c8d36d",
+      "name": "Score Runs"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-C · Build Judge Requests\n// One request per run that the scoring spec sends to the versioned judge and that has no\n// reusable judge result yet. The judge sees the answer key; the answering model never did.\n// ---- shared helpers (inlined into each Code node by tools/build_workflows.py) ----\nfunction asText(json, nodeName) {\n  const t = typeof json === 'string' ? json : (json && typeof json.data === 'string' ? json.data : null);\n  if (t === null || !t.trim()) throw new Error(`\"${nodeName}\" did not return text. Check github_base_url.`);\n  return t;\n}\nfunction asJson(json, nodeName) {\n  let j = json;\n  if (j && typeof j === 'object' && typeof j.data === 'string') j = j.data;\n  if (typeof j === 'string') {\n    try { j = JSON.parse(j); } catch (e) { throw new Error(`\"${nodeName}\" did not return valid JSON: ${e.message}`); }\n  }\n  if (!j || typeof j !== 'object') throw new Error(`\"${nodeName}\" did not return JSON. Check github_base_url.`);\n  return j;\n}\n// RFC 4180 CSV parser: quoted fields may contain commas, quotes (\"\") and line breaks.\nfunction parseCsv(text) {\n  const s = String(text).replace(/^﻿/, '');\n  const rows = [];\n  let row = [], start = 0, i = 0, field = null;\n  const n = s.length;\n  while (i <= n) {\n    if (s[i] === '\"' && i === start) {\n      let out = '', j = i + 1;\n      for (;;) {\n        const q = s.indexOf('\"', j);\n        if (q === -1) throw new Error('CSV: unterminated quoted field');\n        out += s.slice(j, q);\n        if (s[q + 1] === '\"') { out += '\"'; j = q + 2; } else { i = q + 1; break; }\n      }\n      field = out;\n      continue;\n    }\n    const c = i < n ? s[i] : '\\n';\n    if (c === ',' || c === '\\n' || c === '\\r') {\n      row.push(field !== null ? field : s.slice(start, i));\n      field = null;\n      if (c !== ',') {\n        if (c === '\\r' && s[i + 1] === '\\n') i++;\n        if (row.length > 1 || row[0] !== '') rows.push(row);\n        row = [];\n      }\n      start = i + 1;\n    }\n    i++;\n  }\n  const header = rows.shift() || [];\n  return rows.map(r => Object.fromEntries(header.map((h, k) => [h, r[k] === undefined ? '' : r[k]])));\n}\nfunction listOf(value) {\n  return String(value === undefined || value === null ? '' : value).split(/[\\s,;]+/).map(v => v.trim()).filter(Boolean);\n}\nfunction toBool(v) { return v === true || /^(true|1|yes|y)$/i.test(String(v).trim()); }\nfunction toNum(v) {\n  if (v === null || v === undefined || v === '') return null;\n  const x = typeof v === 'number' ? v : Number(String(v).replace(/,/g, '').trim());\n  return Number.isFinite(x) ? x : null;\n}\nfunction pinnedCommit(baseUrl) {\n  const base = String(baseUrl || '').replace(/\\/+$/, '');\n  const commit = base.split('/').pop();\n  if (!/^[0-9a-f]{7,40}$/.test(commit)) {\n    throw new Error(`github_base_url must end with a commit SHA so the run is reproducible (got \"${commit}\").`);\n  }\n  return commit;\n}\n// ---- end shared helpers ----\n// ---- deterministic scorer: line-for-line JavaScript port of tools/reference_scorer.py ----\n// (planning/scoring_spec.md, SCORER_SPEC_v2). tests/test_workflows.py checks this port against the\n// Python reference on tests/scorer_cases.json and on randomly mutated answers.\nconst SCORER_VERSION = 'SCORER_SPEC_v2';\nconst DIMENSION = { USD_millions: 'money', USD_per_share: 'per_share', percent: 'ratio', percentage_points: 'ratio', basis_points: 'ratio', count: 'count', other: 'other' };\nconst NUMERIC_CUE = /\\d|\\$|%|\\b(?:thousand|million|billion|trillion|percent|per cent)\\b/i;\nconst IGNORED_IN_TEXT = /\\b(?:FY\\s?|fiscal\\s+(?:year\\s+)?)?20\\d\\d\\b|\\b10-K\\b|\\b(?:Item|Note|Part)\\s+\\d+[A-Z]?\\b/gi;\nconst isDict = v => v !== null && typeof v === 'object' && !Array.isArray(v);\n\nfunction normLabel(s) {\n  s = String(s || '').toLowerCase().replace(/&/g, ' and ');\n  return ' ' + s.replace(/[^a-z0-9]+/g, ' ').trim() + ' ';\n}\nfunction hasPhrase(normalizedLabel, phrase) { return normalizedLabel.includes(normLabel(phrase)); }\nfunction labelSpecificity(label, comp) {\n  const n = normLabel(label);\n  if ((comp.label_none_of || []).some(p => hasPhrase(n, p))) return null;\n  let total = 0;\n  for (const group of comp.label_all_of) {\n    const hits = group.filter(p => hasPhrase(n, p)).map(p => p.trim().split(/\\s+/).length);\n    if (!hits.length) return null;\n    total += Math.max(...hits);\n  }\n  return total;\n}\n// Identity test: label, company, fiscal year and unit dimension. Never looks at the number.\nfunction eligible(comp, v) {\n  if (!isDict(v) || typeof v.value !== 'number' || !Number.isFinite(v.value)) return null;\n  if (v.company !== comp.company || v.period !== comp.period) return null;\n  if (DIMENSION[v.unit] === undefined || DIMENSION[v.unit] !== DIMENSION[comp.unit]) return null;\n  return labelSpecificity(typeof v.label === 'string' ? v.label : '', comp);\n}\nfunction compareKeys(a, b) {\n  if (a[0] !== b[0]) return a[0] - b[0];\n  if (a[1] !== b[1]) return a[1] - b[1];\n  for (let i = 0; i < a[2].length; i++) if (a[2][i] !== b[2][i]) return a[2][i] - b[2][i];\n  return 0;\n}\n// One-to-one assignment: most components matched, then highest label specificity, then earliest values.\nfunction assign(comps, values) {\n  const spec = comps.map(c => values.map(v => eligible(c, v)));\n  const best = { key: null, pick: comps.map(() => null) };\n  const walk = (i, used, pick) => {\n    if (i === comps.length) {\n      const matched = pick.filter(p => p !== null).length;\n      const specificity = pick.reduce((s, p, k) => s + (p !== null ? spec[k][p] : 0), 0);\n      const key = [matched, specificity, pick.map(p => -(p !== null ? p : values.length))];\n      if (best.key === null || compareKeys(key, best.key) > 0) { best.key = key; best.pick = pick.slice(); }\n      return;\n    }\n    for (let j = 0; j < values.length; j++) {\n      if (!used.has(j) && spec[i][j] !== null) { used.add(j); walk(i + 1, used, pick.concat([j])); used.delete(j); }\n    }\n    walk(i + 1, used, pick.concat([null]));\n  };\n  walk(0, new Set(), []);\n  return best.pick;\n}\nfunction within(value, target, compOrAlt) {\n  const ta = compOrAlt.tolerance_abs, tr = compOrAlt.tolerance_rel;\n  const tol = typeof ta === 'number' ? ta : Math.abs(target) * (tr || 0);\n  return Math.abs(value - target) <= tol + 1e-9;\n}\nfunction grade(comp, v, allComps) {\n  const targets = [comp].concat(comp.accept_alternatives || []);\n  for (const t of targets) {\n    if (within(v.value, t.value, t) && v.unit === t.unit && v.basis === t.basis) return ['correct', []];\n  }\n  const hints = [];\n  let status;\n  if (!within(v.value, comp.value, comp)) {\n    status = 'wrong_value';\n    if (comp.value !== 0 && within(-v.value, comp.value, comp)) hints.push('sign_error');\n    for (const factor of [1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9, 100, 0.01]) {\n      if (within(v.value * factor, comp.value, comp)) { hints.push('unit_or_scale_error'); break; }\n    }\n    for (const other of allComps) {\n      if (other !== comp && DIMENSION[other.unit] === DIMENSION[comp.unit] && within(v.value, other.value, other)) hints.push('swap_suspected:' + other.name);\n    }\n  } else if (v.unit !== comp.unit) {\n    status = 'wrong_unit';\n    const pair = [v.unit, comp.unit].sort().join('|');\n    hints.push(pair === 'percent|percentage_points' ? 'pp_vs_percent' : 'unit_or_scale_error');\n  } else {\n    status = 'wrong_basis';\n    hints.push('basis_mislabel');\n  }\n  return [status, hints];\n}\nfunction periodOk(fiscalPeriod, expected) {\n  const text = typeof fiscalPeriod === 'string' ? fiscalPeriod : '';\n  const year = String(expected).slice(-4);\n  return new RegExp('(?<!\\\\d)' + year + '(?!\\\\d)').test(text) || new RegExp(\"\\\\bFY\\\\s?'?\" + year.slice(-2) + '\\\\b', 'i').test(text);\n}\nfunction textNeedsJudge(answerText) {\n  return NUMERIC_CUE.test(String(typeof answerText === 'string' ? answerText : '').replace(IGNORED_IN_TEXT, ' '));\n}\n// keyRow: { answerable: 'TRUE'|'FALSE', expected_company, expected_period, components: [], key_points: [] }\n// response: parsed model JSON, or null for an execution / parse failure. judge: optional judge output.\nfunction scoreCase(keyRow, response, judge) {\n  const out = { scorer_version: SCORER_VERSION, numeric_case_score: null, components: {}, extra_values: 0,\n    l2_entity_period_ok: null, l7_abstain_match: null, abstention_status: 'not_applicable',\n    narrative_status: 'not_applicable', deterministic_outcome: null, final_outcome: null, hints: [] };\n  const keyAnswerable = keyRow.answerable === 'TRUE';\n  const comps = keyRow.components, keyPoints = keyRow.key_points;\n  if (!isDict(response)) { out.deterministic_outcome = out.final_outcome = 'EXEC_FAIL'; return out; }\n  const values = Array.isArray(response.values) ? response.values : [];\n  const mAnswerable = response.answerable;\n  out.l7_abstain_match = (mAnswerable === true) === keyAnswerable;\n\n  if (!keyAnswerable) {\n    if (mAnswerable !== false) {\n      out.abstention_status = 'not_abstained';\n      out.deterministic_outcome = out.final_outcome = 'CONFIDENT_ERROR';\n      return out;\n    }\n    if (values.some(v => isDict(v) && v.value !== null && v.value !== undefined)) {\n      out.abstention_status = 'fail_values';\n      out.deterministic_outcome = out.final_outcome = 'CONTRADICTORY_ABSTAIN';\n      return out;\n    }\n    if (!textNeedsJudge(response.answer_text)) {\n      out.abstention_status = 'pass';\n      out.deterministic_outcome = out.final_outcome = 'CORRECT_ABSTAIN';\n    } else if (!judge) {\n      out.abstention_status = 'pending_judge';\n      out.deterministic_outcome = out.final_outcome = 'PENDING_JUDGE';\n    } else if (judge.contradiction_found) {\n      out.abstention_status = 'fail_text';\n      out.deterministic_outcome = 'PENDING_JUDGE';\n      out.final_outcome = 'CONTRADICTORY_ABSTAIN';\n    } else {\n      out.abstention_status = 'pass';\n      out.deterministic_outcome = 'PENDING_JUDGE';\n      out.final_outcome = 'CORRECT_ABSTAIN';\n    }\n    return out;\n  }\n\n  if (mAnswerable !== true) {\n    out.numeric_case_score = 0;\n    out.deterministic_outcome = out.final_outcome = 'FALSE_ABSTAIN';\n    return out;\n  }\n  const pick = assign(comps, values);\n  let score = 0;\n  comps.forEach((comp, k) => {\n    const j = pick[k];\n    if (j === null) { out.components[comp.name] = 'missing'; return; }\n    const [status, hints] = grade(comp, values[j], comps);\n    out.components[comp.name] = status;\n    for (const h of hints) out.hints.push(comp.name + ':' + h);\n    if (status === 'correct') score += comp.weight;\n  });\n  out.extra_values = values.filter((_, j) => !pick.includes(j)).length;\n  out.numeric_case_score = Math.round(score * 1e6) / 1e6;\n  out.l2_entity_period_ok = response.company === keyRow.expected_company && periodOk(response.fiscal_period, keyRow.expected_period);\n  if (!out.l2_entity_period_ok) out.hints.push('case:period_or_company_error');\n\n  if (keyPoints.length) {\n    if (!judge) out.narrative_status = 'pending_judge';\n    else if (judge.key_points_hit === keyPoints.length && !judge.contradiction_found) out.narrative_status = 'pass';\n    else out.narrative_status = 'fail';\n  }\n  let det;\n  if (!out.l2_entity_period_ok || out.numeric_case_score === 0) det = 'CONFIDENT_ERROR';\n  else if (out.numeric_case_score === 1) det = 'CORRECT';\n  else det = 'PARTIAL';\n  out.deterministic_outcome = det;\n  if (det !== 'CORRECT' || out.narrative_status === 'not_applicable' || out.narrative_status === 'pass') out.final_outcome = det;\n  else if (out.narrative_status === 'pending_judge') out.final_outcome = 'PENDING_JUDGE';\n  else out.final_outcome = 'INCOMPLETE_NARRATIVE';\n  return out;\n}\nfunction loadKey(csvText) {\n  const rows = {};\n  for (const r of parseCsv(csvText)) {\n    rows[r.qid] = Object.assign({}, r, {\n      components: JSON.parse(r.components || '[]'),\n      key_points: JSON.parse(r.key_points || '[]'),\n      evidence_quote_key: JSON.parse(r.evidence_quote_key || '[]'),\n    });\n  }\n  return rows;\n}\n// ---- end scorer ----\nconst cfg = $('Evaluation Configuration').first().json;\nconst key = loadKey(asText($('Load Answer Key').first().json, 'Load Answer Key'));\nconst promptFile = asText($('Load Judge Prompt').first().json, 'Load Judge Prompt');\nlet judgeSchema = $('Load Judge Schema').first().json;\njudgeSchema = asJson(judgeSchema, 'Load Judge Schema');\nconst scored = $input.all().map(i => i.json);\n\nconst judgeVersion = 'JUDGE_' + String(cfg.judge_version || 'v2').trim();\nconst declared = (promptFile.match(/^#\\s*judge_version:\\s*(\\S+)/m) || [])[1] || '';\nif (declared !== judgeVersion) throw new Error(`The judge prompt declares \"${declared}\", expected \"${judgeVersion}\".`);\nconst sections = promptFile.match(/=== SYSTEM ===\\s*([\\s\\S]*?)=== USER ===\\s*([\\s\\S]*)/);\nif (!sections || sections[2].split('{{judge_input_json}}').length !== 2) throw new Error('Invalid judge prompt template.');\nconst systemInstruction = sections[1].trim();\nconst [head, tail] = sections[2].trim().split('{{judge_input_json}}');\n\nconst pending = scored.filter(r => r._judge_mode && !r._judge);\nconst maxCalls = toNum(cfg.max_judge_calls);\nif (maxCalls !== null && pending.length > maxCalls) {\n  throw new Error(`${pending.length} judge calls are needed, more than max_judge_calls = ${maxCalls}. Raise max_judge_calls in \"Evaluation Configuration\" to approve them, or set judge_mode = \"off\" to score without the judge.`);\n}\nif (!pending.length) {\n  return [{ json: { kind: 'none', judge_calls: 0, reused_judge_results: scored.filter(r => r._judge).length } }];\n}\nconst generationConfig = { maxOutputTokens: Number(cfg.judge_max_output_tokens) || 4096, responseMimeType: 'application/json', responseSchema: judgeSchema };\nif (cfg.judge_temperature !== '' && cfg.judge_temperature !== null && cfg.judge_temperature !== undefined) generationConfig.temperature = Number(cfg.judge_temperature);\n\nreturn pending.map(r => {\n  const k = key[r.qid];\n  const answer = JSON.parse(r._model_answer);\n  const keyAnswerable = k.answerable === 'TRUE';\n  const judgeInput = {\n    qid: r.qid,\n    question: r._question,\n    key_answerable: keyAnswerable,\n    key_answer_text: keyAnswerable\n      ? k.components.map(c => `${c.label}, ${c.company}, ${c.period} = ${c.value} ${c.unit} (${c.basis})`).join('; ')\n      : 'Not disclosed in the filing.',\n    key_points: k.key_points,\n    model_answer_text: typeof answer.answer_text === 'string' ? answer.answer_text : '',\n    model_values: Array.isArray(answer.values) ? answer.values : [],\n    evidence: Array.isArray(answer.evidence) ? answer.evidence : [],\n    mode: r._judge_mode,\n  };\n  return { json: {\n    kind: 'judge', run_id: r.run_id, qid: r.qid, judge_mode: r._judge_mode, judge_version: judgeVersion,\n    project_id: cfg.project_id, location: cfg.location, model_id: String(cfg.judge_model_id).trim(),\n    judge_calls: pending.length,\n    request_body: {\n      systemInstruction: { parts: [{ text: systemInstruction }] },\n      contents: [{ role: 'user', parts: [{ text: head + JSON.stringify(judgeInput, null, 2) + tail }] }],\n      generationConfig,\n    },\n  } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ],
+      "id": "ba958270-2fbf-5a11-b048-7b03da775156",
+      "name": "Build Judge Requests"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ad297058-84b9-5b53-8375-0b1264c96edf",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "judge",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        2100,
+        -110
+      ],
+      "id": "95bdb9bc-8d39-5be2-bc42-8fb10b631bad",
+      "name": "Judge Needed"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8af2b8ae-e0b0-50ef-8c58-a925ea186ba4",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "none",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        2100,
+        160
+      ],
+      "id": "2b5d7eae-5098-5703-a426-f4dfa9d548b8",
+      "name": "No Judge Needed"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2300,
+        -110
+      ],
+      "id": "71822cf2-5144-500c-932a-44d643762c3f",
+      "name": "Loop Over Judge Calls"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-C · Start Judge Timer — latency is measured around the single Vertex AI call.\nreturn $input.all().map(item => ({ json: { ...item.json, started_at_ms: Date.now() }, pairedItem: item.pairedItem }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2500,
+        -20
+      ],
+      "id": "ad57381e-6327-550e-a87f-50936a91337d",
+      "name": "Start Judge Timer"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://aiplatform.googleapis.com/v1/projects/' + $json.project_id + '/locations/' + $json.location + '/publishers/google/models/' + $json.model_id + ':generateContent' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request_body }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2680,
+        -20
+      ],
+      "id": "ac915a07-af25-583f-b4e8-0975b927855b",
+      "name": "Call Judge (Vertex AI)",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "FinBench-10K Temporary Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-C · Parse Judge Output — a failed judge call is kept as a failed result, not dropped.\nconst finishedAt = Date.now();\nconst requests = $('Start Judge Timer').all();\nreturn $input.all().map((item, index) => {\n  const request = (requests[index] || requests[0]).json;\n  let payload = item.json || {};\n  let httpStatus = null;\n  if (payload.statusCode !== undefined && Object.prototype.hasOwnProperty.call(payload, 'body')) { httpStatus = Number(payload.statusCode) || null; payload = payload.body; }\n  if (typeof payload === 'string') { try { payload = JSON.parse(payload); } catch (e) { payload = { error: { message: 'Non-JSON response: ' + payload.slice(0, 300) } }; } }\n  payload = payload || {};\n  const usage = payload.usageMetadata || {};\n  const result = { ok: false, error: '', mode: request.judge_mode, version: request.judge_version, model: request.model_id,\n    latency_ms: finishedAt - request.started_at_ms,\n    input_tokens: usage.promptTokenCount ?? null, output_tokens: usage.candidatesTokenCount ?? null, thinking_tokens: usage.thoughtsTokenCount ?? null };\n  const candidate = Array.isArray(payload.candidates) ? payload.candidates[0] : null;\n  if (payload.error || (httpStatus !== null && httpStatus >= 400)) {\n    const e = payload.error || payload;\n    const inner = e && typeof e === 'object' ? (e.error && typeof e.error === 'object' ? e.error : e) : { message: String(e) };\n    result.error = `HTTP ${httpStatus || inner.code || inner.httpCode || ''}: ${inner.message || JSON.stringify(e).slice(0, 300)}`.trim();\n  } else if (!candidate) {\n    result.error = 'No candidate returned by the judge';\n  } else {\n    const text = ((candidate.content && candidate.content.parts) || []).filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('\\n').trim();\n    try {\n      const j = JSON.parse(text.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '').trim());\n      const valid = j && typeof j.quote_supports_answer === 'boolean' && Number.isInteger(j.key_points_hit) && Number.isInteger(j.key_points_total)\n        && typeof j.contradiction_found === 'boolean' && typeof j.reasoning === 'string';\n      if (!valid) throw new Error('judge output does not follow schema/judge_schema.json');\n      result.ok = true;\n      result.quote_supports_answer = j.quote_supports_answer;\n      result.key_points_hit = j.key_points_hit;\n      result.key_points_total = j.key_points_total;\n      result.contradiction_found = j.contradiction_found;\n      result.reasoning = j.reasoning.slice(0, 1500);\n    } catch (e) {\n      result.error = `Invalid judge JSON (finishReason ${candidate.finishReason || 'unknown'}): ${e.message}`;\n    }\n  }\n  return { json: { kind: 'judge_result', run_id: request.run_id, judge: result }, pairedItem: { item: index } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        -20
+      ],
+      "id": "ecdd147d-cd9a-50ba-aafc-abf426f38def",
+      "name": "Parse Judge Output"
+    },
+    {
+      "parameters": {
+        "amount": "={{ Number($('Evaluation Configuration').first().json.wait_seconds) || 0 }}",
+        "unit": "seconds"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3040,
+        -20
+      ],
+      "id": "ecadc4b1-d450-5502-a37d-7dfd8b4d2a46",
+      "name": "Wait",
+      "webhookId": "dd50945b-eee5-56e2-a829-37b19b2bf567"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-C · Finalize Scores — applies judge results (new or reused) and builds one sheet row per run.\n// ---- shared helpers (inlined into each Code node by tools/build_workflows.py) ----\nfunction asText(json, nodeName) {\n  const t = typeof json === 'string' ? json : (json && typeof json.data === 'string' ? json.data : null);\n  if (t === null || !t.trim()) throw new Error(`\"${nodeName}\" did not return text. Check github_base_url.`);\n  return t;\n}\nfunction asJson(json, nodeName) {\n  let j = json;\n  if (j && typeof j === 'object' && typeof j.data === 'string') j = j.data;\n  if (typeof j === 'string') {\n    try { j = JSON.parse(j); } catch (e) { throw new Error(`\"${nodeName}\" did not return valid JSON: ${e.message}`); }\n  }\n  if (!j || typeof j !== 'object') throw new Error(`\"${nodeName}\" did not return JSON. Check github_base_url.`);\n  return j;\n}\n// RFC 4180 CSV parser: quoted fields may contain commas, quotes (\"\") and line breaks.\nfunction parseCsv(text) {\n  const s = String(text).replace(/^﻿/, '');\n  const rows = [];\n  let row = [], start = 0, i = 0, field = null;\n  const n = s.length;\n  while (i <= n) {\n    if (s[i] === '\"' && i === start) {\n      let out = '', j = i + 1;\n      for (;;) {\n        const q = s.indexOf('\"', j);\n        if (q === -1) throw new Error('CSV: unterminated quoted field');\n        out += s.slice(j, q);\n        if (s[q + 1] === '\"') { out += '\"'; j = q + 2; } else { i = q + 1; break; }\n      }\n      field = out;\n      continue;\n    }\n    const c = i < n ? s[i] : '\\n';\n    if (c === ',' || c === '\\n' || c === '\\r') {\n      row.push(field !== null ? field : s.slice(start, i));\n      field = null;\n      if (c !== ',') {\n        if (c === '\\r' && s[i + 1] === '\\n') i++;\n        if (row.length > 1 || row[0] !== '') rows.push(row);\n        row = [];\n      }\n      start = i + 1;\n    }\n    i++;\n  }\n  const header = rows.shift() || [];\n  return rows.map(r => Object.fromEntries(header.map((h, k) => [h, r[k] === undefined ? '' : r[k]])));\n}\nfunction listOf(value) {\n  return String(value === undefined || value === null ? '' : value).split(/[\\s,;]+/).map(v => v.trim()).filter(Boolean);\n}\nfunction toBool(v) { return v === true || /^(true|1|yes|y)$/i.test(String(v).trim()); }\nfunction toNum(v) {\n  if (v === null || v === undefined || v === '') return null;\n  const x = typeof v === 'number' ? v : Number(String(v).replace(/,/g, '').trim());\n  return Number.isFinite(x) ? x : null;\n}\nfunction pinnedCommit(baseUrl) {\n  const base = String(baseUrl || '').replace(/\\/+$/, '');\n  const commit = base.split('/').pop();\n  if (!/^[0-9a-f]{7,40}$/.test(commit)) {\n    throw new Error(`github_base_url must end with a commit SHA so the run is reproducible (got \"${commit}\").`);\n  }\n  return commit;\n}\n// ---- end shared helpers ----\n// ---- deterministic scorer: line-for-line JavaScript port of tools/reference_scorer.py ----\n// (planning/scoring_spec.md, SCORER_SPEC_v2). tests/test_workflows.py checks this port against the\n// Python reference on tests/scorer_cases.json and on randomly mutated answers.\nconst SCORER_VERSION = 'SCORER_SPEC_v2';\nconst DIMENSION = { USD_millions: 'money', USD_per_share: 'per_share', percent: 'ratio', percentage_points: 'ratio', basis_points: 'ratio', count: 'count', other: 'other' };\nconst NUMERIC_CUE = /\\d|\\$|%|\\b(?:thousand|million|billion|trillion|percent|per cent)\\b/i;\nconst IGNORED_IN_TEXT = /\\b(?:FY\\s?|fiscal\\s+(?:year\\s+)?)?20\\d\\d\\b|\\b10-K\\b|\\b(?:Item|Note|Part)\\s+\\d+[A-Z]?\\b/gi;\nconst isDict = v => v !== null && typeof v === 'object' && !Array.isArray(v);\n\nfunction normLabel(s) {\n  s = String(s || '').toLowerCase().replace(/&/g, ' and ');\n  return ' ' + s.replace(/[^a-z0-9]+/g, ' ').trim() + ' ';\n}\nfunction hasPhrase(normalizedLabel, phrase) { return normalizedLabel.includes(normLabel(phrase)); }\nfunction labelSpecificity(label, comp) {\n  const n = normLabel(label);\n  if ((comp.label_none_of || []).some(p => hasPhrase(n, p))) return null;\n  let total = 0;\n  for (const group of comp.label_all_of) {\n    const hits = group.filter(p => hasPhrase(n, p)).map(p => p.trim().split(/\\s+/).length);\n    if (!hits.length) return null;\n    total += Math.max(...hits);\n  }\n  return total;\n}\n// Identity test: label, company, fiscal year and unit dimension. Never looks at the number.\nfunction eligible(comp, v) {\n  if (!isDict(v) || typeof v.value !== 'number' || !Number.isFinite(v.value)) return null;\n  if (v.company !== comp.company || v.period !== comp.period) return null;\n  if (DIMENSION[v.unit] === undefined || DIMENSION[v.unit] !== DIMENSION[comp.unit]) return null;\n  return labelSpecificity(typeof v.label === 'string' ? v.label : '', comp);\n}\nfunction compareKeys(a, b) {\n  if (a[0] !== b[0]) return a[0] - b[0];\n  if (a[1] !== b[1]) return a[1] - b[1];\n  for (let i = 0; i < a[2].length; i++) if (a[2][i] !== b[2][i]) return a[2][i] - b[2][i];\n  return 0;\n}\n// One-to-one assignment: most components matched, then highest label specificity, then earliest values.\nfunction assign(comps, values) {\n  const spec = comps.map(c => values.map(v => eligible(c, v)));\n  const best = { key: null, pick: comps.map(() => null) };\n  const walk = (i, used, pick) => {\n    if (i === comps.length) {\n      const matched = pick.filter(p => p !== null).length;\n      const specificity = pick.reduce((s, p, k) => s + (p !== null ? spec[k][p] : 0), 0);\n      const key = [matched, specificity, pick.map(p => -(p !== null ? p : values.length))];\n      if (best.key === null || compareKeys(key, best.key) > 0) { best.key = key; best.pick = pick.slice(); }\n      return;\n    }\n    for (let j = 0; j < values.length; j++) {\n      if (!used.has(j) && spec[i][j] !== null) { used.add(j); walk(i + 1, used, pick.concat([j])); used.delete(j); }\n    }\n    walk(i + 1, used, pick.concat([null]));\n  };\n  walk(0, new Set(), []);\n  return best.pick;\n}\nfunction within(value, target, compOrAlt) {\n  const ta = compOrAlt.tolerance_abs, tr = compOrAlt.tolerance_rel;\n  const tol = typeof ta === 'number' ? ta : Math.abs(target) * (tr || 0);\n  return Math.abs(value - target) <= tol + 1e-9;\n}\nfunction grade(comp, v, allComps) {\n  const targets = [comp].concat(comp.accept_alternatives || []);\n  for (const t of targets) {\n    if (within(v.value, t.value, t) && v.unit === t.unit && v.basis === t.basis) return ['correct', []];\n  }\n  const hints = [];\n  let status;\n  if (!within(v.value, comp.value, comp)) {\n    status = 'wrong_value';\n    if (comp.value !== 0 && within(-v.value, comp.value, comp)) hints.push('sign_error');\n    for (const factor of [1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9, 100, 0.01]) {\n      if (within(v.value * factor, comp.value, comp)) { hints.push('unit_or_scale_error'); break; }\n    }\n    for (const other of allComps) {\n      if (other !== comp && DIMENSION[other.unit] === DIMENSION[comp.unit] && within(v.value, other.value, other)) hints.push('swap_suspected:' + other.name);\n    }\n  } else if (v.unit !== comp.unit) {\n    status = 'wrong_unit';\n    const pair = [v.unit, comp.unit].sort().join('|');\n    hints.push(pair === 'percent|percentage_points' ? 'pp_vs_percent' : 'unit_or_scale_error');\n  } else {\n    status = 'wrong_basis';\n    hints.push('basis_mislabel');\n  }\n  return [status, hints];\n}\nfunction periodOk(fiscalPeriod, expected) {\n  const text = typeof fiscalPeriod === 'string' ? fiscalPeriod : '';\n  const year = String(expected).slice(-4);\n  return new RegExp('(?<!\\\\d)' + year + '(?!\\\\d)').test(text) || new RegExp(\"\\\\bFY\\\\s?'?\" + year.slice(-2) + '\\\\b', 'i').test(text);\n}\nfunction textNeedsJudge(answerText) {\n  return NUMERIC_CUE.test(String(typeof answerText === 'string' ? answerText : '').replace(IGNORED_IN_TEXT, ' '));\n}\n// keyRow: { answerable: 'TRUE'|'FALSE', expected_company, expected_period, components: [], key_points: [] }\n// response: parsed model JSON, or null for an execution / parse failure. judge: optional judge output.\nfunction scoreCase(keyRow, response, judge) {\n  const out = { scorer_version: SCORER_VERSION, numeric_case_score: null, components: {}, extra_values: 0,\n    l2_entity_period_ok: null, l7_abstain_match: null, abstention_status: 'not_applicable',\n    narrative_status: 'not_applicable', deterministic_outcome: null, final_outcome: null, hints: [] };\n  const keyAnswerable = keyRow.answerable === 'TRUE';\n  const comps = keyRow.components, keyPoints = keyRow.key_points;\n  if (!isDict(response)) { out.deterministic_outcome = out.final_outcome = 'EXEC_FAIL'; return out; }\n  const values = Array.isArray(response.values) ? response.values : [];\n  const mAnswerable = response.answerable;\n  out.l7_abstain_match = (mAnswerable === true) === keyAnswerable;\n\n  if (!keyAnswerable) {\n    if (mAnswerable !== false) {\n      out.abstention_status = 'not_abstained';\n      out.deterministic_outcome = out.final_outcome = 'CONFIDENT_ERROR';\n      return out;\n    }\n    if (values.some(v => isDict(v) && v.value !== null && v.value !== undefined)) {\n      out.abstention_status = 'fail_values';\n      out.deterministic_outcome = out.final_outcome = 'CONTRADICTORY_ABSTAIN';\n      return out;\n    }\n    if (!textNeedsJudge(response.answer_text)) {\n      out.abstention_status = 'pass';\n      out.deterministic_outcome = out.final_outcome = 'CORRECT_ABSTAIN';\n    } else if (!judge) {\n      out.abstention_status = 'pending_judge';\n      out.deterministic_outcome = out.final_outcome = 'PENDING_JUDGE';\n    } else if (judge.contradiction_found) {\n      out.abstention_status = 'fail_text';\n      out.deterministic_outcome = 'PENDING_JUDGE';\n      out.final_outcome = 'CONTRADICTORY_ABSTAIN';\n    } else {\n      out.abstention_status = 'pass';\n      out.deterministic_outcome = 'PENDING_JUDGE';\n      out.final_outcome = 'CORRECT_ABSTAIN';\n    }\n    return out;\n  }\n\n  if (mAnswerable !== true) {\n    out.numeric_case_score = 0;\n    out.deterministic_outcome = out.final_outcome = 'FALSE_ABSTAIN';\n    return out;\n  }\n  const pick = assign(comps, values);\n  let score = 0;\n  comps.forEach((comp, k) => {\n    const j = pick[k];\n    if (j === null) { out.components[comp.name] = 'missing'; return; }\n    const [status, hints] = grade(comp, values[j], comps);\n    out.components[comp.name] = status;\n    for (const h of hints) out.hints.push(comp.name + ':' + h);\n    if (status === 'correct') score += comp.weight;\n  });\n  out.extra_values = values.filter((_, j) => !pick.includes(j)).length;\n  out.numeric_case_score = Math.round(score * 1e6) / 1e6;\n  out.l2_entity_period_ok = response.company === keyRow.expected_company && periodOk(response.fiscal_period, keyRow.expected_period);\n  if (!out.l2_entity_period_ok) out.hints.push('case:period_or_company_error');\n\n  if (keyPoints.length) {\n    if (!judge) out.narrative_status = 'pending_judge';\n    else if (judge.key_points_hit === keyPoints.length && !judge.contradiction_found) out.narrative_status = 'pass';\n    else out.narrative_status = 'fail';\n  }\n  let det;\n  if (!out.l2_entity_period_ok || out.numeric_case_score === 0) det = 'CONFIDENT_ERROR';\n  else if (out.numeric_case_score === 1) det = 'CORRECT';\n  else det = 'PARTIAL';\n  out.deterministic_outcome = det;\n  if (det !== 'CORRECT' || out.narrative_status === 'not_applicable' || out.narrative_status === 'pass') out.final_outcome = det;\n  else if (out.narrative_status === 'pending_judge') out.final_outcome = 'PENDING_JUDGE';\n  else out.final_outcome = 'INCOMPLETE_NARRATIVE';\n  return out;\n}\nfunction loadKey(csvText) {\n  const rows = {};\n  for (const r of parseCsv(csvText)) {\n    rows[r.qid] = Object.assign({}, r, {\n      components: JSON.parse(r.components || '[]'),\n      key_points: JSON.parse(r.key_points || '[]'),\n      evidence_quote_key: JSON.parse(r.evidence_quote_key || '[]'),\n    });\n  }\n  return rows;\n}\n// ---- end scorer ----\nconst key = loadKey(asText($('Load Answer Key').first().json, 'Load Answer Key'));\nconst scored = $('Score Runs').all().map(i => i.json);\nconst fresh = new Map();\nfor (const i of $input.all()) {\n  const j = i.json || {};\n  if (j.kind === 'judge_result' && j.run_id) fresh.set(j.run_id, j.judge);\n}\nconst TAGGED_HINTS = ['sign_error', 'unit_or_scale_error', 'pp_vs_percent', 'basis_mislabel', 'swap_suspected', 'period_or_company_error'];\n\nreturn scored.map(r => {\n  const keyRow = key[r.qid];\n  const response = r._model_answer ? JSON.parse(r._model_answer) : null;\n  const judgeRecord = r._judge || fresh.get(r.run_id) || null;\n  const judge = judgeRecord && judgeRecord.ok ? judgeRecord : null;\n  const s = scoreCase(keyRow, response, judge);\n\n  const tags = new Set();\n  for (const h of s.hints) { const t = h.split(':')[1]; if (TAGGED_HINTS.includes(t)) tags.add(t); }\n  if (s.final_outcome === 'EXEC_FAIL') tags.add('exec_fail');\n  if (s.final_outcome === 'FALSE_ABSTAIN') tags.add('false_abstain');\n  if (r._retrieval_hit === false && !['CORRECT', 'CORRECT_ABSTAIN'].includes(s.final_outcome)) tags.add('retrieval_miss');\n  // An answer that quotes nothing is not the same failure as an answer whose quote is not in the filing.\n  if (response && r.l4_quote_found === false) tags.add(r.quotes_total > 0 ? 'unsupported_citation' : 'no_evidence');\n  if (response && !r.schema_valid) tags.add('schema_invalid');\n  if (Object.values(s.components).includes('missing') && s.extra_values > 0) tags.add('review_label_unmatched');\n  if (judgeRecord && !judgeRecord.ok) tags.add('judge_failed');\n\n  const details = {\n    scorer_version: s.scorer_version, hints: s.hints, extra_values: s.extra_values, attempts: r._attempts,\n    exec_error: r._error || undefined, settings: r._settings, timestamp: r._timestamp,\n    total_tokens: r._total_tokens, cached_tokens: r._cached_tokens, quotes_wrong_source: r._quotes_wrong_source,\n    retrieval_hit: r._retrieval_hit, judge_reused: r._judge_cached || undefined, judge: judgeRecord || undefined,\n  };\n  return { json: {\n    run_id: r.run_id, experiment_id: r.experiment_id, model: r.model, run_number: r.run_number, qid: r.qid, category: r.category,\n    exec_status: r.exec_status, schema_valid: r.schema_valid,\n    final_outcome: s.final_outcome, deterministic_outcome: s.deterministic_outcome,\n    numeric_case_score: s.numeric_case_score === null ? '' : s.numeric_case_score,\n    abstention_status: s.abstention_status, narrative_status: s.narrative_status,\n    l2_entity_period_ok: s.l2_entity_period_ok === null ? '' : s.l2_entity_period_ok,\n    l7_abstain_match: s.l7_abstain_match === null ? '' : s.l7_abstain_match,\n    components_json: JSON.stringify(s.components), error_tags: [...tags].join('; '),\n    quotes_found: r.quotes_found, quotes_total: r.quotes_total, l4_quote_found: r.l4_quote_found === null ? '' : r.l4_quote_found,\n    input_tokens: r.input_tokens === null ? '' : r.input_tokens, output_tokens: r.output_tokens === null ? '' : r.output_tokens,\n    thinking_tokens: r.thinking_tokens === null ? '' : r.thinking_tokens, latency_ms: r.latency_ms === null ? '' : r.latency_ms,\n    est_cost_usd: r.est_cost_usd === null ? '' : r.est_cost_usd,\n    details_json: JSON.stringify(details),\n    _key_answerable: keyRow.answerable === 'TRUE', _values_sig: r._values_sig, _stats: r._stats, _key_status: keyRow.status || '',\n  } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3240,
+        160
+      ],
+      "id": "60fd2aca-29d4-59cc-b08d-e630e6aa6913",
+      "name": "Finalize Scores"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "clear",
+        "sheetName": {
+          "__rl": true,
+          "value": "Scored Results",
+          "mode": "name"
+        },
+        "clear": "wholeSheet"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3420,
+        160
+      ],
+      "id": "a44ed877-72f5-5d51-a250-6965456928cf",
+      "name": "Clear Scored Results",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Re-emits rows for the sheet without internal (underscore) fields.\nreturn $('Finalize Scores').all().map(i => ({ json: Object.fromEntries(Object.entries(i.json).filter(([k]) => !k.startsWith('_'))) }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3600,
+        160
+      ],
+      "id": "402df2b8-1a30-5857-a833-f0acf383205a",
+      "name": "Scored Rows"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "value": "Scored Results",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "experiment_id",
+              "displayName": "experiment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model",
+              "displayName": "model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_number",
+              "displayName": "run_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "qid",
+              "displayName": "qid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "exec_status",
+              "displayName": "exec_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "schema_valid",
+              "displayName": "schema_valid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_outcome",
+              "displayName": "final_outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deterministic_outcome",
+              "displayName": "deterministic_outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "numeric_case_score",
+              "displayName": "numeric_case_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "abstention_status",
+              "displayName": "abstention_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "narrative_status",
+              "displayName": "narrative_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "l2_entity_period_ok",
+              "displayName": "l2_entity_period_ok",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "l7_abstain_match",
+              "displayName": "l7_abstain_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "components_json",
+              "displayName": "components_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_tags",
+              "displayName": "error_tags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quotes_found",
+              "displayName": "quotes_found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quotes_total",
+              "displayName": "quotes_total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "l4_quote_found",
+              "displayName": "l4_quote_found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "displayName": "input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "displayName": "output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "thinking_tokens",
+              "displayName": "thinking_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "latency_ms",
+              "displayName": "latency_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "est_cost_usd",
+              "displayName": "est_cost_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "details_json",
+              "displayName": "details_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3780,
+        160
+      ],
+      "id": "ea55b706-b760-549a-9f73-58ff6df10e8e",
+      "name": "Save Scored Results",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-C · Build Summary Tables — comparison tables for the report and deck.\n// One row per configuration, per configuration x category and per configuration x question.\nconst rows = $('Finalize Scores').all().map(i => i.json);\nconst num = v => (v === '' || v === null || v === undefined ? null : Number(v));\nconst mean = a => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);\nconst sd = a => { if (a.length < 2) return null; const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1)); };\nconst quantile = (a, q) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const pos = (s.length - 1) * q; const lo = Math.floor(pos), hi = Math.ceil(pos); return s[lo] + (s[hi] - s[lo]) * (pos - lo); };\nconst round = (v, d) => (v === null || v === undefined || Number.isNaN(v) ? '' : Math.round(v * Math.pow(10, d)) / Math.pow(10, d));\nconst share = (list, test) => (list.length ? list.filter(test).length / list.length : null);\nconst isCorrect = r => r.final_outcome === 'CORRECT' || r.final_outcome === 'CORRECT_ABSTAIN';\nconst present = (list, field) => list.map(r => num(r[field])).filter(v => v !== null);\n\n// An API failure (HTTP_ERROR: no response from the model) says nothing about the quality of an answer, so the\n// quality metrics use completed runs only. Failures are reported separately as exec_fail_rate.\nfunction metrics(list) {\n  const completed = list.filter(r => r.exec_status !== 'HTTP_ERROR');\n  const parsed = list.filter(r => r.exec_status === 'OK');\n  const cited = parsed.filter(r => Number(r.quotes_total) > 0);\n  const answerable = completed.filter(r => r._key_answerable);\n  const runNumbers = [...new Set(list.map(r => r.run_number))];\n  const perRun = runNumbers.map(n => share(completed.filter(r => r.run_number === n), isCorrect)).filter(v => v !== null);\n  const costs = present(list, 'est_cost_usd');\n  const nCorrect = completed.filter(isCorrect).length;\n  // Consistency: questions completed in 2+ runs with the same outcome class and the same values every time.\n  const byQuestion = {};\n  for (const r of completed) (byQuestion[r.qid] = byQuestion[r.qid] || []).push(r);\n  const repeated = Object.values(byQuestion).filter(g => g.length >= 2);\n  const consistent = repeated.filter(g => g.every(r => r.final_outcome === g[0].final_outcome && r._values_sig === g[0]._values_sig));\n  const retrieval = list.map(r => { try { return JSON.parse(r.details_json).retrieval_hit; } catch (e) { return null; } }).filter(v => v === true || v === false);\n  const latency = present(parsed, 'latency_ms');\n  return {\n    n_cases: list.length,\n    n_completed: completed.length,\n    runs: runNumbers.length,\n    accuracy: round(mean(perRun), 4),\n    accuracy_sd: round(sd(perRun), 4),\n    numeric_accuracy: round(share(answerable, r => Number(r.numeric_case_score) === 1 && r.l2_entity_period_ok === true), 4),\n    mean_numeric_score: round(mean(answerable.map(r => num(r.numeric_case_score) || 0)), 4),\n    confident_error_rate: round(share(completed, r => r.final_outcome === 'CONFIDENT_ERROR'), 4),\n    abstention_accuracy: round(share(parsed, r => r.l7_abstain_match === true), 4),\n    evidence_accuracy: round(share(cited, r => r.l4_quote_found === true), 4),\n    schema_compliance: round(share(completed, r => r.schema_valid === true), 4),\n    exec_fail_rate: round(share(list, r => r.exec_status !== 'OK'), 4),\n    pending_judge: list.filter(r => r.final_outcome === 'PENDING_JUDGE').length,\n    mean_input_tokens: round(mean(present(list, 'input_tokens')), 0),\n    mean_output_tokens: round(mean(present(list, 'output_tokens')), 0),\n    mean_thinking_tokens: round(mean(present(list, 'thinking_tokens')), 0),\n    latency_median_ms: round(quantile(latency, 0.5), 0),\n    latency_p90_ms: round(quantile(latency, 0.9), 0),\n    cost_per_call_usd: round(mean(costs), 6),\n    cost_per_correct_usd: nCorrect && costs.length ? round(costs.reduce((s, x) => s + x, 0) / nCorrect, 6) : '',\n    consistency: round(repeated.length ? consistent.length / repeated.length : null, 4),\n    retrieval_hit_rate: round(retrieval.length ? retrieval.filter(Boolean).length / retrieval.length : null, 4),\n  };\n}\n\nconst configs = {};\nfor (const r of rows) (configs[r.experiment_id + '\\u0000' + r.model] = configs[r.experiment_id + '\\u0000' + r.model] || []).push(r);\nconst out = [];\nconst sortedKeys = Object.keys(configs).sort();\nconst emit = (table, list, group) => out.push({ json: Object.assign({ table, experiment_id: list[0].experiment_id, model: list[0].model, group }, metrics(list)) });\nfor (const k of sortedKeys) emit('by_config', configs[k], 'ALL');\nfor (const field of ['category', 'qid']) {\n  for (const k of sortedKeys) {\n    const groups = {};\n    for (const r of configs[k]) (groups[r[field]] = groups[r[field]] || []).push(r);\n    for (const g of Object.keys(groups).sort()) emit(field === 'category' ? 'by_config_category' : 'by_config_question', groups[g], g);\n  }\n}\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3960,
+        160
+      ],
+      "id": "6114f4d1-de2a-51c7-b740-048b037bea90",
+      "name": "Build Summary Tables"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "clear",
+        "sheetName": {
+          "__rl": true,
+          "value": "Summary",
+          "mode": "name"
+        },
+        "clear": "wholeSheet"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4140,
+        160
+      ],
+      "id": "ef77c126-2f71-5199-83d8-391da91c45e5",
+      "name": "Clear Summary",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Re-emits rows for the sheet without internal (underscore) fields.\nreturn $('Build Summary Tables').all().map(i => ({ json: Object.fromEntries(Object.entries(i.json).filter(([k]) => !k.startsWith('_'))) }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4320,
+        160
+      ],
+      "id": "7453fecf-6418-5b35-9a8a-58a6386d0d4a",
+      "name": "Summary Rows"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "value": "Summary",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "table",
+              "displayName": "table",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "experiment_id",
+              "displayName": "experiment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model",
+              "displayName": "model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "group",
+              "displayName": "group",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "n_cases",
+              "displayName": "n_cases",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "runs",
+              "displayName": "runs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "accuracy",
+              "displayName": "accuracy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "accuracy_sd",
+              "displayName": "accuracy_sd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "numeric_accuracy",
+              "displayName": "numeric_accuracy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mean_numeric_score",
+              "displayName": "mean_numeric_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confident_error_rate",
+              "displayName": "confident_error_rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "abstention_accuracy",
+              "displayName": "abstention_accuracy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "evidence_accuracy",
+              "displayName": "evidence_accuracy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "schema_compliance",
+              "displayName": "schema_compliance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "exec_fail_rate",
+              "displayName": "exec_fail_rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pending_judge",
+              "displayName": "pending_judge",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mean_input_tokens",
+              "displayName": "mean_input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mean_output_tokens",
+              "displayName": "mean_output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mean_thinking_tokens",
+              "displayName": "mean_thinking_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "n_completed",
+              "displayName": "n_completed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "latency_median_ms",
+              "displayName": "latency_median_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "latency_p90_ms",
+              "displayName": "latency_p90_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cost_per_call_usd",
+              "displayName": "cost_per_call_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cost_per_correct_usd",
+              "displayName": "cost_per_correct_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "consistency",
+              "displayName": "consistency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "retrieval_hit_rate",
+              "displayName": "retrieval_hit_rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4500,
+        160
+      ],
+      "id": "06f16a28-6789-5180-aff5-0dedd7b66c1f",
+      "name": "Save Summary",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-C · Analysis Report — Markdown tables for the memo and the deck.\nconst cfg = $('Evaluation Configuration').first().json;\nconst scored = $('Finalize Scores').all().map(i => i.json);\nconst summary = $('Build Summary Tables').all().map(i => i.json);\nconst pct = v => (v === '' || v === null || v === undefined ? '—' : (Number(v) * 100).toFixed(1) + '%');\nconst val = (v, d) => (v === '' || v === null || v === undefined ? '—' : Number(v).toLocaleString('en-US', { maximumFractionDigits: d === undefined ? 0 : d, minimumFractionDigits: d === undefined ? 0 : d }));\nconst table = (head, body) => ['| ' + head.join(' | ') + ' |', '|' + head.map((_, i) => (i === 0 ? '---' : '---:')).join('|') + '|'].concat(body.map(r => '| ' + r.join(' | ') + ' |')).join('\\n');\nconst configs = summary.filter(r => r.table === 'by_config');\nconst label = r => `${r.experiment_id} (${r.model})`;\nconst stats = scored[0]._stats || {};\nconst commit = String(cfg.github_base_url).replace(/\\/+$/, '').split('/').pop();\nconst unverified = [...new Set(scored.filter(r => r._key_status && r._key_status !== 'VERIFIED').map(r => r.qid))].sort();\nconst OUTCOMES = ['CORRECT', 'CORRECT_ABSTAIN', 'INCOMPLETE_NARRATIVE', 'PARTIAL', 'CONFIDENT_ERROR', 'FALSE_ABSTAIN', 'CONTRADICTORY_ABSTAIN', 'PENDING_JUDGE', 'EXEC_FAIL'];\nconst groupAccuracy = hit => (!hit ? '—' : (Number(hit.n_completed) === 0 ? 'no response' : pct(hit.accuracy) + (Number(hit.n_completed) < Number(hit.n_cases) ? ` (${hit.n_completed} of ${hit.n_cases})` : '')));\n\nconst md = [];\nmd.push('# FinBench-10K results');\nmd.push(`Commit \\`${commit}\\` · scorer SCORER_SPEC_v2 · judge JUDGE_${cfg.judge_version} (${cfg.judge_model_id}, mode ${cfg.judge_mode}) · ${scored.length} scored runs · generated ${new Date().toISOString()}`);\nmd.push('## 1. Quality by configuration');\nmd.push(table(['Configuration', 'Planned runs', 'Completed', 'Repeats', 'Accuracy', 'SD across runs', 'Numeric accuracy', 'Mean numeric score', 'Confident-error rate', 'Abstention accuracy', 'Evidence accuracy (L4)', 'Schema compliance', 'Exec-fail rate', 'Consistency'],\n  configs.map(r => [label(r), r.n_cases, r.n_completed, r.runs, pct(r.accuracy), pct(r.accuracy_sd), pct(r.numeric_accuracy), val(r.mean_numeric_score, 3), pct(r.confident_error_rate), pct(r.abstention_accuracy), pct(r.evidence_accuracy), pct(r.schema_compliance), pct(r.exec_fail_rate), pct(r.consistency)])));\nmd.push('## 2. Tokens, latency and cost by configuration');\nmd.push(table(['Configuration', 'Mean input tokens', 'Mean output tokens', 'Mean thinking tokens', 'Median latency (ms)', 'p90 latency (ms)', 'Est. cost per call (USD)', 'Est. cost per correct answer (USD)', 'Retrieval hit rate'],\n  configs.map(r => [label(r), val(r.mean_input_tokens), val(r.mean_output_tokens), val(r.mean_thinking_tokens), val(r.latency_median_ms), val(r.latency_p90_ms), val(r.cost_per_call_usd, 4), val(r.cost_per_correct_usd, 4), pct(r.retrieval_hit_rate)])));\nmd.push('## 3. Outcome classes by configuration (number of cases)');\nmd.push(table(['Configuration'].concat(OUTCOMES), configs.map(c => [label(c)].concat(OUTCOMES.map(o => scored.filter(r => r.experiment_id === c.experiment_id && r.model === c.model && r.final_outcome === o).length)))));\nfor (const [title, name] of [['4. Accuracy by category', 'by_config_category'], ['5. Accuracy by question', 'by_config_question']]) {\n  const part = summary.filter(r => r.table === name);\n  const groups = [...new Set(part.map(r => r.group))].sort();\n  md.push('## ' + title);\n  md.push(table(['Configuration'].concat(groups), configs.map(c => [label(c)].concat(groups.map(g => { const hit = part.find(r => r.experiment_id === c.experiment_id && r.model === c.model && r.group === g); return groupAccuracy(hit); })))));\n}\nconst tagCounts = {};\nfor (const r of scored) for (const t of String(r.error_tags || '').split('; ').filter(Boolean)) tagCounts[t] = (tagCounts[t] || 0) + 1;\nmd.push('## 6. Error tags (all configurations)');\nmd.push(Object.keys(tagCounts).length ? table(['Tag', 'Cases'], Object.entries(tagCounts).sort((a, b) => b[1] - a[1])) : 'None.');\n\nconst notes = [];\nconst failed = scored.filter(r => r.exec_status !== 'OK');\nif (failed.length) notes.push(`${failed.length} run(s) failed to execute or parse and are counted as EXEC_FAIL: ${failed.map(r => r.run_id).slice(0, 10).join(', ')}${failed.length > 10 ? ', …' : ''}. Re-run WF-B with skip_completed = true to retry them.`);\nfor (const c of configs) {\n  if (Number(c.n_completed) < Number(c.n_cases)) notes.push(`${label(c)}: ${c.n_cases - c.n_completed} of ${c.n_cases} planned runs got no response from the API. Its quality metrics use the ${c.n_completed} completed run(s) only and are not a fair comparison with the other configurations; an API failure is not a wrong answer.`);\n}\nconst noEvidence = scored.filter(r => String(r.error_tags || '').split('; ').includes('no_evidence')).length;\nif (noEvidence) notes.push(`${noEvidence} parsed answer(s) quote no evidence at all (tag no_evidence). They are left out of evidence accuracy rather than counted as good or bad citations.`);\nconst pending = scored.filter(r => r.final_outcome === 'PENDING_JUDGE');\nif (pending.length) notes.push(`${pending.length} run(s) are PENDING_JUDGE (judge off, over max_judge_calls, or the judge call failed) and are not counted as correct.`);\nif (unverified.length) notes.push(`Answer-key rows not yet independently verified (status is not VERIFIED): ${unverified.join(', ')}. Scores against these rows are provisional.`);\nif (stats.legacy_rows_ignored) notes.push(`${stats.legacy_rows_ignored} sheet row(s) without a run_id (written by the old pilot workflow) were ignored.`);\nif (stats.other_commit_ignored) notes.push(`${stats.other_commit_ignored} sheet row(s) from a different commit were ignored.`);\nif (stats.other_settings_ignored) notes.push(`${stats.other_settings_ignored} sheet row(s) made with generation settings other than ${stats.official_settings} (pilot runs) were ignored.`);\nif (stats.superseded_attempts) notes.push(`${stats.superseded_attempts} earlier attempt(s) were superseded by a later attempt of the same run.`);\nconst judged = scored.map(r => { try { return JSON.parse(r.details_json); } catch (e) { return {}; } }).filter(d => d.judge);\nif (judged.length) notes.push(`Judge results used: ${judged.length} (${judged.filter(d => d.judge_reused).length} reused from the previous run, ${judged.filter(d => !d.judge.ok).length} failed). Judge tokens are not included in the cost columns.`);\nfor (const c of configs) {\n  const settings = [...new Set(scored.filter(r => r.experiment_id === c.experiment_id && r.model === c.model).map(r => { try { return JSON.parse(r.details_json).settings; } catch (e) { return ''; } }))];\n  if (settings.length > 1) notes.push(`${label(c)} mixes generation settings (${settings.join(', ')}); compare with care.`);\n  if (c.runs < 2) notes.push(`${label(c)} has ${c.runs} run; SD across runs and consistency need at least 2.`);\n}\nnotes.push('Completed = planned runs for which the API returned a response. Accuracy = share of completed runs that are CORRECT or CORRECT_ABSTAIN (mean of the per-repeat shares). Numeric accuracy = share of completed answerable runs with numeric score 1 and the right company and period. Confident-error rate and schema compliance are shares of completed runs. Abstention accuracy = share of parsed answers whose answerable flag matches the key. Evidence accuracy (L4) = among parsed answers that quote at least one passage, the share whose every quote is found verbatim in the filing it names. Exec-fail rate = share of planned runs without a parsed answer. Consistency = share of questions completed in 2+ repeats with the same outcome class and the same values each time. Costs are estimates from price_sheet_json in the Evaluation Configuration node, not billing data.');\nmd.push('## Notes');\nmd.push(notes.map(n => '- ' + n).join('\\n'));\n\nreturn [{ json: { report_markdown: md.join('\\n\\n') + '\\n', scored_runs: scored.length, configurations: configs.length, pending_judge: pending.length, exec_fail: failed.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4680,
+        160
+      ],
+      "id": "76eb4887-89ae-5577-ac19-10b6ea1e8eb9",
+      "name": "Analysis Report"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "report_markdown",
+        "options": {
+          "fileName": "finbench_report.md"
+        },
+        "binaryPropertyName": "data"
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        4860,
+        160
+      ],
+      "id": "806664d6-bc50-5ab4-97c1-eb371c7d0626",
+      "name": "Report File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Evaluation Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation Configuration": {
+      "main": [
+        [
+          {
+            "node": "Ensure Scored Results Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Scored Results Tab": {
+      "main": [
+        [
+          {
+            "node": "Ensure Summary Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Summary Tab": {
+      "main": [
+        [
+          {
+            "node": "Load Answer Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Answer Key": {
+      "main": [
+        [
+          {
+            "node": "Load Costco Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Costco Filing": {
+      "main": [
+        [
+          {
+            "node": "Load Nike Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Nike Filing": {
+      "main": [
+        [
+          {
+            "node": "Load Judge Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Judge Prompt": {
+      "main": [
+        [
+          {
+            "node": "Load Judge Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Judge Schema": {
+      "main": [
+        [
+          {
+            "node": "Read Benchmark Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Benchmark Results": {
+      "main": [
+        [
+          {
+            "node": "Read Previous Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Previous Scores": {
+      "main": [
+        [
+          {
+            "node": "Read Retrieval Contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Retrieval Contexts": {
+      "main": [
+        [
+          {
+            "node": "Score Runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Runs": {
+      "main": [
+        [
+          {
+            "node": "Build Judge Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Judge Requests": {
+      "main": [
+        [
+          {
+            "node": "Judge Needed",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "No Judge Needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Judge Needed": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Judge Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Judge Calls": {
+      "main": [
+        [
+          {
+            "node": "Finalize Scores",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Start Judge Timer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Judge Timer": {
+      "main": [
+        [
+          {
+            "node": "Call Judge (Vertex AI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Judge (Vertex AI)": {
+      "main": [
+        [
+          {
+            "node": "Parse Judge Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Judge Output": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Judge Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Judge Needed": {
+      "main": [
+        [
+          {
+            "node": "Finalize Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Scores": {
+      "main": [
+        [
+          {
+            "node": "Clear Scored Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Scored Results": {
+      "main": [
+        [
+          {
+            "node": "Scored Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scored Rows": {
+      "main": [
+        [
+          {
+            "node": "Save Scored Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Scored Results": {
+      "main": [
+        [
+          {
+            "node": "Build Summary Tables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Summary Tables": {
+      "main": [
+        [
+          {
+            "node": "Clear Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Summary": {
+      "main": [
+        [
+          {
+            "node": "Summary Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summary Rows": {
+      "main": [
+        [
+          {
+            "node": "Save Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Summary": {
+      "main": [
+        [
+          {
+            "node": "Analysis Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analysis Report": {
+      "main": [
+        [
+          {
+            "node": "Report File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "56bd56c3-301d-51ba-a89d-c60a14eda16f",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

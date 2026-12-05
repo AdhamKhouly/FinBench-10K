@@ -1,0 +1,820 @@
+{
+  "name": "FinBench-10K | WF-A Data Preparation",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF-A · Data Preparation\nRun **once**, and only if you want experiment **E3** (retrieval).\n\n1. Verifies the frozen filings and questions at the pinned commit against `MANIFEST.json` (character counts, SHA-256, table counts, verbatim oracle contexts).\n2. Chunks both filings, retrieves the top-k chunks per company for every question and freezes them in the **Retrieval Contexts** tab.\n\nNothing is rebuilt: filings, questions and the answer key stay as committed. The answer key is not loaded here.",
+        "height": 250,
+        "width": 520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -360
+      ],
+      "id": "906c5bc4-495d-5d99-95f2-267428c79b53",
+      "name": "About WF-A"
+    },
+    {
+      "parameters": {
+        "content": "### Retrieval method\n`retrieval_method = embedding` calls Vertex AI `text-embedding-005` (about 40 small requests, a few cents).\n\n`retrieval_method = bm25` is lexical, makes **no API call**, and is recorded as `bm25` in every E3 row. Use it if the embedding call is rejected.",
+        "height": 190,
+        "width": 430,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -360
+      ],
+      "id": "4366fbc3-a23a-565d-9643-81bafd474f3d",
+      "name": "Retrieval settings"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "4e83b85f-b018-5e0b-9efb-b4affc867fc6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ed04c4f-9564-518c-9a31-09184905d882",
+              "name": "project_id",
+              "value": "YOUR_GCP_PROJECT_ID",
+              "type": "string"
+            },
+            {
+              "id": "1f7a315b-a4d2-5de2-a916-36ea000bc402",
+              "name": "embed_location",
+              "value": "us-central1",
+              "type": "string"
+            },
+            {
+              "id": "3208ec18-8f62-528b-8514-3cb950cd27e1",
+              "name": "github_base_url",
+              "value": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4",
+              "type": "string"
+            },
+            {
+              "id": "4f52c84b-0586-53ad-8167-4a9b85e7f53c",
+              "name": "retrieval_method",
+              "value": "embedding",
+              "type": "string"
+            },
+            {
+              "id": "6c8fb866-3a32-5782-af3a-80dc7fa2b4fe",
+              "name": "embedding_model",
+              "value": "text-embedding-005",
+              "type": "string"
+            },
+            {
+              "id": "db72835b-b2d3-52f3-b10c-2191fdb92201",
+              "name": "embedding_dimensions",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "37e13846-d187-5c11-b69a-8f981b33731b",
+              "name": "embed_batch_size",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "4c3919fa-4097-5a9a-9c9f-aec649258728",
+              "name": "chunk_size",
+              "value": 1000,
+              "type": "number"
+            },
+            {
+              "id": "1c7101ef-512b-5bd2-9658-8a3ee4e2aef4",
+              "name": "chunk_overlap",
+              "value": 200,
+              "type": "number"
+            },
+            {
+              "id": "f42c9b3d-d8b9-5e06-9eed-3e23e000ee3c",
+              "name": "top_k",
+              "value": 8,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "eef22a90-640f-5953-801b-5d9adaf60e5a",
+      "name": "Data Prep Configuration"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "create",
+        "title": "Retrieval Contexts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -60,
+        0
+      ],
+      "id": "3fd3dd3f-3da8-59cc-a35e-41d551ff234a",
+      "name": "Ensure Retrieval Tab",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Data Prep Configuration').first().json.github_base_url + '/frozen/MANIFEST.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        120,
+        0
+      ],
+      "id": "56698a65-86e2-58e6-af2a-fa9f98ef1613",
+      "name": "Load Manifest",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Data Prep Configuration').first().json.github_base_url + '/data/questions.csv' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        300,
+        0
+      ],
+      "id": "0506ca4e-3296-55d9-97f1-a6c8b9260bd5",
+      "name": "Load Questions",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Data Prep Configuration').first().json.github_base_url + '/frozen/costco_fy2026.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "id": "352cc6b9-624e-56ca-abd3-e9f4d52d9c29",
+      "name": "Load Costco Filing",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Data Prep Configuration').first().json.github_base_url + '/frozen/nike_fy2026.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "id": "5c361ad0-15b3-59e1-991c-b4bd895dba93",
+      "name": "Load Nike Filing",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-A · Verify Inputs & Chunk Filings\n// Re-checks the frozen inputs at the pinned commit against MANIFEST.json (nothing is rebuilt:\n// the filings, questions and answer key were prepared and validated locally with\n// tools/prep_filings.py and tools/check_dataset.py), then cuts the frozen texts into chunks for E3.\n// The answer key is not loaded here.\n// ---- shared helpers (inlined into each Code node by tools/build_workflows.py) ----\nfunction asText(json, nodeName) {\n  const t = typeof json === 'string' ? json : (json && typeof json.data === 'string' ? json.data : null);\n  if (t === null || !t.trim()) throw new Error(`\"${nodeName}\" did not return text. Check github_base_url.`);\n  return t;\n}\nfunction asJson(json, nodeName) {\n  let j = json;\n  if (j && typeof j === 'object' && typeof j.data === 'string') j = j.data;\n  if (typeof j === 'string') {\n    try { j = JSON.parse(j); } catch (e) { throw new Error(`\"${nodeName}\" did not return valid JSON: ${e.message}`); }\n  }\n  if (!j || typeof j !== 'object') throw new Error(`\"${nodeName}\" did not return JSON. Check github_base_url.`);\n  return j;\n}\n// RFC 4180 CSV parser: quoted fields may contain commas, quotes (\"\") and line breaks.\nfunction parseCsv(text) {\n  const s = String(text).replace(/^﻿/, '');\n  const rows = [];\n  let row = [], start = 0, i = 0, field = null;\n  const n = s.length;\n  while (i <= n) {\n    if (s[i] === '\"' && i === start) {\n      let out = '', j = i + 1;\n      for (;;) {\n        const q = s.indexOf('\"', j);\n        if (q === -1) throw new Error('CSV: unterminated quoted field');\n        out += s.slice(j, q);\n        if (s[q + 1] === '\"') { out += '\"'; j = q + 2; } else { i = q + 1; break; }\n      }\n      field = out;\n      continue;\n    }\n    const c = i < n ? s[i] : '\\n';\n    if (c === ',' || c === '\\n' || c === '\\r') {\n      row.push(field !== null ? field : s.slice(start, i));\n      field = null;\n      if (c !== ',') {\n        if (c === '\\r' && s[i + 1] === '\\n') i++;\n        if (row.length > 1 || row[0] !== '') rows.push(row);\n        row = [];\n      }\n      start = i + 1;\n    }\n    i++;\n  }\n  const header = rows.shift() || [];\n  return rows.map(r => Object.fromEntries(header.map((h, k) => [h, r[k] === undefined ? '' : r[k]])));\n}\nfunction listOf(value) {\n  return String(value === undefined || value === null ? '' : value).split(/[\\s,;]+/).map(v => v.trim()).filter(Boolean);\n}\nfunction toBool(v) { return v === true || /^(true|1|yes|y)$/i.test(String(v).trim()); }\nfunction toNum(v) {\n  if (v === null || v === undefined || v === '') return null;\n  const x = typeof v === 'number' ? v : Number(String(v).replace(/,/g, '').trim());\n  return Number.isFinite(x) ? x : null;\n}\nfunction pinnedCommit(baseUrl) {\n  const base = String(baseUrl || '').replace(/\\/+$/, '');\n  const commit = base.split('/').pop();\n  if (!/^[0-9a-f]{7,40}$/.test(commit)) {\n    throw new Error(`github_base_url must end with a commit SHA so the run is reproducible (got \"${commit}\").`);\n  }\n  return commit;\n}\n// ---- end shared helpers ----\n// ---- SHA-256 of a string's UTF-8 bytes (plain JavaScript: the Code node has no crypto module) ----\nfunction sha256Hex(str) {\n  const bytes = [];\n  for (let i = 0; i < str.length; i++) {\n    const c = str.codePointAt(i);\n    if (c > 0xffff) i++;\n    if (c < 0x80) bytes.push(c);\n    else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));\n    else if (c < 0x10000) bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n    else bytes.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n  }\n  const K = [];\n  for (let n = 2, k = 0; k < 64; n++) {\n    let prime = true;\n    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }\n    if (prime) { const f = Math.cbrt(n); K[k++] = Math.floor((f - Math.floor(f)) * 4294967296); }\n  }\n  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];\n  const bitLen = bytes.length * 8;\n  bytes.push(0x80);\n  while (bytes.length % 64 !== 56) bytes.push(0);\n  const hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;\n  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);\n  const w = new Array(64);\n  const rotr = (x, n) => (x >>> n) | (x << (32 - n));\n  for (let off = 0; off < bytes.length; off += 64) {\n    for (let t = 0; t < 16; t++) w[t] = ((bytes[off + 4 * t] << 24) | (bytes[off + 4 * t + 1] << 16) | (bytes[off + 4 * t + 2] << 8) | bytes[off + 4 * t + 3]) >>> 0;\n    for (let t = 16; t < 64; t++) {\n      const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);\n      const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);\n      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;\n    }\n    let [a, b, c, d, e, f, g, h] = H;\n    for (let t = 0; t < 64; t++) {\n      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);\n      const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K[t] + w[t]) >>> 0;\n      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);\n      const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;\n      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;\n    }\n    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;\n    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;\n  }\n  return H.map(x => x.toString(16).padStart(8, '0')).join('');\n}\n// ---- end SHA-256 ----\nconst cfg = $('Data Prep Configuration').first().json;\nconst gitCommit = pinnedCommit(cfg.github_base_url);\nconst manifest = asJson($('Load Manifest').first().json, 'Load Manifest');\nconst questions = parseCsv(asText($('Load Questions').first().json, 'Load Questions'));\nconst texts = {\n  costco: asText($('Load Costco Filing').first().json, 'Load Costco Filing'),\n  nike: asText($('Load Nike Filing').first().json, 'Load Nike Filing'),\n};\n\nconst checks = [];\nconst check = (name, pass, detail) => checks.push({ check: name, result: pass ? 'PASS' : 'FAIL', detail });\nfor (const filing of manifest.filings || []) {\n  const name = String(filing.text.file).split('/').pop().split('_')[0];\n  const text = texts[name];\n  if (text === undefined) { check(`manifest entry ${filing.text.file}`, false, 'no matching frozen text loaded'); continue; }\n  check(`${name}: character count`, text.length === filing.text.chars, `${text.length} loaded, ${filing.text.chars} in MANIFEST.json`);\n  const sha = sha256Hex(text);\n  check(`${name}: SHA-256`, sha === filing.text.sha256, `${sha} loaded, ${filing.text.sha256} in MANIFEST.json`);\n  const tables = text.split('[TABLE]').length - 1;\n  check(`${name}: table count`, tables === filing.text.tables, `${tables} loaded, ${filing.text.tables} in MANIFEST.json`);\n}\ncheck('manifest lists both filings', (manifest.filings || []).length === 2, `${(manifest.filings || []).length} filing(s)`);\nconst ids = questions.map(q => q.qid);\ncheck('question IDs are unique', new Set(ids).size === ids.length && ids.every(Boolean), `${ids.length} rows: ${ids.join(', ')}`);\ncheck('company_scope values', questions.every(q => ['costco', 'nike', 'both'].includes(q.company_scope)), [...new Set(questions.map(q => q.company_scope))].join(', '));\nconst KEY_COLUMNS = ['answerable', 'components', 'key_points', 'evidence_quote_key', 'expected_company', 'expected_period', 'common_errors'];\nconst leaked = Object.keys(questions[0] || {}).filter(c => KEY_COLUMNS.includes(c));\ncheck('questions.csv has no answer-key column', leaked.length === 0, leaked.length ? leaked.join(', ') : Object.keys(questions[0] || {}).join(', '));\n// Oracle contexts (E4) must be verbatim excerpts of the frozen text.\nlet excerpts = 0, badExcerpts = [];\nfor (const q of questions) {\n  const sources = q.company_scope === 'both' ? [texts.costco, texts.nike] : [texts[q.company_scope] || ''];\n  const parts = String(q.oracle_context || '').split(/\\n\\n\\[\\.\\.\\.\\]\\n\\n|^=== [A-Z]+ 10-K FY\\d{4} ===\\n|\\n\\n=== [A-Z]+ 10-K FY\\d{4} ===\\n/m).map(p => p.trim()).filter(Boolean);\n  if (!parts.length) badExcerpts.push(q.qid + ' (empty)');\n  for (const p of parts) { excerpts++; if (!sources.some(s => s.includes(p))) badExcerpts.push(q.qid); }\n}\ncheck('oracle contexts are verbatim excerpts of the frozen text', badExcerpts.length === 0, badExcerpts.length ? 'not found: ' + [...new Set(badExcerpts)].join(', ') : `${excerpts} excerpts in ${questions.length} questions`);\n\nconst failed = checks.filter(c => c.result === 'FAIL');\nif (failed.length) throw new Error('Frozen inputs do not match the pinned commit / MANIFEST.json: ' + failed.map(c => `${c.check} (${c.detail})`).join('; '));\n\n// ---- chunking for E3: whole lines are kept together so table rows are never cut ----\nconst size = Math.max(200, Math.floor(toNum(cfg.chunk_size) || 1000));\nconst overlap = Math.min(Math.floor(size / 2), Math.max(0, Math.floor(toNum(cfg.chunk_overlap) === null ? 200 : toNum(cfg.chunk_overlap))));\nfunction chunkText(text) {\n  const pieces = [];\n  text.split('\\n').forEach((line, idx) => {\n    if (line.length <= size) pieces.push({ t: line, line: idx + 1 });\n    else for (let p = 0; p < line.length; p += size) pieces.push({ t: line.slice(p, p + size), line: idx + 1 });\n  });\n  const chunks = [];\n  let cur = [], len = 0, fresh = 0;\n  const flush = () => {\n    const t = cur.map(p => p.t).join('\\n').trim();\n    if (t && fresh) chunks.push({ text: t, start_line: cur[0].line, end_line: cur[cur.length - 1].line });\n  };\n  for (const p of pieces) {\n    if (cur.length && len + p.t.length + 1 > size) {\n      flush();\n      const carry = [];\n      let carried = 0;\n      for (let k = cur.length - 1; k >= 0; k--) {\n        if (carried + cur[k].t.length + 1 > overlap) break;\n        carry.unshift(cur[k]); carried += cur[k].t.length + 1;\n      }\n      cur = carry; len = carried; fresh = 0;\n    }\n    cur.push(p); len += p.t.length + 1;\n    if (p.t.trim()) fresh++;\n  }\n  flush();\n  return chunks;\n}\nconst chunks = [];\nfor (const company of ['costco', 'nike']) {\n  chunkText(texts[company]).forEach((c, i) => chunks.push({ id: `${company}-${String(i + 1).padStart(4, '0')}`, company, text: c.text, start_line: c.start_line, end_line: c.end_line }));\n}\nconst method = String(cfg.retrieval_method || 'embedding').trim().toLowerCase();\nif (!['embedding', 'bm25'].includes(method)) throw new Error('retrieval_method must be \"embedding\" or \"bm25\".');\nreturn [{ json: {\n  git_commit: gitCommit, checks, method, chunk_size: size, chunk_overlap: overlap,\n  top_k: Math.max(1, Math.floor(toNum(cfg.top_k) || 8)),\n  chunk_counts: { costco: chunks.filter(c => c.company === 'costco').length, nike: chunks.filter(c => c.company === 'nike').length },\n  questions: questions.map(q => ({ qid: q.qid, company_scope: q.company_scope, question: q.question })),\n  chunks,\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        0
+      ],
+      "id": "6e8e3aea-4ed7-5c61-9fd8-020441f6806c",
+      "name": "Verify Inputs & Chunk Filings"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-A · Build Embedding Batches — one item per embeddings request (chunks first, then questions).\n// With retrieval_method = bm25 no request is built and no Vertex AI call is made.\nconst cfg = $('Data Prep Configuration').first().json;\nconst prep = $input.first().json;\nif (prep.method !== 'embedding') return [{ json: { method: prep.method } }];\nconst batchSize = Math.min(100, Math.max(1, Math.floor(Number(cfg.embed_batch_size) || 20)));\nconst dims = Math.floor(Number(cfg.embedding_dimensions) || 0);\nconst parameters = dims > 0 ? { autoTruncate: true, outputDimensionality: dims } : { autoTruncate: true };\nconst entries = prep.chunks.map(c => ({ id: c.id, content: c.text, task_type: 'RETRIEVAL_DOCUMENT' }))\n  .concat(prep.questions.map(q => ({ id: 'query-' + q.qid, content: q.question, task_type: 'RETRIEVAL_QUERY' })));\nconst out = [];\nfor (let i = 0; i < entries.length; i += batchSize) {\n  const slice = entries.slice(i, i + batchSize);\n  out.push({ json: {\n    method: 'embedding', batch_index: out.length, ids: slice.map(e => e.id),\n    project_id: cfg.project_id, embed_location: cfg.embed_location, embedding_model: cfg.embedding_model,\n    request_body: { instances: slice.map(e => ({ content: e.content, task_type: e.task_type })), parameters },\n  } });\n}\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        0
+      ],
+      "id": "eb572d98-38e9-51cf-a88b-2c10e086ea09",
+      "name": "Build Embedding Batches"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "51509251-ec46-57ee-bd45-d5069603e688",
+              "leftValue": "={{ $json.method }}",
+              "rightValue": "embedding",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1200,
+        -110
+      ],
+      "id": "bb5044c6-cff5-5b6f-b328-017c11479f01",
+      "name": "Embedding Retrieval"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "900ef9f7-2f94-5fb3-b3a5-6d3b473b3a68",
+              "leftValue": "={{ $json.method }}",
+              "rightValue": "bm25",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1200,
+        110
+      ],
+      "id": "a0386032-e397-524f-a7ee-dd16d53c0471",
+      "name": "Lexical Retrieval"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://' + $json.embed_location + '-aiplatform.googleapis.com/v1/projects/' + $json.project_id + '/locations/' + $json.embed_location + '/publishers/google/models/' + $json.embedding_model + ':predict' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request_body }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "neverError": true
+            }
+          },
+          "timeout": 300000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 300
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1400,
+        -110
+      ],
+      "id": "0195b63c-bfc8-5028-a28d-80c2c941acf9",
+      "name": "Embed Texts (Vertex AI)",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "FinBench-10K Temporary Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-A · Rank & Freeze Retrieval Contexts — top-k chunks per company for every question (E3).\n// ---- shared helpers (inlined into each Code node by tools/build_workflows.py) ----\nfunction asText(json, nodeName) {\n  const t = typeof json === 'string' ? json : (json && typeof json.data === 'string' ? json.data : null);\n  if (t === null || !t.trim()) throw new Error(`\"${nodeName}\" did not return text. Check github_base_url.`);\n  return t;\n}\nfunction asJson(json, nodeName) {\n  let j = json;\n  if (j && typeof j === 'object' && typeof j.data === 'string') j = j.data;\n  if (typeof j === 'string') {\n    try { j = JSON.parse(j); } catch (e) { throw new Error(`\"${nodeName}\" did not return valid JSON: ${e.message}`); }\n  }\n  if (!j || typeof j !== 'object') throw new Error(`\"${nodeName}\" did not return JSON. Check github_base_url.`);\n  return j;\n}\n// RFC 4180 CSV parser: quoted fields may contain commas, quotes (\"\") and line breaks.\nfunction parseCsv(text) {\n  const s = String(text).replace(/^﻿/, '');\n  const rows = [];\n  let row = [], start = 0, i = 0, field = null;\n  const n = s.length;\n  while (i <= n) {\n    if (s[i] === '\"' && i === start) {\n      let out = '', j = i + 1;\n      for (;;) {\n        const q = s.indexOf('\"', j);\n        if (q === -1) throw new Error('CSV: unterminated quoted field');\n        out += s.slice(j, q);\n        if (s[q + 1] === '\"') { out += '\"'; j = q + 2; } else { i = q + 1; break; }\n      }\n      field = out;\n      continue;\n    }\n    const c = i < n ? s[i] : '\\n';\n    if (c === ',' || c === '\\n' || c === '\\r') {\n      row.push(field !== null ? field : s.slice(start, i));\n      field = null;\n      if (c !== ',') {\n        if (c === '\\r' && s[i + 1] === '\\n') i++;\n        if (row.length > 1 || row[0] !== '') rows.push(row);\n        row = [];\n      }\n      start = i + 1;\n    }\n    i++;\n  }\n  const header = rows.shift() || [];\n  return rows.map(r => Object.fromEntries(header.map((h, k) => [h, r[k] === undefined ? '' : r[k]])));\n}\nfunction listOf(value) {\n  return String(value === undefined || value === null ? '' : value).split(/[\\s,;]+/).map(v => v.trim()).filter(Boolean);\n}\nfunction toBool(v) { return v === true || /^(true|1|yes|y)$/i.test(String(v).trim()); }\nfunction toNum(v) {\n  if (v === null || v === undefined || v === '') return null;\n  const x = typeof v === 'number' ? v : Number(String(v).replace(/,/g, '').trim());\n  return Number.isFinite(x) ? x : null;\n}\nfunction pinnedCommit(baseUrl) {\n  const base = String(baseUrl || '').replace(/\\/+$/, '');\n  const commit = base.split('/').pop();\n  if (!/^[0-9a-f]{7,40}$/.test(commit)) {\n    throw new Error(`github_base_url must end with a commit SHA so the run is reproducible (got \"${commit}\").`);\n  }\n  return commit;\n}\n// ---- end shared helpers ----\n// ---- SHA-256 of a string's UTF-8 bytes (plain JavaScript: the Code node has no crypto module) ----\nfunction sha256Hex(str) {\n  const bytes = [];\n  for (let i = 0; i < str.length; i++) {\n    const c = str.codePointAt(i);\n    if (c > 0xffff) i++;\n    if (c < 0x80) bytes.push(c);\n    else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));\n    else if (c < 0x10000) bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n    else bytes.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n  }\n  const K = [];\n  for (let n = 2, k = 0; k < 64; n++) {\n    let prime = true;\n    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }\n    if (prime) { const f = Math.cbrt(n); K[k++] = Math.floor((f - Math.floor(f)) * 4294967296); }\n  }\n  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];\n  const bitLen = bytes.length * 8;\n  bytes.push(0x80);\n  while (bytes.length % 64 !== 56) bytes.push(0);\n  const hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;\n  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);\n  const w = new Array(64);\n  const rotr = (x, n) => (x >>> n) | (x << (32 - n));\n  for (let off = 0; off < bytes.length; off += 64) {\n    for (let t = 0; t < 16; t++) w[t] = ((bytes[off + 4 * t] << 24) | (bytes[off + 4 * t + 1] << 16) | (bytes[off + 4 * t + 2] << 8) | bytes[off + 4 * t + 3]) >>> 0;\n    for (let t = 16; t < 64; t++) {\n      const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);\n      const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);\n      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;\n    }\n    let [a, b, c, d, e, f, g, h] = H;\n    for (let t = 0; t < 64; t++) {\n      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);\n      const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K[t] + w[t]) >>> 0;\n      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);\n      const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;\n      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;\n    }\n    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;\n    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;\n  }\n  return H.map(x => x.toString(16).padStart(8, '0')).join('');\n}\n// ---- end SHA-256 ----\nconst cfg = $('Data Prep Configuration').first().json;\nconst prep = $('Verify Inputs & Chunk Filings').first().json;\nconst k = prep.top_k;\nconst HEADERS = { costco: '=== COSTCO 10-K FY2026 ===', nike: '=== NIKE 10-K FY2026 ===' };\nlet methodLabel, scoreFor;\n\nif (prep.method === 'embedding') {\n  const batches = $('Build Embedding Batches').all().map(i => i.json);\n  const responses = $input.all().map(i => i.json || {});\n  if (responses.length !== batches.length) throw new Error(`Expected ${batches.length} embedding responses, got ${responses.length}.`);\n  const vectors = {};\n  batches.forEach((b, i) => {\n    const body = responses[i].body && responses[i].statusCode !== undefined ? responses[i].body : responses[i];\n    const predictions = body && body.predictions;\n    if (!Array.isArray(predictions) || predictions.length !== b.ids.length) {\n      const msg = body && body.error ? (body.error.message || JSON.stringify(body.error)) : 'no predictions in the response';\n      throw new Error(`Embedding batch ${i} failed: ${String(msg).slice(0, 400)}. Nothing was saved. Check the bearer token, embedding_model and embed_location and run again, or set retrieval_method = \"bm25\" (lexical, no API call).`);\n    }\n    predictions.forEach((p, j) => {\n      const v = p && p.embeddings && p.embeddings.values;\n      if (!Array.isArray(v) || !v.length) throw new Error(`Embedding batch ${i}: item ${j} has no vector.`);\n      const norm = Math.sqrt(v.reduce((s, x) => s + x * x, 0)) || 1;\n      vectors[b.ids[j]] = v.map(x => x / norm);\n    });\n  });\n  methodLabel = 'embedding:' + cfg.embedding_model;\n  scoreFor = (q, chunk) => { const a = vectors['query-' + q.qid], b = vectors[chunk.id]; let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };\n} else {\n  // BM25 (k1 = 1.5, b = 0.75) over each company's chunks. Lexical, deterministic, no API call.\n  const STOP = new Set('a an and are as at be by did do does each for from had has have how in is it its of on or s that the their this to was were what which with'.split(' '));\n  const tokens = s => (String(s).toLowerCase().match(/[a-z0-9]+/g) || []).filter(t => !STOP.has(t));\n  const index = {};\n  for (const company of ['costco', 'nike']) {\n    const docs = prep.chunks.filter(c => c.company === company).map(c => { const tf = {}; const t = tokens(c.text); for (const w of t) tf[w] = (tf[w] || 0) + 1; return { id: c.id, tf, len: t.length }; });\n    const df = {};\n    for (const d of docs) for (const w of Object.keys(d.tf)) df[w] = (df[w] || 0) + 1;\n    index[company] = { docs: Object.fromEntries(docs.map(d => [d.id, d])), df, n: docs.length, avg: docs.reduce((s, d) => s + d.len, 0) / (docs.length || 1) };\n  }\n  methodLabel = 'bm25';\n  scoreFor = (q, chunk) => {\n    const ix = index[chunk.company], d = ix.docs[chunk.id];\n    let s = 0;\n    for (const w of new Set(tokens(q.question))) {\n      const f = d.tf[w];\n      if (!f) continue;\n      const idf = Math.log(1 + (ix.n - (ix.df[w] || 0) + 0.5) / ((ix.df[w] || 0) + 0.5));\n      s += idf * (f * 2.5) / (f + 1.5 * (1 - 0.75 + 0.75 * d.len / ix.avg));\n    }\n    return s;\n  };\n}\n\nconst createdAt = new Date().toISOString();\nreturn prep.questions.map(q => {\n  const companies = q.company_scope === 'both' ? ['costco', 'nike'] : [q.company_scope];\n  const previews = [];\n  const sections = companies.map(company => {\n    const ranked = prep.chunks.filter(c => c.company === company)\n      .map(c => ({ c, score: scoreFor(q, c) }))\n      .sort((x, y) => y.score - x.score || (x.c.id < y.c.id ? -1 : 1))\n      .slice(0, k);\n    ranked.forEach((r, i) => previews.push({ rank: i + 1, id: r.c.id, lines: `${r.c.start_line}-${r.c.end_line}`, score: Math.round(r.score * 10000) / 10000, preview: r.c.text.slice(0, 60) }));\n    const body = ranked.map(r => r.c.text).join('\\n\\n[...]\\n\\n');\n    return companies.length > 1 ? HEADERS[company] + '\\n' + body : body;\n  });\n  const context = sections.join('\\n\\n');\n  if (context.length > 45000) throw new Error(`${q.qid}: retrieved context is ${context.length} characters, over the Google Sheets cell limit. Lower top_k or chunk_size.`);\n  return { json: {\n    qid: q.qid, company_scope: q.company_scope, retrieval_method: methodLabel, top_k: k,\n    chunk_size: prep.chunk_size, chunk_overlap: prep.chunk_overlap,\n    chunks_indexed: `costco:${prep.chunk_counts.costco}; nike:${prep.chunk_counts.nike}`,\n    context_chars: context.length, context_sha256: sha256Hex(context),\n    chunk_previews: JSON.stringify(previews).slice(0, 45000), retrieved_context: context,\n    git_commit: prep.git_commit, created_at: createdAt,\n  } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        0
+      ],
+      "id": "b9f05d2c-d860-5afd-b154-03ca5f03d5bb",
+      "name": "Rank & Freeze Retrieval Contexts"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "clear",
+        "sheetName": {
+          "__rl": true,
+          "value": "Retrieval Contexts",
+          "mode": "name"
+        },
+        "clear": "wholeSheet"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1800,
+        0
+      ],
+      "id": "f487c90f-5f7b-5f5f-8eee-92d69be71991",
+      "name": "Clear Retrieval Tab",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Re-emits rows for the sheet without internal (underscore) fields.\nreturn $('Rank & Freeze Retrieval Contexts').all().map(i => ({ json: Object.fromEntries(Object.entries(i.json).filter(([k]) => !k.startsWith('_'))) }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        0
+      ],
+      "id": "3d26b0d2-dd0d-5fb4-bbdd-8cd02bdbc8a0",
+      "name": "Retrieval Rows"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "value": "Retrieval Contexts",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "qid",
+              "displayName": "qid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_scope",
+              "displayName": "company_scope",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "retrieval_method",
+              "displayName": "retrieval_method",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "top_k",
+              "displayName": "top_k",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chunk_size",
+              "displayName": "chunk_size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chunk_overlap",
+              "displayName": "chunk_overlap",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chunks_indexed",
+              "displayName": "chunks_indexed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "context_chars",
+              "displayName": "context_chars",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "context_sha256",
+              "displayName": "context_sha256",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chunk_previews",
+              "displayName": "chunk_previews",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "retrieved_context",
+              "displayName": "retrieved_context",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "git_commit",
+              "displayName": "git_commit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        0
+      ],
+      "id": "11e47de1-627f-5ce7-84a1-1d0931c2dcda",
+      "name": "Save Retrieval Contexts",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-A · Data Preparation Report\nconst prep = $('Verify Inputs & Chunk Filings').first().json;\nconst rows = $('Rank & Freeze Retrieval Contexts').all().map(i => i.json);\nreturn [{ json: {\n  status: 'Frozen inputs verified; retrieval contexts for E3 saved to the \"Retrieval Contexts\" tab.',\n  git_commit: prep.git_commit,\n  checks: prep.checks,\n  chunks_indexed: prep.chunk_counts,\n  retrieval: rows.map(r => ({ qid: r.qid, method: r.retrieval_method, top_k: r.top_k, context_chars: r.context_chars, context_sha256: r.context_sha256 })),\n  next_step: 'Run WF-B. E3 reads these contexts; they stay frozen until WF-A is run again.',\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ],
+      "id": "42a7b4f6-a231-52c9-9548-4031925a5f98",
+      "name": "Data Preparation Report"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Data Prep Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Prep Configuration": {
+      "main": [
+        [
+          {
+            "node": "Ensure Retrieval Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Retrieval Tab": {
+      "main": [
+        [
+          {
+            "node": "Load Manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Manifest": {
+      "main": [
+        [
+          {
+            "node": "Load Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Questions": {
+      "main": [
+        [
+          {
+            "node": "Load Costco Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Costco Filing": {
+      "main": [
+        [
+          {
+            "node": "Load Nike Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Nike Filing": {
+      "main": [
+        [
+          {
+            "node": "Verify Inputs & Chunk Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Inputs & Chunk Filings": {
+      "main": [
+        [
+          {
+            "node": "Build Embedding Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Embedding Batches": {
+      "main": [
+        [
+          {
+            "node": "Embedding Retrieval",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lexical Retrieval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embedding Retrieval": {
+      "main": [
+        [
+          {
+            "node": "Embed Texts (Vertex AI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embed Texts (Vertex AI)": {
+      "main": [
+        [
+          {
+            "node": "Rank & Freeze Retrieval Contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lexical Retrieval": {
+      "main": [
+        [
+          {
+            "node": "Rank & Freeze Retrieval Contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank & Freeze Retrieval Contexts": {
+      "main": [
+        [
+          {
+            "node": "Clear Retrieval Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Retrieval Tab": {
+      "main": [
+        [
+          {
+            "node": "Retrieval Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieval Rows": {
+      "main": [
+        [
+          {
+            "node": "Save Retrieval Contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Retrieval Contexts": {
+      "main": [
+        [
+          {
+            "node": "Data Preparation Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1ee354d4-0b57-5c0b-9000-487043e09456",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

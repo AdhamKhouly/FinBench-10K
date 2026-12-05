@@ -1,0 +1,1156 @@
+{
+  "name": "FinBench-10K | WF-B Benchmark Runner",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WF-B · Benchmark Runner\nEdit **Experiment Configuration**, then execute.\n\n- `experiments`: `E1`, a list such as `E0,E1,E4`, or `ALL`\n- `question_filter`: `C01`, a list, or `ALL`\n- `runs`: repeats per experiment (`e0_runs` for E0). Runbook plan: E0 x1, E1-E4 x3 = 104 calls on 8 questions\n- `temperature` empty = model default; `thinking_level` MEDIUM; `max_output_tokens` 8192 (runbook 7.4)\n- `model_id` is used by E0, E1, E3, E4; `large_model_id` by E2\n- `dry_run = true` previews the plan and prompts **without calling Vertex AI**\n- `max_model_calls` is a cost guard: a bigger plan stops before any call\n- `skip_completed = true` skips runs already saved with status OK, so re-executing retries only failures\n\nE3 needs WF-A to have been run once. The answer key is never loaded by this workflow.",
+        "height": 330,
+        "width": 560
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -440
+      ],
+      "id": "d0768abe-edf6-5840-8e94-8edcde709b9d",
+      "name": "About WF-B"
+    },
+    {
+      "parameters": {
+        "content": "### Context per experiment\nE0 `[NO CONTEXT PROVIDED]` · E1/E2 full frozen filing(s) · E3 frozen retrieval (tab *Retrieval Contexts*) · E4 `oracle_context` from questions.csv.\n\nOne prompt (`ANS_v2`) and one schema for every experiment.",
+        "height": 170,
+        "width": 420,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1020,
+        -440
+      ],
+      "id": "f4e697db-0fd1-5bdd-b724-9d5626e68471",
+      "name": "Contexts"
+    },
+    {
+      "parameters": {
+        "content": "### Loop: one request at a time\nEach result row is saved as soon as its call returns. A failed request is saved too, with `status` and `error`.",
+        "height": 120,
+        "width": 420,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1640,
+        -250
+      ],
+      "id": "b2cd3473-ae0a-5a4a-9895-53eef751359e",
+      "name": "One call per loop"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "fecdd980-4ebe-5f43-90b6-21772720f2c4",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa27ec2d-a3e7-5719-8595-d587302a367c",
+              "name": "project_id",
+              "value": "YOUR_GCP_PROJECT_ID",
+              "type": "string"
+            },
+            {
+              "id": "81efdecd-52cf-56e4-beea-6ced8877ad3f",
+              "name": "location",
+              "value": "global",
+              "type": "string"
+            },
+            {
+              "id": "4aba5230-982d-590d-be5d-16d56ab8c08f",
+              "name": "experiments",
+              "value": "E1",
+              "type": "string"
+            },
+            {
+              "id": "30596204-cd01-5303-a5e2-7ac0b097aaa0",
+              "name": "question_filter",
+              "value": "C01",
+              "type": "string"
+            },
+            {
+              "id": "23a12016-0ca6-5802-99a2-f3d37cb7004c",
+              "name": "model_id",
+              "value": "gemini-3.8-flash",
+              "type": "string"
+            },
+            {
+              "id": "7812bab2-eee4-5dcd-aa25-04c0958f7508",
+              "name": "large_model_id",
+              "value": "gemini-4-argon",
+              "type": "string"
+            },
+            {
+              "id": "a1cc94e4-b0e2-5494-9f4f-0acd204310b5",
+              "name": "runs",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "3e2a09ad-8871-51db-b74b-0aa837df175f",
+              "name": "e0_runs",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "ed65d1c8-6fff-58a0-b884-ea42f51ab279",
+              "name": "first_run_number",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "06af6496-66b0-5d88-84dd-ad255f4b2432",
+              "name": "temperature",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ba56b966-d2e0-5066-8dd0-089611ff9118",
+              "name": "max_output_tokens",
+              "value": 8192,
+              "type": "number"
+            },
+            {
+              "id": "eb2849ad-6021-5472-b455-57cb7929d9ec",
+              "name": "thinking_level",
+              "value": "MEDIUM",
+              "type": "string"
+            },
+            {
+              "id": "645d4902-c5d4-5659-8bc5-bb8ed005a43e",
+              "name": "github_base_url",
+              "value": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4",
+              "type": "string"
+            },
+            {
+              "id": "2575f572-462b-5ed5-aa80-224d7f2dac2a",
+              "name": "prompt_version",
+              "value": "v2",
+              "type": "string"
+            },
+            {
+              "id": "5fb46e64-617e-58f3-8f39-f08931e87121",
+              "name": "schema_version",
+              "value": "v2",
+              "type": "string"
+            },
+            {
+              "id": "be87cfbf-5a3c-50b9-a308-04d4ad4c89da",
+              "name": "pilot_mode",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "4f0bb571-7fe7-5cfd-adf1-8ab2169e18e0",
+              "name": "dry_run",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "ae0a2614-367f-5946-8d6d-8c502b401864",
+              "name": "max_model_calls",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "72a24fc2-9215-50f0-9b26-f43145ec459a",
+              "name": "skip_completed",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "ce4323b7-7241-5091-b681-dad4c12b886f",
+              "name": "wait_seconds",
+              "value": 2,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "6e7d35ae-592d-5295-85b4-c398cdf66517",
+      "name": "Experiment Configuration"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/frozen/MANIFEST.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -60,
+        0
+      ],
+      "id": "5c38d026-1332-5941-aecc-2b755aec7ecf",
+      "name": "Load Manifest",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/data/questions.csv' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        120,
+        0
+      ],
+      "id": "6d5f6580-fff0-577c-b78d-c243b6220647",
+      "name": "Load Questions",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/prompts/answer_' + $('Experiment Configuration').first().json.prompt_version + '.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        300,
+        0
+      ],
+      "id": "dcf978d2-53a5-5a5a-9ce2-7a29bf74aa1c",
+      "name": "Load Answer Prompt",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/schema/answer_schema_' + $('Experiment Configuration').first().json.schema_version + '.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "id": "b338dbb7-31f1-519a-836d-a201b7179895",
+      "name": "Load Answer Schema",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/frozen/costco_fy2026.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "id": "f990dfa4-3bc5-593f-9697-72f893445b02",
+      "name": "Load Costco Filing",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Experiment Configuration').first().json.github_base_url + '/frozen/nike_fy2026.txt' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        840,
+        0
+      ],
+      "id": "950c0a53-ced0-5b40-af06-382b655fa24d",
+      "name": "Load Nike Filing",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-B · Assemble Contexts\n// Holds the frozen filing texts ONCE. The request body is assembled from here at call\n// time (see the \"Call Vertex AI\" body expression), so run items stay small.\n// ---- shared helpers (inlined into each Code node by tools/build_workflows.py) ----\nfunction asText(json, nodeName) {\n  const t = typeof json === 'string' ? json : (json && typeof json.data === 'string' ? json.data : null);\n  if (t === null || !t.trim()) throw new Error(`\"${nodeName}\" did not return text. Check github_base_url.`);\n  return t;\n}\nfunction asJson(json, nodeName) {\n  let j = json;\n  if (j && typeof j === 'object' && typeof j.data === 'string') j = j.data;\n  if (typeof j === 'string') {\n    try { j = JSON.parse(j); } catch (e) { throw new Error(`\"${nodeName}\" did not return valid JSON: ${e.message}`); }\n  }\n  if (!j || typeof j !== 'object') throw new Error(`\"${nodeName}\" did not return JSON. Check github_base_url.`);\n  return j;\n}\n// RFC 4180 CSV parser: quoted fields may contain commas, quotes (\"\") and line breaks.\nfunction parseCsv(text) {\n  const s = String(text).replace(/^﻿/, '');\n  const rows = [];\n  let row = [], start = 0, i = 0, field = null;\n  const n = s.length;\n  while (i <= n) {\n    if (s[i] === '\"' && i === start) {\n      let out = '', j = i + 1;\n      for (;;) {\n        const q = s.indexOf('\"', j);\n        if (q === -1) throw new Error('CSV: unterminated quoted field');\n        out += s.slice(j, q);\n        if (s[q + 1] === '\"') { out += '\"'; j = q + 2; } else { i = q + 1; break; }\n      }\n      field = out;\n      continue;\n    }\n    const c = i < n ? s[i] : '\\n';\n    if (c === ',' || c === '\\n' || c === '\\r') {\n      row.push(field !== null ? field : s.slice(start, i));\n      field = null;\n      if (c !== ',') {\n        if (c === '\\r' && s[i + 1] === '\\n') i++;\n        if (row.length > 1 || row[0] !== '') rows.push(row);\n        row = [];\n      }\n      start = i + 1;\n    }\n    i++;\n  }\n  const header = rows.shift() || [];\n  return rows.map(r => Object.fromEntries(header.map((h, k) => [h, r[k] === undefined ? '' : r[k]])));\n}\nfunction listOf(value) {\n  return String(value === undefined || value === null ? '' : value).split(/[\\s,;]+/).map(v => v.trim()).filter(Boolean);\n}\nfunction toBool(v) { return v === true || /^(true|1|yes|y)$/i.test(String(v).trim()); }\nfunction toNum(v) {\n  if (v === null || v === undefined || v === '') return null;\n  const x = typeof v === 'number' ? v : Number(String(v).replace(/,/g, '').trim());\n  return Number.isFinite(x) ? x : null;\n}\nfunction pinnedCommit(baseUrl) {\n  const base = String(baseUrl || '').replace(/\\/+$/, '');\n  const commit = base.split('/').pop();\n  if (!/^[0-9a-f]{7,40}$/.test(commit)) {\n    throw new Error(`github_base_url must end with a commit SHA so the run is reproducible (got \"${commit}\").`);\n  }\n  return commit;\n}\n// ---- end shared helpers ----\nconst cfg = $('Experiment Configuration').first().json;\npinnedCommit(cfg.github_base_url);\nconst manifest = asJson($('Load Manifest').first().json, 'Load Manifest');\nconst costco = asText($('Load Costco Filing').first().json, 'Load Costco Filing');\nconst nike = asText($('Load Nike Filing').first().json, 'Load Nike Filing');\n\n// Runbook node 7: assert the text lengths equal the MANIFEST values before any model call.\nconst texts = { costco, nike };\nconst chars = {};\nfor (const filing of manifest.filings || []) {\n  const key = String(filing.text.file).split('/').pop().split('_')[0];\n  if (!(key in texts)) continue;\n  chars[key] = texts[key].length;\n  if (texts[key].length !== filing.text.chars) {\n    throw new Error(`Frozen text for ${key} has ${texts[key].length} characters; MANIFEST.json says ${filing.text.chars}. The pinned commit and the manifest disagree.`);\n  }\n}\nif (chars.costco === undefined || chars.nike === undefined) throw new Error('MANIFEST.json does not list both frozen texts.');\n\n// Cross-company questions get both filings with the runbook's two header lines (§7.3).\nconst both = '=== COSTCO 10-K FY2026 ===\\n' + costco + '\\n\\n=== NIKE 10-K FY2026 ===\\n' + nike;\nreturn [{ json: { costco, nike, both, chars: { costco: costco.length, nike: nike.length, both: both.length } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        0
+      ],
+      "id": "b58efa6f-abb9-5a04-ba7a-21b20267eadb",
+      "name": "Assemble Contexts"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Benchmark Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "3062152c-7860-5640-921d-80af78905566",
+      "name": "Read Existing Results",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Retrieval Contexts",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1380,
+        0
+      ],
+      "id": "fa554488-773b-58ae-afc5-e22772f003c0",
+      "name": "Read Retrieval Contexts",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-B · Build Run Plan\n// One item per (experiment x question x run). Reads questions.csv and the context only.\n// The answer key is never loaded by this workflow.\n// ---- shared helpers (inlined into each Code node by tools/build_workflows.py) ----\nfunction asText(json, nodeName) {\n  const t = typeof json === 'string' ? json : (json && typeof json.data === 'string' ? json.data : null);\n  if (t === null || !t.trim()) throw new Error(`\"${nodeName}\" did not return text. Check github_base_url.`);\n  return t;\n}\nfunction asJson(json, nodeName) {\n  let j = json;\n  if (j && typeof j === 'object' && typeof j.data === 'string') j = j.data;\n  if (typeof j === 'string') {\n    try { j = JSON.parse(j); } catch (e) { throw new Error(`\"${nodeName}\" did not return valid JSON: ${e.message}`); }\n  }\n  if (!j || typeof j !== 'object') throw new Error(`\"${nodeName}\" did not return JSON. Check github_base_url.`);\n  return j;\n}\n// RFC 4180 CSV parser: quoted fields may contain commas, quotes (\"\") and line breaks.\nfunction parseCsv(text) {\n  const s = String(text).replace(/^﻿/, '');\n  const rows = [];\n  let row = [], start = 0, i = 0, field = null;\n  const n = s.length;\n  while (i <= n) {\n    if (s[i] === '\"' && i === start) {\n      let out = '', j = i + 1;\n      for (;;) {\n        const q = s.indexOf('\"', j);\n        if (q === -1) throw new Error('CSV: unterminated quoted field');\n        out += s.slice(j, q);\n        if (s[q + 1] === '\"') { out += '\"'; j = q + 2; } else { i = q + 1; break; }\n      }\n      field = out;\n      continue;\n    }\n    const c = i < n ? s[i] : '\\n';\n    if (c === ',' || c === '\\n' || c === '\\r') {\n      row.push(field !== null ? field : s.slice(start, i));\n      field = null;\n      if (c !== ',') {\n        if (c === '\\r' && s[i + 1] === '\\n') i++;\n        if (row.length > 1 || row[0] !== '') rows.push(row);\n        row = [];\n      }\n      start = i + 1;\n    }\n    i++;\n  }\n  const header = rows.shift() || [];\n  return rows.map(r => Object.fromEntries(header.map((h, k) => [h, r[k] === undefined ? '' : r[k]])));\n}\nfunction listOf(value) {\n  return String(value === undefined || value === null ? '' : value).split(/[\\s,;]+/).map(v => v.trim()).filter(Boolean);\n}\nfunction toBool(v) { return v === true || /^(true|1|yes|y)$/i.test(String(v).trim()); }\nfunction toNum(v) {\n  if (v === null || v === undefined || v === '') return null;\n  const x = typeof v === 'number' ? v : Number(String(v).replace(/,/g, '').trim());\n  return Number.isFinite(x) ? x : null;\n}\nfunction pinnedCommit(baseUrl) {\n  const base = String(baseUrl || '').replace(/\\/+$/, '');\n  const commit = base.split('/').pop();\n  if (!/^[0-9a-f]{7,40}$/.test(commit)) {\n    throw new Error(`github_base_url must end with a commit SHA so the run is reproducible (got \"${commit}\").`);\n  }\n  return commit;\n}\n// ---- end shared helpers ----\nconst cfg = $('Experiment Configuration').first().json;\nconst ctx = $('Assemble Contexts').first().json;\nconst schema = asJson($('Load Answer Schema').first().json, 'Load Answer Schema');\nconst promptFile = asText($('Load Answer Prompt').first().json, 'Load Answer Prompt');\nconst questions = parseCsv(asText($('Load Questions').first().json, 'Load Questions'));\nconst existingRows = $('Read Existing Results').all().map(i => i.json || {});\nconst retrievalRows = $('Read Retrieval Contexts').all().map(i => i.json || {})\n  .filter(r => r.qid && typeof r.retrieved_context === 'string' && r.retrieved_context.trim());\n\nconst gitCommit = pinnedCommit(cfg.github_base_url);\nconst DEFINITIONS = {\n  E0: { context: 'none', model: 'small' },\n  E1: { context: 'full_filing', model: 'small' },\n  E2: { context: 'full_filing', model: 'large' },\n  E3: { context: 'retrieval', model: 'small' },\n  E4: { context: 'oracle', model: 'small' },\n};\n\n// ---- configuration ----\nlet experiments = listOf(cfg.experiments !== undefined ? cfg.experiments : cfg.experiment_id).map(e => e.toUpperCase());\nif (experiments.includes('ALL')) experiments = Object.keys(DEFINITIONS);\nexperiments = [...new Set(experiments)];\nif (!experiments.length) throw new Error('experiments is empty. Use e.g. \"E1\" or \"E0,E1,E2,E3,E4\" or \"ALL\".');\nfor (const e of experiments) if (!DEFINITIONS[e]) throw new Error(`Unknown experiment \"${e}\". Valid: E0, E1, E2, E3, E4, ALL.`);\nconst runs = Math.max(1, Math.floor(toNum(cfg.runs) || 1));\nconst e0Runs = Math.max(1, Math.floor(toNum(cfg.e0_runs) || 1));\nconst firstRun = Math.max(1, Math.floor(toNum(cfg.first_run_number) || 1));\nconst smallModel = String(cfg.model_id || '').trim();\nconst largeModel = String(cfg.large_model_id || '').trim();\nif (!smallModel) throw new Error('model_id is empty.');\nif (experiments.includes('E2') && !largeModel) throw new Error('E2 needs large_model_id.');\nconst promptVersion = String(cfg.prompt_version || '').trim();\nconst schemaVersion = String(cfg.schema_version || '').trim();\n\n// ---- questions (questions.csv only) ----\nconst FORBIDDEN = ['answerable', 'components', 'key_points', 'evidence_quote_key', 'expected_company', 'expected_period', 'common_errors'];\nfor (const col of Object.keys(questions[0] || {})) {\n  if (FORBIDDEN.includes(col)) throw new Error(`questions.csv contains the answer-key column \"${col}\". Refusing to build prompts.`);\n}\nlet selected = questions.filter(q => q.qid && q.question);\nif (toBool(cfg.pilot_mode)) selected = selected.filter(q => String(q.pilot).toUpperCase() === 'Y');\nconst wanted = listOf(cfg.question_filter);\nif (wanted.length && !wanted.some(w => w.toUpperCase() === 'ALL')) {\n  const known = new Set(selected.map(q => q.qid));\n  const missing = wanted.filter(w => !known.has(w));\n  if (missing.length) throw new Error(`question_filter names unknown question(s): ${missing.join(', ')}. Available: ${[...known].join(', ')}.`);\n  selected = selected.filter(q => wanted.includes(q.qid));\n}\nif (!selected.length) throw new Error('No questions selected.');\n\n// ---- prompt and schema (versioned files at the pinned commit) ----\nconst versionLine = (promptFile.match(/^#\\s*prompt_version:\\s*(\\S+)/m) || [])[1] || '';\nif (versionLine !== 'ANS_' + promptVersion) {\n  throw new Error(`prompts/answer_${promptVersion}.txt declares prompt_version \"${versionLine}\", expected \"ANS_${promptVersion}\".`);\n}\nconst sections = promptFile.match(/=== SYSTEM ===\\s*([\\s\\S]*?)=== USER ===\\s*([\\s\\S]*)/);\nif (!sections) throw new Error('Invalid prompt template: SYSTEM / USER markers not found.');\nconst systemInstruction = sections[1].trim();\nconst userTemplate = sections[2].trim();\nconst placeholders = [...new Set((userTemplate.match(/\\{\\{\\w+\\}\\}/g) || []))].sort().join(',');\nif (placeholders !== '{{context}},{{qid}},{{question}}' || userTemplate.split('{{context}}').length !== 2) {\n  throw new Error(`Prompt placeholders must be exactly {{context}}, {{qid}}, {{question}} (found ${placeholders}).`);\n}\nif (/\\{\\{\\w+\\}\\}/.test(systemInstruction)) throw new Error('The system instruction must not contain placeholders.');\nif (!schema.properties || !Array.isArray(schema.required)) throw new Error('Invalid answer schema.');\n\nconst generationConfig = {};\nif (cfg.temperature !== '' && cfg.temperature !== null && cfg.temperature !== undefined) generationConfig.temperature = Number(cfg.temperature);\ngenerationConfig.maxOutputTokens = Number(cfg.max_output_tokens) || 4096;\ngenerationConfig.responseMimeType = 'application/json';\ngenerationConfig.responseSchema = schema;\nconst thinkingLevel = String(cfg.thinking_level || '').trim().toUpperCase();\nif (thinkingLevel) generationConfig.thinkingConfig = { thinkingLevel };\nconst settings = `t${generationConfig.temperature === undefined ? 'default' : generationConfig.temperature}-m${generationConfig.maxOutputTokens}` + (thinkingLevel ? `-th${thinkingLevel}` : '');\n\n// ---- context per experiment ----\nconst retrievalByQid = Object.fromEntries(retrievalRows.map(r => [r.qid, r]));\nfunction contextFor(experiment, q) {\n  const kind = DEFINITIONS[experiment].context;\n  if (kind === 'none') return { mode: 'none', text: '[NO CONTEXT PROVIDED]' };\n  if (kind === 'full_filing') {\n    if (!['costco', 'nike', 'both'].includes(q.company_scope)) throw new Error(`${q.qid}: unknown company_scope \"${q.company_scope}\".`);\n    return { mode: 'full_filing', key: q.company_scope };\n  }\n  if (kind === 'oracle') {\n    if (!q.oracle_context || !q.oracle_context.trim()) throw new Error(`${q.qid}: oracle_context is empty, E4 cannot run.`);\n    return { mode: 'oracle', text: q.oracle_context };\n  }\n  const r = retrievalByQid[q.qid];\n  if (!r) throw new Error(`E3 needs frozen retrieval output for ${q.qid}, but the \"Retrieval Contexts\" tab has none. Run WF-A once first.`);\n  if (r.git_commit && String(r.git_commit) !== gitCommit) {\n    throw new Error(`Retrieval context for ${q.qid} was built from commit ${r.git_commit}, not ${gitCommit}. Re-run WF-A or fix github_base_url.`);\n  }\n  return { mode: 'retrieval:' + (r.retrieval_method || 'unknown'), text: r.retrieved_context, retrieval_sha256: r.context_sha256 || null };\n}\n\n// ---- plan ----\nconst completed = new Set(existingRows.filter(r => r.run_id && String(r.status) === 'OK').map(r => String(r.run_id)));\nconst skipCompleted = toBool(cfg.skip_completed);\nconst batchId = new Date().toISOString();\nconst fill = (template, q) => template.replace(/\\{\\{(qid|question)\\}\\}/g, (_, k) => q[k]);\nconst [headTemplate, tailTemplate] = userTemplate.split('{{context}}');\nconst plan = [];\nconst seen = new Set();\nlet skipped = 0, expected = 0;\nfor (const experiment of experiments) {\n  const model = DEFINITIONS[experiment].model === 'large' ? largeModel : smallModel;\n  const n = experiment === 'E0' ? e0Runs : runs;\n  for (let run = firstRun; run < firstRun + n; run++) {\n    for (const q of selected) {\n      const runId = [experiment, model, q.qid, 'r' + run, `ANS_${promptVersion}`, `SCH_${schemaVersion}`, settings, gitCommit].join('|');\n      expected++;\n      if (seen.has(runId)) throw new Error(`Plan error: run_id ${runId} would be planned twice.`);\n      seen.add(runId);\n      if (skipCompleted && completed.has(runId)) { skipped++; continue; }\n      const c = contextFor(experiment, q);\n      const contextChars = c.key ? ctx.chars[c.key] : c.text.length;\n      const promptHead = fill(headTemplate, q);\n      const promptTail = fill(tailTemplate, q);\n      plan.push({ json: {\n        run_id: runId, batch_id: batchId, experiment_id: experiment, run_number: run, model_id: model,\n        project_id: cfg.project_id, location: cfg.location,\n        qid: q.qid, category: q.category, company_scope: q.company_scope, question: q.question,\n        prompt_version: 'ANS_' + promptVersion, schema_version: 'ANSWER_SCHEMA_' + schemaVersion, git_commit: gitCommit,\n        settings, context_mode: c.mode, context_key: c.key || '', context_text: c.key ? '' : c.text,\n        context_chars: contextChars, retrieval_sha256: c.retrieval_sha256 || null,\n        est_input_tokens: Math.round((systemInstruction.length + promptHead.length + contextChars + promptTail.length) / 4),\n        system_instruction: { parts: [{ text: systemInstruction }] },\n        prompt_head: promptHead, prompt_tail: promptTail, generation_config: generationConfig,\n        dry_run: toBool(cfg.dry_run), skipped_completed: skipped,\n      } });\n    }\n  }\n}\n// The plan is exactly experiments x runs x questions, minus runs already completed. Anything else is a bug.\nconst runsPlanned = experiments.reduce((s, e) => s + (e === 'E0' ? e0Runs : runs), 0);\nif (expected !== runsPlanned * selected.length || plan.length + skipped !== expected || new Set(plan.map(i => i.json.run_id)).size !== plan.length) {\n  throw new Error(`Plan error: ${plan.length} planned + ${skipped} skipped does not equal ${runsPlanned} run(s) x ${selected.length} question(s).`);\n}\nconst planSummary = `experiments=${experiments.join(',')}; runs=${runs}; e0_runs=${e0Runs}; first_run_number=${firstRun}; questions=${selected.length}; `\n  + `full_plan=${expected}; skipped_completed=${skipped}; planned_calls=${plan.length}; settings=${settings}; `\n  + `inputs: config_items=${$('Experiment Configuration').all().length}, existing_result_rows=${existingRows.filter(r => r.run_id).length}, `\n  + `retrieval_rows=${retrievalRows.length}, plan_node_input_items=${$input.all().length}`;\nplan.forEach((item, i) => { item.json.plan_index = i + 1; item.json.planned_calls = plan.length; item.json.skipped_completed = skipped; item.json.plan_summary = planSummary; });\n\n// Cost guard: nothing is sent unless the plan fits the approved number of calls.\nconst maxCalls = toNum(cfg.max_model_calls);\nif (!toBool(cfg.dry_run) && maxCalls !== null && plan.length > maxCalls) {\n  throw new Error(`This plan makes ${plan.length} model calls, more than max_model_calls = ${maxCalls}. Raise max_model_calls in \"Experiment Configuration\" to approve it, or set dry_run = true to preview it for free.`);\n}\nif (!plan.length) {\n  return [{ json: { dry_run: true, nothing_to_do: true, message: `Nothing to run: all ${skipped} planned run(s) already have status OK in the sheet (skip_completed = true).`, plan_summary: planSummary } }];\n}\nreturn plan;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ],
+      "id": "8de3d246-9d54-5952-9dd9-5e3eae89b26c",
+      "name": "Build Run Plan"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "376d122d-953b-5966-a8ab-b1701d210d45",
+              "leftValue": "={{ String($json.dry_run === true) }}",
+              "rightValue": "false",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1760,
+        -110
+      ],
+      "id": "dd9c6289-1594-55f0-bf19-74b3137028ef",
+      "name": "Live Runs"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2a7a7ee9-5665-5526-b1c2-b123fda7b0fb",
+              "leftValue": "={{ String($json.dry_run === true) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1760,
+        160
+      ],
+      "id": "913f8cb2-6402-53e5-8c86-e63c3ae6406d",
+      "name": "Dry Run"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-B · Dry Run Preview — shows what WOULD be sent. Makes no model call.\nconst items = $input.all().map(i => i.json);\nif (items.length === 1 && items[0].nothing_to_do) return [{ json: items[0] }];\nconst ids = new Set(items.map(r => r.run_id));\nif (items.length !== items[0].planned_calls || ids.size !== items.length || items.some((r, i) => r.plan_index !== i + 1)) {\n  throw new Error(`Dry run received ${items.length} item(s) with ${ids.size} distinct run_id(s), but the plan has ${items[0].planned_calls} call(s). Items were duplicated between \"Build Run Plan\" and this node. Plan: ${items[0].plan_summary}`);\n}\nconst full = $('Assemble Contexts').first().json;\nconst rows = items.map(r => {\n  const context = r.context_key ? full[r.context_key] : r.context_text;\n  const prompt = r.prompt_head + context + r.prompt_tail;\n  return { json: {\n    run_id: r.run_id, experiment_id: r.experiment_id, model: r.model_id, qid: r.qid, run_number: r.run_number,\n    context_mode: r.context_mode, context_chars: r.context_chars, est_input_tokens: r.est_input_tokens,\n    plan_index: r.plan_index, planned_calls: r.planned_calls, skipped_completed: r.skipped_completed, plan_summary: r.plan_summary,\n    total_est_input_tokens: items.reduce((s, x) => s + x.est_input_tokens, 0),\n    prompt_start: prompt.slice(0, 400), prompt_end: prompt.slice(-400),\n    note: 'dry_run = true: no Vertex AI call was made and nothing was written to the sheet.',\n  } };\n});\nreturn rows;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        160
+      ],
+      "id": "0ca28305-4188-5cdf-8649-9f2b8e528968",
+      "name": "Dry Run Preview"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1960,
+        -110
+      ],
+      "id": "1c1dc559-6d82-5097-98ce-ab4f245aa1e7",
+      "name": "Loop Over Runs"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-B · Start Timer — latency is measured around the single Vertex AI call.\n// Last check before a paid call: the loop may only ever send the planned items, once each, in plan\n// order, and never more than the configured maximum.\nconst cap = $('Experiment Configuration').first().json.max_model_calls;\nconst maxCalls = cap === '' || cap === null || cap === undefined ? null : Number(cap);\nreturn $input.all().map(item => {\n  const j = item.json;\n  if (maxCalls !== null && Number.isFinite(maxCalls) && $runIndex >= maxCalls) {\n    throw new Error(`Stopped before call ${$runIndex + 1}: max_model_calls = ${maxCalls}.`);\n  }\n  if (j.plan_index !== $runIndex + 1 || j.plan_index > j.planned_calls) {\n    throw new Error(`Stopped before a call that is not in the plan: loop iteration ${$runIndex + 1} received plan item ${j.plan_index} of ${j.planned_calls} (${j.run_id}). Items were duplicated or reordered before the loop.`);\n  }\n  return { json: { ...j, started_at_ms: Date.now() }, pairedItem: item.pairedItem };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        -20
+      ],
+      "id": "61d20f55-a831-5c0d-b911-7ec8707e4724",
+      "name": "Start Timer"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://aiplatform.googleapis.com/v1/projects/' + $json.project_id + '/locations/' + $json.location + '/publishers/google/models/' + $json.model_id + ':generateContent' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ systemInstruction: $json.system_instruction, contents: [ { role: 'user', parts: [ { text: $json.prompt_head + ($json.context_key ? $('Assemble Contexts').first().json[$json.context_key] : $json.context_text) + $json.prompt_tail } ] } ], generationConfig: $json.generation_config }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2340,
+        -20
+      ],
+      "id": "510120e1-d24a-5195-9a51-b89d51c6ac23",
+      "name": "Call Vertex AI",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "FinBench-10K Temporary Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-B · Parse & Validate Response\n// Turns one Vertex AI response (or failure) into one flat result row. A failed request\n// still produces a row (status != OK); nothing is dropped.\nconst finishedAt = Date.now();\nconst responses = $input.all();\nconst requests = $('Start Timer').all();\nconst schema = (() => {\n  let s = $('Load Answer Schema').first().json;\n  if (s && typeof s.data === 'string') s = s.data;\n  return typeof s === 'string' ? JSON.parse(s) : s;\n})();\nconst CELL_LIMIT = 45000; // Google Sheets allows 50,000 characters per cell\n\nfunction validate(value, rule, path, errors) {\n  if (!rule || typeof rule !== 'object') return;\n  if (value === null && rule.nullable === true) return;\n  const types = {\n    object: v => v !== null && typeof v === 'object' && !Array.isArray(v),\n    array: v => Array.isArray(v),\n    string: v => typeof v === 'string',\n    boolean: v => typeof v === 'boolean',\n    number: v => typeof v === 'number' && Number.isFinite(v),\n    integer: v => Number.isInteger(v),\n    null: v => v === null,\n  };\n  if (rule.type) {\n    const allowed = Array.isArray(rule.type) ? rule.type : [rule.type];\n    if (!allowed.some(t => types[t] && types[t](value))) { errors.push(`${path}: expected ${allowed.join(' or ')}`); return; }\n  }\n  if (rule.enum && !rule.enum.includes(value)) errors.push(`${path}: value outside allowed enum`);\n  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {\n    for (const field of rule.required || []) {\n      if (!Object.prototype.hasOwnProperty.call(value, field)) errors.push(`${path}.${field}: required field missing`);\n    }\n    for (const [field, child] of Object.entries(rule.properties || {})) {\n      if (Object.prototype.hasOwnProperty.call(value, field)) validate(value[field], child, `${path}.${field}`, errors);\n    }\n    if (rule.additionalProperties === false) {\n      for (const field of Object.keys(value)) if (!(field in (rule.properties || {}))) errors.push(`${path}.${field}: unexpected field`);\n    }\n  }\n  if (Array.isArray(value)) {\n    if (rule.minItems !== undefined && value.length < rule.minItems) errors.push(`${path}: too few items`);\n    if (rule.maxItems !== undefined && value.length > rule.maxItems) errors.push(`${path}: too many items`);\n    if (rule.items) value.forEach((item, i) => validate(item, rule.items, `${path}[${i}]`, errors));\n  }\n  if (typeof value === 'number') {\n    if (rule.minimum !== undefined && value < rule.minimum) errors.push(`${path}: below minimum`);\n    if (rule.maximum !== undefined && value > rule.maximum) errors.push(`${path}: above maximum`);\n  }\n}\n\nfunction describeError(err, httpStatus) {\n  if (err === undefined || err === null) return { message: 'Unknown error', code: httpStatus };\n  if (typeof err === 'string') return { message: err, code: httpStatus || (err.match(/\\b([45]\\d\\d)\\b/) || [])[1] || null };\n  const inner = err.error && typeof err.error === 'object' ? err.error : err;\n  const message = inner.message || err.message || err.description || JSON.stringify(err).slice(0, 500);\n  const code = httpStatus || inner.code || err.httpCode || err.status || err.statusCode || null;\n  return { message: [inner.status, message].filter(Boolean).join(': '), code };\n}\n\nreturn responses.map((item, index) => {\n  const request = (requests[index] || requests[0]).json;\n  let payload = item.json || {};\n  let httpStatus = null;\n  if (payload && payload.statusCode !== undefined && Object.prototype.hasOwnProperty.call(payload, 'body')) {\n    httpStatus = Number(payload.statusCode) || null;\n    payload = payload.body;\n  }\n  if (typeof payload === 'string') {\n    try { payload = JSON.parse(payload); } catch (e) { payload = { error: { message: 'Non-JSON response: ' + payload.slice(0, 300) } }; }\n  }\n  payload = payload || {};\n\n  let status = 'OK', error = '', rawText = '', parsed = null, parseSuccess = false, finishReason = null;\n  const usage = payload.usageMetadata || {};\n  const candidate = Array.isArray(payload.candidates) ? payload.candidates[0] : null;\n\n  if (payload.error || (httpStatus !== null && httpStatus >= 400)) {\n    const e = describeError(payload.error || payload, httpStatus);\n    status = 'HTTP_ERROR';\n    httpStatus = Number(e.code) || httpStatus;\n    error = (httpStatus ? `HTTP ${httpStatus}: ` : '') + e.message;\n  } else if (!candidate) {\n    status = 'NO_CANDIDATE';\n    const block = payload.promptFeedback && payload.promptFeedback.blockReason;\n    error = 'No candidate returned by Vertex AI' + (block ? ` (blockReason ${block})` : '');\n  } else {\n    finishReason = candidate.finishReason || null;\n    // The model's answer, excluding reasoning (\"thought\") parts.\n    rawText = ((candidate.content && candidate.content.parts) || [])\n      .filter(part => typeof part.text === 'string' && !part.thought)\n      .map(part => part.text).join('\\n').trim();\n    if (!rawText) {\n      status = 'EMPTY_RESPONSE';\n      error = `Candidate has no text (finishReason ${finishReason})`;\n    } else {\n      try {\n        const cleaned = rawText.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '').trim();\n        parsed = JSON.parse(cleaned);\n        if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('top level is not a JSON object');\n        parseSuccess = true;\n      } catch (e) {\n        parsed = null;\n        status = 'PARSE_ERROR';\n        error = `Invalid JSON (finishReason ${finishReason}): ${e.message}`;\n      }\n    }\n  }\n\n  const schemaErrors = [];\n  if (parseSuccess) validate(parsed, schema, '$', schemaErrors);\n  else schemaErrors.push('Model response could not be parsed');\n\n  const truncated = rawText.length > CELL_LIMIT;\n  const modelAnswer = parseSuccess ? JSON.stringify(parsed) : '';\n  const row = {\n    // columns of the pilot sheet (answer_key is deliberately not written by this workflow)\n    experiment_id: request.experiment_id,\n    run_number: request.run_number,\n    model: request.model_id,\n    qid: request.qid,\n    category: request.category,\n    question: request.question,\n    model_answer: modelAnswer.length > CELL_LIMIT ? '' : modelAnswer,\n    raw_answer: truncated ? rawText.slice(0, CELL_LIMIT) : rawText,\n    parse_success: parseSuccess,\n    schema_valid: parseSuccess && schemaErrors.length === 0,\n    input_tokens: usage.promptTokenCount ?? '',\n    output_tokens: usage.candidatesTokenCount ?? '',\n    thinking_tokens: usage.thoughtsTokenCount ?? '',\n    total_tokens: usage.totalTokenCount ?? '',\n    timestamp: payload.createTime || new Date(request.started_at_ms).toISOString(),\n    // added for batch runs\n    run_id: request.run_id,\n    status,\n    error: String(error).slice(0, 2000),\n    latency_ms: finishedAt - request.started_at_ms,\n    schema_errors: parseSuccess ? schemaErrors.join('; ').slice(0, 2000) : '',\n    context_mode: request.context_mode,\n    prompt_version: request.prompt_version,\n    schema_version: request.schema_version,\n    git_commit: request.git_commit,\n    metadata_json: JSON.stringify({\n      batch_id: request.batch_id, settings: request.settings, company_scope: request.company_scope,\n      context_chars: request.context_chars, retrieval_sha256: request.retrieval_sha256,\n      model_version: payload.modelVersion || null, finish_reason: finishReason, http_status: httpStatus,\n      cached_tokens: usage.cachedContentTokenCount ?? null, response_id: payload.responseId || null,\n      location: request.location, raw_answer_truncated: truncated, planned_calls: request.planned_calls,\n    }),\n  };\n  if (modelAnswer.length > CELL_LIMIT) {\n    row.status = 'PARSE_ERROR';\n    row.error = `Parsed answer is ${modelAnswer.length} characters, over the ${CELL_LIMIT}-character cell limit`;\n    row.parse_success = false; row.schema_valid = false;\n  }\n  return { json: row, pairedItem: { item: index } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2520,
+        -20
+      ],
+      "id": "8e568271-c7fa-58af-8782-658d06927185",
+      "name": "Parse & Validate Response"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "FinBench-10K Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Benchmark Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "experiment_id",
+              "displayName": "experiment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_number",
+              "displayName": "run_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model",
+              "displayName": "model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "qid",
+              "displayName": "qid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model_answer",
+              "displayName": "model_answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw_answer",
+              "displayName": "raw_answer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answer_key",
+              "displayName": "answer_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "parse_success",
+              "displayName": "parse_success",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "schema_valid",
+              "displayName": "schema_valid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "displayName": "input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "displayName": "output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "thinking_tokens",
+              "displayName": "thinking_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_tokens",
+              "displayName": "total_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "latency_ms",
+              "displayName": "latency_ms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "schema_errors",
+              "displayName": "schema_errors",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "context_mode",
+              "displayName": "context_mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt_version",
+              "displayName": "prompt_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "schema_version",
+              "displayName": "schema_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "git_commit",
+              "displayName": "git_commit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "metadata_json",
+              "displayName": "metadata_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2700,
+        -20
+      ],
+      "id": "d48f8cde-389e-530b-beec-ea4469040720",
+      "name": "Save Benchmark Results",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_AFTER_IMPORT",
+          "name": "Google Sheets account 10"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": "={{ Number($('Experiment Configuration').first().json.wait_seconds) || 0 }}",
+        "unit": "seconds"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2880,
+        -20
+      ],
+      "id": "51ba537b-8a42-5132-ab1d-9c73632c0bfb",
+      "name": "Wait",
+      "webhookId": "d4293fca-a301-535a-be52-9c14ec473211"
+    },
+    {
+      "parameters": {
+        "jsCode": "// WF-B · Run Summary — what this execution did, including every failed request.\nconst rows = $input.all().map(i => i.json || {}).filter(r => r.run_id);\nconst count = (list, key) => list.reduce((acc, r) => { acc[r[key]] = (acc[r[key]] || 0) + 1; return acc; }, {});\nconst failed = rows.filter(r => r.status !== 'OK');\nconst sum = key => rows.reduce((s, r) => s + (Number(r[key]) || 0), 0);\nreturn [{ json: {\n  calls_made: rows.length,\n  ok: rows.length - failed.length,\n  failed: failed.length,\n  schema_invalid: rows.filter(r => r.status === 'OK' && r.schema_valid !== true).length,\n  by_status: count(rows, 'status'),\n  by_experiment: count(rows, 'experiment_id'),\n  total_input_tokens: sum('input_tokens'),\n  total_output_tokens: sum('output_tokens'),\n  total_thinking_tokens: sum('thinking_tokens'),\n  mean_latency_ms: rows.length ? Math.round(sum('latency_ms') / rows.length) : null,\n  failures: failed.map(r => ({ run_id: r.run_id, status: r.status, error: r.error })),\n  next_step: failed.length\n    ? 'Failed requests were saved with their error. Run this workflow again with skip_completed = true to retry only those.'\n    : 'All requests succeeded. Run WF-C to score them.',\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        -240
+      ],
+      "id": "78299039-f3a9-5c27-a175-e1880e798a89",
+      "name": "Run Summary"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Experiment Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Experiment Configuration": {
+      "main": [
+        [
+          {
+            "node": "Load Manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Manifest": {
+      "main": [
+        [
+          {
+            "node": "Load Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Questions": {
+      "main": [
+        [
+          {
+            "node": "Load Answer Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Answer Prompt": {
+      "main": [
+        [
+          {
+            "node": "Load Answer Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Answer Schema": {
+      "main": [
+        [
+          {
+            "node": "Load Costco Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Costco Filing": {
+      "main": [
+        [
+          {
+            "node": "Load Nike Filing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Nike Filing": {
+      "main": [
+        [
+          {
+            "node": "Assemble Contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Contexts": {
+      "main": [
+        [
+          {
+            "node": "Read Existing Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing Results": {
+      "main": [
+        [
+          {
+            "node": "Read Retrieval Contexts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Retrieval Contexts": {
+      "main": [
+        [
+          {
+            "node": "Build Run Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Run Plan": {
+      "main": [
+        [
+          {
+            "node": "Live Runs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Dry Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry Run": {
+      "main": [
+        [
+          {
+            "node": "Dry Run Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live Runs": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Runs": {
+      "main": [
+        [
+          {
+            "node": "Run Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Start Timer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Timer": {
+      "main": [
+        [
+          {
+            "node": "Call Vertex AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Vertex AI": {
+      "main": [
+        [
+          {
+            "node": "Parse & Validate Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Validate Response": {
+      "main": [
+        [
+          {
+            "node": "Save Benchmark Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Benchmark Results": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "58cd1fd5-0051-52df-811b-71fbcc1efe2c",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

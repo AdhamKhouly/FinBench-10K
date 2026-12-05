@@ -32,3 +32,16 @@ workflows/templates/
 # Temporary files
 *.tmp
 .ipynb_checkpoints/
+
+# Private workflow exports (real credential references and spreadsheet ID) and local links
+workflows/private/
+*.rtf
+
+# Website and build artefacts
+node_modules/
+.next/
+out/
+.vercel/
+test-results/
+playwright-report/
+.venv-tts/
