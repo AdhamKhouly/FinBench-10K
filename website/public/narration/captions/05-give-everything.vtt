@@ -1,38 +1,50 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.526
-Next, we gave the model everything.
+00:00:00.350 --> 00:00:01.630
+Next, the opposite.
 
 2
-00:00:02.976 --> 00:00:05.941
-The entire filing, pasted in front of the question.
+00:00:02.080 --> 00:00:05.109
+We pasted the entire filing in front of the question.
 
 3
-00:00:06.391 --> 00:00:08.226
-Same model, same questions.
+00:00:05.559 --> 00:00:09.591
+Same model, same questions, and we asked each one three times.
 
 4
-00:00:09.076 --> 00:00:11.828
-This time it answered all 24 correctly.
+00:00:10.491 --> 00:00:12.411
+Every single answer was correct.
 
 5
-00:00:12.278 --> 00:00:13.622
-But look at what we sent.
+00:00:12.861 --> 00:00:15.443
+So the knowledge was never inside the model.
 
 6
-00:00:14.072 --> 00:00:18.445
-On average, more than 77 thousand tokens for a single question.
+00:00:15.893 --> 00:00:17.343
+It was in the document.
 
 7
-00:00:18.895 --> 00:00:23.354
-The median answer took over twelve seconds and cost about three and a half cents.
+00:00:17.793 --> 00:00:19.031
+But there's a price.
 
 8
-00:00:23.804 --> 00:00:25.575
-That is fine for one question.
+00:00:19.481 --> 00:00:23.470
+Each time we asked, we sent about 77 thousand tokens.
 
 9
-00:00:26.025 --> 00:00:27.603
-It adds up for thousands.
+00:00:23.920 --> 00:00:25.840
+That's a lot for the model to read.
+
+10
+00:00:26.290 --> 00:00:30.279
+It's slower, and each answer cost an estimated three and a half cents.
+
+11
+00:00:30.729 --> 00:00:32.436
+That's fine for one question.
+
+12
+00:00:32.886 --> 00:00:35.659
+For thousands of questions a day, it adds up.
 

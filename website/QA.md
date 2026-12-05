@@ -111,3 +111,52 @@ off-centre, a check mark drawn upside down.
 - Phones held upright get a taller slide (4:5) with stacked layouts; dense slides scroll inside the slide.
 - Slide builds are timed (or follow narration progress), not stepped by key press: Next always moves to the next slide.
 - The dashboard's experiment filter covers E0, E1, E3 and E4. E2 is always shown, as a completion count.
+
+## Re-check after the 3D scene and motion polish (5 December 2026)
+
+Scope of the change: the home page's pipeline scene (`src/components/story/`), its static fallback, and small
+motion and hover refinements in `globals.css`. No route, data file or dependency changed. Same machine and
+local server as above; the machine was under heavy load from other work during these runs.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` | 0 errors, 0 warnings |
+| Types | `npx tsc --noEmit` | 0 errors |
+| Data | `npm run test:data` | 1 test passed |
+| Build | `npx next build` (does not run the `prebuild` sync; the synced data was left as it was) | Passed; 12 static routes |
+| Browser tests | `npx playwright test`, all five projects | 150 tests: 142 passed, 8 skipped (the same eight as above), 0 failed, 1.9 minutes |
+
+Lighthouse 13.7.0 on `/`, one run per row, in the order they were run:
+
+| Preset | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---|---|---|
+| mobile, run 1 | 80 | 100 | 100 | 100 | 0.9 s | 0 | 870 ms |
+| desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
+| mobile, run 2 | 100 | 100 | 100 | 100 | not recorded | not recorded | 10 ms |
+| mobile, run 3 | 100 | 100 | 100 | 100 | 0.9 s | 0 | 20 ms |
+
+The first mobile run was taken seconds after the local server started, with the machine's load average above
+80; its only failing audit was total blocking time. The two repeats did not reproduce it. The 3D code is still
+fetched only when the pipeline section is within 800 px of the viewport, so it is not part of what Lighthouse
+loads.
+
+Scene review: screenshots of each of the six steps at 1440 x 900 (Chromium with SwiftShader, a software
+renderer, so they show composition and lighting, not frame rate) and of the reduced-motion drawing are in
+`tests/artifacts/` (`scene-step-1.png` to `scene-step-6.png`, `scene-reduced-motion.png`,
+`scene-reduced-motion-m.png`). In-between positions and a 390 x 844 phone viewport were also inspected. Frame
+rate on real GPUs was not measured.
+
+## Production verification (5 December 2026)
+
+Deployed with the Vercel CLI to the Hobby plan, no paid add-ons: https://finbench-10k.vercel.app. The checks
+below ran against that URL after the final deployment (revised deck and narration, polished 3D scene).
+
+| Check | Command | Result |
+|---|---|---|
+| Browser tests on production | `BASE_URL=https://finbench-10k.vercel.app npx playwright test` (Chromium, Firefox, WebKit, Pixel 7 and iPhone 13 emulation) | 150 tests: 142 passed, 8 skipped by design (touch on desktop, keyboard on mobile, skip-link order on WebKit and mobile), 0 failed |
+| What those tests cover | | every route without console errors; navigation; experiment explorer incl. E2 as reliability only; dashboard filters; 3D scene present or static fallback; reduced-motion fallback; presentation next/previous/keyboard/deep link/touch swipe; fullscreen button and presenter view; transcript; captions following the narration; audio not starting by itself; every slide's audio loading, playing after a click and stopping on slide change; continuous play; all internal links, downloads (PPTX, slides PDF, report, memo) and audio files returning 200; no forbidden strings |
+| Lighthouse 13.7 on production, one run each | mobile / desktop | `/` 97 / 100 performance; `/results/` 100 / 100; `/presentation/` 100 / 100. Accessibility, best practices and SEO 100 on all six runs |
+
+Not verified on production: real phones and real Safari (emulation only), screen readers, native fullscreen in
+a headed browser, frame rate of the 3D scene on a real GPU (headless Chromium used the software renderer), and
+how the narration sounds to a listener.

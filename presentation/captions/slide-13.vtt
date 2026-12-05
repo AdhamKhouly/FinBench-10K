@@ -1,34 +1,46 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.099
+00:00:00.350 --> 00:00:02.121
 Accuracy is half the story.
 
 2
-00:00:02.549 --> 00:00:04.811
-The other half is what each answer costs.
+00:00:02.571 --> 00:00:04.000
+The other half is cost.
 
 3
-00:00:05.261 --> 00:00:10.295
-Against the full filing, retrieval used ninety-five percent fewer input tokens.
+00:00:04.450 --> 00:00:09.655
+Compared with the whole filing, retrieval sent 95 percent less text to the model.
 
 4
-00:00:10.745 --> 00:00:14.735
-It cost eighty-one percent less per call, roughly a fifth of the price.
+00:00:10.105 --> 00:00:12.751
+So each question cost about a fifth as much.
 
 5
-00:00:15.185 --> 00:00:18.897
-And the median answer came back in eight seconds instead of twelve.
+00:00:13.201 --> 00:00:15.846
+That's an estimate, based on published prices.
 
 6
-00:00:19.747 --> 00:00:21.944
-The price of that saving was accuracy.
+00:00:16.296 --> 00:00:18.237
+Answers came back faster, too.
 
 7
-00:00:22.394 --> 00:00:24.741
-Retrieval gave up almost seventeen points.
+00:00:18.687 --> 00:00:23.466
+The chart on the right shows a typical wait, and a slow one, labelled p90.
 
 8
-00:00:25.191 --> 00:00:26.769
-So where did those points go?
+00:00:23.916 --> 00:00:27.628
+That just means nine in ten answers came back faster than that.
+
+9
+00:00:28.528 --> 00:00:30.149
+But the saving wasn't free.
+
+10
+00:00:30.599 --> 00:00:34.077
+Retrieval missed some answers that the full filing got right.
+
+11
+00:00:34.527 --> 00:00:35.849
+So where did those go?
 

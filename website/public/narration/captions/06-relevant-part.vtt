@@ -1,38 +1,54 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.566
-There is a middle path.
+00:00:00.350 --> 00:00:01.609
+Is there a middle path?
 
 2
-00:00:02.016 --> 00:00:03.957
-It is called retrieval, or RAG.
+00:00:02.309 --> 00:00:03.162
+There is.
 
 3
-00:00:04.407 --> 00:00:08.439
-We cut the filing into small chunks, about a thousand characters each.
+00:00:03.612 --> 00:00:04.935
+It's called retrieval.
 
 4
-00:00:08.889 --> 00:00:12.281
-Costco's filing becomes 281 chunks.
+00:00:05.385 --> 00:00:07.134
+You may also hear it called RAG.
 
 5
-00:00:12.731 --> 00:00:18.278
-Then a search step scores every chunk for how similar it is to the question, and keeps the top eight.
+00:00:07.584 --> 00:00:12.277
+Picture tearing the filing into index cards, each holding one short passage.
 
 6
-00:00:18.728 --> 00:00:20.477
-The model sees only those eight.
+00:00:12.727 --> 00:00:14.327
+We call those cards chunks.
 
 7
-00:00:20.927 --> 00:00:25.535
-That is about 39 hundred tokens instead of 77 thousand.
+00:00:14.777 --> 00:00:19.855
+Then a search tool turns every chunk into a list of numbers that captures what it's about.
 
 8
-00:00:26.385 --> 00:00:27.644
-The risk is simple.
+00:00:20.305 --> 00:00:21.713
+That's called an embedding.
 
 9
-00:00:28.094 --> 00:00:31.230
-If the right chunk is not picked, the model never sees it.
+00:00:22.163 --> 00:00:26.408
+It does the same to the question, and picks the eight chunks closest in meaning.
+
+10
+00:00:26.858 --> 00:00:28.629
+The model sees only those eight.
+
+11
+00:00:29.079 --> 00:00:30.977
+That's about a twentieth of the text.
+
+12
+00:00:31.427 --> 00:00:32.601
+But there's a catch.
+
+13
+00:00:33.501 --> 00:00:37.042
+If the right chunk isn't picked, the model never sees the answer.
 

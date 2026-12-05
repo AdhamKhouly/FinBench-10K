@@ -29,6 +29,11 @@ def fail(msg):
     print("FAIL:", msg, file=sys.stderr)
 
 
+core = etree.fromstring(z.read("docProps/core.xml"))
+props = {etree.QName(e).localname: (e.text or "") for e in core}
+print(f"author: {props.get('creator')}\nlastModifiedBy: {props.get('lastModifiedBy')}")
+if props.get("lastModifiedBy") != ", ".join(deck["team"]):
+    fail("lastModifiedBy is not the team")
 pres = etree.fromstring(z.read("ppt/presentation.xml"))
 prels = {r.get("Id"): r.get("Target") for r in etree.fromstring(z.read("ppt/_rels/presentation.xml.rels"))}
 order = [prels[s.get(R + "id")] for s in pres.iter(P + "sldId")]

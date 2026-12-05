@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { FilingSheet } from '@/components/FilingSheet';
 import { PipelineStory, type StoryStep } from '@/components/story/PipelineStory';
+import type { SceneFacts } from '@/components/story/sceneTextures';
 import { Provenance, Section, outcomeClass } from '@/components/ui';
-import { COMPARABLE, MODEL_LABEL, OUTCOME_LABEL, QIDS, QUESTION_SHORT, SHORT_LABEL, filings, metrics, parseAnswer } from '@/lib/data';
+import { COMPARABLE, MODEL_LABEL, filingExcerpt, OUTCOME_LABEL, QIDS, QUESTION_SHORT, SHORT_LABEL, filings, metrics, parseAnswer } from '@/lib/data';
 import { frac, int, longDate, pct, pct0, points, secs, usd } from '@/lib/format';
 import { findRun } from '@/lib/runs';
 
@@ -27,6 +28,24 @@ export default function HomePage() {
   const wrongBasis = Object.values(n02Components).filter((v) => v === 'wrong_basis').length;
   const strictHits = Object.values(metrics.retrieval).filter((q) => q.all_key_quotes_retrieved === true).length;
   const strictTotal = Object.values(metrics.retrieval).filter((q) => q.all_key_quotes_retrieved !== null).length;
+
+  // What the pipeline drawing shows: the revenue question as retrieval answered it, and the C03 miss.
+  const c01 = metrics.questions.C01?.expected[0];
+  const e3c01 = findRun('E3', 'C01', 1);
+  const quoteCells = (r?.key_quotes[0]?.quote ?? '').split('|').map((c) => c.trim()).filter(Boolean);
+  const facts: SceneFacts = {
+    heading: filingExcerpt.heading.charAt(0) + filingExcerpt.heading.slice(1).toLowerCase(),
+    source: filingExcerpt.source,
+    rows: filingExcerpt.rows,
+    target: quoteCells[0] ?? '',
+    query: QUESTION_SHORT.C01 ?? '',
+    value: c01?.value ?? 0,
+    unit: c01?.unit ?? '',
+    basis: c01?.basis ?? '',
+    evidence: `| ${quoteCells.slice(0, 2).join(' | ')} | …`,
+    outcome: e3c01?.final_outcome ?? '',
+    missedQid: 'C03',
+  };
 
   const steps: StoryStep[] = [
     {
@@ -64,7 +83,7 @@ export default function HomePage() {
   return (
     <>
       {/* ------------------------------------------------------------------ hero */}
-      <section aria-labelledby="hero-h" className="wrap grid gap-10 pb-16 pt-10 md:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+      <section aria-labelledby="hero-h" className="hero-grid wrap grid gap-10 pb-16 pt-10 md:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
         <div>
           <h1 id="hero-h" className="font-sans text-base font-medium tracking-normal text-ledger">
             FinBench-10K: from financial filings to financial intelligence
@@ -184,7 +203,7 @@ export default function HomePage() {
                   Form {f.form}, fiscal {f.fiscal_year}. Year ended {longDate(f.period_end)}, filed {longDate(f.filing_date)}.
                 </p>
                 <div className="mt-5 h-3 rounded-sm bg-ink-3" role="img" aria-label={`${int(f.text_chars)} characters, relative to the longer filing`}>
-                  <div className="h-full rounded-sm bg-paper" style={{ width: `${(f.text_chars / max) * 100}%` }} />
+                  <div className="bar-grow h-full rounded-sm bg-paper" style={{ width: `${(f.text_chars / max) * 100}%` }} />
                 </div>
                 <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
                   <div><dt className="text-muted">Characters</dt><dd className="fig text-lg">{int(f.text_chars)}</dd></div>
@@ -203,12 +222,14 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------------------ pipeline */}
       <section id="pipeline" aria-labelledby="pipeline-h" className="wrap py-10">
-        <h2 id="pipeline-h" className="max-w-3xl text-[clamp(1.6rem,3.2vw,2.4rem)]">From document to scored answer, in six steps</h2>
+        <h2 id="pipeline-h" className="section-rule max-w-3xl text-[clamp(1.6rem,3.2vw,2.4rem)]">From document to scored answer, in six steps</h2>
         <p className="prose-fb mt-3">
-          The drawing follows the retrieval experiment. The number of pages and chunks drawn is not to scale; the figures under each step are measured.
+          The drawing follows the revenue question through the retrieval experiment. The number of pages and chunks drawn is not to scale, and which
+          chunks light up is illustrative; the figures under each step, the answer and its score are measured. The amber chunk marks the one real
+          retrieval miss, on question C03.
         </p>
         <div className="mt-6">
-          <PipelineStory steps={steps} topK={r?.top_k ?? 8} />
+          <PipelineStory steps={steps} topK={r?.top_k ?? 8} facts={facts} />
         </div>
       </section>
 
@@ -246,7 +267,7 @@ export default function HomePage() {
       {/* ------------------------------------------------------------------ findings */}
       <section id="findings" aria-labelledby="findings-h" className="mt-6 border-y border-rule bg-ink-2">
         <div className="wrap py-14">
-          <h2 id="findings-h" className="max-w-3xl text-[clamp(1.6rem,3.2vw,2.4rem)]">What the runs showed</h2>
+          <h2 id="findings-h" className="section-rule max-w-3xl text-[clamp(1.6rem,3.2vw,2.4rem)]">What the runs showed</h2>
           <p className="mt-3 max-w-2xl rounded-sm border border-amber/50 bg-amber/10 px-4 py-3 text-[0.95rem] text-paper">
             Read these as {counts.questions} questions asked repeatedly, not {counts.completed_flash_runs} independent questions. One question moves a
             percentage by {points(1 / counts.questions)}.

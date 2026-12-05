@@ -396,7 +396,7 @@ def s_document(c, sd):
     mx = 95000.0
     groups = []
     for i, f in enumerate(v["filings"]):
-        y = 3.55 + i * 0.85
+        y = 3.68 + i * 0.85
         tokens = float(f["tokens"].replace("~", "").replace(",", "").split()[0])
         t = text(c, rx, y, 6.8, 0.3, [[(f["company"], {"bold": True}),
                                         (f"   fiscal year ended {f['fiscal_year_end']}", {"color": INK2, "size": 11.5})]],
@@ -479,7 +479,7 @@ def s_chunks(c, sd):
     text(c, gx, gy + 4 * (chh + g) + 0.02, 6.0, 0.3, "40 shown for illustration. Costco's filing has 281, Nike's 504.",
          size=11, color=INK2)
     a1 = line(c, 6.85, 3.6, 7.6, 3.6, color=INK, lw=1.5, arrow=True)
-    t8 = text(c, 7.8, 2.35, 2.4, 0.3, "TOP 8 BY SIMILARITY", size=10.5, bold=True, spc=120, color=ACCENT)
+    t8 = text(c, 7.8, 2.35, 2.4, 0.3, "8 CLOSEST IN MEANING", size=10.5, bold=True, spc=120, color=ACCENT)
     top = []
     for i in range(8):
         r_, col = divmod(i, 2)
@@ -518,7 +518,9 @@ def s_quote(c, sd):
     text(c, 0.7, 5.55, 3, 0.3, "WHAT WE MEASURE", size=10.5, color=c.fg2, bold=True, spc=160)
     ms = []
     for i, m_ in enumerate(v["measures"]):
-        ms.append(text(c, 0.7 + i * 2.6, 5.9, 2.5, 0.55, m_, font=SERIF, size=24, color=PAPER))
+        ms.append(text(c, 0.7 + i * 2.6, 5.85, 2.5, 0.5, m_, font=SERIF, size=24, color=PAPER))
+    for i, note in enumerate(v.get("measure_notes", [])):  # optional one-line plain-words gloss per measure
+        ms.append(text(c, 0.7 + i * 2.6, 6.38, 2.5, 0.3, note, size=11, color=c.fg2))
     c.reveal(*ms)
 
 
@@ -531,8 +533,8 @@ def s_benchmark(c, sd):
         sts.append(stat(c, 0.7, y, 3.2, st["value"], st["label"], vsize=44, vcolor=ACCENT, lsize=13))
         y += 1.38
     hi = [i for i, r in enumerate(v["rows"]) if r[0] in v["highlight_rows"]]
-    tb = table(c, 4.3, 2.4, 8.33, [0.85, 5.6, 1.88], v["rows"], v["columns"], row_h=0.4, size=12.5, hi_rows=hi)
-    note = text(c, 4.3, 6.1, 8.3, 0.6, sd["body"], size=12.5, color=INK2, after=2)
+    tb = table(c, 4.3, 2.4, 8.33, [0.85, 5.6, 1.88], v["rows"], v["columns"], row_h=0.385, size=12.5, hi_rows=hi)
+    note = text(c, 4.3, 5.98, 8.3, 0.75, sd["body"], size=12.5, color=INK2, after=2)
     c.reveal(tb, note)
     c.reveal(*sts[2])
 
@@ -604,7 +606,7 @@ def s_pipeline(c, sd):
                         ("   " + wfl["name"], {"bold": True})]], size=13)
             t2 = text(c, x1, yy + 0.42, x2 - x1, 0.5, wfl["detail"], size=11, color=INK2, spacing=1.08, align=al)
             wf += [ln, t1, t2]
-    bl = text(c, 0.7, 6.38, 11.9, 0.3, "  ".join(sd["body"]), size=12, color=INK2)
+    bl = text(c, 0.7, 6.22, 11.9, 0.5, "  ".join(sd["body"]), size=12, color=INK2)
     c.reveal(*groups[1], *groups[2])
     c.reveal(*groups[3], *groups[4])
     c.reveal(*groups[5])
@@ -641,7 +643,7 @@ def s_accuracy(c, sd):
     ch.name = "Accuracy chart"
     rx = 9.05
     s1 = stat(c, rx, 2.5, 3.5, v["callout"]["value"], v["callout"]["label"], vsize=66, vcolor=ACCENT, lsize=14)
-    bl = body_lines(c, sd, rx, 4.35, 3.55, size=14.5, gap=6)
+    bl = body_lines(c, sd, rx, 4.3, 3.55, size=13, gap=6)
     e2 = be["E2"]
     nb = box(c, rx, 5.5, 3.58, 1.05, fill=None, line=INK2, dash=True)
     nt = text(c, rx + 0.18, 5.58, 3.25, 0.9,
@@ -659,11 +661,11 @@ def s_efficiency(c, sd):
     cols = [EXP_COLOR[e] for e in FLASH]
     pw, g, y, h = 3.78, 0.29, 2.75, 3.0
     specs = [
-        ("Mean input tokens per call", [("Input tokens", [be[e]["mean_input_tokens"] for e in FLASH])], "#,##0", cols, False),
-        ("Estimated cost per call (USD)", [("Cost per call", [round(be[e]["est_cost_per_call_usd"], 4) for e in FLASH])],
+        ("Average tokens sent per question", [("Tokens sent", [be[e]["mean_input_tokens"] for e in FLASH])], "#,##0", cols, False),
+        ("Estimated cost per question (USD)", [("Estimated cost", [round(be[e]["est_cost_per_call_usd"], 4) for e in FLASH])],
          '"$"0.0000', cols, False),
-        ("Response time in seconds", [("Median", [round(be[e]["latency_median_ms"] / 1000, 1) for e in FLASH]),
-                                      ("p90", [round(be[e]["latency_p90_ms"] / 1000, 1) for e in FLASH])],
+        ("Response time in seconds", [("Typical (median)", [round(be[e]["latency_median_ms"] / 1000, 1) for e in FLASH]),
+                                      ("Slow (p90)", [round(be[e]["latency_p90_ms"] / 1000, 1) for e in FLASH])],
          "0.0", [INK, MUTE], True),
     ]
     charts = []
@@ -881,6 +883,7 @@ def main():
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     prs.core_properties.title = f'{DECK["title"]}: {DECK["subtitle"]}'
     prs.core_properties.author = ", ".join(DECK["team"])
+    prs.core_properties.last_modified_by = ", ".join(DECK["team"])  # the python-pptx template default is its author
     blank = prs.slide_layouts[6]
     summary = []
     for sd in DECK["slides"]:

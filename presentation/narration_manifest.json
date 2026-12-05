@@ -2,17 +2,18 @@
   "engine": "Kokoro TTS via kokoro-onnx (runs locally, no network at synthesis time)",
   "model": "Kokoro-82M v1.0 (kokoro-v1.0.onnx + voices-v1.0.bin from the kokoro-onnx GitHub releases)",
   "voice": "af_heart (stock synthetic American English voice shipped with the model; not a clone of any person)",
-  "speed": 0.95,
+  "speed": 0.93,
   "licence": "Apache-2.0 (Kokoro-82M model weights); kokoro-onnx library MIT",
   "audio_format": "MP3, mono, 44.1 kHz, 112 kbps, loudness-normalized (ffmpeg loudnorm I=-16 LUFS, TP=-1.5 dB)",
   "pauses_seconds": {
     "lead_in": 0.35,
     "between_sentences": 0.45,
-    "before_key_finding": 0.85,
+    "before_key_finding": 0.9,
+    "after_question": 0.7,
     "tail": 0.6
   },
-  "total_duration_seconds": 523.63,
-  "total_duration_readable": "8 min 44 s",
+  "total_duration_seconds": 675.76,
+  "total_duration_readable": "11 min 16 s",
   "slides": [
     {
       "slide": 1,
@@ -21,8 +22,10 @@
       "audio": "audio/slide-01.mp3",
       "transcript": "transcripts/slide-01.txt",
       "captions": "captions/slide-01.vtt",
-      "duration_seconds": 29.61,
-      "sentences": 6
+      "duration_seconds": 39.35,
+      "sentences": 9,
+      "words": 89,
+      "words_per_minute": 136
     },
     {
       "slide": 2,
@@ -31,8 +34,10 @@
       "audio": "audio/slide-02.mp3",
       "transcript": "transcripts/slide-02.txt",
       "captions": "captions/slide-02.vtt",
-      "duration_seconds": 30.31,
-      "sentences": 8
+      "duration_seconds": 36.49,
+      "sentences": 11,
+      "words": 88,
+      "words_per_minute": 145
     },
     {
       "slide": 3,
@@ -41,8 +46,10 @@
       "audio": "audio/slide-03.mp3",
       "transcript": "transcripts/slide-03.txt",
       "captions": "captions/slide-03.vtt",
-      "duration_seconds": 30.72,
-      "sentences": 8
+      "duration_seconds": 39.9,
+      "sentences": 11,
+      "words": 97,
+      "words_per_minute": 146
     },
     {
       "slide": 4,
@@ -51,8 +58,10 @@
       "audio": "audio/slide-04.mp3",
       "transcript": "transcripts/slide-04.txt",
       "captions": "captions/slide-04.vtt",
-      "duration_seconds": 25.53,
-      "sentences": 8
+      "duration_seconds": 38.37,
+      "sentences": 12,
+      "words": 102,
+      "words_per_minute": 160
     },
     {
       "slide": 5,
@@ -61,8 +70,10 @@
       "audio": "audio/slide-05.mp3",
       "transcript": "transcripts/slide-05.txt",
       "captions": "captions/slide-05.vtt",
-      "duration_seconds": 28.2,
-      "sentences": 9
+      "duration_seconds": 36.26,
+      "sentences": 12,
+      "words": 91,
+      "words_per_minute": 151
     },
     {
       "slide": 6,
@@ -71,8 +82,10 @@
       "audio": "audio/slide-06.mp3",
       "transcript": "transcripts/slide-06.txt",
       "captions": "captions/slide-06.vtt",
-      "duration_seconds": 31.83,
-      "sentences": 9
+      "duration_seconds": 37.64,
+      "sentences": 13,
+      "words": 99,
+      "words_per_minute": 158
     },
     {
       "slide": 7,
@@ -81,8 +94,10 @@
       "audio": "audio/slide-07.mp3",
       "transcript": "transcripts/slide-07.txt",
       "captions": "captions/slide-07.vtt",
-      "duration_seconds": 25.74,
-      "sentences": 6
+      "duration_seconds": 36.48,
+      "sentences": 15,
+      "words": 86,
+      "words_per_minute": 141
     },
     {
       "slide": 8,
@@ -91,8 +106,10 @@
       "audio": "audio/slide-08.mp3",
       "transcript": "transcripts/slide-08.txt",
       "captions": "captions/slide-08.vtt",
-      "duration_seconds": 29.25,
-      "sentences": 9
+      "duration_seconds": 42.64,
+      "sentences": 11,
+      "words": 108,
+      "words_per_minute": 152
     },
     {
       "slide": 9,
@@ -101,8 +118,10 @@
       "audio": "audio/slide-09.mp3",
       "transcript": "transcripts/slide-09.txt",
       "captions": "captions/slide-09.vtt",
-      "duration_seconds": 27.46,
-      "sentences": 9
+      "duration_seconds": 39.22,
+      "sentences": 12,
+      "words": 91,
+      "words_per_minute": 139
     },
     {
       "slide": 10,
@@ -111,8 +130,10 @@
       "audio": "audio/slide-10.mp3",
       "transcript": "transcripts/slide-10.txt",
       "captions": "captions/slide-10.vtt",
-      "duration_seconds": 30.61,
-      "sentences": 7
+      "duration_seconds": 39.7,
+      "sentences": 8,
+      "words": 103,
+      "words_per_minute": 156
     },
     {
       "slide": 11,
@@ -121,8 +142,10 @@
       "audio": "audio/slide-11.mp3",
       "transcript": "transcripts/slide-11.txt",
       "captions": "captions/slide-11.vtt",
-      "duration_seconds": 32.09,
-      "sentences": 11
+      "duration_seconds": 40.43,
+      "sentences": 12,
+      "words": 103,
+      "words_per_minute": 153
     },
     {
       "slide": 12,
@@ -131,18 +154,22 @@
       "audio": "audio/slide-12.mp3",
       "transcript": "transcripts/slide-12.txt",
       "captions": "captions/slide-12.vtt",
-      "duration_seconds": 28.65,
-      "sentences": 9
+      "duration_seconds": 33.54,
+      "sentences": 11,
+      "words": 80,
+      "words_per_minute": 143
     },
     {
       "slide": 13,
       "id": "efficiency-results",
-      "title": "Retrieval used 95% fewer input tokens and cost 81% less per call",
+      "title": "Retrieval sent 95% less text to the model and cost an estimated 81% less per question",
       "audio": "audio/slide-13.mp3",
       "transcript": "transcripts/slide-13.txt",
       "captions": "captions/slide-13.vtt",
-      "duration_seconds": 27.37,
-      "sentences": 8
+      "duration_seconds": 36.45,
+      "sentences": 11,
+      "words": 92,
+      "words_per_minute": 151
     },
     {
       "slide": 14,
@@ -151,8 +178,10 @@
       "audio": "audio/slide-14.mp3",
       "transcript": "transcripts/slide-14.txt",
       "captions": "captions/slide-14.vtt",
-      "duration_seconds": 30.91,
-      "sentences": 10
+      "duration_seconds": 37.65,
+      "sentences": 11,
+      "words": 96,
+      "words_per_minute": 153
     },
     {
       "slide": 15,
@@ -161,18 +190,22 @@
       "audio": "audio/slide-15.mp3",
       "transcript": "transcripts/slide-15.txt",
       "captions": "captions/slide-15.vtt",
-      "duration_seconds": 30.06,
-      "sentences": 7
+      "duration_seconds": 36.12,
+      "sentences": 11,
+      "words": 95,
+      "words_per_minute": 158
     },
     {
       "slide": 16,
       "id": "capacity-limitation",
-      "title": "The larger-model test did not complete, so we do not compare it",
+      "title": "The larger-model test could not run, so we do not compare it",
       "audio": "audio/slide-16.mp3",
       "transcript": "transcripts/slide-16.txt",
       "captions": "captions/slide-16.vtt",
-      "duration_seconds": 29.27,
-      "sentences": 7
+      "duration_seconds": 39.74,
+      "sentences": 12,
+      "words": 101,
+      "words_per_minute": 152
     },
     {
       "slide": 17,
@@ -181,8 +214,10 @@
       "audio": "audio/slide-17.mp3",
       "transcript": "transcripts/slide-17.txt",
       "captions": "captions/slide-17.vtt",
-      "duration_seconds": 28.78,
-      "sentences": 8
+      "duration_seconds": 35.91,
+      "sentences": 10,
+      "words": 91,
+      "words_per_minute": 152
     },
     {
       "slide": 18,
@@ -191,8 +226,10 @@
       "audio": "audio/slide-18.mp3",
       "transcript": "transcripts/slide-18.txt",
       "captions": "captions/slide-18.vtt",
-      "duration_seconds": 27.24,
-      "sentences": 8
+      "duration_seconds": 29.87,
+      "sentences": 10,
+      "words": 76,
+      "words_per_minute": 153
     }
   ]
 }

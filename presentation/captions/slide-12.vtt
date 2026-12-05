@@ -5,34 +5,42 @@ WEBVTT
 Now the results.
 
 2
-00:00:01.952 --> 00:00:05.365
-With no context, accuracy was twelve and a half percent.
+00:00:01.952 --> 00:00:05.216
+With no document, the model got one question in eight.
 
 3
-00:00:05.815 --> 00:00:07.735
-That is the one correct refusal.
+00:00:05.666 --> 00:00:08.695
+That's the trap question, where declining was correct.
 
 4
-00:00:08.185 --> 00:00:10.532
-With the full filing, one hundred percent.
+00:00:09.145 --> 00:00:11.897
+With the whole filing, it got every answer right.
 
 5
-00:00:10.982 --> 00:00:14.801
-With retrieval, eighty-three percent, which is 20 of 24.
+00:00:12.347 --> 00:00:15.483
+Retrieval landed in between, at 83 percent.
 
 6
-00:00:15.251 --> 00:00:18.323
-And with the hand-picked excerpt, one hundred percent again.
+00:00:15.933 --> 00:00:17.512
+And the hand-picked passage?
 
 7
-00:00:18.773 --> 00:00:20.351
-One more number matters here.
+00:00:18.212 --> 00:00:19.385
+Full marks again.
 
 8
-00:00:21.201 --> 00:00:25.660
-Across all eighty completed runs, the model made zero confident errors.
+00:00:19.835 --> 00:00:21.457
+Here's the surprising part.
 
 9
-00:00:26.110 --> 00:00:28.051
-When it was not right, it declined.
+00:00:22.357 --> 00:00:26.581
+Across every run that finished, the model never made a confident error.
+
+10
+00:00:27.031 --> 00:00:30.124
+That means a wrong answer delivered as if it were right.
+
+11
+00:00:30.574 --> 00:00:32.942
+When it couldn't find the answer, it said so.
 

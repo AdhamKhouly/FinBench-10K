@@ -115,11 +115,14 @@ Not verified on the live system:
 
 ## 6. Website and presentation QA
 
-**Stub. Not covered on this page.** Checks of the website and of the slide deck (links, figures against
-`docs/FINDINGS.md`, rendering, accessibility, narration) are recorded in:
+Recorded in detail in `website/QA.md`, `presentation/QA.md` and `presentation/AUDIO_REVIEW.md`. In summary:
 
-- `website/QA.md`
-- `presentation/QA.md`
-
-Results from those files should not be assumed here. If either file is missing, that QA has not been
-recorded.
+- **Website, production (https://finbench-10k.vercel.app):** 150 Playwright tests on Chromium, Firefox, WebKit
+  and two emulated phones, 142 passed and 8 skipped by design; Lighthouse 97 to 100 on every category for three
+  pages, mobile and desktop. Real devices, screen readers and GPU frame rate were not tested.
+- **Deck:** all 18 slides rendered and inspected; PowerPoint 16 opened the file, listed 18 slides, 18 sound
+  objects and the transitions, ran the slide show, and reported each clip as playing when started by script.
+  Whether the sound is audible, and whether a mouse click on the speaker icon starts it, was not checked by a person.
+- **Narration:** 11 min 16 s in 18 clips. Loudness, pauses and pace were measured, and a local speech-to-text
+  pass gave a word error rate of about 1%. Nobody has listened to it; naturalness and the pronunciation of the
+  team's names need a human ear (`presentation/audio/review_sample.mp3`).

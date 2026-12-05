@@ -9,7 +9,7 @@ filing, a few retrieved passages, or nothing at all, and what does each choice c
 ![Vertex AI](https://img.shields.io/badge/Google%20Cloud-Vertex%20AI-4285F4?logo=googlecloud&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Model-Gemini%203.8%20Flash-8E75B2?logo=googlegemini&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-website-000000?logo=nextdotjs&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-static%20export-000000?logo=vercel&logoColor=white)
+[![Website](https://img.shields.io/badge/Website-finbench--10k.vercel.app-000000?logo=vercel&logoColor=white)](https://finbench-10k.vercel.app)
 ![SEC EDGAR](https://img.shields.io/badge/Data-SEC%20EDGAR%2010--K-0B1F3A)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
@@ -23,8 +23,8 @@ call is logged with tokens and latency so accuracy can be set against cost.
 |---|---|
 | Report | [PDF](report/FinBench-10K_Report.pdf) · [Word](report/FinBench-10K_Report.docx) · [Markdown](report/FinBench-10K_Report.md) |
 | Recommendation memo (2 to 3 pages) | [PDF](report/FinBench-10K_Memo.pdf) · [Word](report/FinBench-10K_Memo.docx) |
-| Presentation | [PowerPoint](presentation/FinBench-10K.pptx) · [PDF](presentation/FinBench-10K.pdf) · [narration audio](presentation/audio/) |
-| Website | [`website/`](website/) (Next.js; public deployment pending approval) |
+| Presentation (18 slides, 11 min 16 s narration) | [PowerPoint](presentation/FinBench-10K.pptx) · [PDF](presentation/FinBench-10K.pdf) · [narration audio](presentation/audio/) · [web version](https://finbench-10k.vercel.app/presentation/) |
+| Website | **[finbench-10k.vercel.app](https://finbench-10k.vercel.app)** · source in [`website/`](website/) |
 | Verified numbers | [`docs/FINDINGS.md`](docs/FINDINGS.md) · [`results/final/metrics.json`](results/final/metrics.json) |
 
 ## What is a 10-K?
@@ -72,7 +72,8 @@ E1 to E4 run each question three times; E0 runs once. That is 104 planned runs.
 - **A hand-picked excerpt matched the full filing at about one seventh of the cost.** It is an upper bound for
   retrieval, not something that can be deployed: a person chose the passage knowing the answer.
 - **The larger-model comparison could not be run.** 23 of 24 Gemini 4 Argon requests ended in HTTP 429
-  (resource exhausted). E2 is reported as an execution-reliability result and left out of every comparison.
+  (resource exhausted): the service had no capacity for the requests. That is an availability limit, not
+  evidence about the model's financial reasoning, so E2 is left out of every comparison.
 
 ![Accuracy against estimated cost per call](report/figures/fig2_accuracy_cost_frontier.png)
 
@@ -80,7 +81,9 @@ E1 to E4 run each question three times; E0 runs once. That is 104 planned runs.
 
 **Read these numbers with care.** The benchmark has eight questions on two companies; the 80 completed Flash
 runs are repeats of those eight, not 80 independent questions. The answer key and the LLM judge have not yet
-been checked by a second person. Costs are estimates from list prices, not invoices. Details:
+been checked by a second person. Costs are estimates (token counts at Vertex AI list prices), not invoices;
+judge and embedding calls are outside the per-call figures. The assignment aims for 20 to 30 cases and this
+benchmark has 8 ([compliance analysis](docs/ASSIGNMENT_COMPLIANCE.md)). Details:
 [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 
 ## How it works
@@ -106,11 +109,12 @@ The three workflows run in n8n. The answer key is read only by WF-C; the answeri
 ![WF-C evaluation and analysis](docs/diagrams/WF-C-evaluation-analysis.png)
 
 These diagrams are rendered from the exported workflow JSON by `tools/draw_workflows.py`. They are not
-screenshots of the n8n editor.
+screenshots of the n8n editor; editor and execution screenshots still have to be captured by a team member
+with access to the n8n instance ([steps](docs/LIVE_UPDATE_STEPS.md)).
 
 ## Website
 
-The site is a static Next.js export with six pages: a scroll-driven research story, an experiment explorer
+Live at **[finbench-10k.vercel.app](https://finbench-10k.vercel.app)**. The site is a static Next.js export with six pages: a scroll-driven research story, an experiment explorer
 with real model answers, a results dashboard recomputed in the browser from the canonical runs, an interactive
 methodology page, a presentation mode with per-slide narration, captions and transcripts, and a resources page.
 Run it locally with `cd website && npm install && npm run dev`; see [`website/README.md`](website/README.md)
@@ -121,6 +125,11 @@ and the test record in [`website/QA.md`](website/QA.md).
 | ![Home page](docs/screenshots/readme-home.png) | ![Results dashboard](docs/screenshots/readme-results.png) |
 | **Experiment explorer** | **Presentation mode** |
 | ![Experiment explorer](docs/screenshots/readme-experiments.png) | ![Presentation mode](docs/screenshots/readme-presentation.png) |
+| **3D journey: retrieval keeps 8 chunks and misses one** | **3D journey: the selected chunks reach the model** |
+| ![Retrieval step](docs/screenshots/scene-3-retrieval.png) | ![Model step](docs/screenshots/scene-4-model.png) |
+
+Page screenshots were captured from the production site on 5 December 2026. The 3D scene is an illustration of
+the pipeline; the figures printed beside it are measured.
 
 ## Reproduce
 
@@ -165,7 +174,9 @@ planning/        scoring specification, data validation notes, decisions
 [Evaluation and scoring](docs/EVALUATION.md) · [Data cleaning](docs/DATA_CLEANING.md) ·
 [Answer-key audit](docs/ANSWER_KEY_AUDIT.md) · [Costs](docs/COSTS.md) · [Testing](docs/TESTING.md) ·
 [Limitations](docs/LIMITATIONS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) ·
-[Assignment checklist](docs/RUBRIC_CHECKLIST.md) · [Open human-review items](docs/HUMAN_REVIEW_TODO.md) ·
+[Assignment checklist](docs/RUBRIC_CHECKLIST.md) · [Assignment compliance](docs/ASSIGNMENT_COMPLIANCE.md) ·
+[Human verification guide](docs/HUMAN_VERIFICATION_GUIDE.md) · [Open human-review items](docs/HUMAN_REVIEW_TODO.md) ·
+[Live spreadsheet and n8n update steps](docs/LIVE_UPDATE_STEPS.md) ·
 [Assets and licences](docs/ASSETS_AND_LICENSES.md) · [AI assistance disclosure](docs/AI_DISCLOSURE.md)
 
 ## Team

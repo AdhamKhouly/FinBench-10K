@@ -5,7 +5,7 @@
   "file": "FinBench-10K.pptx",
   "href": "/downloads/FinBench-10K.pptx",
   "exists": true,
-  "bytes": 6409945
+  "bytes": 8160018
  },
  {
   "key": "deck-pdf",
@@ -13,7 +13,7 @@
   "file": "FinBench-10K-Slides.pdf",
   "href": "/downloads/FinBench-10K-Slides.pdf",
   "exists": true,
-  "bytes": 7970473
+  "bytes": 10110659
  },
  {
   "key": "report",
@@ -21,7 +21,7 @@
   "file": "FinBench-10K_Report.pdf",
   "href": "/downloads/FinBench-10K_Report.pdf",
   "exists": true,
-  "bytes": 1126643
+  "bytes": 1129124
  },
  {
   "key": "memo",
@@ -29,6 +29,6 @@
   "file": "FinBench-10K_Memo.pdf",
   "href": "/downloads/FinBench-10K_Memo.pdf",
   "exists": true,
-  "bytes": 239316
+  "bytes": 239592
  }
 ]

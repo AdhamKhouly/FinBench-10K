@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+// Set BASE_URL to test a deployed site (for example the production URL) instead of the local build.
+const REMOTE = process.env.BASE_URL;
 
 // Runs against the production build in out/ (npm run build first).
 export default defineConfig({
@@ -11,8 +13,8 @@ export default defineConfig({
   workers: 4,
   retries: 0,
   reporter: [['list']],
-  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
-  webServer: { command: `npx serve out -l ${PORT} --no-clipboard`, url: `http://localhost:${PORT}`, reuseExistingServer: true, timeout: 60_000 },
+  use: { baseURL: REMOTE || `http://localhost:${PORT}`, trace: 'retain-on-failure' },
+  webServer: REMOTE ? undefined : { command: `npx serve out -l ${PORT} --no-clipboard`, url: `http://localhost:${PORT}`, reuseExistingServer: true, timeout: 60_000 },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },

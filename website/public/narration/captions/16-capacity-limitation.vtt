@@ -1,30 +1,50 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.419
-One experiment did not go to plan.
+00:00:00.350 --> 00:00:02.377
+One experiment didn't go to plan.
 
 2
-00:00:02.869 --> 00:00:06.603
-E two was meant to test a larger model on the full filing.
+00:00:02.827 --> 00:00:06.453
+E2 was meant to try a larger model on the full filing.
 
 3
-00:00:07.053 --> 00:00:10.509
-Only one of the 24 planned runs returned an answer.
+00:00:06.903 --> 00:00:08.610
+We planned 24 runs.
 
 4
-00:00:10.959 --> 00:00:18.383
-The other 23 came back with an error code, four two nine, which means the service had no capacity for our requests.
+00:00:09.060 --> 00:00:11.001
+Only one came back with an answer.
 
 5
-00:00:18.833 --> 00:00:20.817
-We did not swap in a different model.
+00:00:11.451 --> 00:00:14.929
+The other 23 returned an error, called 429.
 
 6
-00:00:21.267 --> 00:00:25.469
-One answer is not a sample, so we leave E two out of every comparison.
+00:00:15.379 --> 00:00:18.003
+In plain words, it means too many requests.
 
 7
-00:00:26.319 --> 00:00:28.666
-We cannot say whether a larger model helps.
+00:00:18.453 --> 00:00:21.631
+The cloud service had no capacity available for us.
+
+8
+00:00:22.081 --> 00:00:23.703
+That's a limit of the service.
+
+9
+00:00:24.603 --> 00:00:28.123
+It tells us nothing about how well the larger model reasons.
+
+10
+00:00:28.573 --> 00:00:32.519
+We didn't swap in a different model, because that would change the experiment.
+
+11
+00:00:32.969 --> 00:00:35.529
+So we leave E2 out of every comparison.
+
+12
+00:00:36.429 --> 00:00:39.139
+We simply can't say whether a larger model helps.
 

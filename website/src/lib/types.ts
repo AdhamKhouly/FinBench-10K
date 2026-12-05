@@ -161,7 +161,7 @@ export interface Workflow { id: string; file: string; name: string; node_count: 
 export interface DeckVisual { type: string; [k: string]: unknown }
 export interface DeckSlide {
   n: number; id: string; chapter?: string; title: string; kicker?: string; body?: string[];
-  visual?: DeckVisual; reveal?: unknown[]; notes?: string; narration?: string;
+  visual?: DeckVisual; reveal?: unknown[]; notes?: string; narration?: string; glossary?: { term: string; plain: string }[];
 }
 export interface Deck { slides: DeckSlide[]; [k: string]: unknown }
 export interface NarrationEntry {

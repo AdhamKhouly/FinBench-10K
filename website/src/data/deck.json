@@ -1,6 +1,6 @@
 {
  "title": "FinBench-10K",
- "subtitle": "Does the way we hand a model a 10-K change the answers it gives?",
+ "subtitle": "Does the way we hand an AI model a company's annual report change the answers it gives?",
  "team": [
   "Adham Elkhouly",
   "Ashwin Pillanda Ravindra",
@@ -10,7 +10,7 @@
  "course": "BA808 Generative AI for Business Analytics",
  "school": "Boston University Questrom School of Business",
  "date": "December 2026",
- "source_line": "Source: FinBench-10K canonical results, 5 Dec 2026 (n = 8 questions × repeats)",
+ "source_line": "Source: FinBench-10K final results, 5 Dec 2026 (8 questions, each asked up to 3 times)",
  "slides": [
   {
    "n": 1,
@@ -22,11 +22,25 @@
     "The answer is printed in Costco's annual report.",
     "Can an AI model find it, and what does that take?"
    ],
+   "glossary": [
+    {
+     "term": "Total revenue",
+     "plain": "All the money the company took in."
+    },
+    {
+     "term": "Fiscal 2026",
+     "plain": "Costco's own financial year. It ended on 30 August 2026."
+    },
+    {
+     "term": "AI model",
+     "plain": "The kind of software behind chatbots: you type a question, it writes an answer."
+    }
+   ],
    "visual": {
     "type": "title",
     "question": "What was Costco's total revenue in fiscal 2026?",
     "answer": "$303,154 million",
-    "answer_source": "Costco Form 10-K, fiscal 2026, consolidated statements of income",
+    "answer_source": "Costco's annual report (Form 10-K) for fiscal 2026, its financial year ending 30 August 2026",
     "team": [
      "Adham Elkhouly",
      "Ashwin Pillanda Ravindra",
@@ -39,10 +53,10 @@
    },
    "reveal": [
     "The question",
-    "The answer in the filing: $303,154 million"
+    "The answer in the annual report: $303,154 million"
    ],
-   "notes": "Open slowly. Read the question aloud and let the room guess before the answer appears. We want everyone to feel how easy this looks. Then introduce the four of us and say that the next ten minutes are about what happens when we hand this same question to a language model in different ways.",
-   "narration": "Here is a simple question. What was Costco's total revenue in fiscal 2026? The answer is printed in Costco's annual report: 303 billion, 154 million dollars. A person holding the report can find it in a minute. We wanted to know whether an AI model can find it too, and what it takes to make that happen. We are Adham, Ashwin, Sanjay and Xiaoquan, and this is FinBench-10K."
+   "notes": "Open slowly. Read the question aloud and let the room guess before the answer appears. Say in passing that total revenue is all the money Costco took in, and that fiscal 2026 is just its financial year. Then introduce the four of us and say the next ten minutes are about handing this one question to an AI model in different ways.",
+   "narration": "Let's start with a simple question. What was Costco's total revenue in fiscal 2026? Total revenue just means all the money the company took in. And fiscal 2026 is simply Costco's financial year. The answer is printed in Costco's annual report: about 303 billion dollars. A person holding the report can find that in a minute. So can an AI model, the kind of software behind chatbots, find it too? And what does it take to get it right? We're Adham, Ashwin, Sanjay and Xiaoquan, and this is FinBench-10K."
   },
   {
    "n": 2,
@@ -51,8 +65,18 @@
    "title": "A wrong financial number looks exactly like a right one",
    "kicker": "Why it matters",
    "body": [
-    "All three figures below are real and come from the same filing.",
+    "All three figures below are real and come from the same annual report.",
     "Only one answers the question."
+   ],
+   "glossary": [
+    {
+     "term": "Net sales",
+     "plain": "Money from goods sold. At Costco it leaves out the membership fees, so it is smaller than total revenue."
+    },
+    {
+     "term": "Confident wrong answer",
+     "plain": "A wrong figure stated as if it were right."
+    }
    ],
    "visual": {
     "type": "compare-cards",
@@ -61,6 +85,7 @@
       "title": "Total revenue",
       "stat": "$303,154 M",
       "lines": [
+       "All the money Costco took in",
        "The figure the question asks for"
       ],
       "tone": "good"
@@ -75,24 +100,24 @@
       "tone": "bad"
      },
      {
-      "title": "United States segment",
+      "title": "United States only",
       "stat": "$219,823 M",
       "lines": [
-       "One region, not the company",
+       "One region, not the whole company",
        "Plausible, and wrong"
       ],
       "tone": "bad"
      }
     ],
-    "note": "Figures in millions of US dollars, Costco Form 10-K for fiscal 2026."
+    "note": "Figures in millions of US dollars (M), from Costco's annual report for fiscal 2026."
    },
    "reveal": [
     "Total revenue",
     "Net sales",
-    "United States segment"
+    "United States only"
    ],
-   "notes": "The point here is that nobody can tell a wrong figure from a right one by looking at it. We picked two real numbers from the same report that a careless reader, or a careless model, could give instead. Say plainly that we would rather a system says it does not know than hand over the wrong line with confidence.",
-   "narration": "Why does this matter? Because in finance, a wrong number looks exactly like a right one. Costco's report also shows net sales of 297 billion dollars, and United States revenue of about 220 billion. Both are real. Both are in the same document. Neither is the answer. People lend, invest and report on figures like these. So a confident wrong answer is worse than no answer at all."
+   "notes": "The point is that nobody can tell a wrong figure from a right one just by looking. We picked two real numbers from the same report that a careless reader, or a careless model, could give instead. Say plainly that we would rather a system says it does not know than hand over the wrong line with confidence.",
+   "narration": "Why does this matter? Because in finance, a wrong number looks exactly like a right one. Take Costco's report. It also shows net sales, which is revenue without the membership fees. And it shows revenue for the United States alone. Both figures are real. Both are in the same report. Neither one answers our question. People lend money, invest and write reports based on numbers like these. So here's the idea behind our whole project. A wrong answer given with confidence is worse than no answer at all."
   },
   {
    "n": 3,
@@ -101,13 +126,31 @@
    "title": "The answer sits inside a very long document",
    "kicker": "Meet the 10-K",
    "body": [
-    "A 10-K is the annual report every US public company files with the SEC.",
-    "Models read text in tokens, pieces of about four characters."
+    "A 10-K is the annual report a US-listed company must file with (send to) the SEC, the markets regulator. We call it “the filing”.",
+    "AI models count text in tokens: word pieces of about four characters."
+   ],
+   "glossary": [
+    {
+     "term": "10-K",
+     "plain": "The official yearly report of a company whose shares trade on the US stock market."
+    },
+    {
+     "term": "SEC",
+     "plain": "The Securities and Exchange Commission, the US regulator that these reports are sent to."
+    },
+    {
+     "term": "Filing",
+     "plain": "An official document a company hands in to the regulator. Here: the 10-K."
+    },
+    {
+     "term": "Token",
+     "plain": "A piece of a word, about four characters. It is how AI models measure length."
+    }
    ],
    "visual": {
     "type": "document",
     "document": "Form 10-K",
-    "what": "Annual report filed with the US Securities and Exchange Commission",
+    "what": "Annual report filed with the US Securities and Exchange Commission (SEC)",
     "filings": [
      {
       "company": "Costco Wholesale",
@@ -131,18 +174,32 @@
     "Nike: ~95,000 tokens",
     "The one line we need"
    ],
-   "notes": "Assume nobody has opened a 10-K. Describe it as the long official yearly report: business description, risks, management's discussion, then the financial statements and notes. Explain a token as a word piece, the unit models read and are billed in. The highlighted row is the whole answer to our first question.",
-   "narration": "The report is called a 10-K. Every public company in the United States files one each year. It describes the business, the risks, and the full financial statements. It is long. Costco's runs to about 216 thousand characters. A model counts that as roughly 54 thousand tokens, which are small pieces of words. Nike's is almost twice that. Somewhere inside, on one line of one table, is the number we asked for."
+   "notes": "Assume nobody has opened a 10-K. Describe it as the long official yearly report: what the business does, its risks, then the financial tables. Explain a token as a piece of a word, the unit AI models count and are billed in. The highlighted row is the whole answer to our first question.",
+   "narration": "So what is this report? It's called a 10-K. Every company whose shares trade on the US stock market has to send one, each year, to the regulator. That's the Securities and Exchange Commission, or SEC. Handing in an official document is called filing, so we'll call the report the filing. And it's long. AI models measure length in tokens. A token is a piece of a word, about four characters. The Costco filing comes to roughly 54 thousand tokens. Nike's is almost twice that. Somewhere in there, on one line of one table, is our number."
   },
   {
    "n": 4,
    "id": "no-information",
    "chapter": "Three ways to ask",
    "title": "With no filing, the model declined every question and invented nothing",
-   "kicker": "E0 · No context",
+   "kicker": "Experiment E0 · No document given",
    "body": [
-    "It declined all 8 questions.",
-    "1 of 8 counts as correct, because one question has no answer."
+    "Context means the text we hand the model along with the question. Here: none.",
+    "It declined all 8 of our questions. One has no answer, so 1 of 8 counts as correct."
+   ],
+   "glossary": [
+    {
+     "term": "Context",
+     "plain": "The text we hand the model along with the question."
+    },
+    {
+     "term": "Declined",
+     "plain": "The model said it did not have the information, instead of giving a figure."
+    },
+    {
+     "term": "Trained",
+     "plain": "A model learns from a large pile of text collected up to a certain date. It knows nothing published after that."
+    }
    ],
    "visual": {
     "type": "big-number",
@@ -155,29 +212,43 @@
      },
      {
       "value": "1 of 8",
-      "label": "correct (12.5%), a correct refusal"
+      "label": "correct (12.5%): the one question where declining is right"
      }
     ],
     "quote": "The provided context does not contain information to answer the question regarding Costco's total revenue for fiscal 2026.",
-    "quote_source": "Model answer, E0, question C01"
+    "quote_source": "The model's actual reply, experiment E0, question C01"
    },
    "reveal": [
     "The model's actual reply",
     "8 of 8 declined",
     "0 invented numbers"
    ],
-   "notes": "This is our baseline, and it surprised some of us. These filings were published after the model was trained, so it cannot know them. We expected a guess. It gave none. Be careful with the 12.5 percent: it is a floor that comes from one question where declining is the right answer, not from any knowledge.",
-   "narration": "First, we asked the model with no document at all. Just the question. These filings came out after the model was trained, so it had never seen them. It declined all eight questions. One of the eight has no answer in the filing, so declining was right that once. That gives one correct out of eight. What matters more is what it did not do. It did not invent a single number."
+   "notes": "This is our starting point, and it surprised some of us. These filings were published after the model was trained, so it cannot know them. We expected a guess. It gave none. Be careful with the 12.5 percent: it comes from one question where declining is the right answer, not from any knowledge.",
+   "narration": "So what happens if we give the model no document at all? Just the question. The text we hand a model along with a question is called context. Here, there was none. Some background helps. A model learns from a huge pile of text, gathered up to a certain date. These two reports came out after that date, so the model had never seen them. We asked eight questions. It declined all of them. One of our questions has no answer, on purpose, so declining was correct that one time. But here's what matters most. It didn't make up a single number."
   },
   {
    "n": 5,
    "id": "give-everything",
    "chapter": "Three ways to ask",
    "title": "Given the whole filing, it answered all 24 correctly",
-   "kicker": "E1 · Full filing",
+   "kicker": "Experiment E1 · The whole filing",
    "body": [
-    "Every question, every repeat: correct.",
-    "The price is size: about 77,000 input tokens per question."
+    "8 questions, each asked 3 times: 24 answers, all correct.",
+    "The price is size: about 77,000 tokens sent with every question."
+   ],
+   "glossary": [
+    {
+     "term": "Tokens sent (input tokens)",
+     "plain": "The amount of text we send to the model: the filing plus the question."
+    },
+    {
+     "term": "Median",
+     "plain": "The typical value: half the answers came back faster, half slower."
+    },
+    {
+     "term": "Estimated cost",
+     "plain": "Tokens multiplied by the published price. Not an invoice."
+    }
    ],
    "visual": {
     "type": "big-number",
@@ -186,19 +257,19 @@
     "stats": [
      {
       "value": "77,439",
-      "label": "mean input tokens per call"
+      "label": "tokens sent per question, on average"
      },
      {
       "value": "12.4 s",
-      "label": "median response time"
+      "label": "typical wait for an answer (the median)"
      },
      {
       "value": "$0.0350",
-      "label": "estimated cost per call"
+      "label": "estimated cost per question asked"
      }
     ],
     "quote": "Costco's total revenue for fiscal 2026 was $303,154 million, consisting of $297,247 million in net sales and $5,907 million in membership fees.",
-    "quote_source": "Model answer, E1, question C01"
+    "quote_source": "The model's actual reply, experiment E1, question C01"
    },
    "reveal": [
     "The model's actual reply",
@@ -206,32 +277,50 @@
     "What it cost: tokens, time, money"
    ],
    "notes": "Now the opposite extreme: paste the entire report in front of the question. The same model that declined everything now gets everything right, including the one question it should refuse. So the knowledge was never in the model. It was in the document. Then turn to the cost, which sets up the next slide.",
-   "narration": "Next, we gave the model everything. The entire filing, pasted in front of the question. Same model, same questions. This time it answered all 24 correctly. But look at what we sent. On average, more than 77 thousand tokens for a single question. The median answer took over twelve seconds and cost about three and a half cents. That is fine for one question. It adds up for thousands."
+   "narration": "Next, the opposite. We pasted the entire filing in front of the question. Same model, same questions, and we asked each one three times. Every single answer was correct. So the knowledge was never inside the model. It was in the document. But there's a price. Each time we asked, we sent about 77 thousand tokens. That's a lot for the model to read. It's slower, and each answer cost an estimated three and a half cents. That's fine for one question. For thousands of questions a day, it adds up."
   },
   {
    "n": 6,
    "id": "relevant-part",
    "chapter": "Three ways to ask",
    "title": "Retrieval sends only the passages that look relevant",
-   "kicker": "E3 · Retrieval (RAG)",
+   "kicker": "Experiment E3 · Retrieval (RAG)",
    "body": [
-    "Cut the filing into chunks of 1,000 characters.",
-    "Find the 8 chunks most similar to the question. Send only those."
+    "Cut the filing into chunks: short passages of about 1,000 characters.",
+    "Find the 8 chunks closest in meaning to the question. Send only those."
+   ],
+   "glossary": [
+    {
+     "term": "Retrieval (RAG)",
+     "plain": "Look up the relevant passages first, then let the model answer from them. RAG is short for retrieval-augmented generation."
+    },
+    {
+     "term": "Chunk",
+     "plain": "A short passage cut from the filing, about 1,000 characters. Think of an index card."
+    },
+    {
+     "term": "Embedding",
+     "plain": "A way of turning a passage into numbers so a computer can tell which passages are about the same thing."
+    },
+    {
+     "term": "Similarity",
+     "plain": "How close in meaning a chunk is to the question, measured by comparing those numbers."
+    }
    ],
    "visual": {
     "type": "chunks",
     "steps": [
      {
       "label": "1. Cut",
-      "detail": "Costco's filing becomes 281 chunks, Nike's 504"
+      "detail": "Chunks are short passages of about 1,000 characters. Costco's filing makes 281, Nike's 504"
      },
      {
       "label": "2. Compare",
-      "detail": "Score every chunk for similarity to the question"
+      "detail": "A search tool scores how close in meaning each chunk is to the question"
      },
      {
       "label": "3. Keep 8",
-      "detail": "The 8 best-scoring chunks per company"
+      "detail": "The 8 closest chunks per company"
      },
      {
       "label": "4. Ask",
@@ -242,18 +331,18 @@
     "selected": 8,
     "stat": {
      "value": "3,902",
-     "label": "mean input tokens per call, against 77,439 for the full filing"
+     "label": "tokens sent per question on average, against 77,439 for the full filing"
     },
-    "note": "RAG stands for retrieval-augmented generation. Embedding model: text-embedding-005."
+    "note": "RAG = retrieval-augmented generation: look it up, then answer. The search turns each passage into numbers (an “embedding”) to compare meaning."
    },
    "reveal": [
     "Cut the filing into chunks",
     "Score each chunk against the question",
-    "Keep the top 8",
+    "Keep the 8 closest",
     "Send only those to the model"
    ],
-   "notes": "Explain retrieval with the picture, not the jargon. Think of tearing the report into index cards, then picking the eight cards whose wording is closest to the question. Mention the name RAG once so people recognise it later. Plant the risk here: if the right card is not among the eight, the model never sees it.",
-   "narration": "There is a middle path. It is called retrieval, or RAG. We cut the filing into small chunks, about a thousand characters each. Costco's filing becomes 281 chunks. Then a search step scores every chunk for how similar it is to the question, and keeps the top eight. The model sees only those eight. That is about 39 hundred tokens instead of 77 thousand. The risk is simple. If the right chunk is not picked, the model never sees it."
+   "notes": "Explain retrieval with the picture, not the jargon. Think of tearing the report into index cards, then picking the eight cards whose meaning is closest to the question. Mention the name RAG once so people recognise it later. Plant the risk here: if the right card is not among the eight, the model never sees it.",
+   "narration": "Is there a middle path? There is. It's called retrieval. You may also hear it called RAG. Picture tearing the filing into index cards, each holding one short passage. We call those cards chunks. Then a search tool turns every chunk into a list of numbers that captures what it's about. That's called an embedding. It does the same to the question, and picks the eight chunks closest in meaning. The model sees only those eight. That's about a twentieth of the text. But there's a catch. If the right chunk isn't picked, the model never sees the answer."
   },
   {
    "n": 7,
@@ -262,9 +351,19 @@
    "title": "Our research question",
    "kicker": "What we set out to measure",
    "body": [],
+   "glossary": [
+    {
+     "term": "Evidence",
+     "plain": "The exact words from the filing that the model quotes to show where its number came from."
+    },
+    {
+     "term": "Hand-picked excerpt",
+     "plain": "A short passage a person chose because it contains the answer."
+    }
+   ],
    "visual": {
     "type": "big-quote",
-    "quote": "How does the way we give a language model a company's 10-K — nothing, the whole filing, retrieved passages, or a hand-picked excerpt — change the accuracy, evidence, cost and speed of its answers to financial questions?",
+    "quote": "How does the way we give an AI language model a company's 10-K — nothing, the whole filing, retrieved passages, or a hand-picked excerpt — change the accuracy, evidence, cost and speed of its answers to financial questions?",
     "emphasis": [
      "nothing",
      "the whole filing",
@@ -276,6 +375,12 @@
      "Evidence",
      "Cost",
      "Speed"
+    ],
+    "measure_notes": [
+     "Is the answer right?",
+     "Does it quote its source?",
+     "What does an answer cost?",
+     "How long is the wait?"
     ]
    },
    "reveal": [
@@ -283,18 +388,40 @@
     "Four ways to give context",
     "Four things we measure"
    ],
-   "notes": "Pause here and read it once, slowly. Everything so far was the build-up to this sentence. Stress that we hold the model, the prompt and the questions fixed and change only one thing, the context. That is what lets us say the differences we see come from the context and not from something else.",
-   "narration": "That brings us to our research question. How does the way we give a language model a company's 10-K change its answers to financial questions? We compare four ways: nothing, the whole filing, retrieved passages, or a hand-picked excerpt. And we measure four things: accuracy, evidence, cost and speed. The model and the questions stay the same. Only the context changes."
+   "notes": "Pause here and read it once, slowly. Everything so far was the build-up to this sentence. Stress that we keep the model, the instructions and the questions fixed and change only one thing, the context. That is what lets us say the differences we see come from the context and not from something else.",
+   "narration": "That brings us to our research question. Does the way we hand a model a company's 10-K change the answers it gives? We compare four ways. Give it nothing. Give it the whole filing. Give it retrieved passages. Or give it one hand-picked excerpt. And we measure four things. Accuracy: is the answer right? Evidence: can the model quote the lines in the filing that back it up? Then cost. And speed. The model stays the same. The questions stay the same. Only the context changes."
   },
   {
    "n": 8,
    "id": "our-benchmark",
    "chapter": "Our study",
    "title": "Two filings, eight questions, each asked three times",
-   "kicker": "The benchmark",
+   "kicker": "The benchmark · our fixed set of test questions",
    "body": [
-    "Seven questions have an answer in the filing.",
-    "One deliberately does not: the right answer is to decline."
+    "GAAP is the official US accounting rulebook. Non-GAAP is a company's own measure, like Nike's EBIT (profit before interest and tax).",
+    "Seven can be answered from the filing. One cannot, on purpose: the right answer is to decline."
+   ],
+   "glossary": [
+    {
+     "term": "Benchmark",
+     "plain": "A fixed set of test questions with known answers, so every setup sits the same exam."
+    },
+    {
+     "term": "GAAP",
+     "plain": "The official US accounting rulebook."
+    },
+    {
+     "term": "Non-GAAP",
+     "plain": "A measure the company defines for itself, outside that rulebook."
+    },
+    {
+     "term": "EBIT",
+     "plain": "Profit before interest and tax. Nike reports it as its own (non-GAAP) measure."
+    },
+    {
+     "term": "Repeat",
+     "plain": "Asking the same question again, to see whether the answer stays the same."
+    }
    ],
    "visual": {
     "type": "table",
@@ -316,7 +443,7 @@
      ],
      [
       "C03",
-      "Costco US segment revenue and share of total",
+      "Costco US revenue and its share of the total",
       "Disclosure"
      ],
      [
@@ -331,7 +458,7 @@
      ],
      [
       "N02",
-      "Nike EBIT reconciliation from net income",
+      "Nike EBIT, rebuilt step by step from net income",
       "Definition"
      ],
      [
@@ -355,11 +482,11 @@
      },
      {
       "value": "8",
-      "label": "questions, 1 unanswerable"
+      "label": "questions, 1 with no answer in the filing"
      },
      {
       "value": "3",
-      "label": "repeats per experiment"
+      "label": "times we asked each question, per experiment"
      }
     ]
    },
@@ -367,10 +494,10 @@
     "2 filings",
     "8 questions",
     "The unanswerable one",
-    "3 repeats"
+    "Each asked 3 times"
    ],
-   "notes": "Walk the table from easy to hard: a straight lookup, then questions about definitions, then one that needs both companies. Spend a moment on C04. Costco does not publish e-commerce operating income, so a good system must say so. Repeating each question three times tells us whether the model gives the same answer twice.",
-   "narration": "To answer that, we built a small benchmark. Two filings, Costco and Nike, both for fiscal 2026. Eight questions. Some are simple lookups. Some depend on how the company defines a measure. One needs both filings. And one is a trap. It asks for a figure Costco does not disclose, so the right answer is to decline. We asked every question three times, to see whether the answers stay the same."
+   "notes": "Walk the table from easy to hard: a straight lookup, then questions about definitions, then one that needs both companies. Nobody needs the accounting terms; they only name what each question asks for. Spend a moment on C04. Costco does not publish that figure, so a good system must say so. Asking three times shows whether the answer stays the same.",
+   "narration": "To test this, we built a small benchmark. A benchmark is just a fixed set of test questions with known answers, so every setup sits the same exam. We used two filings, Costco and Nike, and eight questions. Some are simple lookups. Some depend on accounting labels. Companies follow an official rulebook, called GAAP. But they also publish measures of their own, called non-GAAP. The profit figure Nike reports, EBIT, is one of those. And one question is a trap. It asks for a figure Costco doesn't publish, so the right answer is to decline. We asked every question three times, to see if the answers hold steady."
   },
   {
    "n": 9,
@@ -379,8 +506,26 @@
    "title": "Five experiments, and only the context changes",
    "kicker": "The design",
    "body": [
-    "Same prompt and same answer format in every experiment.",
-    "104 runs planned in total."
+    "Same instructions and answer format every time. A run is one question asked once: 104 runs planned.",
+    "The AI model is Google's Gemini: the fast “Flash” version in four experiments, the larger “Argon” in E2."
+   ],
+   "glossary": [
+    {
+     "term": "E0 to E4",
+     "plain": "Our labels for the five experiments. The charts use them."
+    },
+    {
+     "term": "Run",
+     "plain": "One question asked once."
+    },
+    {
+     "term": "Oracle",
+     "plain": "A person hand-picked the right page: an open-book test with the page already bookmarked."
+    },
+    {
+     "term": "Gemini",
+     "plain": "Google's family of AI models. Flash is the smaller, faster one; Argon is the larger one."
+    }
    ],
    "visual": {
     "type": "experiment-grid",
@@ -416,7 +561,7 @@
       "id": "E3",
       "title": "Retrieval (RAG)",
       "lines": [
-       "Top 8 chunks per company"
+       "The 8 closest chunks per company"
       ],
       "model": "Gemini 3.8 Flash",
       "stat": "24 runs"
@@ -425,7 +570,7 @@
       "id": "E4",
       "title": "Oracle excerpt",
       "lines": [
-       "A hand-picked passage with the evidence"
+       "A person hand-picks the right passage"
       ],
       "model": "Gemini 3.8 Flash",
       "stat": "24 runs"
@@ -441,7 +586,7 @@
     "E4"
    ],
    "notes": "Introduce the labels because the charts use them. E0, E1 and E3 are the three ideas we just walked through. E4 is new: a person picks the right passage by hand, which tells us the best retrieval could ever do. E2 swaps in a larger model to test whether size helps. We come back to E2 later, because it did not go to plan.",
-   "narration": "Here are the five experiments. E zero: no context. E one: the full filing. E three: retrieval, the top eight chunks. E four is an oracle. A person hand-picks the passage that holds the evidence, which shows the best that retrieval could do. And E two repeats the full filing with a larger model. Same prompt everywhere. One hundred and four runs were planned in total."
+   "narration": "Here are the five experiments. You'll see these labels on the charts. E0: no context, just the question. E1: the full filing. E3: retrieval, the eight closest chunks. E4 is what researchers call an oracle. A person who already knows the answer hand-picks the right passage. Think of an open-book test, with the page already bookmarked. It shows the best that retrieval could ever do. And E2 repeats the full filing with a larger, more powerful model. Each time we ask one question once, that's a run. We planned 104 runs."
   },
   {
    "n": 10,
@@ -450,42 +595,68 @@
    "title": "One pipeline runs every experiment the same way",
    "kicker": "How the system works",
    "body": [
-    "Built as three n8n workflows: prepare, run, evaluate.",
-    "Every call is saved as one row, so results can be re-scored."
+    "A pipeline is an assembly line of automatic steps. We built it in n8n, a tool for chaining such steps into workflows.",
+    "Every answer is saved as one row, so results can be re-scored."
+   ],
+   "glossary": [
+    {
+     "term": "Pipeline",
+     "plain": "An assembly line of automatic steps."
+    },
+    {
+     "term": "n8n",
+     "plain": "A tool for chaining automatic steps together. Each chain is called a workflow."
+    },
+    {
+     "term": "Vertex AI",
+     "plain": "Google's cloud service that runs the Gemini model for us."
+    },
+    {
+     "term": "Structured answer (JSON)",
+     "plain": "The model must answer on a fixed form, in a format called JSON, so a program can read it."
+    },
+    {
+     "term": "Answer key",
+     "plain": "Our list of the right answers, used for marking."
+    },
+    {
+     "term": "Judge",
+     "plain": "A second AI model that checks points made in words."
+    }
    ],
    "visual": {
     "type": "pipeline",
     "steps": [
      {
       "label": "Frozen filings",
-      "detail": "Costco and Nike 10-K text, fixed and checksummed"
+      "detail": "The two annual reports, saved once and never changed"
      },
      {
       "label": "Questions",
-      "detail": "8 questions with an answer key"
+      "detail": "8 questions, each with a right answer on file (the answer key)"
      },
      {
       "label": "Context selection",
-      "detail": "None, full filing, top 8 chunks, or oracle excerpt"
+      "detail": "Attach nothing, the full filing, the 8 closest chunks, or the hand-picked excerpt"
      },
      {
       "label": "Vertex AI",
-      "detail": "Gemini model, same prompt every time"
+      "detail": "Google's cloud service runs the Gemini model. Same instructions every time"
      },
      {
       "label": "Structured answer",
-      "detail": "JSON: values, units, basis, evidence quotes"
+      "detail": "A fixed form (a format called JSON): figure, unit, type of figure, quoted evidence"
      },
      {
       "label": "Scoring",
-      "detail": "Deterministic scorer, judge for narrative points"
+      "detail": "Plain code checks the figures. A second AI model, the judge, checks wording"
      }
     ],
     "workflows": [
      {
       "id": "WF-A",
       "name": "Data preparation",
-      "detail": "Checks the frozen filings and builds the retrieval contexts",
+      "detail": "Checks the saved filings and prepares the chunks for retrieval",
       "covers": [
        0,
        1,
@@ -521,8 +692,8 @@
     "Scoring",
     "Three n8n workflows"
    ],
-   "notes": "Keep this light. The audience does not need the tooling, only the idea that one automated pipeline handles every experiment, so nothing differs by accident. Frozen means the filing text and the retrieved chunks were fixed before any run. n8n is the workflow tool we used in the course; Vertex AI is Google's hosted model service.",
-   "narration": "Here is how the system works. We start from frozen copies of the two filings, so the text never changes. Each question goes through a context step, which attaches nothing, the full filing, the retrieved chunks, or the oracle excerpt. The request goes to a Gemini model on Vertex AI. The model must reply in a fixed JSON format. Then a scorer checks the reply. All of it runs as three n8n workflows: prepare, run, and evaluate."
+   "notes": "Keep this light. The audience does not need the tooling, only the idea that one automatic assembly line handles every experiment, so nothing differs by accident. Frozen means the filing text and the chosen chunks were fixed before any run. n8n is the workflow tool we used in the course; Vertex AI is Google's cloud service for its models.",
+   "narration": "How did we run all this? With a pipeline, which is just an assembly line of automatic steps. It starts from saved copies of the two filings, so the text never changes. Each question picks up its context: nothing, the full filing, the chunks, or the hand-picked excerpt. Then it goes to Gemini, Google's AI model, through a cloud service called Vertex AI. The model has to answer on a fixed form, in a format called JSON, so a program can read it. Finally, a scorer marks the answer. We built the whole line in n8n, a tool for chaining automatic steps together."
   },
   {
    "n": 11,
@@ -531,8 +702,26 @@
    "title": "The right number is not enough: we check six things",
    "kicker": "How we judge an answer",
    "body": [
-    "A deterministic scorer checks the figures against the answer key.",
-    "An LLM judge is used only for narrative points."
+    "Plain code compares the figures with our answer key.",
+    "A second AI model, the “judge”, is used only for points made in words."
+   ],
+   "glossary": [
+    {
+     "term": "Basis",
+     "plain": "The type of figure: official accounting rules (GAAP) or the company's own measure (non-GAAP)."
+    },
+    {
+     "term": "Evidence quote",
+     "plain": "Words the model copies from the filing to show where its number came from."
+    },
+    {
+     "term": "Abstention",
+     "plain": "Declining to answer. Right when the filing has no answer, wrong when it does."
+    },
+    {
+     "term": "Judge",
+     "plain": "A second AI model that checks points made in words. Everything else is checked by plain code."
+    }
    ],
    "visual": {
     "type": "compare-cards",
@@ -552,35 +741,35 @@
       "stat": "USD millions"
      },
      {
-      "title": "Basis",
+      "title": "Basis (type of figure)",
       "lines": [
-       "Official accounting (GAAP) or the company's own measure (non-GAAP)?"
+       "Official accounting rules (GAAP) or the company's own measure (non-GAAP)?"
       ],
       "stat": "non-GAAP"
      },
      {
       "title": "Company and period",
       "lines": [
-       "The right company and fiscal year?"
+       "The right company and financial year?"
       ],
       "stat": "Nike · FY2026"
      },
      {
       "title": "Evidence quote",
       "lines": [
-       "Is the quoted passage really in the filing, word for word?"
+       "Is the passage it quotes really in the filing, word for word?"
       ],
       "stat": "verbatim"
      },
      {
-      "title": "Abstention",
+      "title": "Abstention (declining)",
       "lines": [
        "Did it decline when, and only when, there is no answer?"
       ],
       "stat": "answerable?"
      }
     ],
-    "note": "Example values: Nike's fiscal 2026 EBIT, question N02. Returning valid JSON earns nothing by itself."
+    "note": "Example values: Nike's fiscal 2026 EBIT (profit before interest and tax), question N02. A neatly formatted reply earns nothing by itself."
    },
    "reveal": [
     "Value",
@@ -590,8 +779,8 @@
     "Evidence quote",
     "Abstention"
    ],
-   "notes": "Explain GAAP in one breath: it is the official accounting rulebook, and non-GAAP means a measure the company defines for itself. Nike's EBIT is one of those. An answer with the right figure and the wrong label is not fully right for a finance reader. Most checks are plain code. The model-based judge only decided narrative points on two questions.",
-   "narration": "How do we decide an answer is right? The number alone is not enough. We check six things. The value. The unit. The basis, meaning whether the figure follows official accounting rules, called GAAP, or is the company's own measure. The company and the period. Whether the quoted evidence really appears in the filing. And whether the model declined when it should. Most of this is plain code. A second model acts as judge only for the narrative points."
+   "notes": "Remind people what GAAP means: the official accounting rulebook. Non-GAAP is a measure the company defines for itself, and Nike's EBIT is one of those. An answer with the right figure and the wrong label is not fully right for a finance reader. Most checks are plain code. The AI judge only decided points made in words, on two questions.",
+   "narration": "How do we decide an answer is right? The number alone isn't enough. We check six things. The value. The unit, say millions of dollars, or percent. The basis, which means whether the figure follows the official GAAP rules, or is the company's own measure. The company and the year. The evidence: does the passage the model quotes really appear in the filing, word for word? And whether the model declined when it should. That's called abstaining. Most of this is plain code, comparing against our answer key. For a few points made in words, a second AI model acts as a judge."
   },
   {
    "n": 12,
@@ -600,13 +789,27 @@
    "title": "Context made the answers possible: 12.5% with none, 100% with the full filing",
    "kicker": "Accuracy",
    "body": [
-    "Retrieval reached 83.3%: 20 of 24.",
-    "No experiment produced a confident error."
+    "Confident error: a wrong answer stated as if it were right.",
+    "Retrieval reached 83.3%: 20 of 24."
+   ],
+   "glossary": [
+    {
+     "term": "Accuracy",
+     "plain": "The share of answers that were right. Correctly declining the question with no answer counts as right."
+    },
+    {
+     "term": "Confident error",
+     "plain": "A wrong answer stated as if it were right."
+    },
+    {
+     "term": "Completed run",
+     "plain": "A run where the model actually sent back a reply."
+    }
    ],
    "visual": {
     "type": "bar-chart",
     "unit": "%",
-    "axis_title": "Accuracy (% of completed runs)",
+    "axis_title": "Accuracy (% of completed runs that were right)",
     "max": 100,
     "series": [
      {
@@ -634,7 +837,7 @@
      "value": "0",
      "label": "confident errors in 80 completed runs"
     },
-    "note": "Gemini 3.8 Flash. Accuracy counts correct answers and correct refusals. E2 is not shown: 1 of 24 runs completed."
+    "note": "Model: Gemini 3.8 Flash. A correct answer and a correct refusal both count as right. E2 is not shown: only 1 of 24 runs completed."
    },
    "reveal": [
     "E0 No context: 12.5%",
@@ -644,22 +847,36 @@
     "0 confident errors"
    ],
    "notes": "Read the chart left to right as a story. Nothing, then everything, then the two shortcuts. Remind people each percentage rests on eight questions, so one question moves the score by 12.5 points. The number we are proudest of is the zero: across eighty completed runs the model never stated a wrong answer as if it were sure.",
-   "narration": "Now the results. With no context, accuracy was twelve and a half percent. That is the one correct refusal. With the full filing, one hundred percent. With retrieval, eighty-three percent, which is 20 of 24. And with the hand-picked excerpt, one hundred percent again. One more number matters here. Across all eighty completed runs, the model made zero confident errors. When it was not right, it declined."
+   "narration": "Now the results. With no document, the model got one question in eight. That's the trap question, where declining was correct. With the whole filing, it got every answer right. Retrieval landed in between, at 83 percent. And the hand-picked passage? Full marks again. Here's the surprising part. Across every run that finished, the model never made a confident error. That means a wrong answer delivered as if it were right. When it couldn't find the answer, it said so."
   },
   {
    "n": 13,
    "id": "efficiency-results",
    "chapter": "Results",
-   "title": "Retrieval used 95% fewer input tokens and cost 81% less per call",
+   "title": "Retrieval sent 95% less text to the model and cost an estimated 81% less per question",
    "kicker": "Efficiency",
    "body": [
-    "Median response time fell from 12.4 to 8.0 seconds.",
+    "The typical (median) wait fell from 12.4 to 8.0 seconds.",
     "The trade: 16.7 points of accuracy."
+   ],
+   "glossary": [
+    {
+     "term": "Median",
+     "plain": "The typical value: half the answers came back faster, half slower."
+    },
+    {
+     "term": "p90",
+     "plain": "A slow case: nine in ten answers came back faster than this."
+    },
+    {
+     "term": "Estimated cost",
+     "plain": "Tokens multiplied by the published price list. Not an invoice."
+    }
    ],
    "visual": {
     "type": "bar-chart",
     "unit": "tokens",
-    "axis_title": "Mean input tokens per call",
+    "axis_title": "Average tokens sent per question",
     "series": [
      {
       "label": "E0 No context",
@@ -680,7 +897,7 @@
     ],
     "panels": [
      {
-      "title": "Mean input tokens per call",
+      "title": "Average tokens sent per question",
       "unit": "tokens",
       "series": [
        {
@@ -702,7 +919,7 @@
       ]
      },
      {
-      "title": "Estimated cost per call",
+      "title": "Estimated cost per question",
       "unit": "USD",
       "series": [
        {
@@ -724,7 +941,7 @@
       ]
      },
      {
-      "title": "Response time, median and p90",
+      "title": "Response time: typical (median) and slow (p90)",
       "unit": "seconds",
       "series": [
        {
@@ -750,25 +967,35 @@
       ]
      }
     ],
-    "note": "Costs are estimates from list prices, not invoices. p90 means nine in ten calls were faster than this."
+    "note": "Costs are estimates from list prices, not invoices. Median: half the answers came back faster. p90: nine in ten answers came back faster than this."
    },
    "reveal": [
-    "Input tokens",
-    "Cost per call",
+    "Tokens sent",
+    "Estimated cost per question",
     "Response time"
    ],
    "notes": "Three small charts, one message: the full filing is the expensive way to be right. Point at the tall E1 bar in each panel. Costs are our estimates from Google's list prices on the day, and those prices were promotional. Say that the saving is real but so is the accuracy we gave up, which is the next slide.",
-   "narration": "Accuracy is half the story. The other half is what each answer costs. Against the full filing, retrieval used ninety-five percent fewer input tokens. It cost eighty-one percent less per call, roughly a fifth of the price. And the median answer came back in eight seconds instead of twelve. The price of that saving was accuracy. Retrieval gave up almost seventeen points. So where did those points go?"
+   "narration": "Accuracy is half the story. The other half is cost. Compared with the whole filing, retrieval sent 95 percent less text to the model. So each question cost about a fifth as much. That's an estimate, based on published prices. Answers came back faster, too. The chart on the right shows a typical wait, and a slow one, labelled p90. That just means nine in ten answers came back faster than that. But the saving wasn't free. Retrieval missed some answers that the full filing got right. So where did those go?"
   },
   {
    "n": 14,
    "id": "where-rag-struggled",
    "chapter": "Results",
    "title": "Retrieval lost points on two questions, and never by guessing",
-   "kicker": "Where RAG struggled",
+   "kicker": "Where retrieval (RAG) struggled",
    "body": [
     "C03: the search missed the table, so the model declined.",
-    "N02: right figures, wrong accounting label in 1 of 3 repeats."
+    "N02: right figures, wrong accounting label in 1 of the 3 times we asked."
+   ],
+   "glossary": [
+    {
+     "term": "Retrieval miss",
+     "plain": "The search did not bring back the passage that holds the answer."
+    },
+    {
+     "term": "Accounting label",
+     "plain": "Whether a figure follows the official rules (GAAP) or is the company's own measure (non-GAAP)."
+    }
    ],
    "visual": {
     "type": "table",
@@ -796,7 +1023,7 @@
       "3/3"
      ],
      [
-      "C03 Costco US segment revenue",
+      "C03 Costco US revenue",
       "0/1",
       "3/3",
       "0/3",
@@ -817,7 +1044,7 @@
       "3/3"
      ],
      [
-      "N02 Nike EBIT reconciliation",
+      "N02 Nike EBIT, step by step",
       "0/1",
       "3/3",
       "2/3",
@@ -850,19 +1077,19 @@
     ],
     "cards": [
      {
-      "title": "C03 · a retrieval miss",
+      "title": "C03 · the search missed the table",
       "stat": "0 of 3",
       "lines": [
-       "The 8 chunks held total revenue (303,154) but not the segment table with the US figure (219,823).",
-       "All three times the model said the context lacked segment revenue, and declined."
+       "The 8 chunks held total revenue (303,154) but not the sales-by-region table with the US figure (219,823).",
+       "All three times the model said the US figure was not in what it was given, and declined."
       ]
      },
      {
       "title": "N02 · a labelling slip",
       "stat": "2 of 3",
       "lines": [
-       "All four figures were right in every repeat: 3,108; (50); 792; 3,850.",
-       "In repeat 2 it labelled two adjustment lines non-GAAP instead of GAAP."
+       "All four figures were right every time: 3,108; (50); 792; 3,850.",
+       "Once, it tagged two lines as Nike's own measure (non-GAAP) when they follow the official rules (GAAP)."
       ]
      }
     ],
@@ -870,12 +1097,12 @@
      {
       "rank": 1,
       "id": "costco-0122",
-      "about": "Sales commentary (MD&A)"
+      "about": "Management's sales commentary"
      },
      {
       "rank": 2,
       "id": "costco-0116",
-      "about": "Fiscal-year definition"
+      "about": "Definition of the financial year"
      },
      {
       "rank": 3,
@@ -885,7 +1112,7 @@
      {
       "rank": 4,
       "id": "costco-0174",
-      "about": "Basis of presentation"
+      "about": "How the accounts are prepared"
      },
      {
       "rank": 5,
@@ -908,25 +1135,35 @@
       "about": "Equity statement, part"
      }
     ],
-    "missing_chunk": "Note 11 segment table: | Total revenue | 219,823 | 200,046 | 184,143 |"
+    "missing_chunk": "The sales-by-region table (Note 11): | Total revenue | 219,823 | 200,046 | 184,143 |"
    },
    "reveal": [
     "The per-question grid",
-    "C03: retrieval miss",
+    "C03: the search missed the table",
     "N02: labelling slip"
    ],
    "notes": "Use the grid to show that six of eight questions were untouched by retrieval. Then take the two failures one at a time, because they are different kinds of failure. C03 is a search problem: the passage was never delivered. N02 is a model problem: same context three times, one different label. Neither produced a wrong number.",
-   "narration": "The four misses came from just two questions. The first asked for Costco's United States revenue. The search returned eight chunks, and none of them held the segment table. So the model said the information was not there, and declined. All three times. It did not guess. The second was a Nike question. Every figure was right in every repeat. But once, the model labelled two lines as non-GAAP when they are GAAP. Right numbers, wrong label."
+   "narration": "Those lost points came from just two questions. The first asked for Costco's revenue in the United States. The search brought back its handful of chunks, and none of them held the table with that figure. So the model said the information wasn't there, and declined. All three times. It didn't guess. The second was a Nike question. Every figure was right, every time. But once, the model put the wrong accounting label on a couple of lines. It called them Nike's own measure, non-GAAP, when they follow the official rules, GAAP. Right numbers, wrong label."
   },
   {
    "n": 15,
    "id": "oracle-result",
    "chapter": "Results",
    "title": "With the right passage in hand, a short excerpt was enough",
-   "kicker": "E4 · Oracle excerpt",
+   "kicker": "Experiment E4 · Oracle (hand-picked) excerpt",
    "body": [
-    "This locates retrieval's loss in the search step, not in the model.",
-    "An upper bound, not something we could deploy."
+    "So retrieval lost its points in the search step, not in the model.",
+    "This is a best case (an upper bound), not something we could run for real."
+   ],
+   "glossary": [
+    {
+     "term": "Oracle",
+     "plain": "A person hand-picked the right page: an open-book test with the page already bookmarked."
+    },
+    {
+     "term": "Upper bound",
+     "plain": "The best case: the most retrieval could achieve if its search were perfect."
+    }
    ],
    "visual": {
     "type": "big-number",
@@ -935,36 +1172,46 @@
     "stats": [
      {
       "value": "1,885",
-      "label": "mean input tokens, 97.6% fewer than the full filing"
+      "label": "tokens sent on average, 97.6% fewer than the full filing"
      },
      {
       "value": "6.9 s",
-      "label": "median response time"
+      "label": "typical wait for an answer (the median)"
      },
      {
       "value": "$0.0047",
-      "label": "estimated cost per call, the lowest"
+      "label": "estimated cost per question, the lowest"
      }
     ],
-    "caveat": "A person chose each passage knowing where the answer was."
+    "caveat": "Oracle: a person chose each passage knowing where the answer was. An open-book test with the page already bookmarked."
    },
    "reveal": [
     "24 of 24",
-    "Tokens, time and cost",
-    "Why it is not deployable"
+    "Tokens, time and estimated cost",
+    "Why we could not run it for real"
    ],
-   "notes": "Explain the word oracle: we cheated on purpose. Someone who already knew the answer cut out the right passage. Nobody could run a product this way. Its value is diagnostic. If the model scores full marks on a short correct excerpt, then the points retrieval lost were lost by the search step. That tells a team where to spend effort.",
-   "narration": "The oracle experiment explains why. Here a person picked the right passage by hand and gave the model only that. The result was 24 out of 24, with under two thousand tokens and the lowest cost of any experiment. So the model can answer from a short excerpt, as long as it is the right one. Retrieval's loss sits in the search step, not in the model. But this is an upper bound. Nobody can deploy a person who already knows the answer."
+   "notes": "Explain the word oracle: we cheated on purpose. Someone who already knew the answer cut out the right passage. Nobody could run a product this way. Its value is that it tells us where the problem is. If the model scores full marks on a short correct excerpt, then the points retrieval lost were lost by the search step. That tells a team where to spend effort.",
+   "narration": "The oracle experiment tells us why. Remember, that's the open-book test, with the page already bookmarked. A person picked the right passage by hand, and the model saw only that. The result? 24 out of 24. And it was the cheapest setup of all. So the model can answer from a short excerpt, as long as it's the right one. That means retrieval lost its points in the search step, not in the model. But be careful. This is an upper bound, a best case. In real life, nobody already knows where the answer is."
   },
   {
    "n": 16,
    "id": "capacity-limitation",
    "chapter": "Results",
-   "title": "The larger-model test did not complete, so we do not compare it",
-   "kicker": "E2 · A limitation we report",
+   "title": "The larger-model test could not run, so we do not compare it",
+   "kicker": "Experiment E2 · A limitation we report",
    "body": [
-    "23 runs ended with HTTP 429: the service had no capacity for us.",
-    "One answer is not a sample. E2 is excluded from every comparison."
+    "Error 429 means “too many requests”: the cloud service had no capacity for us.",
+    "That is a limit of the service, not a verdict on the model. E2 is left out of every comparison."
+   ],
+   "glossary": [
+    {
+     "term": "HTTP 429",
+     "plain": "An error code a web service sends back. It means “too many requests”: the service had no capacity for us."
+    },
+    {
+     "term": "Service availability",
+     "plain": "Whether the cloud service can take your request at all. It says nothing about how well the model reasons."
+    }
    ],
    "visual": {
     "type": "big-number",
@@ -973,11 +1220,11 @@
     "stats": [
      {
       "value": "23",
-      "label": "runs ended with HTTP 429 RESOURCE_EXHAUSTED"
+      "label": "runs came back with error 429 (no capacity for us)"
      },
      {
       "value": "0",
-      "label": "substitute models or providers used"
+      "label": "other models or providers used"
      }
     ],
     "grid": {
@@ -989,11 +1236,11 @@
    "reveal": [
     "24 planned runs",
     "1 completed",
-    "23 returned HTTP 429",
-    "Excluded from comparisons"
+    "23 returned error 429",
+    "Left out of comparisons"
    ],
-   "notes": "Be direct about this one. We planned to test whether a bigger model does better and we could not. The service returned a capacity error on 23 of 24 requests. We chose not to swap in another model or buy capacity, because that would have changed the experiment. The honest finding is about reliability: availability is part of choosing a model.",
-   "narration": "One experiment did not go to plan. E two was meant to test a larger model on the full filing. Only one of the 24 planned runs returned an answer. The other 23 came back with an error code, four two nine, which means the service had no capacity for our requests. We did not swap in a different model. One answer is not a sample, so we leave E two out of every comparison. We cannot say whether a larger model helps."
+   "notes": "Be direct about this one. We planned to test whether a bigger model does better and we could not. The service returned a capacity error on 23 of 24 requests. That is about the service being available, not about how well the model reasons. We chose not to swap in another model or buy capacity, because that would have changed the experiment.",
+   "narration": "One experiment didn't go to plan. E2 was meant to try a larger model on the full filing. We planned 24 runs. Only one came back with an answer. The other 23 returned an error, called 429. In plain words, it means too many requests. The cloud service had no capacity available for us. That's a limit of the service. It tells us nothing about how well the larger model reasons. We didn't swap in a different model, because that would change the experiment. So we leave E2 out of every comparison. We simply can't say whether a larger model helps."
   },
   {
    "n": 17,
@@ -1009,7 +1256,7 @@
       "title": "What we learned",
       "items": [
        "The document, not the model's memory, supplied every correct figure.",
-       "Retrieval cut cost by 81% per call and kept 20 of 24 answers.",
+       "Retrieval cut the estimated cost per question by 81% and kept 20 of 24 answers.",
        "Its misses came from the search step and from one label, not from invented numbers.",
        "A model can fail to run at all. Availability is part of the choice."
       ]
@@ -1019,19 +1266,19 @@
       "items": [
        "8 questions asked repeatedly, not 80 different questions.",
        "The answer key has not been checked by a second person.",
-       "The LLM judge has not been validated against human labels.",
+       "The AI judge has not been checked against human scoring.",
        "One model, one day, one retrieval setting."
       ]
      }
     ],
     "items": [
      "The document, not the model's memory, supplied every correct figure.",
-     "Retrieval cut cost by 81% per call and kept 20 of 24 answers.",
+     "Retrieval cut the estimated cost per question by 81% and kept 20 of 24 answers.",
      "Its misses came from the search step and from one label, not from invented numbers.",
      "A model can fail to run at all. Availability is part of the choice.",
      "Limit: 8 questions asked repeatedly, not 80 different questions.",
      "Limit: the answer key has not been checked by a second person.",
-     "Limit: the LLM judge has not been validated against human labels.",
+     "Limit: the AI judge has not been checked against human scoring.",
      "Limit: one model, one day, one retrieval setting."
     ]
    },
@@ -1040,7 +1287,7 @@
     "Limits"
    ],
    "notes": "Give the limits the same weight as the findings. Eighty runs sounds large, but it is eight questions repeated, so every result could shift with a different question set. Our answer key was drafted with AI help and audited with AI help; a human sign-off is still open. Treat the scores as provisional, and say so before anyone asks.",
-   "narration": "So what did we learn? Every correct figure came from the document, not from the model's memory. Retrieval kept most of the accuracy for about a fifth of the cost. And when it failed, it failed by declining, not by inventing. But we should be clear about the limits. This is eight questions, asked many times. It is not eighty different questions. And our answer key and our judge have not yet been checked by a second person."
+   "narration": "So what did we learn? Every correct figure came from the document, not from the model's memory. Retrieval kept most of the accuracy, for about a fifth of the estimated cost. And when it failed, it failed by declining, not by making things up. But let's be honest about the limits. This is eight questions, asked several times. It isn't eighty different questions. Our answer key hasn't been checked by a second person yet. Neither has our AI judge. So treat these scores as a first look, not a final verdict."
   },
   {
    "n": 18,
@@ -1053,7 +1300,7 @@
     "type": "takeaways",
     "items": [
      "Context is what makes the answer possible.",
-     "Retrieval is about 5× cheaper per call, but measure whether it finds the right passage.",
+     "Retrieval cost about 5× less (estimated). Check that it finds the right passage.",
      "Keep a human check on figures that matter.",
      "When the passage is missing, a good model says so."
     ],
@@ -1067,12 +1314,12 @@
    },
    "reveal": [
     "Context makes the answer possible",
-    "Retrieval: cheaper, but measure recall",
+    "Retrieval: cheaper, but check it finds the passage",
     "Keep a human check",
     "A good model says when it does not know"
    ],
    "notes": "Land on four plain sentences and then stop. If someone asks what we would do next, the answer is more questions, a second person checking the key, and tuning retrieval so it finds tables like the one it missed. Thank the audience and invite questions. Return to the Costco question if there is time.",
-   "narration": "Here is what we would tell a team that wants to use this. First, give the model the document. Context is what makes the answer possible. Second, retrieval is about five times cheaper per call, but measure whether it finds the right passage. Third, keep a human check on any figure that matters. And last, when the passage is missing, a good model says so. In our tests, this one did. Thank you."
+   "narration": "So what would we tell a team that wants to use this? First, give the model the document. Context is what makes the answer possible. Second, retrieval is much cheaper. By our estimate, about five times cheaper. But check that the search really finds the right passage. Third, keep a person checking any figure that matters. And last, when the passage is missing, a good model says so. In our tests, this one did. Thank you."
   }
  ]
 }

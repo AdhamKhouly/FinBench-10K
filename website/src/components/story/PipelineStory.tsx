@@ -6,19 +6,23 @@ import { useRef, useState } from 'react';
 import { Provenance } from '@/components/ui';
 import { useHydrated, useReducedMotionPref, useWebGL } from '@/lib/hooks';
 import { PipelineFigure } from './PipelineFigure';
+import type { SceneFacts } from './sceneTextures';
 
 export interface StoryStep { title: string; body: string; fact: string }
 
 const FilingScene = dynamic(() => import('./FilingScene'), { ssr: false, loading: () => null });
 
-export function PipelineStory({ steps, topK }: { steps: StoryStep[]; topK: number }) {
+export function PipelineStory({ steps, topK, facts }: { steps: StoryStep[]; topK: number; facts: SceneFacts }) {
   const ref = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const hydrated = useHydrated();
   const reduced = useReducedMotionPref();
   const webgl = useWebGL();
   const [active, setActive] = useState(0);
   // The 3D code is fetched only when the section is about to scroll into view.
   const near = useInView(ref, { once: true, margin: '800px 0px' });
+  // The scene renders only while its stage is on screen.
+  const onScreen = useInView(stage);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const progress = useTransform(scrollYProgress, [0, 1], [0, steps.length - 1]);
   useMotionValueEvent(progress, 'change', (v) => setActive(Math.round(v)));
@@ -27,9 +31,9 @@ export function PipelineStory({ steps, topK }: { steps: StoryStep[]; topK: numbe
   if (hydrated && reduced) {
     return (
       <div data-testid="pipeline-reduced">
-        <div className="panel relative mx-auto max-w-3xl p-4">
+        <div className="panel relative mx-auto max-w-3xl p-4 pt-11">
           <Provenance kind="illustration" className="absolute right-3 top-3" />
-          <PipelineFigure topK={topK} />
+          <PipelineFigure topK={topK} facts={facts} />
         </div>
         <ol className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => (
@@ -50,16 +54,16 @@ export function PipelineStory({ steps, topK }: { steps: StoryStep[]; topK: numbe
   const use3d = hydrated && webgl && near;
   return (
     <div ref={ref} className="relative lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
-      <div className="sticky top-14 z-10 h-[40svh] bg-ink lg:order-2 lg:h-[calc(100svh-3.5rem)]">
+      <div ref={stage} className="sticky top-14 z-10 h-[40svh] bg-ink lg:order-2 lg:h-[calc(100svh-3.5rem)]">
         <div className="relative flex h-full items-center justify-center border-b border-rule lg:border-0">
           <Provenance kind="illustration" className="absolute right-0 top-3 z-10" />
           {use3d ? (
-            <div className="absolute inset-0">
-              <FilingScene progress={progress} topK={topK} />
+            <div className="scene-stage absolute inset-0 overflow-hidden" aria-hidden="true">
+              <FilingScene progress={progress} topK={topK} facts={facts} active={onScreen} />
             </div>
           ) : (
-            <div className="w-full max-w-2xl">
-              <PipelineFigure topK={topK} active={hydrated ? active : -1} />
+            <div className="flex h-full w-full max-w-2xl items-center py-8 lg:py-12">
+              <PipelineFigure topK={topK} facts={facts} active={hydrated ? active : -1} className="max-h-full" />
             </div>
           )}
           <p className="fig absolute bottom-2 left-0 text-xs text-muted" aria-hidden="true">

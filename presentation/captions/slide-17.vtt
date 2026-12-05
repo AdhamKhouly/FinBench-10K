@@ -5,30 +5,38 @@ WEBVTT
 So what did we learn?
 
 2
-00:00:02.059 --> 00:00:06.219
+00:00:02.309 --> 00:00:06.554
 Every correct figure came from the document, not from the model's memory.
 
 3
-00:00:06.669 --> 00:00:10.509
-Retrieval kept most of the accuracy for about a fifth of the cost.
+00:00:07.004 --> 00:00:11.847
+Retrieval kept most of the accuracy, for about a fifth of the estimated cost.
 
 4
-00:00:10.959 --> 00:00:14.820
-And when it failed, it failed by declining, not by inventing.
+00:00:12.297 --> 00:00:16.670
+And when it failed, it failed by declining, not by making things up.
 
 5
-00:00:15.670 --> 00:00:17.611
-But we should be clear about the limits.
+00:00:17.570 --> 00:00:19.490
+But let's be honest about the limits.
 
 6
-00:00:18.061 --> 00:00:20.643
-This is eight questions, asked many times.
+00:00:19.940 --> 00:00:22.713
+This is eight questions, asked several times.
 
 7
-00:00:21.093 --> 00:00:23.162
-It is not eighty different questions.
+00:00:23.163 --> 00:00:25.211
+It isn't eighty different questions.
 
 8
-00:00:23.612 --> 00:00:28.177
-And our answer key and our judge have not yet been checked by a second person.
+00:00:25.661 --> 00:00:29.011
+Our answer key hasn't been checked by a second person yet.
+
+9
+00:00:29.461 --> 00:00:31.167
+Neither has our AI judge.
+
+10
+00:00:31.617 --> 00:00:35.308
+So treat these scores as a first look, not a final verdict.
 

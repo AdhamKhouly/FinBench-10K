@@ -292,6 +292,21 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
           ) : null}
         </div>
 
+        {/* plain-language terms introduced on this slide */}
+        {slide.glossary?.length ? (
+          <details className="panel mt-3 px-4 py-2 text-sm" data-testid="glossary">
+            <summary className="cursor-pointer text-muted">New terms on this slide, in plain words ({slide.glossary.length})</summary>
+            <dl className="mt-2 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+              {slide.glossary.map((g) => (
+                <div key={g.term}>
+                  <dt className="font-medium text-paper">{g.term}</dt>
+                  <dd className="text-soft">{g.plain}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ) : null}
+
         {/* controls */}
         <div className="mt-3 grid gap-2">
           <div className="flex flex-wrap items-center gap-2">

@@ -1,46 +1,50 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.355
+00:00:00.350 --> 00:00:02.398
 How do we decide an answer is right?
 
 2
-00:00:03.205 --> 00:00:05.040
-The number alone is not enough.
+00:00:03.298 --> 00:00:05.005
+The number alone isn't enough.
 
 3
-00:00:05.490 --> 00:00:06.834
+00:00:05.455 --> 00:00:06.820
 We check six things.
 
 4
-00:00:07.284 --> 00:00:08.159
+00:00:07.270 --> 00:00:08.145
 The value.
 
 5
-00:00:08.609 --> 00:00:09.526
-The unit.
+00:00:08.595 --> 00:00:11.411
+The unit, say millions of dollars, or percent.
 
 6
-00:00:09.976 --> 00:00:16.995
-The basis, meaning whether the figure follows official accounting rules, called GAAP, or is the company's own measure.
+00:00:11.861 --> 00:00:18.325
+The basis, which means whether the figure follows the official GAAP rules, or is the company's own measure.
 
 7
-00:00:17.445 --> 00:00:19.066
-The company and the period.
+00:00:18.775 --> 00:00:20.247
+The company and the year.
 
 8
-00:00:19.516 --> 00:00:22.567
-Whether the quoted evidence really appears in the filing.
+00:00:20.697 --> 00:00:26.073
+The evidence: does the passage the model quotes really appear in the filing, word for word?
 
 9
-00:00:23.017 --> 00:00:25.235
+00:00:26.773 --> 00:00:29.034
 And whether the model declined when it should.
 
 10
-00:00:25.685 --> 00:00:27.349
-Most of this is plain code.
+00:00:29.484 --> 00:00:30.871
+That's called abstaining.
 
 11
-00:00:27.799 --> 00:00:31.490
-A second model acts as judge only for the narrative points.
+00:00:31.321 --> 00:00:34.969
+Most of this is plain code, comparing against our answer key.
+
+12
+00:00:35.419 --> 00:00:39.835
+For a few points made in words, a second AI model acts as a judge.
 

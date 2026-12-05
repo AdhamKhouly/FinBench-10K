@@ -227,8 +227,8 @@ function BigQuote({ v, c }: { v: Obj; c: Ctx }) {
         </p>
       </Rv>
       <Rv c={c} i={2} n={3} className="s-row" style={{ marginTop: 'calc(var(--u) * 2.2)', flexDirection: 'row', flexWrap: 'wrap', gap: 'calc(var(--u) * 0.8)' }}>
-        {measures.map((m) => (
-          <span key={m} className="s-chip">{m}</span>
+        {measures.map((m, k) => (
+          <span key={m} className="s-chip">{m}{arr<string>(v.measure_notes)[k] ? <span style={{ opacity: 0.7 }}>{': '}{arr<string>(v.measure_notes)[k]}</span> : null}</span>
         ))}
       </Rv>
     </div>

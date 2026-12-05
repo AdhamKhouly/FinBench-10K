@@ -27,7 +27,7 @@ export function PageIntro({ title, children }: { title: string; children: ReactN
 export function Section({ id, title, lead, children, className = '' }: { id?: string; title: string; lead?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section id={id} aria-labelledby={id ? `${id}-h` : undefined} className={`wrap py-10 md:py-14 ${className}`}>
-      <h2 id={id ? `${id}-h` : undefined} className="max-w-3xl text-[clamp(1.6rem,3.2vw,2.4rem)]">
+      <h2 id={id ? `${id}-h` : undefined} className="section-rule max-w-3xl text-[clamp(1.6rem,3.2vw,2.4rem)]">
         {title}
       </h2>
       {lead ? <div className="prose-fb mt-3">{lead}</div> : null}

@@ -1,34 +1,42 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:03.230
-Here is what we would tell a team that wants to use this.
+00:00:00.350 --> 00:00:02.889
+So what would we tell a team that wants to use this?
 
 2
-00:00:03.680 --> 00:00:05.749
+00:00:03.589 --> 00:00:05.679
 First, give the model the document.
 
 3
-00:00:06.199 --> 00:00:08.887
+00:00:06.129 --> 00:00:08.839
 Context is what makes the answer possible.
 
 4
-00:00:09.337 --> 00:00:15.332
-Second, retrieval is about five times cheaper per call, but measure whether it finds the right passage.
+00:00:09.289 --> 00:00:11.486
+Second, retrieval is much cheaper.
 
 5
-00:00:15.782 --> 00:00:18.854
-Third, keep a human check on any figure that matters.
+00:00:11.936 --> 00:00:14.624
+By our estimate, about five times cheaper.
 
 6
-00:00:19.704 --> 00:00:23.117
-And last, when the passage is missing, a good model says so.
+00:00:15.074 --> 00:00:17.911
+But check that the search really finds the right passage.
 
 7
-00:00:23.567 --> 00:00:25.359
-In our tests, this one did.
+00:00:18.361 --> 00:00:21.369
+Third, keep a person checking any figure that matters.
 
 8
-00:00:25.809 --> 00:00:26.641
+00:00:22.269 --> 00:00:25.725
+And last, when the passage is missing, a good model says so.
+
+9
+00:00:26.175 --> 00:00:27.967
+In our tests, this one did.
+
+10
+00:00:28.417 --> 00:00:29.271
 Thank you.
 
