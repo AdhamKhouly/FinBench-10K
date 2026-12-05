@@ -152,7 +152,7 @@ The public workflow files are sanitized: credential IDs read `REPLACE_AFTER_IMPO
 | **81 completed calls** | **about $1.34** | |
 | Judge, 18 calls | about $0.08 | Measured |
 | E2 in full (24 Argon calls), if capacity is available | roughly $8 | **Not measured.** Extrapolated from E1's input tokens (1.86 million × $4.00 per million ≈ $7.43) plus output |
-| Embeddings (WF-A) | small, not priced | See `docs/COSTS.md` |
+| Embeddings (WF-A) | about $0.02, estimated | One-time. See `docs/COSTS.md` section 6 |
 
 Prices: see `docs/COSTS.md`. Flash list prices double on 1 January 2027.
 

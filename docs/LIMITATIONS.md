@@ -56,9 +56,13 @@ expands it. Nothing here is offset by a result elsewhere.
 
 ## 4. Experiments
 
-- **E2 is missing.** 1 of 24 Argon runs completed; 23 ended on HTTP 429. Nothing can be said about whether a
-  larger model helps, and the planned model-effect comparison was not made. The one completed answer is
-  excluded from every comparison.
+- **E2 is missing.** 1 of 24 Argon runs completed; 23 ended on HTTP 429. This is an availability limit of
+  the service, not weak performance by the model: Google's documentation for error 429 says "If the number of
+  your requests exceeds the capacity allocated to process requests, then error code 429 is returned", and
+  recommends the global endpoint (which we used), retries with truncated exponential backoff, smoother
+  traffic or Provisioned Throughput (https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429).
+  Nothing can be said about whether a larger model helps, and the planned model-effect comparison was not
+  made. The one completed answer is excluded from every comparison.
 - **E0 has one repeat**, so it has no variance estimate.
 - **One model, one day.** All runs were on 5 December 2026 with one Flash model. Results may differ on
   another day or after a model update.
@@ -75,13 +79,18 @@ expands it. Nothing here is offset by a result elsewhere.
 
 ## 5. Cost and latency
 
-- **Costs are estimates** from list prices, not billing data. They have not been compared with an invoice.
-- **Vertex AI list prices were not verified.** They are assumed equal to the Gemini Developer API prices,
-  which were checked on 5 December 2026.
-- **Promotional prices.** Flash prices apply through 31 December 2026 and double on 1 January 2027.
+- **Costs are estimates**: token counts multiplied by list prices, not billing data. They have not been
+  compared with an invoice.
+- **The list prices are verified; the bill is not.** The price sheet matches the official Vertex AI pricing
+  page for the global endpoint, read on 5 December 2026 (`docs/COSTS.md` section 3). Actual billing was not
+  checked.
+- **Promotional prices.** Flash prices apply through 31 December 2026 and double on 1 January 2027. The
+  pricing page says the promotion is provided through 50% credits back on net spend, so an invoice may show
+  the standard rate with credits applied. This was not checked.
 - **Implicit caching** lowered E1's estimated cost by about 45% and depends on request order and timing. The
   no-caching figures are the stable ones.
-- **Judge and embedding costs** are outside the per-call figures. The embedding price was not verified.
+- **Judge and embedding costs** are outside the per-call figures. The one-time embedding cost for E3 is an
+  estimated $0.02 at the verified list price.
 - **Latency** was measured from n8n, one call at a time, on one day. It includes network time and says
   nothing about throughput or behaviour under load. E1's slowest call took 196.9 seconds.
 

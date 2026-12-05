@@ -45,5 +45,18 @@
       "quotes_verbatim",
       "notes"
     ]
+  },
+  "workbook": {
+    "file": "FinBench-10K_Human_Review.xlsx",
+    "sheets": [
+      "START HERE",
+      "1 Answer key",
+      "2 Judge check",
+      "3 Scorer check",
+      "4 Sign-off"
+    ],
+    "content": "same judge items and scorer sample, in the same order, as the two CSV sheets; answer-key tab built from data/questions.csv and data/answer_key.csv",
+    "human_cells_left_empty": true,
+    "contains_judge_or_scorer_verdicts": false
   }
 }

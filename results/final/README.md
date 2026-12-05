@@ -160,8 +160,8 @@ be compared with the other configurations.
 ## `price_sheet.json`
 
 `unit` (USD per 1 million tokens), `basis` (list prices, standard tier), and for each model
-`input_per_mtok`, `cached_input_per_mtok`, `output_per_mtok`. Sources and what was verified:
-`docs/COSTS.md`.
+`input_per_mtok`, `cached_input_per_mtok`, `output_per_mtok`. The values match the official Vertex AI list
+prices for the global endpoint, read on 5 December 2026. Sources and what was verified: `docs/COSTS.md`.
 
 ## `verification.json`
 
@@ -188,4 +188,4 @@ nothing else does.
 
 - The answer key is `PENDING_VERIFICATION`. Scores are provisional (`docs/ANSWER_KEY_AUDIT.md`).
 - The judge is not validated against human labels (`labels/`).
-- Costs are estimates, not billing data.
+- Costs are estimates (token counts times verified list prices), not billing data.

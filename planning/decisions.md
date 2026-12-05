@@ -34,6 +34,8 @@ must also say which runs were re-scored.
 | 20 | 5 Dec 2026 | Correct the Argon cached-input price in the price sheet from $0.40 to $0.20 per million tokens | The pricing page lists $0.20 | None: the one Argon run had no cached tokens | `results/final/price_sheet.json`; `docs/COSTS.md` |
 | 21 | 5 Dec 2026 | Do not use the `WRONG_FLAGGED` outcome class; do the hedging check by keyword search and reading | `SCORER_SPEC_v2` does not implement the class, and no completed answer was a confident error | None | `docs/EVALUATION.md` section 6 |
 | 22 | 5 Dec 2026 | Prepare the judge-validation and scorer-audit sheets with all human columns empty; fixed seed 808 | Human labels must come from people. The seed makes the sample reproducible | None until the sheets are filled | `labels/`; `tools/make_label_sheets.py` |
+| 23 | 5 Dec 2026 | Record the price sheet as verified against the official Vertex AI pricing page (global endpoint), read directly on 5 December 2026. The embedding price ($0.000025 per 1,000 characters) and the rule that only requests returning 200 are charged were read on the same page | The earlier documents relied on the Gemini Developer API price list alone, because the Vertex AI page had not yet been read | None: no price changed. Costs remain estimates; billing was not checked. The one-time E3 embedding cost is now estimated at about $0.02, outside the per-call figures | `docs/COSTS.md` section 3; `results/final/price_sheet.json` |
+| 24 | 5 Dec 2026 | Add one review workbook for all human checks, with all human cells empty and no judge or scorer verdicts; `labels/agreement.py` reads it as well as the CSV sheets | To make human verification quicker. The items and their order are the same as in the CSV sheets | None until the workbook is filled | `labels/FinBench-10K_Human_Review.xlsx`; `tools/make_label_sheets.py`; `docs/HUMAN_VERIFICATION_GUIDE.md` |
 
 ## Open decisions
 
@@ -44,6 +46,7 @@ These are not settled. They are listed so that they are not mistaken for agreed 
 | Answer key | Independent verification of all 8 rows; second search for C04 | `docs/ANSWER_KEY_AUDIT.md` |
 | N01 and X01 wording, N02 weights, C02 basis labels, tolerances (entry 6) | Team agreement | `planning/data_validation.md` section 10 |
 | Correct abstentions in accuracy (entry 18) | Team confirmation | `planning/scoring_spec.md` section 6 |
+| Case count | Keep 8 cases as a disclosed pilot, or add 12 verified questions to reach the brief's 20 (about 120 Flash calls, an estimated $1.7 to $2.7). No new run has been made; the owner must approve. Ask the instructor whether 20 is mandatory | `docs/ASSIGNMENT_COMPLIANCE.md` |
 | E2 | Leave as documented, or retry before 15 December 2026, when the model ID starts routing to a different model | `docs/REPRODUCIBILITY.md` |
 | Presentation length; AI-generated slides and synthetic narration | Not specified in the announcement. Ask the instructor | `docs/RUBRIC_CHECKLIST.md` |
 

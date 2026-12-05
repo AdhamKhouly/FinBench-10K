@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
-"""Agreement statistics for the human-validation sheets. Standard library only.
+"""Agreement statistics for the human-validation sheets.
 
+From the CSV sheets (standard library only):
     python3 labels/agreement.py            both sheets
     python3 labels/agreement.py judge      judge validation only
     python3 labels/agreement.py scorer     scorer audit only
     python3 labels/agreement.py scorer --sheet labels/scorer_audit_sheet_auditor2.csv
 
+From the review workbook (needs openpyxl, which is in requirements.txt):
+    python3 labels/agreement.py --workbook labels/FinBench-10K_Human_Review.xlsx          tabs 1, 2 and 3
+    python3 labels/agreement.py judge  --workbook <file.xlsx>                             tab "2 Judge check"
+    python3 labels/agreement.py scorer --workbook <file.xlsx>                             tab "3 Scorer check"
+    python3 labels/agreement.py key    --workbook <file.xlsx>                             tab "1 Answer key"
+    python3 labels/agreement.py judge  --workbook <labeller 1 copy> --labeller2 <labeller 2 copy>
+        (takes the two "Labeller 2" columns from the second file, so nobody has to paste them)
+
 The script reports NOTHING while a required human cell is empty or invalid. It lists what is
-missing and exits with code 2. It never fills in or guesses a label.
+missing and exits with code 2. It never fills in or guesses a label, and it never edits a file.
+With a workbook it also prints which answer-key rows can be set to VERIFIED and the commands to
+rebuild the results.
 
 Judge validation (labels/judge_validation_sheet.csv + judge_validation_key.csv)
   A labeller's verdict for an item is "pass" when points_met equals key_points_total and
@@ -21,7 +32,9 @@ Scorer audit (labels/scorer_audit_sheet.csv + scorer_audit_key.csv)
 """
 import collections
 import csv
+import datetime
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +55,163 @@ def read(path):
 
 def cell(row, column):
     return (row.get(column) or '').strip()
+
+
+# ------------------------------------------------------------------------------------------------ workbook
+# Sheet names and header texts written by tools/make_label_sheets.py. Keep the two files in step.
+SHEET_KEY, SHEET_JUDGE, SHEET_SCORER = '1 Answer key', '2 Judge check', '3 Scorer check'
+JUDGE_COLUMNS = {
+    'Item': 'item_id', 'Question ID': 'qid', 'Number of key points': 'key_points_total',
+    'Labeller 1: key points met': 'labeler_1_points_met', 'Labeller 1: contradiction (Yes/No)': 'labeler_1_contradiction',
+    'Labeller 2: key points met': 'labeler_2_points_met', 'Labeller 2: contradiction (Yes/No)': 'labeler_2_contradiction',
+    'Consensus pass (Yes/No) - only where the two labellers disagree': 'consensus_pass', 'Notes': 'notes'}
+SCORER_COLUMNS = {
+    'Item': 'item_id', 'Question ID': 'qid', 'Human outcome': 'human_outcome',
+    'Human numeric score (0 to 1, or NA)': 'human_numeric_score',
+    'Quotes verbatim (Yes / No / No quotes)': 'quotes_verbatim', 'Notes': 'notes'}
+KEY_COLUMNS = {
+    'Question ID': 'qid', 'I found this answer myself (Yes/No)': 'found', 'My figure if different': 'my_figure',
+    'Verifier name': 'name', 'Date (YYYY-MM-DD)': 'date', 'Notes': 'notes'}
+C04_COLUMNS = {
+    'Row': 'row', 'Search terms I used': 'terms', 'I found an e-commerce profit figure (Yes/No)': 'found',
+    'Figure and line, if found': 'figure', 'Searcher name': 'name', 'Date (YYYY-MM-DD)': 'date', 'Notes': 'notes'}
+
+
+def as_text(value):
+    """A workbook cell as the text a CSV cell would hold."""
+    if value is None:
+        return ''
+    if isinstance(value, bool):
+        return 'yes' if value else 'no'
+    if isinstance(value, (datetime.datetime, datetime.date)):
+        return value.strftime('%Y-%m-%d')
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value).strip()
+
+
+def read_workbook_tables(path, sheet, column_maps):
+    """Read one tab. A tab may hold several tables; each starts at a row holding all the headers of one map.
+    Returns one list of row dicts per map, with the CSV-style column names."""
+    try:
+        import openpyxl
+    except ImportError:
+        sys.exit('Reading a workbook needs openpyxl. Install it with: pip install -r requirements.txt')
+    if not os.path.exists(path):
+        sys.exit(f'File not found: {path}')
+    wb = openpyxl.load_workbook(path, data_only=True)
+    if sheet not in wb.sheetnames:
+        raise Incomplete(f'{os.path.basename(path)}: no tab named "{sheet}". Use the workbook made by tools/make_label_sheets.py.')
+    tables, current, positions = [[] for _ in column_maps], None, None
+    for row in wb[sheet].iter_rows(values_only=True):
+        texts = [as_text(v) for v in row]
+        started = [i for i, m in enumerate(column_maps) if set(m) <= set(texts)]
+        if started:
+            current = started[0]
+            positions = {column_maps[current][t]: i for i, t in enumerate(texts) if t in column_maps[current]}
+            continue
+        if current is None or not any(texts):
+            continue
+        record = {name: texts[i] for name, i in positions.items()}
+        if record.get(next(iter(column_maps[current].values()))):       # rows without an id are titles or blank lines
+            tables[current].append(record)
+    for i, m in enumerate(column_maps):
+        if not tables[i]:
+            raise Incomplete(f'{os.path.basename(path)}: tab "{sheet}" does not have the expected columns or rows. '
+                             'Do not rename, delete or reorder columns.')
+    return tables
+
+
+def judge_rows_from_workbook(path, labeller2_path=None):
+    rows = read_workbook_tables(path, SHEET_JUDGE, [JUDGE_COLUMNS])[0]
+    if labeller2_path:
+        second = {r['item_id']: r for r in read_workbook_tables(labeller2_path, SHEET_JUDGE, [JUDGE_COLUMNS])[0]}
+        if sorted(second) != sorted(r['item_id'] for r in rows):
+            raise Incomplete('The two workbooks do not hold the same judge items.')
+        for r in rows:
+            r['labeler_2_points_met'] = second[r['item_id']]['labeler_2_points_met']
+            r['labeler_2_contradiction'] = second[r['item_id']]['labeler_2_contradiction']
+    return rows
+
+
+def scorer_rows_from_workbook(path):
+    rows = read_workbook_tables(path, SHEET_SCORER, [SCORER_COLUMNS])[0]
+    for r in rows:
+        if r['quotes_verbatim'].lower().replace(' ', '_') == 'no_quotes':
+            r['quotes_verbatim'] = 'no_quotes'
+    return rows
+
+
+def answer_key_report(path):
+    """Tab 1: which answer-key rows a person has verified. Prints the rows that can be set to VERIFIED."""
+    rows, c04 = read_workbook_tables(path, SHEET_KEY, [KEY_COLUMNS, C04_COLUMNS])
+    with open(os.path.join(HERE, '..', 'data', 'answer_key.csv'), encoding='utf-8', newline='') as f:
+        authors = {r['qid']: r['author'] for r in csv.DictReader(f)}
+    rows = [r for r in rows if r['qid'] in authors]              # drops the title line above the C04 table
+    if sorted(r['qid'] for r in rows) != sorted(authors):
+        raise Incomplete(f'{os.path.basename(path)}, tab "{SHEET_KEY}": the question rows do not match data/answer_key.csv.')
+
+    def person_problem(name, date, qid, role):
+        if not name:
+            return f'{role} name is empty'
+        author_first = (authors.get(qid, '').split() or [''])[0].lower()
+        if author_first and author_first in name.lower().split():
+            return f'{role} "{name}" is the author of this row; it must be someone else'
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
+            return f'date must be YYYY-MM-DD, found "{date}"'
+        try:
+            datetime.date.fromisoformat(date)
+        except ValueError:
+            return f'date "{date}" is not a real date'
+        return None
+
+    search = c04[0]
+    search_found = search['found'].lower()
+    if not search['terms'] or search_found not in YES_NO:
+        search_problem = 'the C04 second-search row is not filled (search terms and Yes/No)'
+    elif YES_NO[search_found]:
+        search_problem = ('the second search FOUND an e-commerce profit figure. C04 must be replaced and its runs re-scored '
+                          '(docs/ANSWER_KEY_AUDIT.md section 3)')
+    else:
+        search_problem = person_problem(search['name'], search['date'], 'C04', 'searcher')
+
+    ready, waiting = [], []
+    for r in rows:
+        qid, found = r['qid'], r['found'].lower()
+        if found not in YES_NO:
+            problem = '"I found this answer myself" is empty' if not found else f'"I found this answer myself" must be Yes or No, found "{r["found"]}"'
+        elif not YES_NO[found]:
+            problem = ('the verifier did NOT reach the key answer' + (f' (their figure: {r["my_figure"]})' if r['my_figure'] else '')
+                       + '. Open the filing with the author and resolve it (docs/ANSWER_KEY_AUDIT.md section 3, step 4)')
+        else:
+            problem = person_problem(r['name'], r['date'], qid, 'verifier')
+            if not problem and qid == 'C04' and search_problem:
+                problem = search_problem
+        if problem:
+            waiting.append((qid, problem))
+        else:
+            ready.append(r)
+    if not ready:
+        raise Incomplete(f'{os.path.basename(path)}, tab "{SHEET_KEY}": no answer-key row is fully verified yet.\n    '
+                         + '\n    '.join(f'{q}: {p}' for q, p in waiting[:9]))
+
+    print(f'ANSWER KEY  ({len(ready)} of {len(rows)} rows verified by a person, from {os.path.basename(path)})')
+    print(' Rows that can be set to VERIFIED in data/answer_key.csv (edit only these three columns):')
+    for r in ready:
+        print(f'    {r["qid"]}: verifier = {r["name"]} ; verified_on = {r["date"]} ; status = VERIFIED')
+    if waiting:
+        print(' Rows that must stay PENDING_VERIFICATION:')
+        for q, p in waiting:
+            print(f'    {q}: {p}')
+    if not search_problem:
+        print(f' C04 second search: done by {search["name"]} on {search["date"]}, no figure found. Search terms: {search["terms"]}')
+        print('    Record these terms in planning/data_validation.md next to the first search log.')
+    print(' Then rebuild and check:')
+    print('    python3 tools/check_dataset.py')
+    print('    python3 tools/build_final_results.py')
+    print('    python3 tests/test_workflows.py')
+    print(' Signing a row changes no score. If a key VALUE had to change, log an erratum in planning/decisions.md and re-score.')
+    print()
 
 
 def kappa(pairs):
@@ -76,8 +246,8 @@ def join_key(sheet, key, sheet_name):
 
 
 # ------------------------------------------------------------------------------------------------ judge
-def judge(sheet_path):
-    sheet = read(sheet_path)
+def judge(sheet_path, sheet=None):
+    sheet = read(sheet_path) if sheet is None else sheet
     key = join_key(sheet, read(os.path.join(HERE, 'judge_validation_key.csv')), os.path.basename(sheet_path))
     problems = []
     parsed = []
@@ -146,8 +316,8 @@ def judge(sheet_path):
 
 
 # ------------------------------------------------------------------------------------------------ scorer
-def scorer(sheet_path):
-    sheet = read(sheet_path)
+def scorer(sheet_path, sheet=None):
+    sheet = read(sheet_path) if sheet is None else sheet
     key = join_key(sheet, read(os.path.join(HERE, 'scorer_audit_key.csv')), os.path.basename(sheet_path))
     problems, parsed = [], []
     for r in sheet:
@@ -206,19 +376,32 @@ def scorer(sheet_path):
 
 def main():
     args = sys.argv[1:]
-    sheet_override = None
-    if '--sheet' in args:
-        i = args.index('--sheet')
-        sheet_override = args[i + 1]
-        del args[i:i + 2]
+    options = {}
+    for flag in ('--sheet', '--workbook', '--labeller2'):
+        if flag in args:
+            i = args.index(flag)
+            if i + 1 >= len(args):
+                sys.exit(__doc__)
+            options[flag] = args[i + 1]
+            del args[i:i + 2]
+    sheet_override, workbook, labeller2 = options.get('--sheet'), options.get('--workbook'), options.get('--labeller2')
     which = args[0] if args else 'all'
-    if which not in ('all', 'judge', 'scorer') or (sheet_override and which == 'all'):
+    if (which not in ('all', 'judge', 'scorer', 'key') or len(args) > 1 or (sheet_override and (which == 'all' or workbook))
+            or (which == 'key' and not workbook) or (labeller2 and not workbook)):
         sys.exit(__doc__)
     jobs = []
-    if which in ('all', 'judge'):
-        jobs.append((judge, sheet_override or os.path.join(HERE, 'judge_validation_sheet.csv')))
-    if which in ('all', 'scorer'):
-        jobs.append((scorer, sheet_override or os.path.join(HERE, 'scorer_audit_sheet.csv')))
+    if workbook:
+        if which in ('all', 'judge'):
+            jobs.append((lambda p: judge(p, judge_rows_from_workbook(p, labeller2)), workbook))
+        if which in ('all', 'scorer'):
+            jobs.append((lambda p: scorer(p, scorer_rows_from_workbook(p)), workbook))
+        if which in ('all', 'key'):
+            jobs.append((answer_key_report, workbook))
+    else:
+        if which in ('all', 'judge'):
+            jobs.append((judge, sheet_override or os.path.join(HERE, 'judge_validation_sheet.csv')))
+        if which in ('all', 'scorer'):
+            jobs.append((scorer, sheet_override or os.path.join(HERE, 'scorer_audit_sheet.csv')))
 
     # Validate everything first, so that nothing is printed for one sheet while another is incomplete.
     import contextlib
@@ -233,11 +416,12 @@ def main():
         except Incomplete as e:
             errors.append(str(e))
     if errors:
-        print('NOT REPORTED: human labels are incomplete. No agreement figure exists yet.\n')
+        print('NOT REPORTED: human entries are incomplete. No agreement figure exists yet.\n')
         for e in errors:
             print('  ' + e)
         if which == 'all' and outputs:
-            print('\n  One sheet is complete. Run "python3 labels/agreement.py judge" or "... scorer" to see it alone.')
+            print('\n  One part is complete. Run "python3 labels/agreement.py judge", "... scorer" or "... key" '
+                  '(with the same --workbook option, if you used one) to see it alone.')
         sys.exit(2)
     print(''.join(outputs), end='')
 

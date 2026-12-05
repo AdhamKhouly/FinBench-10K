@@ -45,7 +45,7 @@ With the filing text in front of it, the model handled the cases we expected to 
 - **Retrieval missed a table.** Asked for Costco's U.S. segment revenue, the search returned sales commentary and parts of the income statement, but not the segment table in Note 11. The model said the context did not contain segment revenue and declined, three times out of three. It did not guess.
 - **Accounting labels varied between runs.** On Nike's EBIT reconciliation, retrieval gave all four figures correctly in all three runs. In one run the model labelled interest and tax expense as non-GAAP. They are GAAP figures. The same request labelled them correctly the other two times.
 - **Quotes were not always exact.** With the full filing, the Costco gross margin answer was right three times, but each time at least one supporting quote was not word for word from the filing.
-- **The larger model could not be tested.** Only 1 of 24 planned runs on Gemini 4 Argon returned an answer. The other 23 ended with a capacity error (HTTP 429) from the provider. These are failed requests, not wrong answers, and we make no claim about that model.
+- **The larger model could not be tested.** Only 1 of 24 planned runs on Gemini 4 Argon returned an answer. The other 23 ended with a capacity error (HTTP 429) from the provider, which Google's documentation describes as requests exceeding the capacity allocated to process them. These are failed requests, not wrong answers, and we make no claim about that model.
 
 ## Conditions for deployment
 
@@ -63,8 +63,8 @@ We would move to retrieval only after it passes a test built from table-in-the-n
 - **Eight questions, two companies.** The 80 runs are repeats of 8 questions. One question moves accuracy by 12.5 points. The assignment asked for 20 to 30 cases; we completed 8.
 - **The answer key has not been verified by a second person**, and the model-based judge used for two questions has not been validated against human labels. Scores are provisional.
 - **One model, one day, one retrieval setting.** A different search configuration could change the retrieval result.
-- **Costs are estimates** from Google's published Gemini list prices as read on 5 December 2026, not invoices. They exclude judge calls, the one-time indexing for retrieval, and engineering time.
+- **Costs are estimates** from Google's official Vertex AI list prices as read on 5 December 2026, not invoices. They exclude judge calls, the one-time indexing for retrieval, and engineering time.
 
 ## Reproducibility
 
-The filings are frozen with file hashes, the questions and answer key are in `data/`, and the three n8n workflows are in `workflows/`. Every reported number can be rebuilt from the saved run log, without calling a model, by running `python3 tools/build_final_results.py`. The full report gives the method, the error analysis and the references (SEC EDGAR filings for Costco and Nike; Google's Gemini pricing page).
+The filings are frozen with file hashes, the questions and answer key are in `data/`, and the three n8n workflows are in `workflows/`. Every reported number can be rebuilt from the saved run log, without calling a model, by running `python3 tools/build_final_results.py`. The full report gives the method, the error analysis and the references (SEC EDGAR filings for Costco and Nike; Google's Vertex AI pricing page).

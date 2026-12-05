@@ -115,7 +115,11 @@ deployable configuration.
 
 **E2, larger model.** Not completed. 1 of 24 planned Argon runs returned an answer (C01, repeat 1, correct,
 7.8 s, 51,884 input tokens, about $0.21). The other 23 runs ended with HTTP 429 RESOURCE_EXHAUSTED from Vertex
-AI after two earlier attempts each failed on an expired token. No further requests were sent, no other model
+AI after two earlier attempts each failed on an expired token. This is a service-capacity limit, not a
+result about the model: Google's documentation for error 429 says "If the number of your requests exceeds the
+capacity allocated to process requests, then error code 429 is returned", and recommends the global endpoint
+(which we used), retries with truncated exponential backoff, smoother traffic or Provisioned Throughput
+(https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429). No further requests were sent, no other model
 or provider was substituted, and no capacity was purchased. One answer is not a sample, so E2 is excluded
 from every accuracy and efficiency comparison. The planned E2 minus E1 "model effect" comparison could not be
 made. What E2 does document is execution reliability: 1 of 24 planned runs completed (95.8% unresolved).
@@ -165,11 +169,12 @@ made. What E2 does document is execution reliability: 1 of 24 planned runs compl
    open, and scores are provisional until it is done.
 3. **The LLM judge has not been validated against human labels.** It decided the narrative points on N01 and
    X01 (18 judge calls, all passed). Review sheets are in `labels/`; no agreement figure is claimed.
-4. **E2 is missing**, so nothing can be said about whether a larger model helps.
+4. **E2 is missing** because of a service-capacity limit (HTTP 429), not because the model answered badly,
+   so nothing can be said about whether a larger model helps.
 5. **One model, one day, one retrieval setting.** E3 used a single configuration (k = 8, 1,000-character
    chunks, `text-embedding-005`). A different k or chunking could change the C03 result.
 6. **The assignment asked for 20 to 30 cases.** The benchmark has 8 pilot cases; the planned 26 were not
    completed.
-7. **Costs are estimates** from list prices checked on 5 December 2026 on Google's Gemini Developer API
-   pricing page. The Vertex AI price list could not be read at the time and is assumed to be the same. Flash
+7. **Costs are estimates**: token counts times list prices, not invoices. The list prices were verified on
+   the official Vertex AI pricing page (global endpoint) on 5 December 2026; billing was not checked. Flash
    prices are promotional through 31 December 2026 and double on 1 January 2027.

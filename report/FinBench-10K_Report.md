@@ -138,7 +138,7 @@ Questions, prompt, schema and filings are read from the project's GitHub reposit
 
 ### 5.4 Testing
 
-The scoring code in WF-C is a port of a Python reference scorer. A local test suite (`tests/test_workflows.py`, 283 checks, no network calls) runs the workflow code against mocked model responses and holds the two scorers to the same result on 55 hand-written scoring cases and 600 randomly mutated answers. After the real runs, the reference scorer agreed with WF-C on every canonical run (`results/final/verification.json`). These tests show that the scorer does what its specification says. They do not show that the specification or the answer key is right.
+The scoring code in WF-C is a port of a Python reference scorer. A local test suite (`tests/test_workflows.py`, 301 checks, no network calls) runs the workflow code against mocked model responses and holds the two scorers to the same result on 55 hand-written scoring cases and 600 randomly mutated answers. After the real runs, the reference scorer agreed with WF-C on every canonical run (`results/final/verification.json`). These tests show that the scorer does what its specification says. They do not show that the specification or the answer key is right.
 
 ## 6 Evaluation methodology
 
@@ -233,7 +233,7 @@ Figure 3 shows where the misses are. The E3 losses are confined to C03 (0 of 3) 
 
 ### 7.4 The larger model (E2) was not evaluated
 
-E2 was planned as 24 runs of Gemini 4 Argon on the full filing. One run returned an answer (C01, repeat 1, correct, 7.8 seconds, 51,884 input tokens, about $0.21). The other 23 ended with HTTP 429 RESOURCE_EXHAUSTED from Vertex AI's pay-as-you-go service (Google Cloud, n.d.-d) after two earlier attempts each had failed on the expired token. Figure 4 shows all 71 attempts.
+E2 was planned as 24 runs of Gemini 4 Argon on the full filing. One run returned an answer (C01, repeat 1, correct, 7.8 seconds, 51,884 input tokens, about $0.21). The other 23 ended with HTTP 429 RESOURCE_EXHAUSTED from Vertex AI's pay-as-you-go service (Google Cloud, n.d.-d) after two earlier attempts each had failed on the expired token. Google's documentation for this error states: "If the number of your requests exceeds the capacity allocated to process requests, then error code 429 is returned" (Google Cloud, n.d.-e). It recommends the global endpoint, which we used, retries with truncated exponential backoff, smoother traffic or Provisioned Throughput. The failure is therefore a limit on service availability, not a measure of the model. Figure 4 shows all 71 attempts.
 
 ![Figure 4. Outcomes of the 71 request attempts made for E2. The 401 errors were a token problem on our side and were fixed. The 429 errors were not resolved.](figures/fig6_e2_attempts.png){width=6.3in}
 
@@ -324,13 +324,13 @@ Retrieval cost an estimated 81.0% less per call than the full filing and 77.2% l
 
 Several qualifications apply to these figures.
 
-**They are estimates, not invoices.** Cost is tokens multiplied by list prices (Google, n.d.) for Gemini 3.8 Flash: $0.75 per million input tokens, $0.075 per million cached input tokens and $3.75 per million output tokens, with thinking tokens billed as output. We did not reconcile the estimates against Google Cloud billing data.
+**They are estimates, not invoices.** Cost is tokens multiplied by list prices (Google Cloud, n.d.-a) for Gemini 3.8 Flash: $0.75 per million input tokens, $0.075 per million cached input tokens and $3.75 per million output tokens, with thinking tokens billed as output. We did not reconcile the estimates against Google Cloud billing data.
 
-**Price source and date.** The prices were read from Google's Gemini Developer API pricing page on 5 December 2026 and are stored in `results/final/price_sheet.json` (`docs/COSTS.md` records the check). The runs were made on Vertex AI, and we could not confirm the Vertex AI price list (Google Cloud, n.d.-a) on that date, so the estimates assume the two price lists are the same. If they differ, every dollar figure here changes in proportion. The Flash prices are promotional through 31 December 2026 and double on 1 January 2027. The ratios between configurations would be unchanged by a uniform price change, but the absolute figures would double.
+**Price source and date.** The runs were made on Vertex AI through the global endpoint. The prices were read on the official Vertex AI pricing page (Google Cloud, n.d.-a) on 5 December 2026 and are stored in `results/final/price_sheet.json` (`docs/COSTS.md` records the check). That page lists the three Flash prices above for the global endpoint, lists output as "response and reasoning", which confirms that thinking tokens are billed at the output rate, and states that only requests returning a 200 response code are charged, so the 176 failed attempts add no estimated cost. The Gemini Developer API pricing page (Google, n.d.) showed the same numbers. The Flash prices are promotional through 31 December 2026 and double on 1 January 2027. The page says the promotion is provided through credits back on net spend, so an invoice may show the standard rate with credits applied; we did not check billing. The ratios between configurations would be unchanged by a uniform price change, but the absolute figures would double.
 
 **Caching.** Vertex AI applies an automatic discount, called implicit caching, when a request repeats a long prefix that it has processed recently (Google Cloud, n.d.-b). Because E1 sends the same filing many times, the API reported cached tokens on 15 of 24 E1 calls in the canonical run data, and on 1 of 24 E3 calls. That is why E1 has two cost figures: $0.0350 per call as recorded and $0.0632 if no call had been cached. Against the uncached figure, retrieval costs 89.3% less per call and the oracle excerpt 92.5% less. Caching depends on timing and on how often the same filing is queried, so a deployment that asks many questions about one filing in a short period would sit near the lower figure, and one that asks occasional questions about many filings would sit near the higher one.
 
-**Omitted costs.** The per-call figures leave out the 18 judge calls (about $0.08 in total) and the one-time embedding calls used to build the E3 index, whose price we did not verify. They also leave out the engineering cost of building and maintaining a retrieval pipeline, which a real decision would need to include.
+**Omitted costs.** The per-call figures leave out the 18 judge calls (about $0.08 in total) and the one-time embedding calls used to build the E3 index, an estimated $0.02 at the listed price of $0.000025 per 1,000 characters for roughly 0.75 million characters. They also leave out the engineering cost of building and maintaining a retrieval pipeline, which a real decision would need to include.
 
 Estimated spend for all 81 completed benchmark calls was about $1.34.
 
@@ -354,7 +354,7 @@ E4 sits above and to the left of both: full accuracy at the lowest cost with con
 
 **The judge has not been validated against human labels.** It decided the narrative points on N01 and X01 in 18 calls and passed all of them. A judge that passes everything has not yet shown that it can catch a miss. We claim no agreement figure.
 
-**E2 is missing.** Nothing can be said about whether a larger model helps, costs more per correct answer or behaves differently on the classification error seen in N02.
+**E2 is missing.** The cause was a service-capacity limit (HTTP 429), not the model's answers. Nothing can be said about whether a larger model helps, costs more per correct answer or behaves differently on the classification error seen in N02.
 
 **One model, one day, one retrieval setting.** E3 used a single configuration: eight chunks per company, 1,000-character chunks and one embedding model. A different number of chunks, a different chunk size or a search that combines keywords with embeddings could change the C03 result. All runs were made on a single day, so we cannot say how stable latency or availability is over time.
 
@@ -362,7 +362,7 @@ E4 sits above and to the left of both: full accuracy at the lowest cost with con
 
 **Evidence checks are partial.** We checked that quotes exist in the filing. We did not check that they support the answer. Twenty parsed answers quoted no evidence at all. All twenty were refusals, and they are left out of evidence accuracy.
 
-**Costs are estimates.** They use list prices checked on 5 December 2026 on the Gemini Developer API pricing page and assumed to equal Vertex AI's, a promotional price that changes on 1 January 2027, and token counts reported by the API. They were not reconciled with billing. Latency for E3 excludes the retrieval step.
+**Costs are estimates.** They multiply token counts reported by the API by list prices verified on the official Vertex AI pricing page on 5 December 2026, including a promotional Flash price that changes on 1 January 2027. They were not reconciled with billing, and the cached share depends on request order. Latency for E3 excludes the retrieval step.
 
 **Easy for the model in one respect.** Apart from retrieval, every configuration with context scored 100%. The assignment warns that a benchmark on which everything succeeds has not pushed hard enough. Our questions were written to contain traps, and the model avoided them when it had the text. A harder set would add multi-step calculations, figures restated between years and more questions with no answer.
 
@@ -390,15 +390,17 @@ Braintrust. (n.d.). *How to Deal with Nondeterminism in LLM Evals*. Braintrust. 
 
 Costco Wholesale Corporation. (2026). *Form 10-K for the fiscal year ended August 30, 2026* (accession no. 0000909832-26-000093, filed October 7, 2026). U.S. Securities and Exchange Commission, EDGAR. https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm
 
-Google. (n.d.). *Gemini Developer API pricing*. Google AI for Developers. Prices read on 5 December 2026.
+Google. (n.d.). *Gemini Developer API pricing*. Google AI for Developers. Read on 5 December 2026 as a second source; same prices as the Vertex AI page.
 
-Google Cloud. (n.d.-a). *Vertex AI generative AI pricing*. https://cloud.google.com/vertex-ai/generative-ai/pricing (page not confirmed on 5 December 2026; prices assumed equal to the Gemini Developer API list).
+Google Cloud. (n.d.-a). *Vertex AI generative AI pricing* (page title "Agent Platform Pricing"). https://cloud.google.com/vertex-ai/generative-ai/pricing (source of the list prices used; global endpoint; read on 5 December 2026).
 
 Google Cloud. (n.d.-b). *Context caching overview*. Vertex AI documentation. https://cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview
 
 Google Cloud. (n.d.-c). *Google models*. Vertex AI documentation. https://cloud.google.com/vertex-ai/generative-ai/docs/models
 
 Google Cloud. (n.d.-d). *Standard pay-as-you-go*. Vertex AI documentation. https://cloud.google.com/vertex-ai/generative-ai/docs/standard-paygo
+
+Google Cloud. (n.d.-e). *Error code 429*. Vertex AI documentation. https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 (read on 5 December 2026).
 
 Husain, H. (n.d.-a). *Your AI Product Needs Evals*. hamel.dev. Course reading, BA808 project announcement.
 
@@ -420,7 +422,7 @@ Everything needed to re-run the analysis is in the project repository. None of t
 
 | Step | Command | What it checks or produces |
 |:----|:-------------------|:----------------|
-| 1 | `python3 tests/test_workflows.py` | 283 checks of the three workflows against mocked model responses |
+| 1 | `python3 tests/test_workflows.py` | 301 checks of the three workflows against mocked model responses |
 | 2 | `python3 tools/build_final_results.py` | Rebuilds `results/final/` (canonical runs, metrics, tables) from the saved spreadsheet export |
 | 3 | `python3 tools/verify_scores.py results/raw/sheet_snapshot_2026-12-05/benchmark_results.csv results/raw/sheet_snapshot_2026-12-05/scored_results.csv` | Re-scores the exported runs with the Python reference scorer and compares with WF-C |
 | 4 | `python3 report/make_figures.py` | Redraws every figure in this report from `results/final/metrics.json` |
@@ -459,7 +461,7 @@ The following human verification items are still open at the time of writing:
 1. A second team member has not independently verified the eight answer-key rows. All eight carry the status `PENDING_VERIFICATION`.
 2. The claim that Costco does not disclose e-commerce operating income (C04) has not had a full independent read of the filing.
 3. The judge's 18 decisions have not been compared with human labels.
-4. The cost estimates have not been reconciled with Google Cloud billing, and the Vertex AI price list was not confirmed against the Gemini Developer API prices used.
+4. The cost estimates have not been reconciled with Google Cloud billing. The list prices behind them were verified on the official Vertex AI pricing page on 5 December 2026.
 5. The hand-written scoring test cases and the reference scorer were written in the same AI-assisted session and have not been reviewed by a teammate.
 
 Until these are closed, the scores in this report should be read as provisional.
