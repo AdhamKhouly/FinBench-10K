@@ -1,0 +1,68 @@
+experiment_id,run_number,model,qid,category,question,model_answer,raw_answer,answer_key,parse_success,schema_valid,input_tokens,output_tokens,thinking_tokens,total_tokens,timestamp,run_id,status,error,latency_ms,schema_errors,context_mode,prompt_version,schema_version,git_commit,metadata_json
+E1,1,gemini-3.8-flash,C01,A_extract,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?","{""answerable"":true,""company"":""Costco"",""fiscal_period"":""FY2026"",""values"":[{""label"":""Total revenue"",""company"":""Costco"",""period"":""FY2026"",""value"":303154,""unit"":""USD_millions"",""basis"":""GAAP_reported""}],""answer_text"":""Costco's total revenue for fiscal 2026 was $303,154 million, consisting of $297,247 million in net sales and $5,907 million in membership fees."",""evidence"":[{""source"":""costco"",""quote"":""| Total revenue | 303,154 | 275,235 | 254,453 |""}]}","{
+  ""answerable"": true,
+  ""company"": ""Costco"",
+  ""fiscal_period"": ""FY2026"",
+  ""values"": [
+    {
+      ""label"": ""Total revenue"",
+      ""company"": ""Costco"",
+      ""period"": ""FY2026"",
+      ""value"": 303154,
+      ""unit"": ""USD_millions"",
+      ""basis"": ""GAAP_reported""
+    }
+  ],
+  ""answer_text"": ""Costco's total revenue for fiscal 2026 was $303,154 million, consisting of $297,247 million in net sales and $5,907 million in membership fees."",
+  ""evidence"": [
+    {
+      ""source"": ""costco"",
+      ""quote"": ""| Total revenue | 303,154 | 275,235 | 254,453 |""
+    }
+  ]
+}",,TRUE,TRUE,52026,232,489,52747,2026-12-05T16:28:40.302542Z,E1|gemini-3.8-flash|C01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,OK,,11474,,full_filing,ANS_v2,ANSWER_SCHEMA_v2,d4db9b4,"{""batch_id"":""2026-12-05T16:28:39.556Z"",""settings"":""tdefault-m8192-thMEDIUM"",""company_scope"":""costco"",""context_chars"":216482,""retrieval_sha256"":null,""model_version"":""gemini-3.8-flash"",""finish_reason"":""STOP"",""http_status"":200,""cached_tokens"":49017,""response_id"":""uDsUa867EpWKgbUPy-SEwAQ"",""location"":""global"",""raw_answer_truncated"":false,""planned_calls"":3}"
+E1,2,gemini-3.8-flash,C01,A_extract,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?","{""answerable"":true,""company"":""Costco"",""fiscal_period"":""FY2026 (52 weeks ended 2026-08-30)"",""values"":[{""label"":""Total revenue"",""company"":""Costco"",""period"":""FY2026"",""value"":303154,""unit"":""USD_millions"",""basis"":""GAAP_reported""}],""answer_text"":""For fiscal 2026, Costco's total revenue was $303,154 million."",""evidence"":[{""source"":""costco"",""quote"":""| Total revenue | 303,154 | 275,235 | 254,453 |""}]}","{
+  ""answerable"": true,
+  ""company"": ""Costco"",
+  ""fiscal_period"": ""FY2026 (52 weeks ended 2026-08-30)"",
+  ""values"": [
+    {
+      ""label"": ""Total revenue"",
+      ""company"": ""Costco"",
+      ""period"": ""FY2026"",
+      ""value"": 303154,
+      ""unit"": ""USD_millions"",
+      ""basis"": ""GAAP_reported""
+    }
+  ],
+  ""answer_text"": ""For fiscal 2026, Costco's total revenue was $303,154 million."",
+  ""evidence"": [
+    {
+      ""source"": ""costco"",
+      ""quote"": ""| Total revenue | 303,154 | 275,235 | 254,453 |""
+    }
+  ]
+}",,TRUE,TRUE,52026,222,300,52548,2026-12-05T16:28:55.933835Z,E1|gemini-3.8-flash|C01|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,OK,,4744,,full_filing,ANS_v2,ANSWER_SCHEMA_v2,d4db9b4,"{""batch_id"":""2026-12-05T16:28:39.556Z"",""settings"":""tdefault-m8192-thMEDIUM"",""company_scope"":""costco"",""context_chars"":216482,""retrieval_sha256"":null,""model_version"":""gemini-3.8-flash"",""finish_reason"":""STOP"",""http_status"":200,""cached_tokens"":49017,""response_id"":""xzsUa8v_OK6GgbUPpKPaaQ"",""location"":""global"",""raw_answer_truncated"":false,""planned_calls"":3}"
+E1,3,gemini-3.8-flash,C01,A_extract,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?","{""answerable"":true,""company"":""Costco"",""fiscal_period"":""FY2026"",""values"":[{""label"":""Total revenue"",""company"":""Costco"",""period"":""FY2026"",""value"":303154,""unit"":""USD_millions"",""basis"":""GAAP_reported""}],""answer_text"":""Costco's total revenue for fiscal 2026 was $303,154 million."",""evidence"":[{""source"":""costco"",""quote"":""| Total revenue | 303,154 | 275,235 | 254,453 |""}]}","{
+  ""answerable"": true,
+  ""company"": ""Costco"",
+  ""fiscal_period"": ""FY2026"",
+  ""values"": [
+    {
+      ""label"": ""Total revenue"",
+      ""company"": ""Costco"",
+      ""period"": ""FY2026"",
+      ""value"": 303154,
+      ""unit"": ""USD_millions"",
+      ""basis"": ""GAAP_reported""
+    }
+  ],
+  ""answer_text"": ""Costco's total revenue for fiscal 2026 was $303,154 million."",
+  ""evidence"": [
+    {
+      ""source"": ""costco"",
+      ""quote"": ""| Total revenue | 303,154 | 275,235 | 254,453 |""
+    }
+  ]
+}",,TRUE,TRUE,52026,206,292,52524,2026-12-05T16:29:04.096030Z,E1|gemini-3.8-flash|C01|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,OK,,6763,,full_filing,ANS_v2,ANSWER_SCHEMA_v2,d4db9b4,"{""batch_id"":""2026-12-05T16:28:39.556Z"",""settings"":""tdefault-m8192-thMEDIUM"",""company_scope"":""costco"",""context_chars"":216482,""retrieval_sha256"":null,""model_version"":""gemini-3.8-flash"",""finish_reason"":""STOP"",""http_status"":200,""cached_tokens"":49017,""response_id"":""0DsUa57uBbykstMPyPaMaQ"",""location"":""global"",""raw_answer_truncated"":false,""planned_calls"":3}"
+E2,1,gemini-4-argon,C01,A_extract,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?","{""answerable"":true,""company"":""Costco"",""fiscal_period"":""FY2026 (52 weeks ended 2026-08-30 )"",""values"":[{""label"":""Total revenue"",""company"":""Costco"",""period"":""FY2026"",""value"":303154,""unit"":""USD_millions"",""basis"":""GAAP_reported""},{""label"":""Net sales"",""company"":""Costco"",""period"":""FY2026"",""value"":297247,""unit"":""USD_millions"",""basis"":""GAAP_reported""},{""label"":""Membership fees"",""company"":""Costco"",""period"":""FY2026"",""value"":5907,""unit"":""USD_millions"",""basis"":""GAAP_reported""}],""answer_text"":""For fiscal 2026 (the 52 weeks ended August 30, 2026), Costco's total revenue was $303,154 million, consisting of $297,247 million in net sales and $5,907 million in membership fees."",""evidence"":[{""source"":""costco"",""quote"":""| Net sales | 297,247 | 269,912 | 249,625 |""},{""source"":""costco"",""quote"":""| Membership fees | 5,907 | 5,323 | 4,828 |""},{""source"":""costco"",""quote"":""| Total revenue | 303,154 | 275,235 | 254,453 |""}]}","{""answerable"":true,""company"":""Costco"",""fiscal_period"":""FY2026 (52 weeks ended 2026-08-30 )"",""values"":[{""label"":""Total revenue"",""company"":""Costco"",""period"":""FY2026"",""value"":303154,""unit"":""USD_millions"",""basis"":""GAAP_reported""},{""label"":""Net sales"",""company"":""Costco"",""period"":""FY2026"",""value"":297247,""unit"":""USD_millions"",""basis"":""GAAP_reported""},{""label"":""Membership fees"",""company"":""Costco"",""period"":""FY2026"",""value"":5907,""unit"":""USD_millions"",""basis"":""GAAP_reported""}],""answer_text"":""For fiscal 2026 (the 52 weeks ended August 30, 2026), Costco's total revenue was $303,154 million, consisting of $297,247 million in net sales and $5,907 million in membership fees."",""evidence"":[{""source"":""costco"",""quote"":""| Net sales | 297,247 | 269,912 | 249,625 |""},{""source"":""costco"",""quote"":""| Membership fees | 5,907 | 5,323 | 4,828 |""},{""source"":""costco"",""quote"":""| Total revenue | 303,154 | 275,235 | 254,453 |""}]}",,TRUE,TRUE,51884,355,,52239,2026-12-05T16:43:09.718231Z,E2|gemini-4-argon|C01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,OK,,7768,,full_filing,ANS_v2,ANSWER_SCHEMA_v2,d4db9b4,"{""batch_id"":""2026-12-05T16:43:09.431Z"",""settings"":""tdefault-m8192-thMEDIUM"",""company_scope"":""costco"",""context_chars"":216482,""retrieval_sha256"":null,""model_version"":""gemini-4-argon"",""finish_reason"":""STOP"",""http_status"":200,""cached_tokens"":null,""response_id"":""HT8Ua5frK-ia7PIPtPal4AU"",""location"":""global"",""raw_answer_truncated"":false,""planned_calls"":1}"

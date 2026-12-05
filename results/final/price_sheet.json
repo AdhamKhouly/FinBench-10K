@@ -1,0 +1,17 @@
+{
+  "unit": "USD per 1M tokens",
+  "basis": "list prices, standard tier",
+  "prices": {
+    "gemini-3.8-flash": {
+      "input_per_mtok": 0.75,
+      "cached_input_per_mtok": 0.075,
+      "output_per_mtok": 3.75
+    },
+    "gemini-4-argon": {
+      "input_per_mtok": 4.0,
+      "cached_input_per_mtok": 0.2,
+      "output_per_mtok": 20.0
+    }
+  },
+  "see": "docs/COSTS.md for sources, dates and what was and was not verified"
+}

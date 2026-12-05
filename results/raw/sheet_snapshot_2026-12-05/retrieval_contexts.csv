@@ -1,0 +1,1407 @@
+qid,company_scope,retrieval_method,top_k,chunk_size,chunk_overlap,chunks_indexed,context_chars,context_sha256,chunk_previews,retrieved_context,git_commit,created_at
+C01,costco,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,7438,317cc06c51df1d9ebe3c34d3815851d2f123930e05b3d86eb15a6566f835dc58,"[{""rank"":1,""id"":""costco-0164"",""lines"":""770-806"",""score"":0.7437,""preview"":""[/TABLE]\n\nThe accompanying notes are an integral part of the""},{""rank"":2,""id"":""costco-0116"",""lines"":""481-486"",""score"":0.7363,""preview"":""Our fiscal year ends on the Sunday closest to August 31. Ref""},{""rank"":3,""id"":""costco-0122"",""lines"":""527-542"",""score"":0.7343,""preview"":""Sales increased $17,136 or 8% in core merchandise categories""},{""rank"":4,""id"":""costco-0162"",""lines"":""734-755"",""score"":0.734,""preview"":""tion of the company’s assets that could have a material effe""},{""rank"":5,""id"":""costco-0169"",""lines"":""869-894"",""score"":0.7257,""preview"":""| Release of vested RSUs, including tax effects | 920 | — | ""},{""rank"":6,""id"":""costco-0174"",""lines"":""942-946"",""score"":0.7187,""preview"":""Basis of Presentation\nThe consolidated financial statements ""},{""rank"":7,""id"":""costco-0098"",""lines"":""377-394"",""score"":0.7141,""preview"":""Item 2—Properties\nWarehouse Properties\nAt August 30, 2026, w""},{""rank"":8,""id"":""costco-0173"",""lines"":""936-941"",""score"":0.713,""preview"":""NOTES TO CONSOLIDATED FINANCIAL STATEMENTS\n(amounts in milli""}]","[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+37
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+ CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| Foreign-currency translation adjustment and other, net | 150 | 58 | (23) |
+| COMPREHENSIVE INCOME | 9,376 | 8,157 | 7,344 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+38
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED BALANCE SHEETS
+(amounts in millions, except par value and share data)
+
+[TABLE]
+| August 30, 2026 | August 31, 2025 |
+| ASSETS |
+| CURRENT ASSETS |
+| Cash and cash equivalents | 20,207 | 14,161 |
+| Short-term investments | 1,094 | 1,123 |
+| Receivables, net | 3,959 | 3,203 |
+| Merchandise inventories | 19,324 | 18,116 |
+| Other current assets | 1,998 | 1,777 |
+
+[...]
+
+Our fiscal year ends on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024. Certain percentages presented are calculated using actual results prior to rounding.
+Highlights for 2026 include:
+•We opened 28 new warehouses, including three relocations, for a total of 25 net new warehouses: 18 in the U.S., five in our Canadian segment, and two in our Other International segment, compared to 27 new warehouses, including three relocations, in 2025;
+•Net sales increased 10% to $297,247, driven by an increase in comparable sales and sales at new warehouses;
+•Higher gasoline prices positively impacted net sales by $3,501, or 130 basis points, and changes in foreign currencies positively impacted net sales by $1,332, or 49 basis points;
+•Membership fee revenue increased 11% to $5,907, driven by new member sign-ups, membership fee increases, and upgrades to Executive membership;
+
+[...]
+
+Sales increased $17,136 or 8% in core merchandise categories, increasing in all categories. Sales in warehouse ancillary and other businesses increased $10,199, or 20%, led by gasoline and pharmacy.
+Higher gasoline prices positively impacted net sales by $3,501, or 130 basis points, with a 12% increase in the average price per gallon. The volume of gasoline sold increased 7%, positively impacting net sales by $1,913, or 71 basis points.
+Changes in foreign currencies relative to the U.S. dollar positively impacted net sales by $1,332, or 49 basis points, attributable to our Other International and Canadian operations.
+
+Membership Fees
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+[/TABLE]
+
+Membership fee revenue increased 11% in 2026, driven by new member sign-ups, membership fee increases, and upgrades to Executive memberships. At the end of 2026, member renewal rates were 92.3% in the U.S. and Canada and 89.8% worldwide.
+26
+
+Table of Contents
+
+[...]
+
+tion of the company’s assets that could have a material effect on the financial statements.
+Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.
+/s/ KPMG LLP
+Seattle, Washington
+October 6, 2026
+36
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF INCOME
+(amounts in millions, except per share data)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| REVENUE |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+
+[...]
+
+| Release of vested RSUs, including tax effects | 920 | — | (361) | — | — | (361) |
+| Repurchases of common stock | (891) | — | (20) | — | (827) | (847) |
+| Cash dividend declared | — | — | — | — | (2,458) | (2,458) |
+| BALANCE AT AUGUST 30, 2026 | 443,266 | 2 | 8,830 | (1,620) | 28,591 | 35,803 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+
+40
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF CASH FLOWS
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| CASH FLOWS FROM OPERATING ACTIVITIES |
+| Net income | 9,226 | 8,099 | 7,367 |
+| Adjustments to reconcile net income to net cash provided by operating activities: |
+| Depreciation and amortization | 2,674 | 2,426 | 2,237 |
+| Non-cash lease expense | 318 | 303 | 315 |
+| Stock-based compensation | 924 | 860 | 818 |
+| Deferred income taxes | 306 | (108) | (60) |
+
+[...]
+
+Basis of Presentation
+The consolidated financial statements include the accounts of Costco and its wholly-owned subsidiaries. All material inter-company transactions among the Company and its consolidated subsidiaries have been eliminated in consolidation.
+Fiscal Year End
+The Company operates on a 52/53-week fiscal year basis with the year ending on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024.
+Use of Estimates
+
+[...]
+
+Item 2—Properties
+Warehouse Properties
+At August 30, 2026, we operated 939 membership warehouses:
+
+[TABLE]
+| Own Land and Building | Lease Land and/or Building (1) | Total |
+| United States and Puerto Rico | 536 | 111 | 647 |
+| Canada | 96 | 19 | 115 |
+| Other International | 123 | 54 | 177 |
+| Total | 755 | 184 | 939 |
+[/TABLE]
+
+_______________
+(1)136 of the 184 leases are land-only leases, where Costco owns the building.
+At the end of 2026, our warehouses contained 138.7 million square feet of operating floor space: 96.6 million in the U.S.; 16.6 million in Canada; and 25.5 million in Other International. Total square feet associated with distribution and logistics facilities were 33.6 million. Additionally, we operate various processing, packaging, manufacturing, and other facilities to support our business, which includes the production of certain private-label items.
+
+Item 3—Legal Proceedings
+
+[...]
+
+NOTES TO CONSOLIDATED FINANCIAL STATEMENTS
+(amounts in millions, except share, per share, and warehouse count data)
+
+Note 1—Summary of Significant Accounting Policies
+Description of Business
+Costco Wholesale Corporation (Costco or the Company), a Washington corporation, and its subsidiaries operate membership warehouses and e-commerce sites based on the concept that offering members low prices on a limited selection of nationally-branded and private-label products in a wide range of merchandise categories will produce high sales volumes and rapid inventory turnover. At August 30, 2026, Costco operated 939 warehouses worldwide: 647 in the United States (U.S.) located in 47 states, Washington, D.C., and Puerto Rico, 115 in Canada, 43 in Mexico, 37 in Japan, 29 in the U.K., 20 in Korea, 15 in Australia, 14 in Taiwan, seven in China, five in Spain, three in France, two in Sweden, and one each in Iceland and New Zealand. The Company operates e-commerce sites in the U.S., Canada, the U.K., Mexico, Korea, Taiwan, Japan, Australia, and China.",d4db9b4,2026-12-05T16:04:50.662Z
+C02,costco,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,6827,90857e2754e927e2d4f8b367a0f75ad7850ac0d23de15ee03821279a2a8b115b,"[{""rank"":1,""id"":""costco-0125"",""lines"":""556-566"",""score"":0.714,""preview"":""The gross margin in core merchandise categories when express""},{""rank"":2,""id"":""costco-0162"",""lines"":""734-755"",""score"":0.7012,""preview"":""tion of the company’s assets that could have a material effe""},{""rank"":3,""id"":""costco-0123"",""lines"":""539-554"",""score"":0.6947,""preview"":""26\n\nTable of Contents\n\nAs previously reported, we increased ""},{""rank"":4,""id"":""costco-0164"",""lines"":""770-806"",""score"":0.6932,""preview"":""[/TABLE]\n\nThe accompanying notes are an integral part of the""},{""rank"":5,""id"":""costco-0174"",""lines"":""942-946"",""score"":0.6896,""preview"":""Basis of Presentation\nThe consolidated financial statements ""},{""rank"":6,""id"":""costco-0116"",""lines"":""481-486"",""score"":0.6812,""preview"":""Our fiscal year ends on the Sunday closest to August 31. Ref""},{""rank"":7,""id"":""costco-0122"",""lines"":""527-542"",""score"":0.68,""preview"":""Sales increased $17,136 or 8% in core merchandise categories""},{""rank"":8,""id"":""costco-0101"",""lines"":""422-436"",""score"":0.6792,""preview"":""(1)Our share repurchase program is conducted under a $4,000 ""}]","The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points. The increase was across all categories. Gross margin in warehouse ancillary and other businesses when expressed as a percentage of their own sales decreased 14 basis points, primarily due to gasoline and pharmacy.
+Changes in foreign currencies relative to the U.S. dollar positively impacted gross margin by $137, attributable to our Other International and Canadian operations.
+
+Selling, General and Administrative Expenses
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| SG&A expenses | 27,190 | 24,966 | 22,810 |
+| SG&A expenses as a percentage of net sales | 9.15% | 9.25% | 9.14% |
+[/TABLE]
+
+[...]
+
+tion of the company’s assets that could have a material effect on the financial statements.
+Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.
+/s/ KPMG LLP
+Seattle, Washington
+October 6, 2026
+36
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF INCOME
+(amounts in millions, except per share data)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| REVENUE |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+
+[...]
+
+26
+
+Table of Contents
+
+As previously reported, we increased annual membership fees in the U.S. and Canada, effective September 1, 2024. We account for membership fee revenue on a deferred basis, recognized ratably over the one-year membership period. The fee income increase accounted for approximately 30% and 40% of membership income growth during 2026 and 2025.
+
+Gross Margin
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Less merchandise costs | 264,279 | 239,886 | 222,358 |
+| Gross margin | 32,968 | 30,026 | 27,267 |
+| Gross margin percentage | 11.09% | 11.12% | 10.92% |
+[/TABLE]
+
+[...]
+
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+37
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+ CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| Foreign-currency translation adjustment and other, net | 150 | 58 | (23) |
+| COMPREHENSIVE INCOME | 9,376 | 8,157 | 7,344 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+38
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED BALANCE SHEETS
+(amounts in millions, except par value and share data)
+
+[TABLE]
+| August 30, 2026 | August 31, 2025 |
+| ASSETS |
+| CURRENT ASSETS |
+| Cash and cash equivalents | 20,207 | 14,161 |
+| Short-term investments | 1,094 | 1,123 |
+| Receivables, net | 3,959 | 3,203 |
+| Merchandise inventories | 19,324 | 18,116 |
+| Other current assets | 1,998 | 1,777 |
+
+[...]
+
+Basis of Presentation
+The consolidated financial statements include the accounts of Costco and its wholly-owned subsidiaries. All material inter-company transactions among the Company and its consolidated subsidiaries have been eliminated in consolidation.
+Fiscal Year End
+The Company operates on a 52/53-week fiscal year basis with the year ending on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024.
+Use of Estimates
+
+[...]
+
+Our fiscal year ends on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024. Certain percentages presented are calculated using actual results prior to rounding.
+Highlights for 2026 include:
+•We opened 28 new warehouses, including three relocations, for a total of 25 net new warehouses: 18 in the U.S., five in our Canadian segment, and two in our Other International segment, compared to 27 new warehouses, including three relocations, in 2025;
+•Net sales increased 10% to $297,247, driven by an increase in comparable sales and sales at new warehouses;
+•Higher gasoline prices positively impacted net sales by $3,501, or 130 basis points, and changes in foreign currencies positively impacted net sales by $1,332, or 49 basis points;
+•Membership fee revenue increased 11% to $5,907, driven by new member sign-ups, membership fee increases, and upgrades to Executive membership;
+
+[...]
+
+Sales increased $17,136 or 8% in core merchandise categories, increasing in all categories. Sales in warehouse ancillary and other businesses increased $10,199, or 20%, led by gasoline and pharmacy.
+Higher gasoline prices positively impacted net sales by $3,501, or 130 basis points, with a 12% increase in the average price per gallon. The volume of gasoline sold increased 7%, positively impacting net sales by $1,913, or 71 basis points.
+Changes in foreign currencies relative to the U.S. dollar positively impacted net sales by $1,332, or 49 basis points, attributable to our Other International and Canadian operations.
+
+Membership Fees
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+[/TABLE]
+
+Membership fee revenue increased 11% in 2026, driven by new member sign-ups, membership fee increases, and upgrades to Executive memberships. At the end of 2026, member renewal rates were 92.3% in the U.S. and Canada and 89.8% worldwide.
+26
+
+Table of Contents
+
+[...]
+
+(1)Our share repurchase program is conducted under a $4,000 authorization approved by our Board of Directors in January 2023, which expires in January 2027.
+21
+
+Table of Contents
+
+Performance Graph
+The following graph compares the cumulative total shareholder return assuming reinvestment of dividends on an investment of $100 in Costco common stock, S&P 500 Index, and the S&P Retail Select Index over the five years from August 29, 2021, through August 30, 2026. The S&P Retail Select Index comprises stocks in the S&P Total Market Index that are classified in the GICS Apparel Retail, Automotive Retail, Broadline Retail, Computer & Electronic Retail, Consumer Staples Merchandise Retail, Drug Retail, Food Retailers, and Other Specialty Retail sub-industries.
+
+The following graph provides information concerning average sales per warehouse over a 10-year period.
+
+[TABLE]
+| Average Sales Per Warehouse* |
+| (Sales In Millions) |
+| Year Opened | # of Whses |
+| 2026 | 25 | 187 |",d4db9b4,2026-12-05T16:04:50.662Z
+C03,costco,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,7001,0e7a15eb8403f1e52bf643f78fe0f1bd2d5a0114c4469b10dd054e63e74aea7f,"[{""rank"":1,""id"":""costco-0122"",""lines"":""527-542"",""score"":0.7102,""preview"":""Sales increased $17,136 or 8% in core merchandise categories""},{""rank"":2,""id"":""costco-0116"",""lines"":""481-486"",""score"":0.7057,""preview"":""Our fiscal year ends on the Sunday closest to August 31. Ref""},{""rank"":3,""id"":""costco-0164"",""lines"":""770-806"",""score"":0.6974,""preview"":""[/TABLE]\n\nThe accompanying notes are an integral part of the""},{""rank"":4,""id"":""costco-0174"",""lines"":""942-946"",""score"":0.6944,""preview"":""Basis of Presentation\nThe consolidated financial statements ""},{""rank"":5,""id"":""costco-0162"",""lines"":""734-755"",""score"":0.6878,""preview"":""tion of the company’s assets that could have a material effe""},{""rank"":6,""id"":""costco-0022"",""lines"":""176-176"",""score"":0.6838,""preview"":""Paid members, in most countries, are eligible to upgrade to ""},{""rank"":7,""id"":""costco-0173"",""lines"":""936-941"",""score"":0.6829,""preview"":""NOTES TO CONSOLIDATED FINANCIAL STATEMENTS\n(amounts in milli""},{""rank"":8,""id"":""costco-0169"",""lines"":""869-894"",""score"":0.6828,""preview"":""| Release of vested RSUs, including tax effects | 920 | — | ""}]","Sales increased $17,136 or 8% in core merchandise categories, increasing in all categories. Sales in warehouse ancillary and other businesses increased $10,199, or 20%, led by gasoline and pharmacy.
+Higher gasoline prices positively impacted net sales by $3,501, or 130 basis points, with a 12% increase in the average price per gallon. The volume of gasoline sold increased 7%, positively impacting net sales by $1,913, or 71 basis points.
+Changes in foreign currencies relative to the U.S. dollar positively impacted net sales by $1,332, or 49 basis points, attributable to our Other International and Canadian operations.
+
+Membership Fees
+
+[TABLE]
+| 2026 | 2025 | 2024 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+[/TABLE]
+
+Membership fee revenue increased 11% in 2026, driven by new member sign-ups, membership fee increases, and upgrades to Executive memberships. At the end of 2026, member renewal rates were 92.3% in the U.S. and Canada and 89.8% worldwide.
+26
+
+Table of Contents
+
+[...]
+
+Our fiscal year ends on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024. Certain percentages presented are calculated using actual results prior to rounding.
+Highlights for 2026 include:
+•We opened 28 new warehouses, including three relocations, for a total of 25 net new warehouses: 18 in the U.S., five in our Canadian segment, and two in our Other International segment, compared to 27 new warehouses, including three relocations, in 2025;
+•Net sales increased 10% to $297,247, driven by an increase in comparable sales and sales at new warehouses;
+•Higher gasoline prices positively impacted net sales by $3,501, or 130 basis points, and changes in foreign currencies positively impacted net sales by $1,332, or 49 basis points;
+•Membership fee revenue increased 11% to $5,907, driven by new member sign-ups, membership fee increases, and upgrades to Executive membership;
+
+[...]
+
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+37
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+ CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| Foreign-currency translation adjustment and other, net | 150 | 58 | (23) |
+| COMPREHENSIVE INCOME | 9,376 | 8,157 | 7,344 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+38
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED BALANCE SHEETS
+(amounts in millions, except par value and share data)
+
+[TABLE]
+| August 30, 2026 | August 31, 2025 |
+| ASSETS |
+| CURRENT ASSETS |
+| Cash and cash equivalents | 20,207 | 14,161 |
+| Short-term investments | 1,094 | 1,123 |
+| Receivables, net | 3,959 | 3,203 |
+| Merchandise inventories | 19,324 | 18,116 |
+| Other current assets | 1,998 | 1,777 |
+
+[...]
+
+Basis of Presentation
+The consolidated financial statements include the accounts of Costco and its wholly-owned subsidiaries. All material inter-company transactions among the Company and its consolidated subsidiaries have been eliminated in consolidation.
+Fiscal Year End
+The Company operates on a 52/53-week fiscal year basis with the year ending on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024.
+Use of Estimates
+
+[...]
+
+tion of the company’s assets that could have a material effect on the financial statements.
+Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.
+/s/ KPMG LLP
+Seattle, Washington
+October 6, 2026
+36
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF INCOME
+(amounts in millions, except per share data)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| REVENUE |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+
+[...]
+
+Paid members, in most countries, are eligible to upgrade to an Executive membership for an additional annual fee. These members earn an Executive reward, generally 2% on qualified purchases, subject to an annual maximum value, redeemable at Costco warehouses. Executive members represented 42,300, 38,700, and 35,400 of total paid members in 2026, 2025, and 2024. The penetration of sales to Executive members represented approximately 75.2% of worldwide net sales in 2026.
+
+[...]
+
+NOTES TO CONSOLIDATED FINANCIAL STATEMENTS
+(amounts in millions, except share, per share, and warehouse count data)
+
+Note 1—Summary of Significant Accounting Policies
+Description of Business
+Costco Wholesale Corporation (Costco or the Company), a Washington corporation, and its subsidiaries operate membership warehouses and e-commerce sites based on the concept that offering members low prices on a limited selection of nationally-branded and private-label products in a wide range of merchandise categories will produce high sales volumes and rapid inventory turnover. At August 30, 2026, Costco operated 939 warehouses worldwide: 647 in the United States (U.S.) located in 47 states, Washington, D.C., and Puerto Rico, 115 in Canada, 43 in Mexico, 37 in Japan, 29 in the U.K., 20 in Korea, 15 in Australia, 14 in Taiwan, seven in China, five in Spain, three in France, two in Sweden, and one each in Iceland and New Zealand. The Company operates e-commerce sites in the U.S., Canada, the U.K., Mexico, Korea, Taiwan, Japan, Australia, and China.
+
+[...]
+
+| Release of vested RSUs, including tax effects | 920 | — | (361) | — | — | (361) |
+| Repurchases of common stock | (891) | — | (20) | — | (827) | (847) |
+| Cash dividend declared | — | — | — | — | (2,458) | (2,458) |
+| BALANCE AT AUGUST 30, 2026 | 443,266 | 2 | 8,830 | (1,620) | 28,591 | 35,803 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+
+40
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF CASH FLOWS
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| CASH FLOWS FROM OPERATING ACTIVITIES |
+| Net income | 9,226 | 8,099 | 7,367 |
+| Adjustments to reconcile net income to net cash provided by operating activities: |
+| Depreciation and amortization | 2,674 | 2,426 | 2,237 |
+| Non-cash lease expense | 318 | 303 | 315 |
+| Stock-based compensation | 924 | 860 | 818 |
+| Deferred income taxes | 306 | (108) | (60) |",d4db9b4,2026-12-05T16:04:50.662Z
+C04,costco,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,7562,434910a5b714b9081f3ef7e4d4c08812feec613cb73987d89ea69c716d903567,"[{""rank"":1,""id"":""costco-0019"",""lines"":""156-160"",""score"":0.7054,""preview"":""4\n\nTable of Contents\n\nOur other businesses sell products and""},{""rank"":2,""id"":""costco-0164"",""lines"":""770-806"",""score"":0.6972,""preview"":""[/TABLE]\n\nThe accompanying notes are an integral part of the""},{""rank"":3,""id"":""costco-0162"",""lines"":""734-755"",""score"":0.696,""preview"":""tion of the company’s assets that could have a material effe""},{""rank"":4,""id"":""costco-0173"",""lines"":""936-941"",""score"":0.6849,""preview"":""NOTES TO CONSOLIDATED FINANCIAL STATEMENTS\n(amounts in milli""},{""rank"":5,""id"":""costco-0169"",""lines"":""869-894"",""score"":0.6836,""preview"":""| Release of vested RSUs, including tax effects | 920 | — | ""},{""rank"":6,""id"":""costco-0132"",""lines"":""622-623"",""score"":0.6804,""preview"":""Cash Flows from Operating Activities\nOur cash flow provided ""},{""rank"":7,""id"":""costco-0163"",""lines"":""752-778"",""score"":0.6793,""preview"":""| Membership fees | 5,907 | 5,323 | 4,828 |\n| Total revenue ""},{""rank"":8,""id"":""costco-0011"",""lines"":""129-134"",""score"":0.6786,""preview"":""e statements, except as required by law.\n\nPART I\n\nItem 1—Bus""}]","4
+
+Table of Contents
+
+Our other businesses sell products and services that largely complement our warehouse operations. Our business centers carry items tailored for food services, convenience stores, and offices, and offer walk-in shopping and deliveries. Business centers are included in our total warehouse count. Our e-commerce operations give members convenience and a broader selection of goods and services. Costco Travel offers vacation packages, car rentals, cruises and other travel products exclusively for Costco members in varying degrees in the U.S., Canada, the U.K., and Australia. Digitally-enabled sales, which represents sales that are initiated through a digital device, whether fulfilled through a warehouse or distribution center, as well as Costco Travel, represented 11% of total net sales in 2026.
+
+[...]
+
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+37
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+ CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| Foreign-currency translation adjustment and other, net | 150 | 58 | (23) |
+| COMPREHENSIVE INCOME | 9,376 | 8,157 | 7,344 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+38
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED BALANCE SHEETS
+(amounts in millions, except par value and share data)
+
+[TABLE]
+| August 30, 2026 | August 31, 2025 |
+| ASSETS |
+| CURRENT ASSETS |
+| Cash and cash equivalents | 20,207 | 14,161 |
+| Short-term investments | 1,094 | 1,123 |
+| Receivables, net | 3,959 | 3,203 |
+| Merchandise inventories | 19,324 | 18,116 |
+| Other current assets | 1,998 | 1,777 |
+
+[...]
+
+tion of the company’s assets that could have a material effect on the financial statements.
+Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.
+/s/ KPMG LLP
+Seattle, Washington
+October 6, 2026
+36
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF INCOME
+(amounts in millions, except per share data)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| REVENUE |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+
+[...]
+
+NOTES TO CONSOLIDATED FINANCIAL STATEMENTS
+(amounts in millions, except share, per share, and warehouse count data)
+
+Note 1—Summary of Significant Accounting Policies
+Description of Business
+Costco Wholesale Corporation (Costco or the Company), a Washington corporation, and its subsidiaries operate membership warehouses and e-commerce sites based on the concept that offering members low prices on a limited selection of nationally-branded and private-label products in a wide range of merchandise categories will produce high sales volumes and rapid inventory turnover. At August 30, 2026, Costco operated 939 warehouses worldwide: 647 in the United States (U.S.) located in 47 states, Washington, D.C., and Puerto Rico, 115 in Canada, 43 in Mexico, 37 in Japan, 29 in the U.K., 20 in Korea, 15 in Australia, 14 in Taiwan, seven in China, five in Spain, three in France, two in Sweden, and one each in Iceland and New Zealand. The Company operates e-commerce sites in the U.S., Canada, the U.K., Mexico, Korea, Taiwan, Japan, Australia, and China.
+
+[...]
+
+| Release of vested RSUs, including tax effects | 920 | — | (361) | — | — | (361) |
+| Repurchases of common stock | (891) | — | (20) | — | (827) | (847) |
+| Cash dividend declared | — | — | — | — | (2,458) | (2,458) |
+| BALANCE AT AUGUST 30, 2026 | 443,266 | 2 | 8,830 | (1,620) | 28,591 | 35,803 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+
+40
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF CASH FLOWS
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| CASH FLOWS FROM OPERATING ACTIVITIES |
+| Net income | 9,226 | 8,099 | 7,367 |
+| Adjustments to reconcile net income to net cash provided by operating activities: |
+| Depreciation and amortization | 2,674 | 2,426 | 2,237 |
+| Non-cash lease expense | 318 | 303 | 315 |
+| Stock-based compensation | 924 | 860 | 818 |
+| Deferred income taxes | 306 | (108) | (60) |
+
+[...]
+
+Cash Flows from Operating Activities
+Our cash flow provided by operations is primarily from net sales and membership fees. Cash flow used in operations generally consists of payments to merchandise suppliers, warehouse operating costs, including wages and employee benefits, utilities, credit and debit card processing fees, and operating leases. Cash used in operations also includes payments for income taxes. Changes in our net investment in merchandise inventories (the difference between merchandise inventories and accounts payable) is impacted by several factors, including inventory levels and turnover, payment terms with suppliers, and early payments to obtain discounts. Net cash provided by operating activities totaled $15,817 in 2026, compared to $13,335 in 2025. The increase was primarily due to higher operating income, as well as reduced net investment in merchandise inventories. The latter was a result of faster inventory turns and improved payment terms with suppliers.
+
+[...]
+
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+| Selling, general and administrative | 27,190 | 24,966 | 22,810 |
+| Operating income | 11,685 | 10,383 | 9,285 |
+| OTHER INCOME (EXPENSE) |
+| Interest expense | (145) | (154) | (169) |
+| Interest income and other, net | 711 | 589 | 624 |
+| INCOME BEFORE INCOME TAXES | 12,251 | 10,818 | 9,740 |
+| Provision for income taxes | 3,025 | 2,719 | 2,373 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| NET INCOME PER COMMON SHARE: |
+| Basic | 20.78 | 18.24 | 16.59 |
+| Diluted | 20.76 | 18.21 | 16.56 |
+| Shares used in calculation (000’s) |
+| Basic | 443,953 | 443,985 | 443,914 |
+| Diluted | 444,427 | 444,803 | 444,759 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+37
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+ CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+
+[...]
+
+e statements, except as required by law.
+
+PART I
+
+Item 1—Business
+Costco Wholesale Corporation and its subsidiaries (Costco or the Company) began operations in 1983, in Seattle, Washington. We are principally engaged in the operation of membership warehouses in the United States (U.S.) and Puerto Rico, Canada, Mexico, Japan, the United Kingdom (U.K.), Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. Costco operated 939, 914, and 890 warehouses worldwide at August 30, 2026, August 31, 2025, and September 1, 2024. The Company operates e-commerce sites in the U.S., Canada, Mexico, the U.K., Korea, Taiwan, Japan, Australia, and China. Our common stock trades on the NASDAQ Global Select Market, under the symbol “COST.”",d4db9b4,2026-12-05T16:04:50.662Z
+N01,nike,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,7747,ab4526a5cb04414f93a0289b948e2f7e46feb5bca09d6617cfd2fed28e41ace6,"[{""rank"":1,""id"":""nike-0332"",""lines"":""1266-1294"",""score"":0.81,""preview"":""| Demand creation expense | 4,754 | 4,689 | 4,285 |\n| Operat""},{""rank"":2,""id"":""nike-0238"",""lines"":""812-832"",""score"":0.7999,""preview"":""| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 ""},{""rank"":3,""id"":""nike-0331"",""lines"":""1247-1268"",""score"":0.791,""preview"":""assist in evaluating (i) changes in and compliance with the ""},{""rank"":4,""id"":""nike-0333"",""lines"":""1285-1318"",""score"":0.7873,""preview"":""Table of Contents\n\nNIKE, INC.\nCONSOLIDATED STATEMENTS OF COM""},{""rank"":5,""id"":""nike-0336"",""lines"":""1350-1374"",""score"":0.7835,""preview"":""[/TABLE]\n\nThe accompanying Notes to the Consolidated Financi""},{""rank"":6,""id"":""nike-0218"",""lines"":""610-631"",""score"":0.7812,""preview"":""| EBIT | 3,850 | 3,778 | 6,539 |\n| Total NIKE, Inc. Revenues""},{""rank"":7,""id"":""nike-0223"",""lines"":""663-682"",""score"":0.7807,""preview"":""| Income tax expense | 792 | 666 | 19% | 1,000 | -33% |\n| Ef""},{""rank"":8,""id"":""nike-0237"",""lines"":""797-816"",""score"":0.7784,""preview"":""[TABLE]\n| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 ""}]","| Demand creation expense | 4,754 | 4,689 | 4,285 |
+| Operating overhead expense | 11,360 | 11,399 | 12,291 |
+| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+| Interest (income) expense, net | (50) | (107) | (161) |
+| Other (income) expense, net | (53) | (76) | (228) |
+| Income before income taxes | 3,900 | 3,885 | 6,700 |
+| Income tax expense | 792 | 666 | 1,000 |
+| NET INCOME | 3,108 | 3,219 | 5,700 |
+| Earnings per common share: |
+| Basic | 2.10 | 2.17 | 3.76 |
+| Diluted | 2.10 | 2.16 | 3.73 |
+| Weighted average common shares outstanding: |
+| Basic | 1,479.8 | 1,484.9 | 1,517.6 |
+| Diluted | 1,481.0 | 1,487.6 | 1,529.7 |
+[/TABLE]
+
+The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.
+
+2026 FORM 10-K 55 
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+
+[...]
+
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 | -10% |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin (1) | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+(1) Total NIKE Brand EBIT, Total NIKE, Inc. EBIT and EBIT margin represent non-GAAP financial measures. See ""Use of Non-GAAP Financial Measures"" for additional information.
+2026 FORM 10-K 36 
+
+Table of Contents
+
+NORTH AMERICA
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES |
+| Revenues by: |
+| Footwear | 13,317 | 12,684 | 5% | 5% | 14,537 | -13% | -13% |
+| Apparel | 6,075 | 5,837 | 4% | 4% | 5,953 | -2% | -2% |
+| Equipment | 1,119 | 1,051 | 6% | 6% | 906 | 16% | 16% |
+| TOTAL REVENUES | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |
+| Revenues by: |
+| Sales to Wholesale Customers | 11,958 | 10,484 | 14% | 14% | 11,004 | -5% | -5% |
+
+[...]
+
+assist in evaluating (i) changes in and compliance with the tax laws; (ii) management’s interpretation and application of certain complex tax laws as it relates to the determination of the provision for income taxes; and (iii) the reasonableness of management's assessment of whether certain tax positions are more likely than not of being sustained.
+
+/s/ PricewaterhouseCoopers LLP
+Portland, Oregon
+July 15, 2026 
+We have served as the Company's auditor since 1974. 
+2026 FORM 10-K 54 
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (In millions, except per share data) | 2026 | 2025 | 2024 |
+| Revenues | 46,398 | 46,309 | 51,362 |
+| Cost of sales | 26,487 | 26,519 | 28,475 |
+| Gross profit | 19,911 | 19,790 | 22,887 |
+| Demand creation expense | 4,754 | 4,689 | 4,285 |
+| Operating overhead expense | 11,360 | 11,399 | 12,291 |
+| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+
+[...]
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+| Other comprehensive income (loss), net of tax: |
+| Change in net foreign currency translation adjustment | 123 | 142 | (3) |
+| Change in net gains (losses) on cash flow hedges | (6) | (454) | (184) |
+| Change in net gains (losses) on other | — | 1 | 9 |
+| Total other comprehensive income (loss), net of tax | 117 | (311) | (178) |
+| TOTAL COMPREHENSIVE INCOME | 3,225 | 2,908 | 5,522 |
+[/TABLE]
+
+The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.
+2026 FORM 10-K 56 
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED BALANCE SHEETS
+
+[TABLE]
+| MAY 31, |
+| (In millions) | 2026 | 2025 |
+| ASSETS |
+| Current assets: |
+| Cash and equivalents | 7,563 | 7,464 |
+| Short-term investments | 1,464 | 1,687 |
+| Accounts receivable, net | 5,931 | 4,717 |
+
+[...]
+
+[/TABLE]
+
+The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.
+
+2026 FORM 10-K 57 
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF CASH FLOWS
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Cash provided (used) by operations: |
+| Net income | 3,108 | 3,219 | 5,700 |
+| Adjustments to reconcile net income to net cash provided (used) by operations: |
+| Depreciation and amortization | 747 | 775 | 796 |
+| Deferred income taxes | (96) | (288) | (497) |
+| Stock-based compensation | 715 | 709 | 804 |
+| Impairment and other | 50 | 33 | 48 |
+| Net foreign currency adjustments | 22 | 37 | (138) |
+| Changes in certain working capital components and other assets and liabilities: |
+| (Increase) decrease in accounts receivable | (1,207) | (257) | (329) |
+| (Increase) decrease in inventories | (31) | 120 | 908 |
+
+[...]
+
+| EBIT | 3,850 | 3,778 | 6,539 |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+Return on Invested Capital (""ROIC""): Represents a performance measure that management believes is useful information in understanding the Company's ability to effectively manage invested capital. Our ROIC calculation as of May 31, 2026 and 2025 is as follows:
+
+[TABLE]
+| FOR THE TRAILING FOUR QUARTERS ENDED |
+| (Dollars in millions) | MAY 31, 2026 | MAY 31, 2025 |
+| Numerator |
+| Net income | 3,108 | 3,219 |
+| Add: Interest (income) expense, net | (50) | (107) |
+| Add: Income tax expense | 792 | 666 |
+| EBIT | 3,850 | 3,778 |
+| Income tax adjustment (1) | (782) | (645) |
+| Earnings before interest and after taxes | 3,068 | 3,133 |
+| AVERAGE FOR THE TRAILING FIVE QUARTERS ENDED |
+| (Dollars in millions) | MAY 31, 2026 | MAY 31, 2025 |
+| Denominator |
+| Total debt (2) | 11,113 | 11,814 |
+
+[...]
+
+| Income tax expense | 792 | 666 | 19% | 1,000 | -33% |
+| Effective tax rate | 20.3% | 17.1% | 14.9% |
+| NET INCOME | 3,108 | 3,219 | -3% | 5,700 | -44% |
+| Diluted earnings per common share | 2.10 | 2.16 | -3% | 3.73 | -42% |
+[/TABLE]
+
+CONSOLIDATED OPERATING RESULTS
+REVENUES
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) |
+| NIKE, Inc. Revenues: |
+| NIKE Brand Revenues by: |
+| Footwear | 29,525 | 29,510 | 0% | -2% | 33,427 | -12% | -11% |
+| Apparel | 13,449 | 12,965 | 4% | 2% | 13,775 | -6% | -5% |
+| Equipment | 2,199 | 2,191 | 0% | -2% | 2,075 | 6% | 6% |
+| Global Brand Divisions (2) | 49 | 48 | 2% | 2% | 45 | 7% | 10% |
+| TOTAL NIKE BRAND REVENUES (3) | 45,222 | 44,714 | 1% | -1% | 49,322 | -9% | -9% |
+| Converse | 1,174 | 1,692 | -31% | -32% | 2,082 | -19% | -18% |
+| Corporate (4) | 2 | (97) | — | — | (42) | — | — |
+
+[...]
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | FISCAL 2024 | % CHANGE |
+| North America | 5,376 | 4,735 | 14% | 5,822 | -19% |
+| Europe, Middle East & Africa | 2,417 | 2,575 | -6% | 3,388 | -24% |
+| Greater China | 1,278 | 1,602 | -20% | 2,309 | -31% |
+| Asia Pacific & Latin America | 1,387 | 1,527 | -9% | 1,885 | -19% |
+| Global Brand Divisions | (4,603) | (4,699) | 2% | (4,720) | 0% |
+| TOTAL NIKE BRAND (1) | 5,855 | 5,740 | 2% | 8,684 | -34% |
+| Converse | 18 | 240 | -93% | 474 | -49% |
+| Corporate | (2,023) | (2,202) | 8% | (2,619) | 16% |
+| TOTAL NIKE, INC. EBIT (1) | 3,850 | 3,778 | 2% | 6,539 | -42% |
+| Interest (income) expense, net | (50) | (107) | — | (161) | — |
+| Income tax expense | 792 | 666 | 19% | 1,000 | -33% |
+| NET INCOME | 3,108 | 3,219 | -3% | 5,700 | -44% |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 | -10% |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin (1) | 8.3% | 8.2% | 12.7% |
+[/TABLE]",d4db9b4,2026-12-05T16:04:50.662Z
+N02,nike,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,7412,575be30b315ade3a0409168034aad14cc1864c6f6bd1330a49ef13291a20a846,"[{""rank"":1,""id"":""nike-0217"",""lines"":""598-615"",""score"":0.8123,""preview"":""2026 FORM 10-K 30 \n\nTable of Contents\n\nEarnings Before Inter""},{""rank"":2,""id"":""nike-0218"",""lines"":""610-631"",""score"":0.7712,""preview"":""| EBIT | 3,850 | 3,778 | 6,539 |\n| Total NIKE, Inc. Revenues""},{""rank"":3,""id"":""nike-0332"",""lines"":""1266-1294"",""score"":0.765,""preview"":""| Demand creation expense | 4,754 | 4,689 | 4,285 |\n| Operat""},{""rank"":4,""id"":""nike-0236"",""lines"":""789-799"",""score"":0.7641,""preview"":""| Corporate (3) | 2 | (97) | — | — | (42) | — | — |\n| TOTAL ""},{""rank"":5,""id"":""nike-0238"",""lines"":""812-832"",""score"":0.7611,""preview"":""| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 ""},{""rank"":6,""id"":""nike-0237"",""lines"":""797-816"",""score"":0.7594,""preview"":""[TABLE]\n| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 ""},{""rank"":7,""id"":""nike-0331"",""lines"":""1247-1268"",""score"":0.7512,""preview"":""assist in evaluating (i) changes in and compliance with the ""},{""rank"":8,""id"":""nike-0260"",""lines"":""1039-1042"",""score"":0.7458,""preview"":""FISCAL 2026 COMPARED TO FISCAL 2025 \nCorporate's loss before""}]","2026 FORM 10-K 30 
+
+Table of Contents
+
+Earnings Before Interest and Taxes (""EBIT"") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively. Total NIKE, Inc. EBIT and EBIT margin calculations in fiscal 2026, 2025 and 2024 are as follows:
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+| Add: Interest (income) expense, net | (50) | (107) | (161) |
+| Add: Income tax expense | 792 | 666 | 1,000 |
+| EBIT | 3,850 | 3,778 | 6,539 |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+[...]
+
+| EBIT | 3,850 | 3,778 | 6,539 |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+Return on Invested Capital (""ROIC""): Represents a performance measure that management believes is useful information in understanding the Company's ability to effectively manage invested capital. Our ROIC calculation as of May 31, 2026 and 2025 is as follows:
+
+[TABLE]
+| FOR THE TRAILING FOUR QUARTERS ENDED |
+| (Dollars in millions) | MAY 31, 2026 | MAY 31, 2025 |
+| Numerator |
+| Net income | 3,108 | 3,219 |
+| Add: Interest (income) expense, net | (50) | (107) |
+| Add: Income tax expense | 792 | 666 |
+| EBIT | 3,850 | 3,778 |
+| Income tax adjustment (1) | (782) | (645) |
+| Earnings before interest and after taxes | 3,068 | 3,133 |
+| AVERAGE FOR THE TRAILING FIVE QUARTERS ENDED |
+| (Dollars in millions) | MAY 31, 2026 | MAY 31, 2025 |
+| Denominator |
+| Total debt (2) | 11,113 | 11,814 |
+
+[...]
+
+| Demand creation expense | 4,754 | 4,689 | 4,285 |
+| Operating overhead expense | 11,360 | 11,399 | 12,291 |
+| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+| Interest (income) expense, net | (50) | (107) | (161) |
+| Other (income) expense, net | (53) | (76) | (228) |
+| Income before income taxes | 3,900 | 3,885 | 6,700 |
+| Income tax expense | 792 | 666 | 1,000 |
+| NET INCOME | 3,108 | 3,219 | 5,700 |
+| Earnings per common share: |
+| Basic | 2.10 | 2.17 | 3.76 |
+| Diluted | 2.10 | 2.16 | 3.73 |
+| Weighted average common shares outstanding: |
+| Basic | 1,479.8 | 1,484.9 | 1,517.6 |
+| Diluted | 1,481.0 | 1,487.6 | 1,529.7 |
+[/TABLE]
+
+The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.
+
+2026 FORM 10-K 55 
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+
+[...]
+
+| Corporate (3) | 2 | (97) | — | — | (42) | — | — |
+| TOTAL NIKE, INC. REVENUES | 46,398 | 46,309 | 0% | -2% | 51,362 | -10% | -9% |
+[/TABLE]
+
+(1) The percent change excluding currency changes represents a non-GAAP financial measure. For additional information, see ""Use of Non-GAAP Financial Measures"".
+(2) Global Brand Divisions revenues include NIKE Brand licensing and other miscellaneous revenues that are not part of a geographic operating segment.
+(3) Corporate revenues primarily consist of foreign currency hedge gains and losses related to revenues generated by entities within the NIKE Brand geographic operating segments and Converse, but managed through our central foreign exchange risk management program.
+The Company uses EBIT as the primary financial measure to evaluate performance of its segments. The breakdown of EBIT is as follows: 
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | FISCAL 2024 | % CHANGE |
+
+[...]
+
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 | -10% |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin (1) | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+(1) Total NIKE Brand EBIT, Total NIKE, Inc. EBIT and EBIT margin represent non-GAAP financial measures. See ""Use of Non-GAAP Financial Measures"" for additional information.
+2026 FORM 10-K 36 
+
+Table of Contents
+
+NORTH AMERICA
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES |
+| Revenues by: |
+| Footwear | 13,317 | 12,684 | 5% | 5% | 14,537 | -13% | -13% |
+| Apparel | 6,075 | 5,837 | 4% | 4% | 5,953 | -2% | -2% |
+| Equipment | 1,119 | 1,051 | 6% | 6% | 906 | 16% | 16% |
+| TOTAL REVENUES | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |
+| Revenues by: |
+| Sales to Wholesale Customers | 11,958 | 10,484 | 14% | 14% | 11,004 | -5% | -5% |
+
+[...]
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | FISCAL 2024 | % CHANGE |
+| North America | 5,376 | 4,735 | 14% | 5,822 | -19% |
+| Europe, Middle East & Africa | 2,417 | 2,575 | -6% | 3,388 | -24% |
+| Greater China | 1,278 | 1,602 | -20% | 2,309 | -31% |
+| Asia Pacific & Latin America | 1,387 | 1,527 | -9% | 1,885 | -19% |
+| Global Brand Divisions | (4,603) | (4,699) | 2% | (4,720) | 0% |
+| TOTAL NIKE BRAND (1) | 5,855 | 5,740 | 2% | 8,684 | -34% |
+| Converse | 18 | 240 | -93% | 474 | -49% |
+| Corporate | (2,023) | (2,202) | 8% | (2,619) | 16% |
+| TOTAL NIKE, INC. EBIT (1) | 3,850 | 3,778 | 2% | 6,539 | -42% |
+| Interest (income) expense, net | (50) | (107) | — | (161) | — |
+| Income tax expense | 792 | 666 | 19% | 1,000 | -33% |
+| NET INCOME | 3,108 | 3,219 | -3% | 5,700 | -44% |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 | -10% |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin (1) | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+[...]
+
+assist in evaluating (i) changes in and compliance with the tax laws; (ii) management’s interpretation and application of certain complex tax laws as it relates to the determination of the provision for income taxes; and (iii) the reasonableness of management's assessment of whether certain tax positions are more likely than not of being sustained.
+
+/s/ PricewaterhouseCoopers LLP
+Portland, Oregon
+July 15, 2026 
+We have served as the Company's auditor since 1974. 
+2026 FORM 10-K 54 
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (In millions, except per share data) | 2026 | 2025 | 2024 |
+| Revenues | 46,398 | 46,309 | 51,362 |
+| Cost of sales | 26,487 | 26,519 | 28,475 |
+| Gross profit | 19,911 | 19,790 | 22,887 |
+| Demand creation expense | 4,754 | 4,689 | 4,285 |
+| Operating overhead expense | 11,360 | 11,399 | 12,291 |
+| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+
+[...]
+
+FISCAL 2026 COMPARED TO FISCAL 2025 
+Corporate's loss before interest and taxes decreased $179 million, primarily due to the following:
+•a favorable change in net foreign currency gains and losses of $147 million related to the difference between actual foreign currency exchange rates and standard foreign currency exchange rates assigned to the NIKE Brand geographic operating segments and Converse, net of hedge gains and losses; these results are reported as a component of consolidated Gross profit;
+•a favorable change of $79 million primarily related to lower other administrative costs, partially offset by higher wage-related expense, reported as a component of consolidated Operating overhead expense; and",d4db9b4,2026-12-05T16:04:50.662Z
+N03,nike,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,6992,526933224a1df874ae2c1d9cbea746ca0c333d1ec5d9510fbba089cacb4f4f5c,"[{""rank"":1,""id"":""nike-0226"",""lines"":""701-709"",""score"":0.8073,""preview"":""The following tables present NIKE Brand revenues disaggregat""},{""rank"":2,""id"":""nike-0247"",""lines"":""910-918"",""score"":0.8032,""preview"":""| Operating overhead expense | 993 | 973 | 2% | 1,019 | -5% ""},{""rank"":3,""id"":""nike-0245"",""lines"":""886-899"",""score"":0.8003,""preview"":""•Gross margin contraction of 140 basis points primarily due ""},{""rank"":4,""id"":""nike-0250"",""lines"":""943-953"",""score"":0.7991,""preview"":""| Gross profit | 2,624 | 2,749 | -5% | 3,090 | -11% |\n| Gros""},{""rank"":5,""id"":""nike-0240"",""lines"":""841-847"",""score"":0.7899,""preview"":""| Other segment items | (14) | (2) | — | (9) | — |\n| EARNING""},{""rank"":6,""id"":""nike-0235"",""lines"":""778-792"",""score"":0.7879,""preview"":""The breakdown of Revenues is as follows:\n\n[TABLE]\n| (Dollars""},{""rank"":7,""id"":""nike-0228"",""lines"":""711-712"",""score"":0.7827,""preview"":""•NIKE Brand apparel revenues were $13.4 billion in fiscal 20""},{""rank"":8,""id"":""nike-0243"",""lines"":""870-882"",""score"":0.7824,""preview"":""| TOTAL REVENUES | 12,572 | 12,257 | 3% | -3% | 13,607 | -10""}]","The following tables present NIKE Brand revenues disaggregated by reportable operating segment, distribution channel and major product line:
+
+[TABLE]
+
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025
+•NIKE, Inc. Revenues were $46.4 billion in fiscal 2026 compared to $46.3 billion in fiscal 2025. On a currency-neutral basis, NIKE, Inc. Revenues decreased 2%, primarily due to lower revenues in Greater China, Converse and Europe, Middle East & Africa (""EMEA""), which decreased NIKE, Inc. Revenues by approximately 2, 1 and 1 percentage points, respectively. Higher revenues in North America increased NIKE, Inc. Revenues by approximately 2 percentage points.
+•NIKE Brand revenues were $45.2 billion in fiscal 2026 compared to $44.7 billion in fiscal 2025, an increase of 1% and a decrease of 1% on a reported and currency-neutral basis, respectively.
+
+[...]
+
+| Operating overhead expense | 993 | 973 | 2% | 1,019 | -5% |
+| Total selling and administrative expense | 1,448 | 1,502 | -4% | 1,538 | -2% |
+| Other segment items | (56) | (76) | — | (63) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 1,278 | 1,602 | -20% | 2,309 | -31% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025 
+•Greater China revenues decreased 13% on a currency-neutral basis. Wholesale revenues decreased 14%, reflecting our actions to prioritize marketplace health. NIKE Direct revenues decreased 12% due to declines in digital sales of 29% and declines in store sales of 4%. Comparable store sales decreased 6%.
+•Footwear revenues decreased 15% on a currency-neutral basis. Unit sales of footwear decreased 14%, while lower ASP per pair reduced footwear revenues by approximately 1 percentage point. Lower ASP per pair was primarily due to channel mix and product mix, partially offset by lower discounts.
+
+[...]
+
+•Gross margin contraction of 140 basis points primarily due to lower ASP, reflecting higher discounts, and unfavorable changes in standard foreign currency exchange rates.
+•Demand creation expense increased 5% due to unfavorable changes in foreign currency exchange rates and higher sports marketing expense, partially offset by lower brand marketing expense, reflecting higher investment in key sports events in the prior year.
+•Operating overhead expense increased 5% primarily due to unfavorable changes in foreign currency exchange rates, partially offset by lower other administrative costs.
+2026 FORM 10-K 38 
+
+Table of Contents
+
+GREATER CHINA
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES |
+| Revenues by: |
+| Footwear | 4,188 | 4,805 | -13% | -15% | 5,552 | -13% | -13% |
+| Apparel | 1,535 | 1,616 | -5% | -7% | 1,828 | -12% | -12% |
+
+[...]
+
+| Gross profit | 2,624 | 2,749 | -5% | 3,090 | -11% |
+| Gross margin | 42.0% | 44.0% | -200 bps | 45.9% | -190 bps |
+| Demand creation expense | 416 | 421 | -1% | 407 | 3% |
+| Operating overhead expense | 828 | 804 | 3% | 801 | 0% |
+| Total selling and administrative expense | 1,244 | 1,225 | 2% | 1,208 | 1% |
+| Other segment items | (7) | (3) | — | (3) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 1,387 | 1,527 | -9% | 1,885 | -19% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025
+•Asia Pacific & Latin America revenues decreased 1% on a currency-neutral basis primarily due to lower revenues in Southeast Asia & India, Japan and Korea, partially offset by higher revenues in Central & South America and Pacific. Wholesale revenues increased 2%. NIKE Direct revenues decreased 6% due to declines in digital sales of 9% and declines in store sales of 1%. Comparable store sales decreased 4%.
+
+[...]
+
+| Other segment items | (14) | (2) | — | (9) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 5,376 | 4,735 | 14% | 5,822 | -19% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025
+•North America revenues increased 5% on a currency-neutral basis. Wholesale revenues increased 14% including expanded distribution, higher shipments to existing partners and fewer marketplace management actions taken in the current year. NIKE Direct revenues decreased 6% due to declines in digital sales of 10% and declines in store sales of 2%. Comparable store sales decreased 2%.
+•Footwear revenues increased 5% on a currency-neutral basis. Unit sales of footwear increased 6%, while lower ASP per pair reduced footwear revenues by approximately 1 percentage point. Lower ASP per pair was primarily due to channel mix, partially offset by product mix and strategic pricing.
+
+[...]
+
+The breakdown of Revenues is as follows:
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) |
+| North America | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |
+| Europe, Middle East & Africa | 12,572 | 12,257 | 3% | -3% | 13,607 | -10% | -10% |
+| Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+| Asia Pacific & Latin America | 6,243 | 6,251 | 0% | -1% | 6,729 | -7% | -3% |
+| Global Brand Divisions (2) | 49 | 48 | 2% | 2% | 45 | 7% | 10% |
+| TOTAL NIKE BRAND | 45,222 | 44,714 | 1% | -1% | 49,322 | -9% | -9% |
+| Converse | 1,174 | 1,692 | -31% | -32% | 2,082 | -19% | -18% |
+| Corporate (3) | 2 | (97) | — | — | (42) | — | — |
+| TOTAL NIKE, INC. REVENUES | 46,398 | 46,309 | 0% | -2% | 51,362 | -10% | -9% |
+[/TABLE]
+
+[...]
+
+•NIKE Brand apparel revenues were $13.4 billion in fiscal 2026 compared to $13.0 billion in fiscal 2025. On a currency-neutral basis, NIKE Brand apparel revenues increased 2%. Unit sales of apparel increased 1%, while higher ASP per unit contributed approximately 1 percentage point of apparel revenue growth. Higher ASP per unit was primarily due to product mix, partially offset by higher discounts and channel mix.
+•NIKE Brand wholesale revenues were $27.5 billion in fiscal 2026 compared to $25.9 billion in fiscal 2025, up 6% on a reported basis and up 4% on a currency-neutral basis. The increase on a currency-neutral basis was driven by higher revenues in North America, primarily offset by lower revenues in Greater China.
+
+[...]
+
+| TOTAL REVENUES | 12,572 | 12,257 | 3% | -3% | 13,607 | -10% | -10% |
+| Cost of sales | 7,313 | 6,967 | 5% | 7,589 | -8% |
+| Gross profit | 5,259 | 5,290 | -1% | 6,018 | -12% |
+| Gross margin | 41.8% | 43.2% | -140 bps | 44.2% | -100 bps |
+| Demand creation expense | 1,286 | 1,222 | 5% | 1,114 | 10% |
+| Operating overhead expense | 1,555 | 1,479 | 5% | 1,517 | -3% |
+| Total selling and administrative expense | 2,841 | 2,701 | 5% | 2,631 | 3% |
+| Other segment items | 1 | 14 | — | (1) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 2,417 | 2,575 | -6% | 3,388 | -24% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025 
+•EMEA revenues decreased 3% on a currency-neutral basis. Wholesale revenues were flat. NIKE Direct revenues decreased 9% due to declines in digital sales of 10% and declines in store sales of 8%. Comparable store sales decreased 7%.",d4db9b4,2026-12-05T16:04:50.662Z
+X01,both,embedding:text-embedding-005,8,1000,200,costco:281; nike:504,14386,13de5f7be78586945d4b965843778870ce70bb176ea674ad1ac1c2c9340700a1,"[{""rank"":1,""id"":""costco-0169"",""lines"":""869-894"",""score"":0.6714,""preview"":""| Release of vested RSUs, including tax effects | 920 | — | ""},{""rank"":2,""id"":""costco-0174"",""lines"":""942-946"",""score"":0.6663,""preview"":""Basis of Presentation\nThe consolidated financial statements ""},{""rank"":3,""id"":""costco-0116"",""lines"":""481-486"",""score"":0.6658,""preview"":""Our fiscal year ends on the Sunday closest to August 31. Ref""},{""rank"":4,""id"":""costco-0001"",""lines"":""1-57"",""score"":0.6511,""preview"":""cost-20260830\nTable of Contents\n\nUNITED STATES\nSECURITIES AN""},{""rank"":5,""id"":""costco-0164"",""lines"":""770-806"",""score"":0.6497,""preview"":""[/TABLE]\n\nThe accompanying notes are an integral part of the""},{""rank"":6,""id"":""costco-0162"",""lines"":""734-755"",""score"":0.6473,""preview"":""tion of the company’s assets that could have a material effe""},{""rank"":7,""id"":""costco-0101"",""lines"":""422-436"",""score"":0.6424,""preview"":""(1)Our share repurchase program is conducted under a $4,000 ""},{""rank"":8,""id"":""costco-0011"",""lines"":""129-134"",""score"":0.6336,""preview"":""e statements, except as required by law.\n\nPART I\n\nItem 1—Bus""},{""rank"":1,""id"":""nike-0239"",""lines"":""830-845"",""score"":0.7168,""preview"":""| TOTAL REVENUES | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% ""},{""rank"":2,""id"":""nike-0238"",""lines"":""812-832"",""score"":0.7108,""preview"":""| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 ""},{""rank"":3,""id"":""nike-0240"",""lines"":""841-847"",""score"":0.7099,""preview"":""| Other segment items | (14) | (2) | — | (9) | — |\n| EARNING""},{""rank"":4,""id"":""nike-0331"",""lines"":""1247-1268"",""score"":0.7087,""preview"":""assist in evaluating (i) changes in and compliance with the ""},{""rank"":5,""id"":""nike-0243"",""lines"":""870-882"",""score"":0.7076,""preview"":""| TOTAL REVENUES | 12,572 | 12,257 | 3% | -3% | 13,607 | -10""},{""rank"":6,""id"":""nike-0229"",""lines"":""713-720"",""score"":0.7074,""preview"":""•NIKE Direct revenues were $17.7 billion in fiscal 2026 comp""},{""rank"":7,""id"":""nike-0230"",""lines"":""714-735"",""score"":0.7069,""preview"":""2026 FORM 10-K 33 \n\nTable of Contents\n\nGROSS MARGIN\nFISCAL 2""},{""rank"":8,""id"":""nike-0250"",""lines"":""943-953"",""score"":0.7047,""preview"":""| Gross profit | 2,624 | 2,749 | -5% | 3,090 | -11% |\n| Gros""}]","=== COSTCO 10-K FY2026 ===
+| Release of vested RSUs, including tax effects | 920 | — | (361) | — | — | (361) |
+| Repurchases of common stock | (891) | — | (20) | — | (827) | (847) |
+| Cash dividend declared | — | — | — | — | (2,458) | (2,458) |
+| BALANCE AT AUGUST 30, 2026 | 443,266 | 2 | 8,830 | (1,620) | 28,591 | 35,803 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+
+40
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF CASH FLOWS
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| CASH FLOWS FROM OPERATING ACTIVITIES |
+| Net income | 9,226 | 8,099 | 7,367 |
+| Adjustments to reconcile net income to net cash provided by operating activities: |
+| Depreciation and amortization | 2,674 | 2,426 | 2,237 |
+| Non-cash lease expense | 318 | 303 | 315 |
+| Stock-based compensation | 924 | 860 | 818 |
+| Deferred income taxes | 306 | (108) | (60) |
+
+[...]
+
+Basis of Presentation
+The consolidated financial statements include the accounts of Costco and its wholly-owned subsidiaries. All material inter-company transactions among the Company and its consolidated subsidiaries have been eliminated in consolidation.
+Fiscal Year End
+The Company operates on a 52/53-week fiscal year basis with the year ending on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024.
+Use of Estimates
+
+[...]
+
+Our fiscal year ends on the Sunday closest to August 31. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024. Certain percentages presented are calculated using actual results prior to rounding.
+Highlights for 2026 include:
+•We opened 28 new warehouses, including three relocations, for a total of 25 net new warehouses: 18 in the U.S., five in our Canadian segment, and two in our Other International segment, compared to 27 new warehouses, including three relocations, in 2025;
+•Net sales increased 10% to $297,247, driven by an increase in comparable sales and sales at new warehouses;
+•Higher gasoline prices positively impacted net sales by $3,501, or 130 basis points, and changes in foreign currencies positively impacted net sales by $1,332, or 49 basis points;
+•Membership fee revenue increased 11% to $5,907, driven by new member sign-ups, membership fee increases, and upgrades to Executive membership;
+
+[...]
+
+cost-20260830
+Table of Contents
+
+UNITED STATES
+SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549 
+
+[TABLE]
+
+[/TABLE]
+
+FORM 10-K
+
+[TABLE]
+
+[/TABLE]
+
+[TABLE]
+| ☒ | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 |
+[/TABLE]
+
+For the fiscal year ended August 30, 2026 
+or
+
+[TABLE]
+| ☐ | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 |
+[/TABLE]
+
+Commission file number 0-20355
+
+[TABLE]
+
+[/TABLE]
+
+Costco Wholesale Corporation
+(Exact name of registrant as specified in its charter)
+
+[TABLE]
+
+[/TABLE]
+
+[TABLE]
+| Washington | 91-1223280 |
+| (State or other jurisdiction of incorporation or organization) | (I.R.S. Employer Identification No.) |
+[/TABLE]
+
+999 Lake Drive, Issaquah, WA 98027
+(Address of principal executive offices) (Zip Code)
+Registrant’s telephone number, including area code: (425) 313-8100
+
+[TABLE]
+
+[/TABLE]
+
+Securities registered pursuant to Section 12(b) of the Act:
+
+[TABLE]
+
+[...]
+
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+37
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+ CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(amounts in millions)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| NET INCOME | 9,226 | 8,099 | 7,367 |
+| Foreign-currency translation adjustment and other, net | 150 | 58 | (23) |
+| COMPREHENSIVE INCOME | 9,376 | 8,157 | 7,344 |
+[/TABLE]
+
+The accompanying notes are an integral part of these consolidated financial statements.
+38
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED BALANCE SHEETS
+(amounts in millions, except par value and share data)
+
+[TABLE]
+| August 30, 2026 | August 31, 2025 |
+| ASSETS |
+| CURRENT ASSETS |
+| Cash and cash equivalents | 20,207 | 14,161 |
+| Short-term investments | 1,094 | 1,123 |
+| Receivables, net | 3,959 | 3,203 |
+| Merchandise inventories | 19,324 | 18,116 |
+| Other current assets | 1,998 | 1,777 |
+
+[...]
+
+tion of the company’s assets that could have a material effect on the financial statements.
+Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.
+/s/ KPMG LLP
+Seattle, Washington
+October 6, 2026
+36
+
+Table of Contents
+
+COSTCO WHOLESALE CORPORATION
+CONSOLIDATED STATEMENTS OF INCOME
+(amounts in millions, except per share data)
+
+[TABLE]
+| 52 Weeks Ended |
+| August 30, 2026 | August 31, 2025 | September 1, 2024 |
+| REVENUE |
+| Net sales | 297,247 | 269,912 | 249,625 |
+| Membership fees | 5,907 | 5,323 | 4,828 |
+| Total revenue | 303,154 | 275,235 | 254,453 |
+| OPERATING EXPENSES |
+| Merchandise costs | 264,279 | 239,886 | 222,358 |
+
+[...]
+
+(1)Our share repurchase program is conducted under a $4,000 authorization approved by our Board of Directors in January 2023, which expires in January 2027.
+21
+
+Table of Contents
+
+Performance Graph
+The following graph compares the cumulative total shareholder return assuming reinvestment of dividends on an investment of $100 in Costco common stock, S&P 500 Index, and the S&P Retail Select Index over the five years from August 29, 2021, through August 30, 2026. The S&P Retail Select Index comprises stocks in the S&P Total Market Index that are classified in the GICS Apparel Retail, Automotive Retail, Broadline Retail, Computer & Electronic Retail, Consumer Staples Merchandise Retail, Drug Retail, Food Retailers, and Other Specialty Retail sub-industries.
+
+The following graph provides information concerning average sales per warehouse over a 10-year period.
+
+[TABLE]
+| Average Sales Per Warehouse* |
+| (Sales In Millions) |
+| Year Opened | # of Whses |
+| 2026 | 25 | 187 |
+
+[...]
+
+e statements, except as required by law.
+
+PART I
+
+Item 1—Business
+Costco Wholesale Corporation and its subsidiaries (Costco or the Company) began operations in 1983, in Seattle, Washington. We are principally engaged in the operation of membership warehouses in the United States (U.S.) and Puerto Rico, Canada, Mexico, Japan, the United Kingdom (U.K.), Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. Costco operated 939, 914, and 890 warehouses worldwide at August 30, 2026, August 31, 2025, and September 1, 2024. The Company operates e-commerce sites in the U.S., Canada, Mexico, the U.K., Korea, Taiwan, Japan, Australia, and China. Our common stock trades on the NASDAQ Global Select Market, under the symbol “COST.”
+
+=== NIKE 10-K FY2026 ===
+| TOTAL REVENUES | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |
+| Revenues by: |
+| Sales to Wholesale Customers | 11,958 | 10,484 | 14% | 14% | 11,004 | -5% | -5% |
+| Sales through NIKE Direct | 8,553 | 9,088 | -6% | -6% | 10,392 | -13% | -12% |
+| TOTAL REVENUES | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |
+| Cost of sales | 11,160 | 11,056 | 1% | 11,899 | -7% |
+| Gross profit | 9,351 | 8,516 | 10% | 9,497 | -10% |
+| Gross margin | 45.6% | 43.5% | 210 bps | 44.4% | -90 bps |
+| Demand creation expense | 1,730 | 1,633 | 6% | 1,495 | 9% |
+| Operating overhead expense | 2,259 | 2,150 | 5% | 2,189 | -2% |
+| Total selling and administrative expense | 3,989 | 3,783 | 5% | 3,684 | 3% |
+| Other segment items | (14) | (2) | — | (9) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 5,376 | 4,735 | 14% | 5,822 | -19% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025
+
+[...]
+
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 0% | 51,362 | -10% |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin (1) | 8.3% | 8.2% | 12.7% |
+[/TABLE]
+
+(1) Total NIKE Brand EBIT, Total NIKE, Inc. EBIT and EBIT margin represent non-GAAP financial measures. See ""Use of Non-GAAP Financial Measures"" for additional information.
+2026 FORM 10-K 36 
+
+Table of Contents
+
+NORTH AMERICA
+
+[TABLE]
+| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES |
+| Revenues by: |
+| Footwear | 13,317 | 12,684 | 5% | 5% | 14,537 | -13% | -13% |
+| Apparel | 6,075 | 5,837 | 4% | 4% | 5,953 | -2% | -2% |
+| Equipment | 1,119 | 1,051 | 6% | 6% | 906 | 16% | 16% |
+| TOTAL REVENUES | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |
+| Revenues by: |
+| Sales to Wholesale Customers | 11,958 | 10,484 | 14% | 14% | 11,004 | -5% | -5% |
+
+[...]
+
+| Other segment items | (14) | (2) | — | (9) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 5,376 | 4,735 | 14% | 5,822 | -19% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025
+•North America revenues increased 5% on a currency-neutral basis. Wholesale revenues increased 14% including expanded distribution, higher shipments to existing partners and fewer marketplace management actions taken in the current year. NIKE Direct revenues decreased 6% due to declines in digital sales of 10% and declines in store sales of 2%. Comparable store sales decreased 2%.
+•Footwear revenues increased 5% on a currency-neutral basis. Unit sales of footwear increased 6%, while lower ASP per pair reduced footwear revenues by approximately 1 percentage point. Lower ASP per pair was primarily due to channel mix, partially offset by product mix and strategic pricing.
+
+[...]
+
+assist in evaluating (i) changes in and compliance with the tax laws; (ii) management’s interpretation and application of certain complex tax laws as it relates to the determination of the provision for income taxes; and (iii) the reasonableness of management's assessment of whether certain tax positions are more likely than not of being sustained.
+
+/s/ PricewaterhouseCoopers LLP
+Portland, Oregon
+July 15, 2026 
+We have served as the Company's auditor since 1974. 
+2026 FORM 10-K 54 
+
+Table of Contents
+
+NIKE, INC.
+CONSOLIDATED STATEMENTS OF INCOME
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (In millions, except per share data) | 2026 | 2025 | 2024 |
+| Revenues | 46,398 | 46,309 | 51,362 |
+| Cost of sales | 26,487 | 26,519 | 28,475 |
+| Gross profit | 19,911 | 19,790 | 22,887 |
+| Demand creation expense | 4,754 | 4,689 | 4,285 |
+| Operating overhead expense | 11,360 | 11,399 | 12,291 |
+| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+
+[...]
+
+| TOTAL REVENUES | 12,572 | 12,257 | 3% | -3% | 13,607 | -10% | -10% |
+| Cost of sales | 7,313 | 6,967 | 5% | 7,589 | -8% |
+| Gross profit | 5,259 | 5,290 | -1% | 6,018 | -12% |
+| Gross margin | 41.8% | 43.2% | -140 bps | 44.2% | -100 bps |
+| Demand creation expense | 1,286 | 1,222 | 5% | 1,114 | 10% |
+| Operating overhead expense | 1,555 | 1,479 | 5% | 1,517 | -3% |
+| Total selling and administrative expense | 2,841 | 2,701 | 5% | 2,631 | 3% |
+| Other segment items | 1 | 14 | — | (1) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 2,417 | 2,575 | -6% | 3,388 | -24% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025 
+•EMEA revenues decreased 3% on a currency-neutral basis. Wholesale revenues were flat. NIKE Direct revenues decreased 9% due to declines in digital sales of 10% and declines in store sales of 8%. Comparable store sales decreased 7%.
+
+[...]
+
+•NIKE Direct revenues were $17.7 billion in fiscal 2026 compared to $18.8 billion in fiscal 2025, down 6% on a reported basis. On a currency-neutral basis, NIKE Direct revenues were down 8% due to declines in NIKE Brand Digital sales of 12% and declines in NIKE store sales of 4%. NIKE Brand Digital sales were $8.6 billion in fiscal 2026 compared to $9.6 billion in fiscal 2025, with declines primarily due to reduced traffic. NIKE store sales were $9.1 billion in fiscal 2026 compared to $9.2 billion in fiscal 2025. Comparable store sales decreased 4%. For additional information regarding comparable store sales, including the definition, see ""Comparable Store Sales"".
+
+2026 FORM 10-K 33 
+
+Table of Contents
+
+GROSS MARGIN
+FISCAL 2026 COMPARED TO FISCAL 2025
+
+[...]
+
+2026 FORM 10-K 33 
+
+Table of Contents
+
+GROSS MARGIN
+FISCAL 2026 COMPARED TO FISCAL 2025
+For fiscal 2026, our consolidated gross profit increased 1% to $19.9 billion compared to $19.8 billion for fiscal 2025. Gross margin increased 20 basis points to 42.9% for fiscal 2026 compared to 42.7% for fiscal 2025 due to the following:
+
+[TABLE]
+
+[/TABLE]
+
+•Lower warehousing and logistics costs (increasing gross margin approximately 20 basis points), primarily due to channel mix; 
+•Favorable changes in net foreign currency exchange rates, including hedges (increasing gross margin approximately 20 basis points); and
+•Lower other costs (increasing gross margin approximately 20 basis points).
+This was partially offset by:
+•Lower gross margin from Converse (decreasing gross margin approximately 20 basis points); and
+•Higher NIKE Brand product costs (decreasing gross margin approximately 20 basis points).
+TOTAL SELLING AND ADMINISTRATIVE EXPENSE
+
+[TABLE]
+
+[...]
+
+| Gross profit | 2,624 | 2,749 | -5% | 3,090 | -11% |
+| Gross margin | 42.0% | 44.0% | -200 bps | 45.9% | -190 bps |
+| Demand creation expense | 416 | 421 | -1% | 407 | 3% |
+| Operating overhead expense | 828 | 804 | 3% | 801 | 0% |
+| Total selling and administrative expense | 1,244 | 1,225 | 2% | 1,208 | 1% |
+| Other segment items | (7) | (3) | — | (3) | — |
+| EARNINGS BEFORE INTEREST AND TAXES | 1,387 | 1,527 | -9% | 1,885 | -19% |
+[/TABLE]
+
+FISCAL 2026 COMPARED TO FISCAL 2025
+•Asia Pacific & Latin America revenues decreased 1% on a currency-neutral basis primarily due to lower revenues in Southeast Asia & India, Japan and Korea, partially offset by higher revenues in Central & South America and Pacific. Wholesale revenues increased 2%. NIKE Direct revenues decreased 6% due to declines in digital sales of 9% and declines in store sales of 1%. Comparable store sales decreased 4%.",d4db9b4,2026-12-05T16:04:50.662Z

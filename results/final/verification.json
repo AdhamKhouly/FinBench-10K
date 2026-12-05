@@ -1,0 +1,24 @@
+{
+  "planned_runs_104": true,
+  "canonical_runs_104_unique_run_ids": true,
+  "per_experiment_counts": {
+    "E0": 8,
+    "E1": 24,
+    "E2": 24,
+    "E3": 24,
+    "E4": 24
+  },
+  "per_experiment_counts_as_planned": true,
+  "pilot_rows_excluded": {
+    "legacy_no_run_id": 1,
+    "pilot_settings_t0_m4096": 1,
+    "none_in_canonical": true
+  },
+  "every_successful_attempt_is_canonical": true,
+  "failure_history_rows_kept": 176,
+  "history_rows_equal_sheet_rows": true,
+  "reference_scorer_agrees_on_all_canonical_runs": true,
+  "wf_c_summary_cells_matching_python": 1500,
+  "judge_calls_made_during_build": 0,
+  "model_calls_made_during_build": 0
+}
