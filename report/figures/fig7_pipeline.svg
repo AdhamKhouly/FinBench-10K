@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="417.404281pt" height="180.72pt" viewBox="0 0 417.404281 180.72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T13:24:10.702840</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180.72 
+L 417.404281 180.72 
+L 417.404281 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 14.43168 94.14 
+L 59.4288 94.14 
+Q 64.24992 94.14 64.24992 89.604 
+L 64.24992 49.536 
+Q 64.24992 45 59.4288 45 
+L 14.43168 45 
+Q 9.61056 45 9.61056 49.536 
+L 9.61056 89.604 
+Q 9.61056 94.14 14.43168 94.14 
+z
+" clip-path="url(#p0bfef5eb67)" style="fill: #0b1f3a"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 81.92736 94.14 
+L 126.92448 94.14 
+Q 131.7456 94.14 131.7456 89.604 
+L 131.7456 49.536 
+Q 131.7456 45 126.92448 45 
+L 81.92736 45 
+Q 77.10624 45 77.10624 49.536 
+L 77.10624 89.604 
+Q 77.10624 94.14 81.92736 94.14 
+z
+" clip-path="url(#p0bfef5eb67)" style="fill: #0b1f3a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 149.42304 94.14 
+L 194.42016 94.14 
+Q 199.24128 94.14 199.24128 89.604 
+L 199.24128 49.536 
+Q 199.24128 45 194.42016 45 
+L 149.42304 45 
+Q 144.60192 45 144.60192 49.536 
+L 144.60192 89.604 
+Q 144.60192 94.14 149.42304 94.14 
+z
+" clip-path="url(#p0bfef5eb67)" style="fill: #0e8f7e"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 216.91872 94.14 
+L 261.91584 94.14 
+Q 266.73696 94.14 266.73696 89.604 
+L 266.73696 49.536 
+Q 266.73696 45 261.91584 45 
+L 216.91872 45 
+Q 212.0976 45 212.0976 49.536 
+L 212.0976 89.604 
+Q 212.0976 94.14 216.91872 94.14 
+z
+" clip-path="url(#p0bfef5eb67)" style="fill: #0b1f3a"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 284.4144 94.14 
+L 329.41152 94.14 
+Q 334.23264 94.14 334.23264 89.604 
+L 334.23264 49.536 
+Q 334.23264 45 329.41152 45 
+L 284.4144 45 
+Q 279.59328 45 279.59328 49.536 
+L 279.59328 89.604 
+Q 279.59328 94.14 284.4144 94.14 
+z
+" clip-path="url(#p0bfef5eb67)" style="fill: #0b1f3a"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 351.91008 94.14 
+L 396.9072 94.14 
+Q 401.72832 94.14 401.72832 89.604 
+L 401.72832 49.536 
+Q 401.72832 45 396.9072 45 
+L 351.91008 45 
+Q 347.08896 45 347.08896 49.536 
+L 347.08896 89.604 
+Q 347.08896 94.14 351.91008 94.14 
+z
+" clip-path="url(#p0bfef5eb67)" style="fill: #0b1f3a"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 9.61056 36.684 
+L 9.61056 31.392 
+L 199.24128 31.392 
+L 199.24128 36.684 
+" clip-path="url(#p0bfef5eb67)" style="fill: none; stroke: #9aa3ae; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 212.0976 36.684 
+L 212.0976 31.392 
+L 334.23264 31.392 
+L 334.23264 36.684 
+" clip-path="url(#p0bfef5eb67)" style="fill: none; stroke: #9aa3ae; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 347.08896 36.684 
+L 347.08896 31.392 
+L 401.72832 31.392 
+L 401.72832 36.684 
+" clip-path="url(#p0bfef5eb67)" style="fill: none; stroke: #9aa3ae; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="36.93024" y="71.919703" transform="rotate(-0 36.93024 71.919703)">Filings</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(13.001263 109.244672)">2 SEC 10-Ks,</text>
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(13.220365 118.16587)">frozen as text</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 67.857913 69.57 
+Q 70.676757 69.57 72.042157 69.57 
+" style="fill: none; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 68.042157 67.57 
+L 72.042157 69.57 
+L 68.042157 71.57 
+z
+" style="fill: #9aa3ae; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="104.42592" y="71.980734" transform="rotate(-0 104.42592 71.980734)">Questions</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(76.102568 109.268125)">8 questions with</text>
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(78.958912 118.189323)">an answer key</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 135.353593 69.57 
+Q 138.172437 69.57 139.537837 69.57 
+" style="fill: none; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 135.537837 67.57 
+L 139.537837 69.57 
+L 135.537837 71.57 
+z
+" style="fill: #9aa3ae; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #ffffff" transform="translate(154.614881 67.235446)">Context</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #ffffff" transform="translate(151.76603 76.726023)">selection</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(145.573248 109.340953)">none, full filing,</text>
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(144.921498 118.35473)">retrieval, oracle</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 202.849273 69.57 
+Q 205.668117 69.57 207.033517 69.57 
+" style="fill: none; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 203.033517 67.57 
+L 207.033517 69.57 
+L 203.033517 71.57 
+z
+" style="fill: #9aa3ae; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="239.41728" y="71.980734" transform="rotate(-0 239.41728 71.980734)">Vertex AI</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(213.953975 109.244672)">Gemini model,</text>
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(212.191905 118.16587)">one call per run</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 270.344953 69.57 
+Q 273.163797 69.57 274.529197 69.57 
+" style="fill: none; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 270.529197 67.57 
+L 274.529197 69.57 
+L 270.529197 71.57 
+z
+" style="fill: #9aa3ae; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #ffffff" transform="translate(294.250429 67.235446)">JSON</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #ffffff" transform="translate(290.888624 76.726023)">answer</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(282.982749 109.244672)">values, basis,</text>
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(295.054319 118.16587)">quotes</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 337.840633 69.57 
+Q 340.659477 69.57 342.024877 69.57 
+" style="fill: none; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 338.024877 67.57 
+L 342.024877 69.57 
+L 338.024877 71.57 
+z
+" style="fill: #9aa3ae; stroke: #9aa3ae; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="374.40864" y="71.976375" transform="rotate(-0 374.40864 71.976375)">Scoring</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(357.290328 109.244672)">rules first,</text>
+    <text style="font-size: 7.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(338.612999 118.16587)">judge where needed</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #4a5564" x="104.42592" y="24.450375" transform="rotate(-0 104.42592 24.450375)">WF-A  checks inputs, freezes retrieval</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #4a5564" x="273.16512" y="24.450375" transform="rotate(-0 273.16512 24.450375)">WF-B  benchmark runner</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #4a5564" x="374.40864" y="24.450375" transform="rotate(-0 374.40864 24.450375)">WF-C  evaluation</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(58.134031 154.724288)">Every call is logged as one row in Google Sheets (answer, status, tokens, latency).</text>
+    <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #4a5564" transform="translate(72.560906 164.807213)">The only step that differs between configurations is context selection (teal).</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0bfef5eb67">
+   <rect x="7.2" y="7.2" width="401.76" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>
