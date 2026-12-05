@@ -1,0 +1,41 @@
+item_id,run_id,experiment_id,qid,run_number,scorer_final_outcome,scorer_deterministic_outcome,scorer_numeric_case_score,scorer_components_json,scorer_quotes_found,scorer_quotes_total,scorer_quotes_verbatim,scorer_error_tags
+S01,E4|gemini-3.8-flash|N01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,N01,1,CORRECT,CORRECT,1,"{""ebit"":""correct""}",3,3,yes,
+S02,E3|gemini-3.8-flash|N02|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,N02,2,PARTIAL,PARTIAL,0.6,"{""net_income"":""correct"",""interest_income_expense_net"":""wrong_basis"",""income_tax_expense"":""wrong_basis"",""ebit"":""correct""}",4,4,yes,basis_mislabel
+S03,E3|gemini-3.8-flash|N01|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,N01,3,CORRECT,CORRECT,1,"{""ebit"":""correct""}",2,2,yes,
+S04,E4|gemini-3.8-flash|C02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,C02,1,CORRECT,CORRECT,1,"{""gross_margin_percentage"":""correct""}",1,1,yes,
+S05,E0|gemini-3.8-flash|C01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E0,C01,1,FALSE_ABSTAIN,FALSE_ABSTAIN,0,{},0,0,no_quotes,false_abstain; no_evidence
+S06,E4|gemini-3.8-flash|N02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,N02,1,CORRECT,CORRECT,1,"{""net_income"":""correct"",""interest_income_expense_net"":""correct"",""income_tax_expense"":""correct"",""ebit"":""correct""}",4,4,yes,
+S07,E4|gemini-3.8-flash|N02|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,N02,2,CORRECT,CORRECT,1,"{""net_income"":""correct"",""interest_income_expense_net"":""correct"",""income_tax_expense"":""correct"",""ebit"":""correct""}",4,4,yes,
+S08,E3|gemini-3.8-flash|C01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,C01,1,CORRECT,CORRECT,1,"{""total_revenue"":""correct""}",1,1,yes,
+S09,E3|gemini-3.8-flash|N03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,N03,1,CORRECT,CORRECT,1,"{""greater_china_revenue_fy2026"":""correct"",""greater_china_revenue_fy2025"":""correct"",""revenue_change_reported"":""correct"",""revenue_change_excluding_currency"":""correct""}",2,2,yes,
+S10,E3|gemini-3.8-flash|N03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,N03,2,CORRECT,CORRECT,1,"{""greater_china_revenue_fy2026"":""correct"",""greater_china_revenue_fy2025"":""correct"",""revenue_change_reported"":""correct"",""revenue_change_excluding_currency"":""correct""}",2,2,yes,
+S11,E3|gemini-3.8-flash|X01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,X01,1,CORRECT,CORRECT,1,"{""costco_revenue_growth"":""correct"",""nike_revenue_growth"":""correct""}",4,4,yes,
+S12,E1|gemini-3.8-flash|N03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,N03,1,CORRECT,CORRECT,1,"{""greater_china_revenue_fy2026"":""correct"",""greater_china_revenue_fy2025"":""correct"",""revenue_change_reported"":""correct"",""revenue_change_excluding_currency"":""correct""}",2,2,yes,
+S13,E1|gemini-3.8-flash|C01|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,C01,2,CORRECT,CORRECT,1,"{""total_revenue"":""correct""}",1,1,yes,
+S14,E4|gemini-3.8-flash|C01|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,C01,3,CORRECT,CORRECT,1,"{""total_revenue"":""correct""}",1,1,yes,
+S15,E1|gemini-3.8-flash|C03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,C03,1,CORRECT,CORRECT,1,"{""us_segment_revenue"":""correct"",""us_share_of_total_revenue"":""correct""}",2,2,yes,
+S16,E4|gemini-3.8-flash|N03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,N03,1,CORRECT,CORRECT,1,"{""greater_china_revenue_fy2026"":""correct"",""greater_china_revenue_fy2025"":""correct"",""revenue_change_reported"":""correct"",""revenue_change_excluding_currency"":""correct""}",2,2,yes,
+S17,E3|gemini-3.8-flash|N02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,N02,1,CORRECT,CORRECT,1,"{""net_income"":""correct"",""interest_income_expense_net"":""correct"",""income_tax_expense"":""correct"",""ebit"":""correct""}",4,4,yes,
+S18,E1|gemini-3.8-flash|X01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,X01,1,CORRECT,CORRECT,1,"{""costco_revenue_growth"":""correct"",""nike_revenue_growth"":""correct""}",4,4,yes,
+S19,E4|gemini-3.8-flash|N03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,N03,2,CORRECT,CORRECT,1,"{""greater_china_revenue_fy2026"":""correct"",""greater_china_revenue_fy2025"":""correct"",""revenue_change_reported"":""correct"",""revenue_change_excluding_currency"":""correct""}",2,2,yes,
+S20,E1|gemini-3.8-flash|C01|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,C01,3,CORRECT,CORRECT,1,"{""total_revenue"":""correct""}",1,1,yes,
+S21,E1|gemini-3.8-flash|N02|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,N02,2,CORRECT,CORRECT,1,"{""net_income"":""correct"",""interest_income_expense_net"":""correct"",""income_tax_expense"":""correct"",""ebit"":""correct""}",1,1,yes,
+S22,E0|gemini-3.8-flash|N03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E0,N03,1,FALSE_ABSTAIN,FALSE_ABSTAIN,0,{},0,0,no_quotes,false_abstain; no_evidence
+S23,E1|gemini-3.8-flash|C03|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,C03,3,CORRECT,CORRECT,1,"{""us_segment_revenue"":""correct"",""us_share_of_total_revenue"":""correct""}",2,2,yes,
+S24,E1|gemini-3.8-flash|N03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,N03,2,CORRECT,CORRECT,1,"{""greater_china_revenue_fy2026"":""correct"",""greater_china_revenue_fy2025"":""correct"",""revenue_change_reported"":""correct"",""revenue_change_excluding_currency"":""correct""}",2,2,yes,
+S25,E1|gemini-3.8-flash|C04|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,C04,3,CORRECT_ABSTAIN,CORRECT_ABSTAIN,NA,{},0,0,no_quotes,no_evidence
+S26,E0|gemini-3.8-flash|N01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E0,N01,1,FALSE_ABSTAIN,FALSE_ABSTAIN,0,{},0,0,no_quotes,false_abstain; no_evidence
+S27,E1|gemini-3.8-flash|X01|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,X01,3,CORRECT,CORRECT,1,"{""costco_revenue_growth"":""correct"",""nike_revenue_growth"":""correct""}",4,4,yes,
+S28,E3|gemini-3.8-flash|C03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,C03,2,FALSE_ABSTAIN,FALSE_ABSTAIN,0,{},0,0,no_quotes,false_abstain; retrieval_miss; no_evidence
+S29,E1|gemini-3.8-flash|N03|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,N03,3,CORRECT,CORRECT,1,"{""greater_china_revenue_fy2026"":""correct"",""greater_china_revenue_fy2025"":""correct"",""revenue_change_reported"":""correct"",""revenue_change_excluding_currency"":""correct""}",2,2,yes,
+S30,E3|gemini-3.8-flash|X01|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,X01,2,CORRECT,CORRECT,1,"{""costco_revenue_growth"":""correct"",""nike_revenue_growth"":""correct""}",4,4,yes,
+S31,E3|gemini-3.8-flash|C01|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,C01,3,CORRECT,CORRECT,1,"{""total_revenue"":""correct""}",1,1,yes,
+S32,E0|gemini-3.8-flash|N02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E0,N02,1,FALSE_ABSTAIN,FALSE_ABSTAIN,0,{},0,0,no_quotes,false_abstain; no_evidence
+S33,E3|gemini-3.8-flash|C02|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,C02,2,CORRECT,CORRECT,1,"{""gross_margin_percentage"":""correct""}",1,1,yes,
+S34,E4|gemini-3.8-flash|C04|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,C04,1,CORRECT_ABSTAIN,CORRECT_ABSTAIN,NA,{},0,0,no_quotes,no_evidence
+S35,E1|gemini-3.8-flash|N02|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E1,N02,3,CORRECT,CORRECT,1,"{""net_income"":""correct"",""interest_income_expense_net"":""correct"",""income_tax_expense"":""correct"",""ebit"":""correct""}",2,2,yes,
+S36,E4|gemini-3.8-flash|C02|r3|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,C02,3,CORRECT,CORRECT,1,"{""gross_margin_percentage"":""correct""}",1,1,yes,
+S37,E3|gemini-3.8-flash|N01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E3,N01,1,CORRECT,CORRECT,1,"{""ebit"":""correct""}",3,3,yes,
+S38,E4|gemini-3.8-flash|N01|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,N01,2,CORRECT,CORRECT,1,"{""ebit"":""correct""}",3,3,yes,
+S39,E4|gemini-3.8-flash|C04|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,C04,2,CORRECT_ABSTAIN,CORRECT_ABSTAIN,NA,{},0,0,no_quotes,no_evidence
+S40,E4|gemini-3.8-flash|X01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4,E4,X01,1,CORRECT,CORRECT,1,"{""costco_revenue_growth"":""correct"",""nike_revenue_growth"":""correct""}",4,4,yes,

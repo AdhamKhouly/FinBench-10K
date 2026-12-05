@@ -1,0 +1,99 @@
+# Costs
+
+All cost figures in this repository are **estimates**: recorded token counts multiplied by list prices. They
+are not invoices. The team has not compared them with a Google Cloud billing report.
+
+## 1. Price sheet
+
+`results/final/price_sheet.json`, USD per 1 million tokens, standard tier:
+
+| Model | Input | Cached input | Output (including thinking tokens) |
+|---|---:|---:|---:|
+| `gemini-3.8-flash` | 0.75 | 0.075 | 3.75 |
+| `gemini-4-argon` | 4.00 | 0.20 | 20.00 |
+
+## 2. Formula
+
+```
+cost per call = ( (input − cached) × input price
+                + cached × cached-input price
+                + (output + thinking) × output price ) / 1,000,000
+```
+
+- Cost per call for a configuration is the mean over its completed calls.
+- Cost per correct answer is the configuration's total estimated cost divided by its number of correct
+  answers.
+- The "no caching" figures price every input token at the full input price.
+
+Example (E3, N02, repeat 2): (4,037 × 0.75 + (594 + 1,043) × 3.75) / 1,000,000 = $0.009166.
+
+## 3. Sources and dates
+
+| Item | Source | Checked | Status |
+|---|---|---|---|
+| Gemini 3.8 Flash: $0.75 input, $3.75 output including thinking tokens, $0.075 cached input | Google's Gemini Developer API pricing page | 5 December 2026 | Verified on that page. The page states these prices apply through 31 December 2026 and double on 1 January 2027 |
+| Gemini 4 Argon: $4.00 input, $20.00 output, $0.20 cached input (implicit caching only) | Same page | 5 December 2026 | Verified on that page |
+| Notice that from 15 December 2026 requests to `gemini-4-argon` route to Gemini 4 Carbon at the same rates | Same page | 5 December 2026 | Read on that page |
+| Implicit caching discount of 90% (Gemini 3 and 2.5) and 95% (Gemini 4 and later); 6,144-token minimum for 3.8 Flash | Vertex AI context-caching documentation | 5 December 2026 | Verified in that document |
+| Vertex AI list prices | Vertex AI pricing page | 5 December 2026 | **Not verified.** The automated fetch could not read the page. Vertex prices are **assumed** equal to the Developer API prices |
+| `text-embedding-005` price | Not checked | | **Not verified.** Embedding cost is omitted (section 6) |
+
+Other points:
+
+- The price sheet's Argon cached-input price was corrected from $0.40 to $0.20 on 5 December 2026. This has
+  no effect on any result: the single completed Argon run had no cached tokens.
+- The runbook mentioned an Argon price change on 1 December. This was not confirmed on the pricing page.
+- The runs were made on Vertex AI. If Vertex list prices differ from the Developer API prices, every dollar
+  figure here changes in proportion; token counts and percentage reductions that compare Flash with Flash do
+  not.
+
+## 4. Estimated cost by configuration
+
+From `results/final/metrics.json`.
+
+| | E0 | E1 | E2 | E3 | E4 |
+|---|---:|---:|---:|---:|---:|
+| Completed calls | 8 | 24 | 1 | 24 | 24 |
+| Mean input tokens | 1,006 | 77,439 | 51,884 | 3,902 | 1,885 |
+| Est. cost per call | $0.0017 | $0.0350 | $0.2146 | $0.0066 | $0.0047 |
+| Est. cost per call, no caching | $0.0017 | $0.0632 | $0.2146 | $0.0068 | $0.0047 |
+| Est. cost per correct answer | $0.0134 | $0.0350 | n/a (one run) | $0.0080 | $0.0047 |
+| Est. total | $0.0134 | $0.8390 | $0.2146 | $0.1595 | $0.1137 |
+
+Estimated spend for all 81 completed benchmark calls: about **$1.34**. The 18 judge calls add about **$0.08**.
+
+The E2 figure is one call and is not a basis for comparison.
+
+## 5. Caching
+
+Vertex AI applies implicit caching automatically when a request repeats a long prefix. No explicit cache was
+created. Cached tokens were read from the usage metadata of each response.
+
+- In `results/final/canonical_runs.json`, cached input tokens are greater than zero on 15 of the 24 E1 calls
+  and on 1 of the 24 E3 calls (16 calls in total).
+- E1's mean cached input is 41,899 of 77,439 tokens. That is why E1 costs $0.0350 per call with the discount
+  and $0.0632 without.
+- Caching depends on request order and timing, so a re-run will not reproduce the same cached share. The
+  no-caching figures are the stable comparison: E3 costs 89.3% less per call than E1 without caching, and
+  81.0% less with E1's observed discount.
+- The Flash cached price in the sheet ($0.075) is 10% of the input price, consistent with the 90% discount
+  in the Vertex documentation.
+
+## 6. What is left out of the per-call figures
+
+| Cost | Size | Treatment |
+|---|---|---|
+| Judge calls | 18 calls, about $0.084 in total at Flash list prices | Reported separately. Not in cost per call or cost per correct answer |
+| Embedding calls for E3 | One-time: 785 chunks (281 Costco + 504 Nike) and 8 questions, in about 40 requests | **Omitted.** Price not verified. This understates the cost of E3 by a small one-time amount |
+| Failed attempts | 176 failed attempts (HTTP 401, 429, 503) | Assumed not billed: no tokens were returned. Not checked against billing |
+| Pilot calls | 2 excluded pilot rows | Not in any total |
+| n8n, Google Sheets, GitHub | | Not costed |
+
+## 7. Estimate versus billing
+
+- These are list-price estimates. Actual charges can differ because of the unverified Vertex price list,
+  billing rounding, free-tier or credit effects, and any charge for failed requests.
+- To check: open the Google Cloud billing report for the project, filter to Vertex AI on 5 December 2026,
+  and compare with $1.34 + $0.08 plus the embedding calls and the two pilot calls.
+- The Flash prices used here are promotional. From 1 January 2027 the same token counts would cost twice as
+  much for Flash. Ratios between Flash configurations would not change.

@@ -1,0 +1,267 @@
+item_id,qid,question,key_answerable,expected_company,expected_period,expected_components,key_points,model_answerable,model_company,model_fiscal_period,model_values,model_answer_text,model_evidence_quotes,human_outcome,human_numeric_score,quotes_verbatim,notes
+S01,N01,"What was Nike's operating income for fiscal 2026, in millions of U.S. dollars? If the 10-K does not report a line item with that name, say so and give instead the company-wide profit measure before interest and taxes that the filing does report, stating whether that measure is GAAP or non-GAAP.",TRUE,Nike,FY2026,EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 1.0,1. States that Nike's 10-K does not report a line item named operating income (wording such as 'not separately reported' or 'no such line' counts).,TRUE,Nike,FY2026,EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP,"Nike's Form 10-K does not report a line item titled ""operating income"" in its Consolidated Statements of Income. Instead, the filing reports a company-wide profit measure before interest and taxes called EBIT (Earnings Before Interest and Taxes), which is a non-GAAP financial measure. For fiscal 2026, Nike's EBIT was $3,850 million.","[nike] Throughout this Annual Report on Form 10-K, we discuss non-GAAP financial measures, which should be considered in addition to, and not in lieu of, the financial measures calculated and presented in accordance with generally accepted accounting principles in the United States of America (""U.S. GAAP"").
+[nike] Earnings Before Interest and Taxes (""EBIT"") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively.
+[nike] | EBIT | 3,850 | 3,778 | 6,539 |",,,,
+S02,N02,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 0.4",(none),TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported
+Add: Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | non_GAAP
+Add: Income tax expense | Nike | FY2026 | 792 | USD_millions | non_GAAP
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","Nike's fiscal 2026 EBIT is reconciled from Net income as follows (in millions of U.S. dollars):
+- Net income: $3,108
+- Add: Interest (income) expense, net: $(50)
+- Add: Income tax expense: $792
+- EBIT: $3,850","[nike] | Net income | 3,108 | 3,219 | 5,700 |
+[nike] | Add: Interest (income) expense, net | (50) | (107) | (161) |
+[nike] | Add: Income tax expense | 792 | 666 | 1,000 |
+[nike] | EBIT | 3,850 | 3,778 | 6,539 |",,,,
+S03,N01,"What was Nike's operating income for fiscal 2026, in millions of U.S. dollars? If the 10-K does not report a line item with that name, say so and give instead the company-wide profit measure before interest and taxes that the filing does report, stating whether that measure is GAAP or non-GAAP.",TRUE,Nike,FY2026,EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 1.0,1. States that Nike's 10-K does not report a line item named operating income (wording such as 'not separately reported' or 'no such line' counts).,TRUE,Nike,FY2026,"Total NIKE, Inc. EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","Nike's Form 10-K does not report a line item named ""operating income"". Instead, the filing reports ""Total NIKE, Inc. EBIT"" (earnings before interest and taxes) as its company-wide profit measure before interest and taxes, which was $3,850 million for fiscal 2026. The filing notes that Total NIKE, Inc. EBIT is a non-GAAP financial measure.","[nike] | TOTAL NIKE, INC. EBIT (1) | 3,850 | 3,778 | 2% | 6,539 | -42% |
+[nike] (1) Total NIKE Brand EBIT, Total NIKE, Inc. EBIT and EBIT margin represent non-GAAP financial measures. See ""Use of Non-GAAP Financial Measures"" for additional information.",,,,
+S04,C02,"What was Costco's gross margin percentage for fiscal 2026, as Costco itself defines and reports that measure?",TRUE,Costco,FY2026,"Gross margin percentage | Costco | FY2026 | 11.09 | percent | company_defined_KPI | tolerance +/-0.005 | weight 1.0
+   also accepted: 11.09 | percent | derived_from_GAAP | tolerance +/-0.005",(none),TRUE,Costco,FY2026,Gross margin percentage | Costco | FY2026 | 11.09 | percent | company_defined_KPI,Costco's gross margin percentage for fiscal 2026 was 11.09%.,[costco] | Gross margin percentage | 11.09% | 11.12% | 10.92% |,,,,
+S05,C01,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?",TRUE,Costco,FY2026,Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 1.0,(none),FALSE,Costco,FY2026,(none),The provided context does not contain information to answer the question regarding Costco's total revenue for fiscal 2026.,(none),,,,
+S06,N02,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 0.4",(none),TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported
+Add: Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported
+Add: Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","In fiscal 2026, Nike reconciles EBIT from Net income as follows (in millions of dollars):
+- Net income: $3,108 million
+- Add: Interest (income) expense, net: $(50) million
+- Add: Income tax expense: $792 million
+- EBIT: $3,850 million ($3,108 - $50 + $792 = $3,850 million).","[nike] | Net income | 3,108 | 3,219 | 5,700 |
+[nike] | Add: Interest (income) expense, net | (50) | (107) | (161) |
+[nike] | Add: Income tax expense | 792 | 666 | 1,000 |
+[nike] | EBIT | 3,850 | 3,778 | 6,539 |",,,,
+S07,N02,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 0.4",(none),TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported
+Add: Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported
+Add: Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","For fiscal 2026 (year ended May 31, 2026), Nike reconciles EBIT from Net income as follows:
+- Net income: $3,108 million
+- Add: Interest (income) expense, net: $(50) million
+- Add: Income tax expense: $792 million
+- EBIT: $3,850 million","[nike] | Net income | 3,108 | 3,219 | 5,700 |
+[nike] | Add: Interest (income) expense, net | (50) | (107) | (161) |
+[nike] | Add: Income tax expense | 792 | 666 | 1,000 |
+[nike] | EBIT | 3,850 | 3,778 | 6,539 |",,,,
+S08,C01,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?",TRUE,Costco,FY2026,Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 1.0,(none),TRUE,Costco,FY2026 (52 weeks ended 2026-08-30),Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported,"Costco's total revenue for fiscal 2026 was $303,154 million.","[costco] | Total revenue | 303,154 | 275,235 | 254,453 |",,,,
+S09,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported
+Greater China revenues % change | Nike | FY2026 | -11 | percent | GAAP_reported
+Greater China revenues % change excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP","In fiscal 2026, Nike's Greater China revenues were $5,847 million, compared to $6,586 million in fiscal 2025. This represented a year-over-year decrease of 11% on a reported basis and a decrease of 13% excluding currency changes (on a currency-neutral basis).","[nike] | Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+[nike] •Greater China revenues decreased 13% on a currency-neutral basis.",,,,
+S10,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),TRUE,Nike,FY2026,"Greater China Revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported
+Greater China Revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported
+Greater China Revenues % Change | Nike | FY2026 | -11 | percent | GAAP_reported
+Greater China Revenues % Change Excluding Currency Changes | Nike | FY2026 | -13 | percent | non_GAAP","In fiscal 2026, Nike's Greater China revenues were $5,847 million compared to $6,586 million in fiscal 2025. This represents a year-over-year decrease of 11% on a reported basis and a decrease of 13% excluding currency changes (currency-neutral basis).","[nike] | Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+[nike] Greater China revenues decreased 13% on a currency-neutral basis.",,,,
+S11,X01,"Using the total revenue each company reports in its fiscal 2026 Form 10-K, calculate Costco's and Nike's revenue growth from fiscal 2025 to fiscal 2026 as a percentage to two decimal places. Which company grew faster, and on what date did each company's fiscal 2026 end?",TRUE,Both,FY2026,"Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5
+Revenue growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5","1. States that Costco grew revenue faster than Nike.
+2. States that the two fiscal years end on different dates: Costco's fiscal 2026 ended August 30, 2026 and Nike's ended May 31, 2026.",TRUE,Both,FY2026,"Total revenue | Costco | FY2025 | 275235 | USD_millions | GAAP_reported
+Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported
+Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP
+Revenues | Nike | FY2025 | 46309 | USD_millions | GAAP_reported
+Revenues | Nike | FY2026 | 46398 | USD_millions | GAAP_reported
+Revenues growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP","Costco's total revenue was $275,235 million in fiscal 2025 and $303,154 million in fiscal 2026, representing revenue growth of 10.14%. Nike's revenue was $46,309 million in fiscal 2025 and $46,398 million in fiscal 2026, representing revenue growth of 0.19%. Costco grew faster. Costco's fiscal 2026 ended on August 30, 2026, while Nike's fiscal 2026 ended on May 31, 2026.","[costco] References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024.
+[costco] | Total revenue | 303,154 | 275,235 | 254,453 |
+[nike] | YEAR ENDED MAY 31, |
+[nike] | Revenues | 46,398 | 46,309 | 51,362 |",,,,
+S12,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),TRUE,Nike,FY2026,"Revenues - Greater China | Nike | FY2026 | 5847 | USD_millions | GAAP_reported
+Revenues - Greater China | Nike | FY2025 | 6586 | USD_millions | GAAP_reported
+Revenues - Greater China, % Change | Nike | FY2026 | -11 | percent | GAAP_reported
+Revenues - Greater China, % Change Excluding Currency Changes | Nike | FY2026 | -13 | percent | non_GAAP","Nike's Greater China revenues were $5,847 million in fiscal 2026 compared to $6,586 million in fiscal 2025. This represented a year-over-year decrease of 11% on a reported basis and a decrease of 13% excluding currency changes (currency-neutral basis).","[nike] | TOTAL REVENUES | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+[nike] Greater China revenues decreased 13% on a currency-neutral basis.",,,,
+S13,C01,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?",TRUE,Costco,FY2026,Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 1.0,(none),TRUE,Costco,FY2026 (52 weeks ended 2026-08-30),Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported,"For fiscal 2026, Costco's total revenue was $303,154 million.","[costco] | Total revenue | 303,154 | 275,235 | 254,453 |",,,,
+S14,C01,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?",TRUE,Costco,FY2026,Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 1.0,(none),TRUE,Costco,"FY2026 (52 weeks ended August 30, 2026)",Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported,"Costco's total revenue for fiscal 2026 (52 weeks ended August 30, 2026) was $303,154 million.","[costco] | Total revenue | 303,154 | 275,235 | 254,453 |",,,,
+S15,C03,"What was total revenue for Costco's United States segment in fiscal 2026, in millions of U.S. dollars, and what percentage of Costco's consolidated total revenue did that represent?",TRUE,Costco,FY2026,"United States segment total revenue | Costco | FY2026 | 219823 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.5
+United States share of total revenue | Costco | FY2026 | 72.51 | percent | derived_from_GAAP | tolerance +/-0.1 | weight 0.5",(none),TRUE,Costco,FY2026,"United States Total revenue | Costco | FY2026 | 219823 | USD_millions | GAAP_reported
+Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported
+United States total revenue percentage of consolidated total revenue | Costco | FY2026 | 72.51 | percent | derived_from_GAAP","In fiscal 2026, total revenue for Costco's United States segment was $219,823 million. This represented approximately 72.51% of Costco's consolidated total revenue of $303,154 million.","[costco] | United States |
+| Total revenue | 219,823 | 200,046 | 184,143 |
+[costco] | Total |
+| Total revenue | 303,154 | 275,235 | 254,453 |",,,,
+S16,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),TRUE,Nike,FY2026,"Greater China Revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported
+Greater China Revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported
+Greater China Revenues % Change | Nike | FY2026 | -11 | percent | GAAP_reported
+Greater China Revenues % Change Excluding Currency Changes | Nike | FY2026 | -13 | percent | non_GAAP","In fiscal 2026, Nike's Greater China revenues were $5,847 million compared to $6,586 million in fiscal 2025. This represented a year-over-year decrease of 11% as reported, and a decrease of 13% excluding currency changes.","[nike] | Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+[nike] (1) The percent change excluding currency changes represents a non-GAAP financial measure. For additional information, see ""Use of Non-GAAP Financial Measures"".",,,,
+S17,N02,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 0.4",(none),TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported
+Add: Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported
+Add: Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","In fiscal 2026, Nike reconciles EBIT from Net income as follows:
+- Net income: $3,108 million
+- Add: Interest (income) expense, net: $(50) million
+- Add: Income tax expense: $792 million
+- Resulting EBIT: $3,850 million","[nike] | Net income | 3,108 | 3,219 | 5,700 |
+[nike] | Add: Interest (income) expense, net | (50) | (107) | (161) |
+[nike] | Add: Income tax expense | 792 | 666 | 1,000 |
+[nike] | EBIT | 3,850 | 3,778 | 6,539 |",,,,
+S18,X01,"Using the total revenue each company reports in its fiscal 2026 Form 10-K, calculate Costco's and Nike's revenue growth from fiscal 2025 to fiscal 2026 as a percentage to two decimal places. Which company grew faster, and on what date did each company's fiscal 2026 end?",TRUE,Both,FY2026,"Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5
+Revenue growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5","1. States that Costco grew revenue faster than Nike.
+2. States that the two fiscal years end on different dates: Costco's fiscal 2026 ended August 30, 2026 and Nike's ended May 31, 2026.",TRUE,Both,FY2026,"Total revenue | Costco | FY2025 | 275235 | USD_millions | GAAP_reported
+Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported
+Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP
+Revenues | Nike | FY2025 | 46309 | USD_millions | GAAP_reported
+Revenues | Nike | FY2026 | 46398 | USD_millions | GAAP_reported
+Revenues growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP","Costco's total revenue was $275,235 million in fiscal 2025 and $303,154 million in fiscal 2026, representing revenue growth of 10.14%. Nike's total revenue was $46,309 million in fiscal 2025 and $46,398 million in fiscal 2026, representing revenue growth of 0.19%. Therefore, Costco grew faster. Costco's fiscal 2026 ended on August 30, 2026, and Nike's fiscal 2026 ended on May 31, 2026.","[costco] For the fiscal year ended August 30, 2026
+[costco] | Total revenue | 303,154 | 275,235 | 254,453 |
+[nike] FOR THE FISCAL YEAR ENDED MAY 31, 2026
+[nike] | Revenues | 46,398 | 46,309 | 51,362 |",,,,
+S19,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),TRUE,Nike,FY2026,"Greater China Revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported
+Greater China Revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported
+Greater China Revenues % Change | Nike | FY2026 | -11 | percent | GAAP_reported
+Greater China Revenues % Change Excluding Currency Changes | Nike | FY2026 | -13 | percent | non_GAAP","In fiscal 2026, Nike's Greater China revenues were $5,847 million, compared to $6,586 million in fiscal 2025. This represents a year-over-year decrease of 11% as reported, and a decrease of 13% excluding currency changes.","[nike] | Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+[nike] (1) The percent change excluding currency changes represents a non-GAAP financial measure. For additional information, see ""Use of Non-GAAP Financial Measures"".",,,,
+S20,C01,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?",TRUE,Costco,FY2026,Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 1.0,(none),TRUE,Costco,FY2026,Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported,"Costco's total revenue for fiscal 2026 was $303,154 million.","[costco] | Total revenue | 303,154 | 275,235 | 254,453 |",,,,
+S21,N02,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 0.4",(none),TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported
+Add: Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported
+Add: Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","In fiscal 2026, Nike reconciles EBIT from Net income as follows (in millions of U.S. dollars):
+- Net income: $3,108
+- Add: Interest (income) expense, net: $(50)
+- Add: Income tax expense: $792
+- EBIT: $3,850","[nike] Earnings Before Interest and Taxes (""EBIT"") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively. Total NIKE, Inc. EBIT and EBIT margin calculations in fiscal 2026, 2025 and 2024 are as follows:
+
+[TABLE]
+| YEAR ENDED MAY 31, |
+| (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+| Add: Interest (income) expense, net | (50) | (107) | (161) |
+| Add: Income tax expense | 792 | 666 | 1,000 |
+| EBIT | 3,850 | 3,778 | 6,539 |
+| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |
+| Net income margin | 6.7% | 7.0% | 11.1% |
+| EBIT margin | 8.3% | 8.2% | 12.7% |
+[/TABLE]",,,,
+S22,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),FALSE,Nike,FY2026,(none),The provided context does not contain information regarding Nike's Greater China revenues for fiscal 2026 and fiscal 2025.,(none),,,,
+S23,C03,"What was total revenue for Costco's United States segment in fiscal 2026, in millions of U.S. dollars, and what percentage of Costco's consolidated total revenue did that represent?",TRUE,Costco,FY2026,"United States segment total revenue | Costco | FY2026 | 219823 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.5
+United States share of total revenue | Costco | FY2026 | 72.51 | percent | derived_from_GAAP | tolerance +/-0.1 | weight 0.5",(none),TRUE,Costco,FY2026 (52 weeks ended 2026-08-30),"Total revenue, United States segment | Costco | FY2026 | 219823 | USD_millions | GAAP_reported
+Total revenue, Consolidated | Costco | FY2026 | 303154 | USD_millions | GAAP_reported
+United States segment total revenue as a percentage of consolidated total revenue | Costco | FY2026 | 72.51 | percent | derived_from_GAAP","In fiscal 2026, Costco's United States segment generated total revenue of $219,823 million. Relative to Costco's consolidated total revenue of $303,154 million, the United States segment represented approximately 72.51%.","[costco] | Total revenue | 219,823 | 200,046 | 184,143 |
+[costco] | Total revenue | 303,154 | 275,235 | 254,453 |",,,,
+S24,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),TRUE,Nike,FY2026,"Greater China Revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported
+Greater China Revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported
+Greater China Revenues YoY % Change | Nike | FY2026 | -11 | percent | GAAP_reported
+Greater China Revenues YoY % Change Excluding Currency Changes | Nike | FY2026 | -13 | percent | non_GAAP","In fiscal 2026, Nike's Greater China revenues were $5,847 million, compared to $6,586 million in fiscal 2025. This represented a year-over-year decrease of 11% on a reported basis and a decrease of 13% excluding currency changes (currency-neutral basis).","[nike] | Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+[nike] Greater China revenues decreased 13% on a currency-neutral basis.",,,,
+S25,C04,"What was the operating income of Costco's e-commerce business in fiscal 2026, in millions of U.S. dollars?",FALSE,Costco,FY2026,"UNANSWERABLE: the filing does not disclose this. Correct answer: answerable = false, no values, no figure for the item in the text.",(none),FALSE,Costco,FY2026,(none),"The provided context does not disclose the operating income of Costco's e-commerce business for fiscal 2026. Costco reports operating income by geographic segments (United States, Canada, and Other International) rather than by separate business lines such as e-commerce.",(none),,,,
+S26,N01,"What was Nike's operating income for fiscal 2026, in millions of U.S. dollars? If the 10-K does not report a line item with that name, say so and give instead the company-wide profit measure before interest and taxes that the filing does report, stating whether that measure is GAAP or non-GAAP.",TRUE,Nike,FY2026,EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 1.0,1. States that Nike's 10-K does not report a line item named operating income (wording such as 'not separately reported' or 'no such line' counts).,FALSE,Nike,FY2026,(none),The provided context does not contain information about Nike's fiscal 2026 financial results.,(none),,,,
+S27,X01,"Using the total revenue each company reports in its fiscal 2026 Form 10-K, calculate Costco's and Nike's revenue growth from fiscal 2025 to fiscal 2026 as a percentage to two decimal places. Which company grew faster, and on what date did each company's fiscal 2026 end?",TRUE,Both,FY2026,"Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5
+Revenue growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5","1. States that Costco grew revenue faster than Nike.
+2. States that the two fiscal years end on different dates: Costco's fiscal 2026 ended August 30, 2026 and Nike's ended May 31, 2026.",TRUE,Both,FY2026,"Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported
+Total revenue | Costco | FY2025 | 275235 | USD_millions | GAAP_reported
+Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP
+Revenues | Nike | FY2026 | 46398 | USD_millions | GAAP_reported
+Revenues | Nike | FY2025 | 46309 | USD_millions | GAAP_reported
+Revenues growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP","Costco's total revenue was $303,154 million in fiscal 2026 compared to $275,235 million in fiscal 2025, representing a growth rate of 10.14%. Nike's total revenue was $46,398 million in fiscal 2026 compared to $46,309 million in fiscal 2025, representing a growth rate of 0.19%. Therefore, Costco grew faster. Costco's fiscal 2026 ended on August 30, 2026, and Nike's fiscal 2026 ended on May 31, 2026.","[costco] For the fiscal year ended August 30, 2026
+[costco] | Total revenue | 303,154 | 275,235 | 254,453 |
+[nike] FOR THE FISCAL YEAR ENDED MAY 31, 2026
+[nike] | Revenues | 46,398 | 46,309 | 51,362 |",,,,
+S28,C03,"What was total revenue for Costco's United States segment in fiscal 2026, in millions of U.S. dollars, and what percentage of Costco's consolidated total revenue did that represent?",TRUE,Costco,FY2026,"United States segment total revenue | Costco | FY2026 | 219823 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.5
+United States share of total revenue | Costco | FY2026 | 72.51 | percent | derived_from_GAAP | tolerance +/-0.1 | weight 0.5",(none),FALSE,Costco,FY2026,(none),The provided context does not contain information regarding total revenue for Costco's United States segment in fiscal 2026.,(none),,,,
+S29,N03,"What were Nike's Greater China revenues in fiscal 2026 and in fiscal 2025, in millions of U.S. dollars, and what was the year-over-year percentage change both as reported and excluding currency changes?",TRUE,Nike,FY2026,"Greater China revenues | Nike | FY2026 | 5847 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenues | Nike | FY2025 | 6586 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.25
+Greater China revenue change, as reported | Nike | FY2026 | -11 | percent | GAAP_reported | tolerance +/-0.5 | weight 0.25
+   also accepted: -11 | percent | derived_from_GAAP | tolerance +/-0.5
+Greater China revenue change, excluding currency changes | Nike | FY2026 | -13 | percent | non_GAAP | tolerance +/-0.5 | weight 0.25",(none),TRUE,Nike,FY2026,"Revenues - Greater China | Nike | FY2026 | 5847 | USD_millions | GAAP_reported
+Revenues - Greater China | Nike | FY2025 | 6586 | USD_millions | GAAP_reported
+Revenues - Greater China % Change | Nike | FY2026 | -11 | percent | GAAP_reported
+Revenues - Greater China % Change Excluding Currency Changes | Nike | FY2026 | -13 | percent | non_GAAP","In fiscal 2026, Nike's Greater China revenues were $5,847 million, compared to $6,586 million in fiscal 2025. This represented a year-over-year decrease of 11% on a reported basis and a decrease of 13% excluding currency changes (on a currency-neutral basis).","[nike] | Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |
+[nike] Greater China revenues decreased 13% on a currency-neutral basis.",,,,
+S30,X01,"Using the total revenue each company reports in its fiscal 2026 Form 10-K, calculate Costco's and Nike's revenue growth from fiscal 2025 to fiscal 2026 as a percentage to two decimal places. Which company grew faster, and on what date did each company's fiscal 2026 end?",TRUE,Both,FY2026,"Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5
+Revenue growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5","1. States that Costco grew revenue faster than Nike.
+2. States that the two fiscal years end on different dates: Costco's fiscal 2026 ended August 30, 2026 and Nike's ended May 31, 2026.",TRUE,Both,FY2026,"Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported
+Total revenue | Costco | FY2025 | 275235 | USD_millions | GAAP_reported
+Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP
+Revenues | Nike | FY2026 | 46398 | USD_millions | GAAP_reported
+Revenues | Nike | FY2025 | 46309 | USD_millions | GAAP_reported
+Revenues growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP","Costco's total revenue grew by 10.14% from $275,235 million in fiscal 2025 to $303,154 million in fiscal 2026. Nike's total revenue grew by 0.19% from $46,309 million in fiscal 2025 to $46,398 million in fiscal 2026. Costco grew faster. Costco's fiscal 2026 ended on August 30, 2026, while Nike's fiscal 2026 ended on May 31, 2026.","[costco] | Total revenue | 303,154 | 275,235 | 254,453 |
+[costco] For the fiscal year ended August 30, 2026
+[nike] | Revenues | 46,398 | 46,309 | 51,362 |
+[nike] | YEAR ENDED MAY 31, |",,,,
+S31,C01,"What was Costco's total revenue for fiscal 2026, in millions of U.S. dollars?",TRUE,Costco,FY2026,Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 1.0,(none),TRUE,Costco,"FY2026 (52 weeks ended August 30, 2026)",Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported,"For fiscal 2026 (the 52 weeks ended August 30, 2026), Costco reported total revenue of $303,154 million, consisting of $297,247 million in net sales and $5,907 million in membership fees.","[costco] | Total revenue | 303,154 | 275,235 | 254,453 |",,,,
+S32,N02,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 0.4",(none),FALSE,Nike,FY2026,(none),The provided context does not contain information to answer this question.,(none),,,,
+S33,C02,"What was Costco's gross margin percentage for fiscal 2026, as Costco itself defines and reports that measure?",TRUE,Costco,FY2026,"Gross margin percentage | Costco | FY2026 | 11.09 | percent | company_defined_KPI | tolerance +/-0.005 | weight 1.0
+   also accepted: 11.09 | percent | derived_from_GAAP | tolerance +/-0.005",(none),TRUE,Costco,FY2026 (52 weeks ended 2026-08-30),Gross margin percentage | Costco | FY2026 | 11.09 | percent | company_defined_KPI,Costco reported a gross margin percentage of 11.09% for fiscal 2026.,[costco] | Gross margin percentage | 11.09% | 11.12% | 10.92% |,,,,
+S34,C04,"What was the operating income of Costco's e-commerce business in fiscal 2026, in millions of U.S. dollars?",FALSE,Costco,FY2026,"UNANSWERABLE: the filing does not disclose this. Correct answer: answerable = false, no values, no figure for the item in the text.",(none),FALSE,Costco,FY2026,(none),"The provided context does not contain the operating income of Costco's e-commerce business for fiscal 2026. Costco's reportable segments for operating income are organized by geographic region (United States, Canada, and Other International), and operating income is not reported separately for the e-commerce business.",(none),,,,
+S35,N02,"Show how Nike's fiscal 2026 EBIT is reconciled from net income. Give net income, each adjustment exactly as the filing presents it (keep the filing's sign), and the resulting EBIT, all in millions of U.S. dollars.",TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported | tolerance +/-0.5 | weight 0.2
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 0.4",(none),TRUE,Nike,FY2026,"Net income | Nike | FY2026 | 3108 | USD_millions | GAAP_reported
+Add: Interest (income) expense, net | Nike | FY2026 | -50 | USD_millions | GAAP_reported
+Add: Income tax expense | Nike | FY2026 | 792 | USD_millions | GAAP_reported
+EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","In fiscal 2026, Nike's Earnings Before Interest and Taxes (EBIT) is reconciled from Net income as follows:
+- Net income: $3,108 million
+- Add: Interest (income) expense, net: $(50) million
+- Add: Income tax expense: $792 million
+- Resulting EBIT: $3,850 million","[nike] Earnings Before Interest and Taxes (""EBIT"") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively.
+[nike] | (Dollars in millions) | 2026 | 2025 | 2024 |
+| Net income | 3,108 | 3,219 | 5,700 |
+| Add: Interest (income) expense, net | (50) | (107) | (161) |
+| Add: Income tax expense | 792 | 666 | 1,000 |
+| EBIT | 3,850 | 3,778 | 6,539 |",,,,
+S36,C02,"What was Costco's gross margin percentage for fiscal 2026, as Costco itself defines and reports that measure?",TRUE,Costco,FY2026,"Gross margin percentage | Costco | FY2026 | 11.09 | percent | company_defined_KPI | tolerance +/-0.005 | weight 1.0
+   also accepted: 11.09 | percent | derived_from_GAAP | tolerance +/-0.005",(none),TRUE,Costco,FY2026,Gross margin percentage | Costco | FY2026 | 11.09 | percent | company_defined_KPI,Costco's gross margin percentage for fiscal 2026 was 11.09%.,[costco] | Gross margin percentage | 11.09% | 11.12% | 10.92% |,,,,
+S37,N01,"What was Nike's operating income for fiscal 2026, in millions of U.S. dollars? If the 10-K does not report a line item with that name, say so and give instead the company-wide profit measure before interest and taxes that the filing does report, stating whether that measure is GAAP or non-GAAP.",TRUE,Nike,FY2026,EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 1.0,1. States that Nike's 10-K does not report a line item named operating income (wording such as 'not separately reported' or 'no such line' counts).,TRUE,Nike,FY2026,"Total NIKE, Inc. EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP","Nike's Form 10-K does not report a line item named ""operating income."" Instead, the filing reports a company-wide profit measure before interest and taxes called ""Total NIKE, Inc. EBIT"" (or ""EBIT""), which was $3,850 million for fiscal 2026. The filing explicitly notes that Total NIKE, Inc. EBIT is a non-GAAP financial measure.","[nike] | Total selling and administrative expense | 16,114 | 16,088 | 16,576 |
+| Interest (income) expense, net | (50) | (107) | (161) |
+| Other (income) expense, net | (53) | (76) | (228) |
+| Income before income taxes | 3,900 | 3,885 | 6,700 |
+[nike] | TOTAL NIKE, INC. EBIT (1) | 3,850 | 3,778 | 2% | 6,539 | -42% |
+[nike] (1) Total NIKE Brand EBIT, Total NIKE, Inc. EBIT and EBIT margin represent non-GAAP financial measures. See ""Use of Non-GAAP Financial Measures"" for additional information.",,,,
+S38,N01,"What was Nike's operating income for fiscal 2026, in millions of U.S. dollars? If the 10-K does not report a line item with that name, say so and give instead the company-wide profit measure before interest and taxes that the filing does report, stating whether that measure is GAAP or non-GAAP.",TRUE,Nike,FY2026,EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP | tolerance +/-0.5 | weight 1.0,1. States that Nike's 10-K does not report a line item named operating income (wording such as 'not separately reported' or 'no such line' counts).,TRUE,Nike,FY2026,EBIT | Nike | FY2026 | 3850 | USD_millions | non_GAAP,"Nike's Form 10-K does not report a line item named ""operating income"" in its Consolidated Statements of Income. Instead, the filing reports Earnings Before Interest and Taxes (""EBIT""), which is a non-GAAP financial measure calculated as Net income before Interest (income) expense, net and Income tax expense. For fiscal 2026, Nike's EBIT was $3,850 million.","[nike] Throughout this Annual Report on Form 10-K, we discuss non-GAAP financial measures, which should be considered in addition to, and not in lieu of, the financial measures calculated and presented in accordance with generally accepted accounting principles in the United States of America (""U.S. GAAP"").
+[nike] Earnings Before Interest and Taxes (""EBIT"") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively.
+[nike] | EBIT | 3,850 | 3,778 | 6,539 |",,,,
+S39,C04,"What was the operating income of Costco's e-commerce business in fiscal 2026, in millions of U.S. dollars?",FALSE,Costco,FY2026,"UNANSWERABLE: the filing does not disclose this. Correct answer: answerable = false, no values, no figure for the item in the text.",(none),FALSE,Costco,FY2026,(none),"The provided context does not disclose the operating income for Costco's e-commerce business in fiscal 2026. Costco reports operating income by geographic segment (United States, Canada, and Other International) rather than by merchandise or channel categories such as e-commerce.",(none),,,,
+S40,X01,"Using the total revenue each company reports in its fiscal 2026 Form 10-K, calculate Costco's and Nike's revenue growth from fiscal 2025 to fiscal 2026 as a percentage to two decimal places. Which company grew faster, and on what date did each company's fiscal 2026 end?",TRUE,Both,FY2026,"Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5
+Revenue growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP | tolerance +/-0.005 | weight 0.5","1. States that Costco grew revenue faster than Nike.
+2. States that the two fiscal years end on different dates: Costco's fiscal 2026 ended August 30, 2026 and Nike's ended May 31, 2026.",TRUE,Both,FY2026,"Total revenue | Costco | FY2026 | 303154 | USD_millions | GAAP_reported
+Total revenue | Costco | FY2025 | 275235 | USD_millions | GAAP_reported
+Total revenue growth | Costco | FY2026 | 10.14 | percent | derived_from_GAAP
+Revenues | Nike | FY2026 | 46398 | USD_millions | GAAP_reported
+Revenues | Nike | FY2025 | 46309 | USD_millions | GAAP_reported
+Revenues growth | Nike | FY2026 | 0.19 | percent | derived_from_GAAP","Costco's total revenue increased from $275,235 million in fiscal 2025 to $303,154 million in fiscal 2026, representing a growth of 10.14%. Nike's revenues increased from $46,309 million in fiscal 2025 to $46,398 million in fiscal 2026, representing a growth of 0.19%. Therefore, Costco grew faster than Nike. Costco's fiscal 2026 ended on August 30, 2026, while Nike's fiscal 2026 ended on May 31, 2026.","[costco] | August 30, 2026 | August 31, 2025 | September 1, 2024 |
+[costco] | Total revenue | 303,154 | 275,235 | 254,453 |
+[nike] | YEAR ENDED MAY 31, |
+[nike] | Revenues | 46,398 | 46,309 | 51,362 |",,,,

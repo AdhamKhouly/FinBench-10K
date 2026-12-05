@@ -1,0 +1,49 @@
+{
+  "generated_by": "tools/make_label_sheets.py",
+  "source": "results/final/canonical_runs.json",
+  "seed": 808,
+  "python_random": "random.Random(seed): shuffle of the judge items, then sample per stratum in stratum order, then shuffle of the sample",
+  "judge_validation": {
+    "items": 18,
+    "selection": "every run that has a judge result (no sampling)",
+    "by_question": {
+      "N01": 9,
+      "X01": 9
+    }
+  },
+  "scorer_audit": {
+    "items": 40,
+    "population_completed_runs": 81,
+    "stratified_by": "experiment_id, proportional allocation with largest remainders",
+    "population_by_experiment": {
+      "E0": 8,
+      "E1": 24,
+      "E2": 1,
+      "E3": 24,
+      "E4": 24
+    },
+    "sample_by_experiment": {
+      "E0": 4,
+      "E1": 12,
+      "E2": 0,
+      "E3": 12,
+      "E4": 12
+    }
+  },
+  "human_columns_left_empty": {
+    "judge_validation_sheet.csv": [
+      "labeler_1_points_met",
+      "labeler_2_points_met",
+      "labeler_1_contradiction",
+      "labeler_2_contradiction",
+      "consensus_pass",
+      "notes"
+    ],
+    "scorer_audit_sheet.csv": [
+      "human_outcome",
+      "human_numeric_score",
+      "quotes_verbatim",
+      "notes"
+    ]
+  }
+}
