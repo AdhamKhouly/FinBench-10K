@@ -114,22 +114,39 @@ with access to the n8n instance ([steps](docs/LIVE_UPDATE_STEPS.md)).
 
 ## Website
 
-Live at **[finbench-10k.vercel.app](https://finbench-10k.vercel.app)**. The site is a static Next.js export with six pages: a scroll-driven research story, an experiment explorer
-with real model answers, a results dashboard recomputed in the browser from the canonical runs, an interactive
-methodology page, a presentation mode with per-slide narration, captions and transcripts, and a resources page.
-Run it locally with `cd website && npm install && npm run dev`; see [`website/README.md`](website/README.md)
-and the test record in [`website/QA.md`](website/QA.md).
+Live at **[finbench-10k.vercel.app](https://finbench-10k.vercel.app)**: a static Next.js site in a "reading room"
+identity (real paper and an analyst's desk under a lamp, editorial type, one amber accent). Seven pages:
 
-| Research story | Results dashboard |
+- **Story**: a 3D desk still life with Costco's real income statement, then the problem, the four ways of
+  handing over the filing, the pipeline, the findings and the limits.
+- **Filings**: the real evidence passages for all eight questions, with a "find the number" exercise.
+- **Experiments**: a lab that sets the recorded E0, E1, E3 and E4 answers side by side and replays the scoring
+  check by check. Recorded on 5 December 2026; there is no live model call on the site.
+- **Results**: interactive charts recomputed in the browser from the canonical runs, with filters and table fallbacks.
+- **Methodology**: an architecture explorer that opens the real prompts, schemas and n8n workflow node lists.
+- **Presentation**: the 18-slide narrated talk as an interactive deck built around one shared 3D scene, with
+  captions, transcript, speaker notes, keyboard and touch control, fullscreen and continuous play.
+- **Resources**: report, memo, deck, reproduction commands, AI disclosure and licences.
+
+| Story | Filings |
 |---|---|
-| ![Home page](docs/screenshots/readme-home.png) | ![Results dashboard](docs/screenshots/readme-results.png) |
-| **Experiment explorer** | **Presentation mode** |
-| ![Experiment explorer](docs/screenshots/readme-experiments.png) | ![Presentation mode](docs/screenshots/readme-presentation.png) |
-| **3D journey: retrieval keeps 8 chunks and misses one** | **3D journey: the selected chunks reach the model** |
-| ![Retrieval step](docs/screenshots/scene-3-retrieval.png) | ![Model step](docs/screenshots/scene-4-model.png) |
+| ![Home page](docs/screenshots/readme-home.png) | ![Filing explorer](docs/screenshots/readme-filings.png) |
+| **Experiment lab** | **Results** |
+| ![Experiment lab](docs/screenshots/readme-experiments.png) | ![Results](docs/screenshots/readme-results.png) |
+| **Architecture explorer** | **Presentation** |
+| ![Architecture explorer](docs/screenshots/readme-methodology.png) | ![Presentation](docs/screenshots/readme-presentation.png) |
 
-Page screenshots were captured from the production site on 5 December 2026. The 3D scene is an illustration of
-the pipeline; the figures printed beside it are measured.
+Before and after the December 2026 redesign:
+
+![Home before and after](docs/screenshots/before-after-home.png)
+![Presentation before and after](docs/screenshots/before-after-presentation.png)
+
+Screenshots were captured from the production site. 3D scenes are illustrations of the method; every figure
+printed on the site comes from `results/final/`. Photographs and 3D models are free, licensed assets (mostly
+CC0 from Poly Haven and Wikimedia Commons), credited in [`website/ASSET_CREDITS.md`](website/ASSET_CREDITS.md).
+Run it locally with `cd website && npm install && npm run dev`; design notes in
+[`website/DESIGN_DIRECTION.md`](website/DESIGN_DIRECTION.md) and [`website/DESIGN_SYSTEM.md`](website/DESIGN_SYSTEM.md),
+test record in [`website/QA.md`](website/QA.md).
 
 ## Reproduce
 

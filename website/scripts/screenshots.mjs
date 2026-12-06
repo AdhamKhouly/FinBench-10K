@@ -12,6 +12,7 @@ mkdirSync(outDir, { recursive: true });
 const only = process.argv.slice(2);
 const pages = [
   ['home', '/'],
+  ['filings', '/filings/'],
   ['experiments', '/experiments/?e=E3'],
   ['results', '/results/'],
   ['methodology', '/methodology/'],

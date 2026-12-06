@@ -444,3 +444,22 @@ Weak spots, not fixed: on phones the 3D answer form on slide 10 is small and nea
 7 leave an empty band; the 3D cards are an exact map of chunk positions but not readable as text (the reader is);
 frame rate and shader-compile pause on a real GPU and phone, Safari and Firefox by eye, and screen readers were not
 checked.
+
+## Redesign: production verification (6 December 2026)
+
+After the reading-room redesign (phases 1 to 3), deployed to the existing Vercel project and checked against
+https://finbench-10k.vercel.app.
+
+| Check | Result |
+|---|---|
+| Lint, strict type check, data test, build | 0 problems, 0 errors, 1 of 1, 13 static routes |
+| Playwright, local build, 5 projects (Chromium, Firefox, WebKit, Pixel 7, iPhone 13) | 280 passed, 15 skipped by design, 0 failed |
+| Playwright against production, same 5 projects | 280 passed, 15 skipped by design, 0 failed |
+| Lighthouse 13.7 on production, mobile performance | `/` 99, `/filings/` 99, `/experiments/` 99, `/results/` 99, `/methodology/` 99, `/presentation/` 100 |
+| Lighthouse on production, desktop performance | 100 on all six pages |
+| Lighthouse accessibility, best practices, SEO | 100 on all twelve runs; CLS at most 0.008 |
+| Live 3D captures (software WebGL) of the hero and slides 1, 5, 6, 10, 12, 14, 16 | rendered, no page or console errors (`docs/screenshots/after/`) |
+
+The 15 skips: touch tests on the three desktop projects, keyboard tests on the two phone projects, the Tab
+focus test on WebKit and phones, and the two shared-canvas tests that run only on desktop Chromium (software
+WebGL). No audio test was skipped. Not verified: frame rate on a real GPU, real phones, real Safari, screen readers.
