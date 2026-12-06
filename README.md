@@ -1,154 +1,126 @@
-# FinBench-10K
+# FinBench-10K: Reading the Annual Report
 
-**Does a language model answer questions about a company's annual report better when you hand it the whole
-filing, a few retrieved passages, or nothing at all, and what does each choice cost?**
+![FinBench-10K banner](docs/images/banner.png)
 
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-n8n%20Code%20nodes-F7DF1E?logo=javascript&logoColor=black)
-![n8n](https://img.shields.io/badge/n8n-workflows-EA4B71?logo=n8n&logoColor=white)
-![Vertex AI](https://img.shields.io/badge/Google%20Cloud-Vertex%20AI-4285F4?logo=googlecloud&logoColor=white)
-![Gemini](https://img.shields.io/badge/Model-Gemini%203.8%20Flash-8E75B2?logo=googlegemini&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-website-000000?logo=nextdotjs&logoColor=white)
-[![Website](https://img.shields.io/badge/Website-finbench--10k.vercel.app-000000?logo=vercel&logoColor=white)](https://finbench-10k.vercel.app)
-![SEC EDGAR](https://img.shields.io/badge/Data-SEC%20EDGAR%2010--K-0B1F3A)
-![License: MIT](https://img.shields.io/badge/License-MIT-green)
+Ask a language model what Costco's total revenue was in fiscal 2026 and it will either refuse or guess. The
+answer, $303,154 million, sits in one row of a 216,000-character annual report. A company that wants a model to
+answer questions like this has three choices: give the model the whole filing, give it a few passages that a
+search step picked out, or give it nothing. This project asks how accurate each choice is and what it costs.
+We wrote eight questions about the fiscal 2026 10-K filings of Costco and Nike, changed only the context the
+model received, and scored every answer.
 
-FinBench-10K is a small benchmark built for BA808 (Generative AI for Business Analytics, Boston University
-Questrom School of Business). It asks eight questions about the fiscal 2026 annual reports of Costco and
-Nike, changes only the context the model is given, and scores each answer on the figure, its unit, its
-accounting basis, the evidence quoted and whether the model declines when the filing has no answer. Every
-call is logged with tokens and latency so accuracy can be set against cost.
+Team: Adham Elkhouly, Ashwin Pillanda Ravindra, Sanjay Kumar and Xiaoquan Dai (BA808, Generative AI for
+Business Analytics, Boston University Questrom School of Business, Fall 2026).
 
-| | |
-|---|---|
-| Report | [PDF](report/FinBench-10K_Report.pdf) · [Word](report/FinBench-10K_Report.docx) · [Markdown](report/FinBench-10K_Report.md) |
-| Recommendation memo (2 to 3 pages) | [PDF](report/FinBench-10K_Memo.pdf) · [Word](report/FinBench-10K_Memo.docx) |
-| Presentation (18 slides, 11 min 16 s narration) | [PowerPoint](presentation/FinBench-10K.pptx) · [PDF](presentation/FinBench-10K.pdf) · [narration audio](presentation/audio/) · [web version](https://finbench-10k.vercel.app/presentation/) |
-| Website | **[finbench-10k.vercel.app](https://finbench-10k.vercel.app)** · source in [`website/`](website/) |
-| Verified numbers | [`docs/FINDINGS.md`](docs/FINDINGS.md) · [`results/final/metrics.json`](results/final/metrics.json) |
+Website: **[finbench-10k.vercel.app](https://finbench-10k.vercel.app)**. Report: [PDF](report/FinBench-10K_Report.pdf).
+Memo: [PDF](report/FinBench-10K_Memo.pdf). Presentation: [PowerPoint](presentation/FinBench-10K.pptx).
 
-## What is a 10-K?
+## Research questions
 
-A 10-K is the annual report a US public company files with the Securities and Exchange Commission. It holds
-the audited financial statements, the notes that explain them and management's discussion of the year.
-Costco's fiscal 2026 10-K is about 216,000 characters of text (roughly 54,000 tokens); Nike's is about
-380,000 (roughly 95,000 tokens). The answer to a question is often one row of one table among dozens, and the
-filing's own vocabulary matters: Nike's 10-K, for example, has no line called "operating income" and reports
-EBIT as a non-GAAP measure instead.
+1. How accurate is a model on 10-K questions with no context, the full filing, retrieved passages, or a
+   hand-picked excerpt?
+2. Does it decline when the filing does not contain the answer, or does it make a figure up?
+3. What does each choice cost in input tokens, time and money per correct answer?
 
-## The five experiments
+## Data
 
-One prompt, one answer schema and one scorer are used throughout. Only the context, or in E2 the model, changes.
+- **The filings.** Costco's and Nike's fiscal 2026 10-K reports, downloaded from SEC EDGAR and frozen as
+  text with SHA-256 checksums (`frozen/`). Costco's runs to about 54,000 tokens, Nike's to about 95,000.
+- **The questions.** Eight questions (`data/questions.csv`): a reported total, a margin as the company
+  defines it, two segment figures, a line item Nike does not report under that name, an EBIT
+  reconciliation, a cross-company growth comparison, and one question the filing cannot answer.
+- **The answer key.** The expected figure, unit and basis for each question, tied to a verbatim quote from
+  the filing (`data/answer_key.csv`). The answering model never sees it.
+- **The run log.** Every model call written to a Google Sheet with its answer, tokens and latency. The
+  snapshot of 5 December 2026 (259 attempts) is saved in `results/raw/`; the 104 official runs built from it
+  are in `results/final/`.
 
-| ID | What the model is given | Model | Planned runs | Completed |
-|---|---|---|---:|---:|
-| E0 | The question only | Gemini 3.8 Flash | 8 | 8 |
-| E1 | The full filing text | Gemini 3.8 Flash | 24 | 24 |
-| E2 | The full filing text | Gemini 4 Argon | 24 | 1 |
-| E3 | Retrieved passages (top 8 chunks per company, embedding search) | Gemini 3.8 Flash | 24 | 24 |
-| E4 | A hand-selected excerpt that contains the evidence ("oracle") | Gemini 3.8 Flash | 24 | 24 |
+## The workflows
 
-E1 to E4 run each question three times; E0 runs once. That is 104 planned runs.
+The benchmark runs as three n8n workflows. Each one is controlled from its first Set node, and each has a
+cost guard that stops it before it can send more calls than allowed.
 
-## Key findings
+| Workflow | What it does | Reads | Writes | Calls Vertex AI |
+|---|---|---|---|---|
+| [WF-A Data preparation](workflows/WF-A-data-preparation.json) | Checks the frozen filings and questions against their checksums, cuts each filing into chunks, embeds them and freezes the top 8 chunks per question as the retrieval context for E3. Run once. | Filings, questions, manifest | `Retrieval Contexts` tab | Embeddings only (none with the `bm25` option) |
+| [WF-B Benchmark runner](workflows/WF-B-benchmark-runner.json) | Builds the run plan (experiment × question × repeat), assembles the context for each run, sends one request per run, validates the JSON answer and logs it. Skips runs already completed, so a rerun retries only failures. Has a free dry-run mode. | Filings, questions, prompt, schema, retrieval contexts | `Benchmark Results` tab, one row per call | Yes: Gemini 3.8 Flash, and Gemini 4 Argon for E2 |
+| [WF-C Evaluation and analysis](workflows/WF-C-evaluation-analysis.json) | Scores every completed run on figure, unit, basis, evidence and abstention, calls an LLM judge only where a written explanation has to be graded, and builds the comparison tables. Never changes the run log. | Run log, answer key, filings, judge prompt | `Scored Results` and `Summary` tabs, Markdown report | Judge calls only (saved results are reused) |
+| [WF-B pilot](workflows/WF-B-pilot-working.json) | The first single-question version, kept for reference. Not part of the benchmark. | | | |
 
-| | E0 no context | E1 full filing | E3 retrieval | E4 oracle |
+![WF-B benchmark runner](docs/diagrams/WF-B-benchmark-runner.png)
+
+*WF-B, drawn from the exported workflow. Diagrams of WF-A and WF-C are in [docs/diagrams/](docs/diagrams/).*
+
+Setup, credentials and every configuration field are explained in [workflows/README.md](workflows/README.md).
+The JavaScript inside the Code nodes lives in [workflows/src/](workflows/src/) and is tested outside n8n.
+
+## The experiments
+
+One prompt, one answer schema and one scorer throughout. Only the context, or in E2 the model, changes.
+
+| ID | What the model is given | Model | Runs |
+|---|---|---|---:|
+| E0 | The question only | Gemini 3.8 Flash | 8 |
+| E1 | The full filing | Gemini 3.8 Flash | 24 |
+| E2 | The full filing | Gemini 4 Argon | 24 planned, 1 completed |
+| E3 | The 8 retrieved chunks | Gemini 3.8 Flash | 24 |
+| E4 | A hand-picked excerpt that contains the answer | Gemini 3.8 Flash | 24 |
+
+E1 to E4 ask each question three times; E0 asks once. That makes 104 runs.
+
+## Main findings
+
+| | E0 no context | E1 full filing | E3 retrieval | E4 excerpt |
 |---|---:|---:|---:|---:|
 | Accuracy | 12.5% (1/8) | 100% (24/24) | 83.3% (20/24) | 100% (24/24) |
-| Confident errors | 0 | 0 | 0 | 0 |
-| Mean input tokens | 1,006 | 77,439 | 3,902 | 1,885 |
+| Confident wrong answers | 0 | 0 | 0 | 0 |
+| Input tokens per call | 1,006 | 77,439 | 3,902 | 1,885 |
 | Median latency | 3.0 s | 12.4 s | 8.0 s | 6.9 s |
-| Est. cost per call | $0.0017 | $0.0350 | $0.0066 | $0.0047 |
-| Est. cost per correct answer | $0.0134 | $0.0350 | $0.0080 | $0.0047 |
+| Estimated cost per correct answer | $0.0134 | $0.0350 | $0.0080 | $0.0047 |
 
-- **Context is what makes the answer possible.** With no filing, the model declined all eight questions. It
-  did not invent figures, but it was right only on the one question that has no answer.
-- **The full filing was fully accurate here, and the most expensive.** 24 of 24 correct at about 77,000
-  input tokens per call.
-- **Retrieval cut input tokens by 95% and cost per call by 81%, and lost 4 of 24 answers.** Three were one
-  question (Costco's US segment revenue) where the segment table was not among the retrieved chunks; the
-  model said so and declined. The fourth was a correct Nike EBIT reconciliation in which two adjustment lines
-  were labelled non-GAAP in one of three repeats.
-- **A hand-picked excerpt matched the full filing at about one seventh of the cost.** It is an upper bound for
-  retrieval, not something that can be deployed: a person chose the passage knowing the answer.
-- **The larger-model comparison could not be run.** 23 of 24 Gemini 4 Argon requests ended in HTTP 429
-  (resource exhausted): the service had no capacity for the requests. That is an availability limit, not
-  evidence about the model's financial reasoning, so E2 is left out of every comparison.
+**Without the filing, the model declines.** With no context it declined all eight questions. It made no
+figure up, but it was right only on the one question that has no answer.
+
+**The full filing got everything right, at the highest price.** 24 of 24 correct, at about 77,000 input
+tokens per call.
+
+**Retrieval cut cost per call by 81% and lost 4 answers.** Three were the same question, Costco's US segment
+revenue: the segment table was not among the retrieved chunks, and the model said so and declined. The fourth
+was a Nike EBIT answer that labelled two adjustment lines as non-GAAP in one of three repeats.
 
 ![Accuracy against estimated cost per call](report/figures/fig2_accuracy_cost_frontier.png)
 
+*Accuracy against estimated cost per call. Retrieval comes close to the full filing on accuracy at a fraction
+of the cost; the hand-picked excerpt shows how good retrieval could be if it always found the right passage.*
+
 ![Correct answers by question and configuration](report/figures/fig5_question_grid.png)
 
-**Read these numbers with care.** The benchmark has eight questions on two companies; the 80 completed Flash
-runs are repeats of those eight, not 80 independent questions. The answer key and the LLM judge have not yet
-been checked by a second person. Costs are estimates (token counts at Vertex AI list prices), not invoices;
-judge and embedding calls are outside the per-call figures. The assignment aims for 20 to 30 cases and this
-benchmark has 8 ([compliance analysis](docs/ASSIGNMENT_COMPLIANCE.md)). Details:
-[`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
+*Each question under each configuration. Three of the four retrieval misses are one question, which points at
+the search step rather than the model.*
 
-## How it works
+**The larger-model comparison could not be run.** 23 of 24 Gemini 4 Argon requests were refused with HTTP 429
+(the service had no capacity). That says nothing about the model's reasoning, so E2 is left out of every
+comparison.
 
-```mermaid
-flowchart LR
-    A[SEC EDGAR 10-K filings<br/>Costco FY2026, Nike FY2026] -->|tools/prep_filings.py| B[Frozen text + SHA-256 manifest]
-    Q[8 questions<br/>data/questions.csv] --> R
-    B --> P[WF-A  Data preparation<br/>chunk, embed, freeze top-8 contexts]
-    B --> R[WF-B  Benchmark runner<br/>choose context for E0-E4]
-    P --> R
-    R -->|one request per run| V[Vertex AI<br/>Gemini 3.8 Flash / 4 Argon]
-    V -->|JSON answer, tokens, latency| S[(Google Sheets run log)]
-    S --> C[WF-C  Evaluation<br/>deterministic scorer + LLM judge]
-    K[Answer key<br/>data/answer_key.csv] --> C
-    C --> O[Scored runs, summary tables, report]
-    S -.snapshot.-> F[tools/build_final_results.py<br/>results/final/]
-```
+**What we recommend.** Give the model the full filing when accuracy matters and the volume of questions is
+low. Treat retrieval as the cheaper option, but test the retrieval step on its own before relying on it.
 
-The three workflows run in n8n. The answer key is read only by WF-C; the answering model never sees it.
+## The website
 
-![WF-B benchmark runner](docs/diagrams/WF-B-benchmark-runner.png)
-![WF-C evaluation and analysis](docs/diagrams/WF-C-evaluation-analysis.png)
+[finbench-10k.vercel.app](https://finbench-10k.vercel.app) tells the project as a story. It has a 3D desk with
+Costco's real income statement, the evidence passages for all eight questions, a lab that replays the recorded
+answers and their scoring, interactive results, an architecture explorer that opens the real prompts and
+workflows, and the narrated presentation. Every figure on the site comes from `results/final/`.
 
-These diagrams are rendered from the exported workflow JSON by `tools/draw_workflows.py`. They are not
-screenshots of the n8n editor; editor and execution screenshots still have to be captured by a team member
-with access to the n8n instance ([steps](docs/LIVE_UPDATE_STEPS.md)).
-
-## Website
-
-Live at **[finbench-10k.vercel.app](https://finbench-10k.vercel.app)**: a static Next.js site in a "reading room"
-identity (real paper and an analyst's desk under a lamp, editorial type, one amber accent). Seven pages:
-
-- **Story**: a 3D desk still life with Costco's real income statement, then the problem, the four ways of
-  handing over the filing, the pipeline, the findings and the limits.
-- **Filings**: the real evidence passages for all eight questions, with a "find the number" exercise.
-- **Experiments**: a lab that sets the recorded E0, E1, E3 and E4 answers side by side and replays the scoring
-  check by check. Recorded on 5 December 2026; there is no live model call on the site.
-- **Results**: interactive charts recomputed in the browser from the canonical runs, with filters and table fallbacks.
-- **Methodology**: an architecture explorer that opens the real prompts, schemas and n8n workflow node lists.
-- **Presentation**: the 18-slide narrated talk as an interactive deck built around one shared 3D scene, with
-  captions, transcript, speaker notes, keyboard and touch control, fullscreen and continuous play.
-- **Resources**: report, memo, deck, reproduction commands, AI disclosure and licences.
-
-| Story | Filings |
+| Story | Results |
 |---|---|
-| ![Home page](docs/screenshots/readme-home.png) | ![Filing explorer](docs/screenshots/readme-filings.png) |
-| **Experiment lab** | **Results** |
-| ![Experiment lab](docs/screenshots/readme-experiments.png) | ![Results](docs/screenshots/readme-results.png) |
-| **Architecture explorer** | **Presentation** |
-| ![Architecture explorer](docs/screenshots/readme-methodology.png) | ![Presentation](docs/screenshots/readme-presentation.png) |
+| ![Home page](docs/screenshots/readme-home.png) | ![Results](docs/screenshots/readme-results.png) |
+| **Experiment lab** | **Presentation** |
+| ![Experiment lab](docs/screenshots/readme-experiments.png) | ![Presentation](docs/screenshots/readme-presentation.png) |
 
-Before and after the December 2026 redesign:
+The source is in [website/](website/). Run it with `cd website && npm install && npm run dev`.
 
-![Home before and after](docs/screenshots/before-after-home.png)
-![Presentation before and after](docs/screenshots/before-after-presentation.png)
-
-Screenshots were captured from the production site. 3D scenes are illustrations of the method; every figure
-printed on the site comes from `results/final/`. Photographs and 3D models are free, licensed assets (mostly
-CC0 from Poly Haven and Wikimedia Commons), credited in [`website/ASSET_CREDITS.md`](website/ASSET_CREDITS.md).
-Run it locally with `cd website && npm install && npm run dev`; design notes in
-[`website/DESIGN_DIRECTION.md`](website/DESIGN_DIRECTION.md) and [`website/DESIGN_SYSTEM.md`](website/DESIGN_SYSTEM.md),
-test record in [`website/QA.md`](website/QA.md).
-
-## Reproduce
+## Reproducing the results
 
 Nothing below calls a model or costs anything.
 
@@ -156,51 +128,23 @@ Nothing below calls a model or costs anything.
 git clone https://github.com/AdhamKhouly/FinBench-10K.git && cd FinBench-10K
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 
-python3 tools/check_dataset.py          # questions, answer key, frozen filings, manifest
-python3 tests/test_workflows.py         # 301 checks on the n8n workflows, local fakes (needs Node.js)
-python3 tests/test_check_dataset.py     # 43 validator regression tests
-python3 tools/build_final_results.py    # rebuild results/final/ from the saved sheet snapshot
+python3 tools/check_dataset.py          # questions, answer key, frozen filings, checksums
+python3 tests/test_workflows.py         # 301 checks on the n8n workflows with local fakes (needs Node.js)
+python3 tools/build_final_results.py    # rebuild results/final/ from the saved spreadsheet snapshot
 ```
 
 To run the benchmark live, import the three workflows into n8n and follow
-[`workflows/README.md`](workflows/README.md). Full instructions, expected cost and what is and is not
-deterministic: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+[workflows/README.md](workflows/README.md). Expected cost and what is and is not deterministic are in
+[docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
-## Repository structure
+## Limitations
 
-```
-data/            questions and answer key (8 pilot cases)
-frozen/          the two filings as downloaded (HTML), as converted (text), XBRL facts, MANIFEST.json
-prompts/ schema/ answer and judge prompts, JSON schemas
-workflows/       n8n workflows (sanitized exports), Code-node sources in src/, setup guide
-tools/           filing converter, dataset validator, reference scorer, workflow builder, final-results builder
-tests/           workflow simulator and regression tests, scorer cases
-results/raw/     spreadsheet snapshot of 5 December 2026 (all 259 attempts) with checksums
-results/final/   canonical 104 runs, attempt history, scored rows, summary, metrics.json, report
-labels/          review sheets for human validation of the judge and the scorer (not yet filled in)
-docs/            findings, methodology, evaluation, costs, limitations, audit and disclosure documents
-report/          report and memo (Markdown, Word, PDF) and figures
-presentation/    deck (PowerPoint, PDF), narration audio, transcripts, captions
-website/         Next.js site: research story, experiment explorer, dashboard, presentation mode
-planning/        scoring specification, data validation notes, decisions
-```
+The benchmark has eight questions on two companies; the 80 completed runs are repeats of those eight, not 80
+independent cases. The answer key and the LLM judge have not yet been checked by a second person, so the
+scores are provisional. Costs are estimates from token counts at Vertex AI list prices, not invoices. The
+larger-model comparison is missing because the service refused the requests. More in
+[docs/LIMITATIONS.md](docs/LIMITATIONS.md); the full methodology is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
+and every verified number in [docs/FINDINGS.md](docs/FINDINGS.md).
 
-## Documentation
-
-[Findings](docs/FINDINGS.md) · [Methodology](docs/METHODOLOGY.md) · [Experiment configuration](docs/EXPERIMENT_CONFIG.md) ·
-[Evaluation and scoring](docs/EVALUATION.md) · [Data cleaning](docs/DATA_CLEANING.md) ·
-[Answer-key audit](docs/ANSWER_KEY_AUDIT.md) · [Costs](docs/COSTS.md) · [Testing](docs/TESTING.md) ·
-[Limitations](docs/LIMITATIONS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) ·
-[Assignment checklist](docs/RUBRIC_CHECKLIST.md) · [Assignment compliance](docs/ASSIGNMENT_COMPLIANCE.md) ·
-[Human verification guide](docs/HUMAN_VERIFICATION_GUIDE.md) · [Open human-review items](docs/HUMAN_REVIEW_TODO.md) ·
-[Live spreadsheet and n8n update steps](docs/LIVE_UPDATE_STEPS.md) ·
-[Assets and licences](docs/ASSETS_AND_LICENSES.md) · [AI assistance disclosure](docs/AI_DISCLOSURE.md)
-
-## Team
-
-Adham Elkhouly · Ashwin Pillanda Ravindra · Sanjay Kumar · Xiaoquan Dai
-
-BA808, Generative AI for Business Analytics, Boston University Questrom School of Business, Fall 2026.
-
-AI tools were used throughout this project; see the [disclosure](docs/AI_DISCLOSURE.md). The filings are
-public documents from SEC EDGAR. Code is released under the MIT licence. Nothing here is investment advice.
+The filings are public documents from SEC EDGAR. Code is released under the MIT licence. Nothing here is
+investment advice.
