@@ -1,51 +1,61 @@
 'use client';
 
-import { AnimatePresence, MotionConfig, motion, type Variants } from 'motion/react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion, useInView, type Variants } from 'motion/react';
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import { Downloads } from '@/components/Downloads';
 import { Icon } from '@/components/icons';
-import { useReducedMotionPref } from '@/lib/hooks';
+import { DeskStage } from '@/components/deck/DeskStage';
+import type { SceneFacts, SceneKey } from '@/components/deck/DeskScene';
+import type { DeckFacts } from '@/components/deck/facts';
+import { Slide, SCENES, SLIDE_PHOTO } from '@/components/deck/Slide';
+import st from '@/components/deck/stage.module.css';
+import { useHydrated, useReducedMotionPref, useWebGL } from '@/lib/hooks';
+import { PHOTOS } from '@/lib/photos';
 import type { Deck, NarrationEntry } from '@/lib/types';
-import { SlideView } from './SlideView';
 
 const RATES = [0.75, 1, 1.25, 1.5];
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-/* Slide changes. Inside a chapter the next slide wipes in from the side it comes from, over the old
-   slide, which dims and settles back. Across chapters the old slide pushes through and the new one
-   resolves out of a short blur. Both finish in about half a second; reduced motion gets a plain fade. */
-interface Cut { dir: number; chapter: boolean; reduced: boolean }
-const REST = { opacity: 1, scale: 1, x: '0%', filter: 'blur(0px) brightness(1)', clipPath: 'inset(0% 0% 0% 0%)' };
-const SLIDE_VARIANTS: Variants = {
-  enter: ({ dir, chapter, reduced }: Cut) =>
-    reduced ? { opacity: 0 }
-    : chapter ? { ...REST, opacity: 0, scale: 0.94, filter: 'blur(10px) brightness(1)' }
-    : { ...REST, x: `${dir * 3.5}%`, clipPath: dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' },
-  center: ({ chapter, reduced }: Cut) => ({
-    ...(reduced ? { opacity: 1 } : REST),
-    zIndex: 2,
-    transition: reduced ? { duration: 0.01 } : { duration: chapter ? 0.6 : 0.52, ease: chapter ? [0.2, 0.7, 0.2, 1] : [0.65, 0, 0.2, 1] },
+/* Slide changes, all under 700 ms and never blocking input (the new slide is live at once):
+ * - "desk": both slides sit on the shared 3D desk. Only the words cross-fade; the camera does the travelling.
+ * - "turn": the surface changes (night to paper or back). The new page rises over the old like a sheet.
+ * - "wipe": same surface. The new slide wipes in from the side it comes from, led by a lit edge.
+ * Reduced motion: a short cross-fade. */
+type CutKind = 'desk' | 'turn' | 'wipe';
+interface Cut { dir: number; kind: CutKind; reduced: boolean }
+const EASE = [0.65, 0, 0.2, 1] as const;
+const VARIANTS: Variants = {
+  enter: ({ dir, kind, reduced }: Cut) =>
+    reduced || kind === 'desk' ? { opacity: 0, clipPath: 'inset(0% 0% 0% 0%)', y: 0, x: 0 }
+    : kind === 'turn' ? { opacity: 1, clipPath: 'inset(100% 0% 0% 0%)', y: '4%', x: 0 }
+    : { opacity: 1, clipPath: dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)', x: `${dir * 2.5}%`, y: 0 },
+  center: ({ kind, reduced }: Cut) => ({
+    opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', x: 0, y: 0, zIndex: 2,
+    transition: { duration: reduced ? 0.18 : kind === 'desk' ? 0.45 : kind === 'turn' ? 0.62 : 0.55, ease: kind === 'desk' ? 'easeOut' : EASE },
   }),
-  exit: ({ dir, chapter, reduced }: Cut) => ({
-    ...(reduced ? { opacity: 0 }
-      : chapter ? { ...REST, opacity: 0, scale: 1.07, filter: 'blur(10px) brightness(1)' }
-      : { ...REST, opacity: 0.35, scale: 0.965, x: `${dir * -2.5}%`, filter: 'blur(0px) brightness(0.55)' }),
+  exit: ({ dir, kind, reduced }: Cut) => ({
+    opacity: 0,
+    x: reduced || kind !== 'wipe' ? 0 : `${dir * -2}%`,
+    y: reduced || kind !== 'turn' ? 0 : '-2%',
     zIndex: 1,
-    transition: reduced ? { duration: 0.01 } : { duration: chapter ? 0.45 : 0.52, ease: [0.65, 0, 0.2, 1] },
+    transition: { duration: reduced ? 0.15 : kind === 'desk' ? 0.3 : 0.5, ease: EASE },
   }),
 };
 
 type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> };
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> };
+const surfaceOf = (id: string) => (['why-it-matters', 'research-question', 'our-benchmark', 'how-we-judge', 'efficiency-results', 'oracle-result', 'learned-and-limits'].includes(id) ? 'paper' : 'night');
 
-export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration: NarrationEntry[]; initial?: number }) {
+export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; narration: NarrationEntry[]; facts: DeckFacts; initial?: number }) {
   const slides = deck.slides;
   const count = slides.length;
   const [index, setIndex] = useState(initial);
-  const [dir, setDir] = useState(1);
-  const [chapterCut, setChapterCut] = useState(false);
+  const [cut, setCut] = useState<Omit<Cut, 'reduced'>>({ dir: 1, kind: 'wipe' });
   const [moved, setMoved] = useState(false);
   const reduced = useReducedMotionPref();
+  const hydrated = useHydrated();
+  const webgl = useWebGL();
   const [staged, setStaged] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -59,12 +69,18 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
   const [full, setFull] = useState(false);
   const [audioError, setAudioError] = useState(false);
   const [ready, setReady] = useState(false);
+  const [woke, setWoke] = useState(false);
+  const [mounted3d, setMounted3d] = useState(false);
+  const [glReady, setGlReady] = useState(false);
+  const [glFailed, setGlFailed] = useState(false);
 
   const audio = useRef<HTMLAudioElement>(null);
   const shell = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLOListElement>(null);
   const autoplayNext = useRef(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const inView = useInView(stageRef);
 
   const slide = slides[index];
   const entry = useMemo(() => narration.find((e) => e.slide === slide?.n) ?? null, [narration, slide]);
@@ -78,6 +94,28 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
     });
     return out;
   }, [slides]);
+  const sceneFacts = useMemo<SceneFacts>(() => {
+    const total = facts.plausible.find((p) => p.key === 'total_revenue');
+    const k = facts.c01Key;
+    return {
+      heading: facts.statement.heading,
+      note: facts.statement.note,
+      columns: facts.statement.columns,
+      rows: facts.statement.rows,
+      target: facts.statement.target,
+      question: facts.question,
+      chunks: facts.filings.find((f) => f.short === 'costco')?.chunks ?? 0,
+      lit: facts.c01.map((c) => c.index),
+      answer: {
+        company: k?.company ?? '',
+        period: k?.period ?? '',
+        value: total?.value ?? '',
+        unit: (k?.unit ?? '').replace('_', ' '),
+        basis: (k?.basis ?? '').replace('_reported', ''),
+        evidence: `"${facts.statement.target} ${total?.value ?? ''}"`,
+      },
+    };
+  }, [facts]);
 
   /** The only way the slide changes. Always silences the current clip first. */
   const goTo = useCallback(
@@ -92,13 +130,15 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
       setDuration(0);
       setAudioError(false);
       setStaged(1);
-      setDir(target > index ? 1 : -1);
-      setChapterCut((slides[target]?.chapter ?? '') !== (slides[index]?.chapter ?? ''));
+      const from = slides[index]?.id ?? '';
+      const to = slides[target]?.id ?? '';
+      const desk = Boolean(SCENES[from] && SCENES[to] && glReady && !glFailed);
+      setCut({ dir: target > index ? 1 : -1, kind: desk ? 'desk' : surfaceOf(from) !== surfaceOf(to) ? 'turn' : 'wipe' });
       setMoved(true);
       setIndex(target);
       window.history.replaceState(null, '', `?slide=${target + 1}`);
     },
-    [count, index, slides],
+    [count, index, slides, glReady, glFailed],
   );
   const next = useCallback(() => goTo(index + 1), [goTo, index]);
   const prev = useCallback(() => goTo(index - 1), [goTo, index]);
@@ -139,20 +179,55 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
     const id = window.requestAnimationFrame(() => {
       const q = new URLSearchParams(window.location.search).get('slide') ?? window.location.hash.replace(/^#(slide-)?/, '');
       const n = Number(q);
-      if (q && Number.isInteger(n) && n >= 2 && n <= count) {
+      const at = q && Number.isInteger(n) && n >= 2 && n <= count ? n - 1 : 0;
+      if (at) {
         setStaged(1);
-        setIndex(n - 1);
+        setIndex(at);
       }
       setReady(true);
     });
     return () => window.cancelAnimationFrame(id);
-  }, [count]);
+  }, [count, slides]);
+
+  // The 3D desk waits for the visitor's first sign of life (or six quiet seconds) and an idle moment, so it
+  // never competes with the first paint. It is then mounted once and kept for the rest of the visit.
+  useEffect(() => {
+    const events = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'] as const;
+    let timer = 0;
+    let handle = 0;
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      events.forEach((e) => window.removeEventListener(e, go));
+      const ric = window.requestIdleCallback;
+      if (ric) handle = ric(() => setWoke(true), { timeout: 2000 });
+      else timer = window.setTimeout(() => setWoke(true), 200);
+    };
+    events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+    timer = window.setTimeout(go, 6000);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, go));
+      window.clearTimeout(timer);
+      if (handle) window.cancelIdleCallback?.(handle);
+    };
+  }, []);
+
+  // Mount the canvas only once the visitor rests on a slide next to the desk: compiling the scene's shaders
+  // takes the main thread for a moment, and that must not land in the middle of quick slide changes.
+  const canGl = hydrated && webgl && !reduced && !glFailed;
+  useEffect(() => {
+    if (mounted3d || !canGl || !woke) return;
+    if (![index - 1, index, index + 1].some((j) => Boolean(SCENES[slides[j]?.id ?? '']))) return;
+    const t = window.setTimeout(() => setMounted3d(true), 1200);
+    return () => window.clearTimeout(t);
+  }, [index, canGl, woke, mounted3d, slides]);
 
   // Build the slide step by step when it appears (skipped while narration drives the build).
   useEffect(() => {
     if (staged >= total) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = window.setTimeout(() => setStaged((v) => (reduce ? total : v + 1)), reduce ? 0 : 520);
+    const t = window.setTimeout(() => setStaged((v) => (reduce ? total : v + 1)), reduce ? 0 : index === 0 && staged === 1 ? 900 : 650);
     return () => window.clearTimeout(t);
   }, [staged, total, index]);
 
@@ -168,6 +243,22 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
       void a.play().catch(() => {});
     }
   }, [index, entry, rate, muted]);
+
+  // Fetch the next slide's photograph ahead of time (only that one).
+  useEffect(() => {
+    const want = SLIDE_PHOTO[slides[index + 1]?.id ?? ''];
+    const p = want ? PHOTOS[want.name] : undefined;
+    if (!p || !want) return;
+    // Phones do not show that photograph at all (sizes "1px"): fetch nothing.
+    if (want.sizes.includes(' 1px') && window.matchMedia('(max-width: 640px)').matches) return;
+    const ext = p.formats.includes('avif') ? 'avif' : 'webp';
+    preload(`${p.base}-${p.widths[0]}.${ext}`, {
+      as: 'image',
+      type: `image/${ext}`,
+      imageSrcSet: p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(', '),
+      imageSizes: want.sizes,
+    });
+  }, [index, slides]);
 
   useEffect(() => {
     const onChange = () => {
@@ -215,6 +306,11 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
     if (el && box) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2, behavior: 'auto' });
   }, [index]);
 
+  const onGlReady = useCallback(() => setGlReady(true), []);
+  const onGlFail = useCallback(() => setGlFailed(true), []);
+  const sceneKey: SceneKey | undefined = SCENES[slide?.id ?? ''];
+  const lastKey = useLastScene(sceneKey);
+
   if (!slide) {
     return (
       <div className="wrap py-16">
@@ -228,37 +324,28 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
   const cue = entry?.cues.find((c) => time >= c.start && time <= c.end) ?? null;
   const nextSlide = slides[index + 1];
   const chapterNow = chapters.filter((c) => c.first <= index).pop()?.name;
-  const cut: Cut = { dir, chapter: chapterCut, reduced };
+  const mount3d = canGl && mounted3d;
+  const glOn = mount3d && glReady && Boolean(sceneKey);
+  const custom: Cut = { ...cut, reduced };
+  const sourceLine = typeof deck.source_line === 'string' ? deck.source_line : undefined;
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        ref={shell}
-        data-testid="player"
-        data-ready={ready}
-        data-full={full}
-        className={`flex flex-col bg-ink ${full ? 'fixed inset-0 z-[100] h-dvh p-2 sm:p-4' : 'wrap pb-6'}`}
-      >
-        {/* chapters */}
-        <nav aria-label="Chapters" className={`flex flex-wrap items-center gap-1.5 pb-3 ${full ? 'hidden' : ''}`}>
-          {chapters.map((c) => (
-            <button key={c.name} type="button" className="btn !min-h-9 !px-3 !py-1 text-sm" aria-pressed={chapterNow === c.name} onClick={() => goTo(c.first)}>
-              {c.name}
-            </button>
-          ))}
-        </nav>
-
-        <div className={`grid min-h-0 flex-1 gap-4 ${presenter ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}>
-          {/* stage */}
-          <div className="flex min-h-0 min-w-0 flex-col items-center justify-center">
+      <div ref={shell} data-testid="player" data-ready={ready} data-full={full} className={`${st.shell} ${full ? '' : 'wrap'}`}>
+        <div className={st.columns} data-presenter={presenter}>
+          <div className={st.stageWrap}>
             <div
-              className={`stage relative w-full overflow-hidden rounded-md border border-rule bg-ink ${full ? 'stage-full' : 'stage-fit'}`}
+              ref={stageRef}
+              className={st.stage}
               data-main="true"
               role="group"
               aria-roledescription="slide"
               aria-label={`Slide ${index + 1} of ${count}: ${slide.title}`}
               data-testid="stage"
               data-slide={index + 1}
+              data-gl={glOn ? 'on' : 'off'}
+              data-scene={sceneKey ?? 'none'}
+              data-3d={mount3d ? 'mounted' : 'off'}
               onTouchStart={(e) => {
                 const t = e.touches[0];
                 if (t) touch.current = { x: t.clientX, y: t.clientY };
@@ -273,99 +360,84 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
                 if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? next : prev)();
               }}
             >
-              <AnimatePresence initial={false} custom={cut} mode="popLayout">
-                <motion.div key={slide.id} custom={cut} variants={SLIDE_VARIANTS} initial="enter" animate="center" exit="exit" className="absolute inset-0 will-change-transform" data-cut={chapterCut ? 'chapter' : 'slide'}>
-                  <SlideView slide={slide} count={count} revealed={revealed} sourceLine={typeof deck.source_line === 'string' ? deck.source_line : undefined} />
-                </motion.div>
-              </AnimatePresence>
-              {/* the lit edge of the wipe */}
-              {moved && !reduced && !chapterCut ? (
+              {mount3d ? (
+                <div className={st.canvas} data-on={glOn} data-testid="deck-canvas">
+                  <DeskStage
+                    facts={sceneFacts}
+                    sceneKey={sceneKey ?? lastKey}
+                    step={sceneKey ? revealed : 0}
+                    total={sceneKey ? total : 0}
+                    running={Boolean(sceneKey) && inView}
+                    onReady={onGlReady}
+                    onFail={onGlFail}
+                  />
+                </div>
+              ) : null}
+              <div className={st.slides}>
+                <AnimatePresence initial={false} custom={custom} mode="popLayout">
+                  <motion.div key={slide.id} custom={custom} variants={VARIANTS} initial="enter" animate="center" exit="exit" className={st.slideBox} data-cut={cut.kind}>
+                    <Slide slide={slide} facts={facts} step={revealed} total={total} count={count} live sourceLine={sourceLine} />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              {moved && !reduced && cut.kind === 'wipe' ? (
                 <motion.span
                   key={`seam-${slide.id}`}
                   aria-hidden="true"
-                  className="slide-seam"
-                  initial={{ left: dir > 0 ? '100%' : '0%', opacity: 1 }}
-                  animate={{ left: dir > 0 ? '0%' : '100%', opacity: [1, 1, 0] }}
-                  transition={{ duration: 0.52, ease: [0.65, 0, 0.2, 1], opacity: { duration: 0.6, times: [0, 0.8, 1] } }}
+                  className={st.seam}
+                  initial={{ left: cut.dir > 0 ? '100%' : '0%', opacity: 1 }}
+                  animate={{ left: cut.dir > 0 ? '0%' : '100%', opacity: [1, 1, 0] }}
+                  transition={{ duration: 0.55, ease: EASE, opacity: { duration: 0.62, times: [0, 0.8, 1] } }}
                 />
               ) : null}
 
               {captions ? (
-                <p className="pointer-events-none absolute inset-x-0 bottom-[7%] z-10 flex justify-center px-4" aria-live="off" data-testid="caption">
-                  <span className="max-w-[85%] rounded-sm bg-black/85 px-3 py-1.5 text-center text-[clamp(0.8rem,2cqw,1.6rem)] leading-snug text-white">
-                    {cue ? cue.text : entry?.cues.length ? (playing ? '…' : 'Captions on. Press play to start the narration.') : 'No captions for this slide.'}
-                  </span>
+                <p className={st.caption} aria-live="off" data-testid="caption">
+                  <span>{cue ? cue.text : entry?.cues.length ? (playing ? '…' : 'Captions on. Press play to start the narration.') : 'No captions for this slide.'}</span>
                 </p>
               ) : null}
 
-              <div className="absolute inset-x-0 top-0 h-1 bg-ink-3" role="progressbar" aria-label="Position in the deck" aria-valuemin={1} aria-valuemax={count} aria-valuenow={index + 1} data-testid="deck-progress">
-                <div className="h-full bg-ledger transition-[width] duration-300" style={{ width: `${((index + 1) / count) * 100}%` }} />
+              <div className={st.progress} role="progressbar" aria-label="Position in the deck" aria-valuemin={1} aria-valuemax={count} aria-valuenow={index + 1} data-testid="deck-progress">
+                <span style={{ width: `${((index + 1) / count) * 100}%` }} />
               </div>
             </div>
           </div>
 
-          {/* presenter view */}
           {presenter ? (
-            <aside aria-label="Presenter view" className="panel flex min-h-0 flex-col gap-3 overflow-y-auto p-4" data-testid="presenter">
+            <aside aria-label="Presenter view" className={`${st.panel} ${st.presenter}`} data-testid="presenter">
               <div>
-                <h2 className="font-sans text-sm font-medium tracking-normal text-muted">Speaker notes</h2>
-                <p className="mt-1 text-[0.97rem] text-paper">{slide.notes || 'No notes for this slide.'}</p>
+                <h2 className={st.panelTitle}>Speaker notes</h2>
+                <p className={st.notes}>{slide.notes || 'No notes for this slide.'}</p>
               </div>
               <div>
-                <h2 className="font-sans text-sm font-medium tracking-normal text-muted">Next</h2>
+                <h2 className={st.panelTitle}>Next</h2>
                 {nextSlide ? (
-                  <button type="button" onClick={next} className="mt-1 block w-full rounded-sm text-left" aria-label={`Next slide: ${nextSlide.title}`}>
-                    <span className="stage relative block w-full overflow-hidden rounded-sm border border-rule" aria-hidden="true">
-                      <SlideView slide={nextSlide} count={count} />
+                  <button type="button" onClick={next} className={st.thumbBtn} style={{ marginTop: '0.5rem' }} aria-label={`Next slide: ${nextSlide.title}`}>
+                    <span className={st.mini} aria-hidden="true" inert>
+                      <Slide slide={nextSlide} facts={facts} step={nextSlide.reveal?.length ?? 0} total={nextSlide.reveal?.length ?? 0} count={count} live={false} sourceLine={sourceLine} />
                     </span>
                   </button>
                 ) : (
-                  <p className="mt-1 text-sm text-soft">This is the last slide.</p>
+                  <p className="small mt-1">This is the last slide.</p>
                 )}
               </div>
             </aside>
           ) : null}
         </div>
 
-        {/* plain-language terms introduced on this slide */}
-        {slide.glossary?.length ? (
-          <details className="panel mt-3 px-4 py-2 text-sm" data-testid="glossary">
-            <summary className="cursor-pointer text-muted">New terms on this slide, in plain words ({slide.glossary.length})</summary>
-            <dl className="mt-2 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-              {slide.glossary.map((g) => (
-                <div key={g.term}>
-                  <dt className="font-medium text-paper">{g.term}</dt>
-                  <dd className="text-soft">{g.plain}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        ) : null}
-
-        {/* controls */}
-        <div className="mt-3 grid gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="btn" onClick={prev} disabled={index === 0} aria-label="Previous slide" data-testid="prev">
+        {/* transport */}
+        <div className={st.bar}>
+          <div className={st.group}>
+            <button type="button" className={`btn ${st.tbtn}`} onClick={prev} disabled={index === 0} aria-label="Previous slide" data-testid="prev">
               <Icon name="arrow-left" size={17} /> <span className="hidden sm:inline">Previous</span>
             </button>
-            <p className="fig min-w-[4.5rem] text-center text-sm text-paper" aria-live="polite" data-testid="counter">
-              {index + 1} / {count}
-            </p>
-            <button type="button" className="btn btn-primary" onClick={next} disabled={index === count - 1} aria-label="Next slide" data-testid="next">
+            <p className={st.counter} aria-live="polite" data-testid="counter">{index + 1} / {count}</p>
+            <button type="button" className={`btn btn-primary ${st.tbtn}`} onClick={next} disabled={index === count - 1} aria-label="Next slide" data-testid="next">
               <span className="hidden sm:inline">Next</span> <Icon name="arrow-right" size={17} />
-            </button>
-            <span className="mx-1 hidden h-6 w-px bg-rule sm:block" aria-hidden="true" />
-            <button type="button" className="btn" aria-pressed={captions} onClick={() => setCaptions((v) => !v)} data-testid="captions-toggle" title="Captions (C)"><Icon name="captions" size={17} className="hidden sm:block" />Captions</button>
-            <button type="button" className="btn" aria-pressed={transcript} onClick={() => setTranscript((v) => !v)} data-testid="transcript-toggle" title="Transcript (T)"><Icon name="scroll-text" size={17} className="hidden sm:block" />Transcript</button>
-            <button type="button" className="btn" aria-pressed={presenter} onClick={() => setPresenter((v) => !v)} data-testid="presenter-toggle" title="Speaker notes and next slide (N)"><Icon name="notebook-pen" size={17} className="hidden sm:block" />Notes</button>
-            <button type="button" className="btn ml-auto" aria-pressed={full} onClick={toggleFull} data-testid="fullscreen" title="Fullscreen (F)">
-              <Icon name={full ? 'minimize' : 'maximize'} size={16} className="hidden sm:block" />
-              {full ? 'Exit fullscreen' : 'Fullscreen'}
             </button>
           </div>
 
-          {/* narration */}
-          <div className="panel flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2" role="group" aria-label="Narration" data-testid="narration" data-available={hasAudio}>
+          <div className={st.narr} role="group" aria-label="Narration" data-testid="narration" data-available={hasAudio}>
             {/* One shared element: a second clip can never start while another plays. */}
             <audio
               ref={audio}
@@ -384,12 +456,12 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
             />
             {hasAudio ? (
               <>
-                <button type="button" className="btn btn-primary !min-h-10 min-w-[5.5rem]" onClick={togglePlay} data-testid="play" aria-label={playing ? 'Pause narration' : 'Play narration'}>
+                <button type="button" className={`btn btn-primary ${st.tbtn} min-w-[5.5rem]`} onClick={togglePlay} data-testid="play" aria-label={playing ? 'Pause narration' : 'Play narration'}>
                   <Icon name={playing ? 'pause' : 'play'} size={16} />
                   {playing ? 'Pause' : 'Play'}
                 </button>
-                <button type="button" className="btn !min-h-10" onClick={restart} data-testid="restart" aria-label="Restart narration"><Icon name="rotate-ccw" size={16} className="hidden sm:block" />Restart</button>
-                <label className="flex min-w-[9rem] flex-1 items-center gap-2 text-xs text-muted">
+                <button type="button" className={`btn ${st.tbtn}`} onClick={restart} data-testid="restart" aria-label="Restart narration"><Icon name="rotate-ccw" size={16} /></button>
+                <label className={st.seek}>
                   <span className="sr-only">Narration position</span>
                   <input
                     type="range"
@@ -402,24 +474,19 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
                       if (audio.current) audio.current.currentTime = v;
                       setTime(v);
                     }}
-                    className="h-6 w-full accent-[#5fd0a8]"
                     data-testid="seek"
                     aria-valuetext={`${clock(time)} of ${clock(duration || entry?.duration_seconds || 0)}`}
                   />
-                  <span className="fig whitespace-nowrap text-soft" data-testid="time">{clock(time)} / {clock(duration || entry?.duration_seconds || 0)}</span>
+                  <span className={st.time} data-testid="time">{clock(time)} / {clock(duration || entry?.duration_seconds || 0)}</span>
                 </label>
                 <label className="flex items-center gap-1.5 text-xs text-muted">
-                  Speed
-                  <select className="btn !min-h-10 !px-2" value={rate} onChange={(e) => setRate(Number(e.target.value))} data-testid="speed">
-                    {RATES.map((r) => (
-                      <option key={r} value={r}>{r}&times;</option>
-                    ))}
+                  <span className="sr-only sm:not-sr-only">Speed</span>
+                  <select className={st.select} value={rate} onChange={(e) => setRate(Number(e.target.value))} data-testid="speed" aria-label="Narration speed">
+                    {RATES.map((r) => <option key={r} value={r}>{r}&times;</option>)}
                   </select>
                 </label>
-                <button type="button" className="btn !min-h-10" aria-pressed={muted} onClick={() => setMuted((v) => !v)} data-testid="mute" title="Mute (M)">{muted ? 'Muted' : 'Mute'}</button>
-                <button type="button" className="btn !min-h-10" aria-pressed={continuous} onClick={() => setContinuous((v) => !v)} data-testid="continuous" title="Play each slide's narration and advance automatically">
-                  Continuous play
-                </button>
+                <button type="button" className={`btn ${st.tbtn}`} aria-pressed={muted} onClick={() => setMuted((v) => !v)} data-testid="mute" title="Mute (M)">{muted ? 'Muted' : 'Mute'}</button>
+                <button type="button" className={`btn ${st.tbtn}`} aria-pressed={continuous} onClick={() => setContinuous((v) => !v)} data-testid="continuous" title="Play each slide's narration and advance automatically">Continuous play</button>
               </>
             ) : (
               <p className="py-1.5 text-sm text-soft" data-testid="no-audio">
@@ -427,61 +494,86 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
               </p>
             )}
           </div>
+
+          <div className={st.group}>
+            <button type="button" className={`btn ${st.tbtn}`} aria-pressed={captions} onClick={() => setCaptions((v) => !v)} data-testid="captions-toggle" title="Captions (C)">Captions</button>
+            <button type="button" className={`btn ${st.tbtn}`} aria-pressed={transcript} onClick={() => setTranscript((v) => !v)} data-testid="transcript-toggle" title="Transcript (T)">Transcript</button>
+            <button type="button" className={`btn ${st.tbtn}`} aria-pressed={presenter} onClick={() => setPresenter((v) => !v)} data-testid="presenter-toggle" title="Speaker notes and next slide (N)">Notes</button>
+            <button type="button" className={`btn ${st.tbtn}`} aria-pressed={full} onClick={toggleFull} data-testid="fullscreen" title="Fullscreen (F)">
+              <Icon name={full ? 'minimize' : 'maximize'} size={16} />
+              {full ? 'Exit fullscreen' : 'Fullscreen'}
+            </button>
+          </div>
         </div>
 
-        {/* transcript */}
+        {/* plain-language terms introduced on this slide */}
+        {slide.glossary?.length ? (
+          <details className={`${st.panel} ${st.glossary}`} data-testid="glossary">
+            <summary>New on this slide, in plain words: {slide.glossary.map((g) => g.term).join(', ')}</summary>
+            <dl>
+              {slide.glossary.map((g) => (
+                <div key={g.term}>
+                  <dt>{g.term}</dt>
+                  <dd>{g.plain}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ) : null}
+
         {transcript ? (
-          <section aria-label="Transcript" className={`panel mt-3 p-4 ${full ? 'max-h-[22dvh] overflow-y-auto' : ''}`} data-testid="transcript">
-            <h2 className="font-sans text-sm font-medium tracking-normal text-muted">Transcript, slide {index + 1}</h2>
+          <section aria-label="Transcript" className={`${st.panel} ${st.transcript}`} data-testid="transcript">
+            <h2 className={st.panelTitle}>Transcript, slide {index + 1}</h2>
             {entry?.cues.length ? (
-              <p className="mt-1 max-w-3xl text-[1.02rem] leading-relaxed text-soft">
-                {entry.cues.map((c, i) => (
-                  <span key={i} className={cue === c ? 'bg-ledger/25 text-paper' : undefined}>{c.text} </span>
-                ))}
+              <p>
+                {entry.cues.map((c, i) => (cue === c ? <mark key={i}>{c.text} </mark> : <span key={i}>{c.text} </span>))}
               </p>
             ) : (
-              <p className="mt-1 max-w-3xl text-[1.02rem] leading-relaxed text-soft">{entry?.transcript || slide.narration || 'No transcript for this slide.'}</p>
+              <p>{entry?.transcript || slide.narration || 'No transcript for this slide.'}</p>
             )}
           </section>
         ) : null}
 
-        {/* thumbnails */}
-        <nav aria-label="Slides" className={`mt-4 ${full ? 'hidden' : ''}`}>
-          <ol ref={strip} className="flex gap-2 overflow-x-auto pb-2" data-testid="thumbs">
-            {slides.map((s, i) => (
-              <li key={s.id} className="w-36 shrink-0 sm:w-44">
-                <button
-                  type="button"
-                  onClick={() => goTo(i)}
-                  aria-current={i === index ? 'true' : undefined}
-                  className="group block w-full rounded-sm text-left"
-                >
-                  <span className={`stage relative block w-full overflow-hidden rounded-sm border ${i === index ? 'border-ledger ring-2 ring-ledger' : 'border-rule'}`} aria-hidden="true">
-                    <SlideView slide={s} count={count} />
-                  </span>
-                  <span className="mt-1 flex gap-1.5 text-xs text-muted group-aria-[current=true]:text-paper">
-                    <span className="fig"><span className="sr-only">Slide </span>{i + 1}</span>
-                    <span className="truncate">{s.title}</span>
-                  </span>
-                </button>
-              </li>
+        {/* chapters and thumbnails */}
+        <div className={st.nav} hidden={full}>
+          <nav aria-label="Chapters" className={st.chapters}>
+            {chapters.map((c, i) => (
+              <button key={c.name} type="button" className={st.chapter} aria-pressed={chapterNow === c.name} onClick={() => goTo(c.first)}>
+                <b aria-hidden="true">{String(i + 1).padStart(2, '0')}</b>{c.name}
+              </button>
             ))}
-          </ol>
-        </nav>
+          </nav>
+          <nav aria-label="Slides">
+            <ol ref={strip} className={st.thumbs} data-testid="thumbs">
+              {slides.map((s, i) => (
+                <li key={s.id}>
+                  <button type="button" onClick={() => goTo(i)} aria-current={i === index ? 'true' : undefined} className={st.thumbBtn}>
+                    <Thumb>
+                      <Slide slide={s} facts={facts} step={s.reveal?.length ?? 0} total={s.reveal?.length ?? 0} count={count} live={false} sourceLine={sourceLine} />
+                    </Thumb>
+                    <span className={st.thumbMeta}>
+                      <span className="fig"><span className="sr-only">Slide </span>{i + 1}</span>
+                      <span>{s.title}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
 
         {!full ? (
-          <div className="mt-5 grid gap-5 border-t border-rule pt-5 md:grid-cols-2">
+          <div className={st.foot}>
             <div>
-              <h2 className="font-sans text-sm font-medium tracking-normal text-muted">Downloads</h2>
+              <h2 className={st.panelTitle}>Downloads</h2>
               <div className="mt-2"><Downloads compact /></div>
             </div>
             <div>
-              <h2 className="font-sans text-sm font-medium tracking-normal text-muted">Keyboard</h2>
+              <h2 className={st.panelTitle}>Keyboard</h2>
               <p className="mt-2 text-sm text-soft">
-                <kbd className="fig">&larr;</kbd> <kbd className="fig">&rarr;</kbd> or <kbd className="fig">PageUp</kbd> <kbd className="fig">PageDown</kbd> change slide,{' '}
-                <kbd className="fig">Space</kbd> next, <kbd className="fig">Home</kbd> <kbd className="fig">End</kbd> first and last, <kbd className="fig">F</kbd> fullscreen,{' '}
-                <kbd className="fig">P</kbd> play or pause, <kbd className="fig">C</kbd> captions, <kbd className="fig">T</kbd> transcript, <kbd className="fig">N</kbd> notes,{' '}
-                <kbd className="fig">M</kbd> mute, <kbd className="fig">Esc</kbd> leave fullscreen. Swipe on a touch screen.
+                <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>PageUp</kbd> <kbd>PageDown</kbd> change slide, <kbd>Space</kbd> next, <kbd>Home</kbd> <kbd>End</kbd> first and last,{' '}
+                <kbd>F</kbd> fullscreen, <kbd>P</kbd> play or pause, <kbd>C</kbd> captions, <kbd>T</kbd> transcript, <kbd>N</kbd> notes, <kbd>M</kbd> mute, <kbd>Esc</kbd> leave
+                fullscreen. Swipe on a touch screen.
               </p>
             </div>
           </div>
@@ -489,4 +581,22 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
       </div>
     </MotionConfig>
   );
+}
+
+/** A thumbnail draws its slide only once it comes near the screen, so the 18 miniatures cost nothing at load. */
+function Thumb({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const near = useInView(ref, { once: true, margin: '0px 400px 200px 400px' });
+  return (
+    <span ref={ref} className={st.mini} aria-hidden="true" inert>
+      {near ? children : null}
+    </span>
+  );
+}
+
+/** The last desk state the deck was in, so the canvas keeps its picture while it fades out. */
+function useLastScene(key: SceneKey | undefined): SceneKey {
+  const [last, setLast] = useState<SceneKey>(key ?? 'desk');
+  if (key && key !== last) setLast(key);
+  return key ?? last;
 }

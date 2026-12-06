@@ -303,3 +303,144 @@ an empty band before the scene (stage shortened, text tightened).
 Not verified: frame rate on a real GPU; Safari and Firefox by eye (tests pass there); screen readers; real
 phones. The desk lamp is in the hero scene but mostly outside the frame at rest (its light and silhouette
 read; turning the scene shows more of it).
+
+## 6 December 2026: phase-2 redesign: experiments, results, methodology, resources, phase-1 fixes
+
+Scope: `/experiments` rebuilt as the experiment laboratory, `/results` as editorial results with hand-built SVG
+charts, `/methodology` as an architecture explorer, `/resources` restyled, plus four fixes to phase 1 (home "What a
+10-K is", the home pipeline 3D scene, wide filing tables on phones, the spacing of "Gemini 3.8"). Documented in
+`DESIGN_SYSTEM.md` section 5. No commit, no deploy. The presentation (`src/components/{presentation,deck}`,
+`src/app/presentation`) belongs to another agent and was not touched.
+
+What each page became:
+
+- `/experiments`: night hero ("Recorded on 5 December 2026 — no live model call", contract photograph with its CC BY
+  credit), then the bench: pick one of 8 questions, see the expected answer from the key and the four recorded answers
+  side by side (E0, E1, E3, E4) with tokens read drawn to scale, repeat pips and the saved outcome; choose a column or
+  repeat to put that run under the glass (full answer, evidence quotes with verbatim count, tokens, latency, cost) and
+  watch the scoring sheet grade it check by check from `components_json` and the saved fields. E2 appears only as a
+  completion strip per question. Below: the five set-ups (tabs, context size as paper slivers, measured figures, E2 as
+  execution reliability, the E3 retrieved-chunk inspector, specimens, configuration table).
+- `/results`: caveat in the hero; sticky filters (experiment, company, category, question; sticky from `md` only);
+  six parts, each with a finding as headline: accuracy tiles and bars, numeric accuracy; evidence (stacked) and
+  consistency; accuracy against estimated cost (scatter with a with/without caching toggle, E4 hollow) with fixed
+  E3-against-E1 comparisons, cost per call and per correct answer (dumbbells); tokens (input with cached share,
+  output/thinking on its own scale) and latency (median bar, p90 tick); question-by-configuration grid (arrow keys,
+  one tab stop) with outcome classes and error tags; reliability by attempt result (OK, 401, 429, 503). Tooltips on
+  hover and focus, transforms animate between filter states, table fallback on every chart. E2 is never a bar.
+- `/methodology`: an architecture explorer of ten parts (frozen filings, questions and key, prompts and schemas,
+  WF-A, WF-B, WF-C, Vertex AI, Google Sheets run log, offline rebuild, summary and report). Each opens an inspector
+  with the real artifact: ANS_v2 system and user text, JUDGE_v2 opening and output fields, ANSWER_SCHEMA_v2 fields and
+  allowed values (new `src/data/artifacts.json` from `scripts/sync-data.mjs`, forbidden-string check passes), node
+  lists from `workflows.json`, scoring layers and outcome classes with counts, call and attempt counts, the cleaning
+  table, the rebuild script's own description. Five steps of a run light the hand-offs and move marks along them.
+- `/resources`: archive photograph, documents as a typeset list, repository and docs, EDGAR filings, five
+  reproduction commands, AI disclosure, complete licence table with the two required credit lines.
+
+Fixes: (a) the 1895 statement now hangs as a figure beside the filing sizes on a plain night surface (it was a
+background and the figures lost contrast); the section's `grid-12` was also being cancelled by `.screen`
+(display: flex), now nested. (b) `FilingScene` uses the fireplace HDRI, one warm key light following the story with
+soft shadows on a dark-wood desk, fog, Paper 001 relief on the chunks, brass and ink rings round a dark lens instead
+of the glowing core and halo, and a paper answer slip with ledger-green ticks; steps, chunk picking, labels and
+fallbacks unchanged. (c) tables wider than five columns in a filing page scroll in their own focusable box with a cue
+and a fading edge (`TableScroll`); N03's 8-column table was the only one overflowing, at every width. (d) root cause
+of "Gemini 3 . 8": `table { font-variant-numeric: tabular-nums }` gave the full stop a figure's width in Schibsted
+Grotesk; tabular figures now apply only to mono cells, numerals and `.fig`.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` | Passed, 0 problems |
+| Types | `npx tsc --noEmit` | Passed |
+| Data | `npm run test:data` | 1 test, passed |
+| Build | `npm run build` | Passed, 13 static routes |
+| Browser tests | `npx playwright test`, five projects | 269 passed, 15 skipped, 11 failed on the full run. 2 of the 11 were mine (`no page scrolls sideways` on mobile-chrome and mobile-safari: the bench question picker's `<fieldset>` kept its default min-content width), fixed with `min-w-0`; after the fix `site`, `phase2` and `explore` specs on all five projects: 127 passed, 3 skipped, 0 failed. The other 9 are in the presentation and deck suites (`presentation.spec`, `deck.spec`, the slide-change test in `enhancements.spec`), which the presentation agent is rebuilding at the same time; not investigated here. |
+
+Tests changed: `explore.spec.ts`, the methodology stepper test became "methodology inspector moves between parts of the
+architecture" (same kind of checks: position "1 of 10", Vertex AI shows WF-B and Gemini 4 Argon, Next moves on). The
+workflow-diagram and scoring-walkthrough tests in `enhancements.spec.ts` pass unchanged against the new markup.
+New `tests/e2e/phase2.spec.ts` (6 per project): lab comparison across E0/E1/E3/E4 with question switch, glass
+focus, repeat choice and E2 shown only as a completion count; model names not set in tabular figures; results
+tooltip on focus, cost toggle moves E1 to $0.0632, grid arrow keys, E2 grid cells never right or wrong, filters
+versus fixed reliability; architecture inspector artifacts (prompt text, schema field, scoring layers, rebuild
+docstring, 259 rows) and step-3 edges; N03 wide table scrolls in its box at 390 px with no page overflow; the 1895
+photo is a figure, not a background.
+
+Lighthouse 13.7, local server, simulated throttling (experiments rerun after fixing two accessibility findings: a
+red figure on a tinted cell at 4.33:1, and bench buttons whose aria-label did not contain their visible text):
+
+| Preset | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Transfer |
+|---|---|---:|---:|---:|---:|---|---|---|---:|
+| mobile | `/` | 99 | 100 | 100 | 100 | 1.5 s | 0 | 110 ms | 436 KB |
+| desktop | `/` | 100 | 100 | 100 | 100 | 0.6 s | 0.005 | 0 ms | 815 KB |
+| mobile | `/experiments/` | 100 | 100 | 100 | 100 | 1.7 s | 0.008 | 20 ms | 470 KB |
+| desktop | `/experiments/` | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms | 659 KB |
+| mobile | `/results/` | 97 | 100 | 100 | 100 | 2.5 s | 0 | 10 ms | 502 KB |
+| desktop | `/results/` | 100 | 100 | 100 | 100 | 0.5 s | 0.001 | 0 ms | 670 KB |
+| mobile | `/methodology/` | 98 | 100 | 100 | 100 | 2.3 s | 0 | 10 ms | 468 KB |
+| desktop | `/methodology/` | 100 | 100 | 100 | 100 | 0.5 s | 0 | 0 ms | 681 KB |
+
+Visual review: Chromium (`--use-gl=swiftshader`) at 1440 x 900, 1024 x 768, 390 x 844 and with reduced motion,
+opened and critiqued. Changed during review: long bench questions were set too large (smaller display size); score
+field cells broke "USD_millions" on phones (they stack below 640 px); the results filter bar covered 40% of a phone
+screen (sticky only from `md`); the cost scatter's labels shrank to 5 px on phones (now drawn at its measured width);
+the frontier's axis title collided with the E4 label; E2's one completed run showed a green square in the question
+grid (now an outline, "returned an answer"); the methodology hero caption sat on the photograph; the pipeline desk was
+saturated orange with a hard horizon (desaturated, deeper plane, stronger fog); a pressed `.btn` under the pointer lost
+its amber fill and its ink text vanished (shared hover rule; pressed buttons now keep a lighter amber on hover). After
+that last CSS change: build passed, lint clean, `phase2`/`explore`/`enhancements` on chromium and webkit 40 passed. Final set in
+`tests/artifacts/redesign/{experiments,results,methodology,resources,fixes}/`.
+
+Weak spots, not fixed: on the 4-column architecture layout the input connections into WF-B and WF-C share one gutter
+and read as a bundle near WF-A; the inspector sits under the diagram below 1280 px, so a click scrolls to it; the
+question picker on phones is a sideways strip with only a clipped last item as cue; the grid on phones scrolls in its
+box (cue line above it); E3/E4 numerals count up when first seen, so mid-animation screenshots show 99%; frame rate of
+the reworked 3D scene on a real GPU, Safari and Firefox by eye, screen readers and real phones were not checked.
+
+## 6 December 2026: phase-3 redesign: the presentation (`/presentation/`)
+
+What changed. The 18 slides were rebuilt as distinct full-stage compositions in the reading-room system
+(`src/components/deck/`: one composition per slide id, `deck.module.css` and `stage.module.css` imported only by
+the presentation; nothing added to `globals.css`). Slide order, ids, titles, chapters, reveal steps, notes,
+narration MP3s, VTT captions and transcripts are unchanged. Every figure comes from `src/data/` through
+`deck/facts.ts` (server side) or `deck.json`. The old `SlideView.tsx` is removed. One shared, lazily mounted
+WebGL canvas (`deck/DeskScene.tsx`) sits behind slides 1, 4, 5, 6 and 10 and eases between states (desk, empty
+desk, hand-over to the model's light, the filing cut into Costco's 281 chunks with the 8 retrieved for C01 lit at
+their real positions, the pipeline with an answer form); it renders on demand (frames only while something is
+easing), mounts only after the first interaction or 6 s idle and 1.2 s of rest on a slide next to the desk, and is
+never mounted with reduced motion or without WebGL (the slides keep their photographic/SVG pictures). Slide changes
+take 0.3 to 0.62 s and never block input: words cross-fade between desk slides (the camera travels), the new page
+rises over the old when the surface changes, and wipes sideways otherwise; reduced motion gets a 0.18 s fade.
+Interactions: slide 6 opens any of the 8 retrieved chunks to read its exact text (answer row marked); slide 11
+steps through the six checks on an answer form; slide 12 gives each row's count on hover or focus. Thumbnails
+draw their slide only when they come near the screen. Alignment notes for the PowerPoint:
+`../presentation/WEB_DECK_NOTES.md` (the PPTX and PDF were not regenerated).
+
+Verification (all on the final build):
+
+| Check | Result |
+|---|---|
+| `npm run lint` | 0 problems |
+| `npx tsc --noEmit` | 0 errors |
+| `npm run build` | 13 static routes |
+| `npx playwright test`, five projects | 280 passed, 15 skipped (mobile-only or desktop-only cases), 0 failed (295) |
+| New `tests/e2e/deck.spec.ts` | slide-6 chunk reader (open, swap, Esc, navigation still works); slide-11 check stepper (choice highlights its field and is not overwritten by the timed build); slide-12 hover/tap count and no E2 bar; shared canvas (Chromium with software WebGL: one canvas element survives desk to desk, desk to flat and back during quick key presses, chapter jumps and Home, and the chunk cards stay clickable over it); reduced motion creates no canvas |
+| Lighthouse 13.7, `/presentation/`, mobile | performance 100, accessibility 100, best practices 100, SEO 100; LCP 1.6 s, CLS 0.001, TBT 40 ms, 491 KB |
+| Lighthouse 13.7, `/presentation/`, desktop | 100 / 100 / 100 / 100; LCP 0.4 s, CLS 0.001, TBT 0 ms, 721 KB |
+
+Found and fixed during the pass: Lighthouse desktop first scored 82 (TBT 420 ms) from hydrating 18 full miniature
+slides, now drawn only near the screen; three.js shader compilation during quick slide changes stalled exit
+animations under software GL (now mounted only after a rest), and continuous rendering starved timers in parallel
+tests (now on demand, with a fresh frame when the stage scrolls back into view); `sr-only` thumbnail labels with no
+positioned ancestor widened the page to 3,039 px on phones; in CSS fullscreen on phones the stage's layers painted
+over the transport bar; the amber mark on the 3D statement sat half a row low; the slide-3 needle was clipped by its
+reveal wrapper; cost bars on slide 13 had no width; the 3D pipeline, hand-over and chunk shots were reframed so the
+model's light, the cards and the answer form sit in the open half of the slide.
+
+Visual review: every slide at 1440 x 900 and 390 x 844 (Chromium, `--use-gl=swiftshader`), plus mid-transition
+frames, reduced motion and WebGL disabled, opened and critiqued. Contact sheets (before and after) and samples in
+`tests/artifacts/redesign/presentation/`.
+
+Weak spots, not fixed: on phones the 3D answer form on slide 10 is small and near the right edge, and slide 3 and
+7 leave an empty band; the 3D cards are an exact map of chunk positions but not readable as text (the reader is);
+frame rate and shader-compile pause on a real GPU and phone, Safari and Firefox by eye, and screen readers were not
+checked.

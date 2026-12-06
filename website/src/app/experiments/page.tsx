@@ -1,20 +1,22 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { Label } from '@/components/ds';
 import { ExperimentExplorer, type Example } from '@/components/ExperimentExplorer';
-import { ScoreWalkthrough } from '@/components/ScoreWalkthrough';
-import { PageIntro, Section } from '@/components/ui';
-import { metrics } from '@/lib/data';
+import { Bench } from '@/components/lab/Bench';
+import { Photo } from '@/components/Photo';
+import { MODEL_LABEL, metrics } from '@/lib/data';
+import { longDate } from '@/lib/format';
+import { labQuestions } from '@/lib/lab';
 import { findRun } from '@/lib/runs';
-import { buildScoreCase, type ScoreCase } from '@/lib/scorecase';
 import type { ExpId } from '@/lib/types';
 
 export const metadata: Metadata = {
-  title: 'Experiment Explorer',
-  description: 'What each of the five experiments sent to the model, how they differ, what was measured, and real answers from the canonical runs.',
+  title: 'Experiment laboratory',
+  description: 'Compare the recorded answers to the same question with no context, the full filing, retrieval and an oracle excerpt, and watch the scorer grade each one check by check.',
   alternates: { canonical: '/experiments' },
 };
 
-// Which saved runs to show for each experiment, and why. The content itself is read from canonical_runs.json.
+// Saved runs shown as specimens for each experiment, and why. The content itself is read from canonical_runs.json.
 const PICKS: Record<ExpId, [string, number, string][]> = {
   E0: [
     ['C01', 1, 'With no filing the model declines. The figure exists, so this counts against accuracy.'],
@@ -22,8 +24,8 @@ const PICKS: Record<ExpId, [string, number, string][]> = {
   ],
   E1: [
     ['C01', 1, 'A correct structured answer with the table row quoted as evidence.'],
-    ['C02', 1, 'The figure is right, but one of the quoted passages is not word for word in the filing. Unsupported quotes appeared only in E1, on this question.'],
-    ['N01', 1, 'A question with a narrative point: the filing has no line called operating income. The judge confirms the answer says so.'],
+    ['C02', 1, 'The figure is right, but one quoted passage is not word for word in the filing. Unsupported quotes appeared only in E1, on this question.'],
+    ['N01', 1, 'A narrative point: the filing has no line called operating income. The judge confirms the answer says so.'],
   ],
   E2: [
     ['C01', 1, 'The only larger-model run that returned an answer. One run is not a sample.'],
@@ -42,18 +44,10 @@ const PICKS: Record<ExpId, [string, number, string][]> = {
   ],
 };
 
-// Saved runs the scoring walkthrough can replay: a partial score, a correct answer, a wrong refusal,
-// a correct refusal and an answer that also needed the judge.
-const SCORED: [ExpId, string, number][] = [['E3', 'N02', 2], ['E1', 'C01', 1], ['E3', 'C03', 1], ['E0', 'C04', 1], ['E1', 'N01', 1]];
-
 export default function ExperimentsPage() {
-  const scored = SCORED.flatMap(([e, qid, rep]): ScoreCase[] => {
-    const run = findRun(e, qid, rep);
-    const q = metrics.questions[qid];
-    const c = run && q ? buildScoreCase(run, q) : null;
-    return c ? [c] : [];
-  });
-
+  const day = longDate(metrics.reliability.E1.first_attempt_utc.slice(0, 10));
+  const recorded = `Recorded on ${day} — no live model call`;
+  const flash = MODEL_LABEL[metrics.experiments.E1.model] ?? metrics.experiments.E1.model;
   const examples = Object.fromEntries(
     (Object.keys(PICKS) as ExpId[]).map((e) => [
       e,
@@ -66,29 +60,62 @@ export default function ExperimentsPage() {
 
   return (
     <>
-      <PageIntro title="Five experiments. Only the context changes.">
-        <p>
-          Pick an experiment to see what the model was given, how the setup differs from the others, what was measured, and answers taken from the saved
-          runs.
-        </p>
-      </PageIntro>
-      <Suspense fallback={<ExperimentExplorer examples={examples} selected="E0" />}>
-        <ExperimentExplorer examples={examples} />
-      </Suspense>
-      {scored.length ? (
-        <Section
-          id="scoring"
-          title="Watch one saved answer get scored"
-          lead={
-            <p>
-              The scorer applies the same fixed checks to every reply, in this order. Pick a saved run and follow it through. Each verdict shown is the
-              one stored with that run; nothing is re-scored in your browser.
+      {/* ================================================================ night: the laboratory */}
+      <section className="night relative overflow-hidden" aria-labelledby="lab-h">
+        <div className="wrap grid-12 gap-y-10 pb-16 pt-14 lg:pb-24 lg:pt-20">
+          <div className="lg:col-span-7 lg:self-center">
+            <Label>The experiment laboratory</Label>
+            <h1 id="lab-h" className="display-l mt-6">Five experiments. One question at a time.</h1>
+            <p className="lede mt-7">
+              Pick a question. See what the model said when it had nothing, the whole filing, a few retrieved passages or the exact page, and watch the
+              scorer decide.
             </p>
-          }
-        >
-          <ScoreWalkthrough cases={scored} />
-        </Section>
-      ) : null}
+            <p className="lab-recorded mt-8">{recorded}</p>
+            <p className="mt-8 flex flex-wrap gap-x-8 gap-y-1">
+              <a href="#bench" className="go">Go to the bench</a>
+              <a href="#setups" className="go text-soft">The five set-ups</a>
+            </p>
+          </div>
+          <figure className="lg:col-span-4 lg:col-start-9">
+            <Photo name="contract-lamplight" alt="Printed contract pages under a single pool of lamplight, a fountain pen resting on them." ratio={4 / 5} grade="low" position="52% 45%" sizes="(min-width: 1024px) 30vw, 100vw" priority />
+            <figcaption className="caption">Every reply on this page is the saved text of one call. Photo: Blogtrepreneur, CC BY 2.0.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* ================================================================ paper: the bench */}
+      <section id="bench" className="paper section-pad scroll-mt-14" aria-labelledby="bench-h">
+        <div className="wrap">
+          <div className="grid-12 gap-y-6">
+            <div className="lg:col-span-7">
+              <Label n="01">The bench</Label>
+              <h2 id="bench-h" className="display-l mt-5">One question, four ways to read the filing.</h2>
+            </div>
+            <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">Same model, same prompt. The only difference between the columns is what the model could read.</p>
+          </div>
+          <div className="mt-12">
+            <Bench questions={labQuestions()} recorded={recorded} model={flash} />
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ night: the five set-ups */}
+      <section id="setups" className="night section-pad scroll-mt-14" aria-labelledby="setups-h">
+        <div className="wrap">
+          <div className="grid-12 gap-y-6">
+            <div className="lg:col-span-7">
+              <Label n="02">The five set-ups</Label>
+              <h2 id="setups-h" className="display-l mt-5">What each experiment hands the model.</h2>
+            </div>
+            <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">E2 is here as a completion record only: {metrics.by_experiment.E2.n_completed} of {metrics.by_experiment.E2.n_planned} runs came back.</p>
+          </div>
+          <div className="mt-12">
+            <Suspense fallback={<ExperimentExplorer examples={examples} selected="E0" />}>
+              <ExperimentExplorer examples={examples} />
+            </Suspense>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

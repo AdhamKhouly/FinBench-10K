@@ -3,10 +3,15 @@
 import { useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Icon, type IconName } from '@/components/icons';
-import { Provenance, outcomeClass } from '@/components/ui';
+import { Chip } from '@/components/ds';
 import { OUTCOME_LABEL, TAG_LABEL } from '@/lib/data';
 import { useReducedMotionPref } from '@/lib/hooks';
 import type { ScoreCase, Verdict } from '@/lib/scorecase';
+
+/* The scoring sheet. One saved run goes through the scorer's checks in order: answer or decline, each
+ * figure (value, then unit, then basis), company and period, evidence quotes, and the judge's narrative
+ * points where the key has them. Every verdict shown is the one stored with the run (components_json and
+ * the saved l2/l7/quote/narrative fields); nothing is re-scored here. */
 
 interface Check {
   key: string;
@@ -22,19 +27,17 @@ interface Check {
 }
 
 const FIELD_ICON: Record<string, IconName> = { value: 'hash', unit: 'ruler', basis: 'tag' };
+const FIELD_NAME: Record<string, string> = { value: 'Value', unit: 'Unit', basis: 'Basis' };
 
-function Mark({ verdict, shown, delay = 0 }: { verdict: Verdict; shown: boolean; delay?: number }) {
-  const tone = verdict === 'pass' ? 'bg-ledger text-ink' : verdict === 'fail' ? 'bg-amber text-ink' : 'border border-rule text-muted';
+function Mark({ verdict, shown }: { verdict: Verdict; shown: boolean }) {
+  const tone = verdict === 'pass' ? 'border-good text-good' : verdict === 'fail' ? 'border-bad text-bad' : 'border-rule text-muted';
   return (
     <span
-      className={`score-mark inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${shown ? tone : 'border border-rule text-transparent'}`}
+      className={`score-mark inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] ${shown ? tone : 'border-dashed border-rule text-transparent'}`}
       data-shown={shown}
       data-verdict={shown ? verdict : 'pending'}
-      style={{ animationDelay: `${delay}ms` }}
     >
-      {shown ? (
-        verdict === 'pass' ? <Icon name="check" size={13} strokeWidth={3} /> : verdict === 'fail' ? <Icon name="x" size={13} strokeWidth={3} /> : <span aria-hidden="true" className="h-px w-2 bg-muted" />
-      ) : null}
+      {shown ? (verdict === 'pass' ? <Icon name="check" size={15} strokeWidth={2.6} /> : verdict === 'fail' ? <Icon name="x" size={15} strokeWidth={2.6} /> : <span aria-hidden="true" className="h-px w-2.5 bg-current" />) : null}
       <span className="sr-only">{shown ? (verdict === 'pass' ? 'passed' : verdict === 'fail' ? 'failed' : 'not applicable') : 'not checked yet'}</span>
     </span>
   );
@@ -50,7 +53,7 @@ function checksOf(c: ScoreCase): Check[] {
     plain: c.abstention.key ? 'The filing holds the answer, so the model should answer.' : 'The filing does not disclose this figure, so the right reply is to decline.',
     verdict: c.abstention.verdict,
     body: () => (
-      <p className="fig text-[0.8rem] text-soft">
+      <p className="fig text-[0.78rem] text-soft">
         model: answerable = {String(c.abstention.model)} <span className="text-muted">/ key: {String(c.abstention.key)}</span>
       </p>
     ),
@@ -63,7 +66,7 @@ function checksOf(c: ScoreCase): Check[] {
       ask: 'Is every expected figure there, with the right value, unit and accounting basis?',
       plain: c.abstention.key ? 'The model returned no figure, so there is nothing to grade and the numeric score is 0.' : 'No figure was returned, which is what the key expects here.',
       verdict: c.abstention.key ? 'fail' : 'pass',
-      body: () => <p className="fig text-[0.8rem] text-soft">values returned: 0</p>,
+      body: () => <p className="fig text-[0.78rem] text-soft">values returned: 0</p>,
     });
   } else {
     for (const comp of c.components) {
@@ -72,21 +75,26 @@ function checksOf(c: ScoreCase): Check[] {
         icon: 'scale',
         title: comp.keyLabel,
         ask: 'Does this figure match the key in value, then unit, then accounting basis?',
-        plain: comp.status === 'correct' ? 'The figure matches the key in value, unit and accounting basis.' : comp.status === 'wrong_basis' ? 'The number and unit are right, but it is filed under the wrong accounting basis, so it earns no credit.' : `Scored as ${comp.status.replace(/_/g, ' ')}.`,
+        plain:
+          comp.status === 'correct'
+            ? 'Matches the key in value, unit and basis.'
+            : comp.status === 'wrong_basis'
+              ? 'Right number and unit, filed under the wrong accounting basis: no credit.'
+              : `Scored as ${comp.status.replace(/_/g, ' ')}.`,
         verdict: comp.status === 'correct' ? 'pass' : 'fail',
         body: (revealed) => (
-          <ul className="grid gap-1.5 sm:grid-cols-3">
+          <ul className="grid gap-px overflow-hidden border border-rule bg-[var(--line)] sm:grid-cols-3">
             {comp.fields.map((f) => {
               const bad = revealed && f.verdict === 'fail';
               return (
-                <li key={f.field} className={`rounded-sm px-2 py-1.5 transition-colors duration-300 ${bad ? 'bg-amber/15 ring-1 ring-inset ring-amber/60' : 'bg-ink-3'}`} data-field={f.field} data-verdict={revealed ? f.verdict : 'pending'}>
-                  <span className="flex items-center gap-1.5 text-xs text-muted">
-                    <Icon name={FIELD_ICON[f.field] ?? 'hash'} size={13} />
-                    {f.field}
-                    {revealed && f.verdict !== 'skipped' ? <Icon name={f.verdict === 'pass' ? 'check' : 'x'} size={13} strokeWidth={2.6} className={`ml-auto ${bad ? 'text-amber' : 'text-ledger'}`} /> : null}
+                <li key={f.field} className={`grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-2 px-2 py-1.5 transition-colors duration-300 sm:block ${bad ? 'bg-[color-mix(in_srgb,var(--bad-fill)_7%,var(--surface))]' : 'bg-surface'}`} data-field={f.field} data-verdict={revealed ? f.verdict : 'pending'}>
+                  <span className="flex items-center gap-1 text-[0.7rem] text-muted">
+                    <Icon name={FIELD_ICON[f.field] ?? 'hash'} size={12} />
+                    {FIELD_NAME[f.field]}
+                    {revealed && f.verdict !== 'skipped' ? <Icon name={f.verdict === 'pass' ? 'check' : 'x'} size={12} strokeWidth={2.8} className={`ml-auto ${bad ? 'text-bad' : 'text-good'}`} /> : null}
                   </span>
-                  <span className={`fig mt-0.5 block break-words text-[0.8rem] ${bad ? 'text-amber' : 'text-paper'}`}>{f.got}</span>
-                  <span className={`fig block text-[0.72rem] ${bad ? 'text-soft' : 'text-muted'}`}>key: {f.want}</span>
+                  <span className={`fig mt-0.5 block break-words text-[0.76rem] ${bad ? 'text-bad' : 'text-fg'}`}>{f.got}</span>
+                  <span className="fig block break-words text-right text-[0.68rem] text-muted sm:text-left">key {f.want}</span>
                 </li>
               );
             })}
@@ -103,7 +111,7 @@ function checksOf(c: ScoreCase): Check[] {
     plain: c.entity.verdict === 'skipped' ? 'Checked only when the model gives an answer to grade.' : 'The answer must name the expected company and fiscal year.',
     verdict: c.entity.verdict,
     body: () => (
-      <p className="fig text-[0.8rem] text-soft">
+      <p className="fig text-[0.78rem] text-soft">
         {c.entity.company}, {c.entity.period}
         {c.entity.wantCompany && c.entity.verdict !== 'skipped' ? <span className="text-muted"> / key: {c.entity.wantCompany}, {c.entity.wantPeriod}</span> : null}
       </p>
@@ -114,9 +122,9 @@ function checksOf(c: ScoreCase): Check[] {
     icon: 'quote',
     title: 'Evidence quotes',
     ask: 'Can each quoted passage be found, word for word, in the filing it names?',
-    plain: c.evidence.total === 0 ? 'The reply quoted no passage, so there is nothing to look up.' : 'Each quoted passage is searched for, word for word, in the filing it names. This is reported next to the outcome; it does not change it.',
+    plain: c.evidence.total === 0 ? 'No passage quoted, so nothing to look up.' : 'Each quote is searched for, word for word, in the filing it names. Reported beside the outcome; it does not change it.',
     verdict: c.evidence.verdict,
-    body: (revealed) => <p className="fig text-[0.8rem] text-soft">{revealed ? `${c.evidence.found} of ${c.evidence.total} quotes found verbatim` : `${c.evidence.total} ${c.evidence.total === 1 ? 'quote' : 'quotes'} to look up`}</p>,
+    body: (revealed) => <p className="fig text-[0.78rem] text-soft">{revealed ? `${c.evidence.found} of ${c.evidence.total} quotes found verbatim` : `${c.evidence.total} ${c.evidence.total === 1 ? 'quote' : 'quotes'} to look up`}</p>,
   });
   if (c.narrative) {
     out.push({
@@ -124,35 +132,53 @@ function checksOf(c: ScoreCase): Check[] {
       icon: 'message-square-text',
       title: 'Narrative point',
       ask: 'Does the answer also make the statement the key requires?',
-      plain: 'This question also needs a statement, not only a number. An LLM judge confirms it; the judge never changes the numeric score.',
+      plain: 'This question also needs a statement. An LLM judge confirms it; the judge never changes the numeric score.',
       verdict: c.narrative.verdict,
-      body: (revealed) => <p className="fig text-[0.8rem] text-soft">{revealed ? `judge: ${c.narrative?.hit} of ${c.narrative?.total} points confirmed` : `${c.narrative?.total} narrative ${c.narrative?.total === 1 ? 'point' : 'points'} for the judge`}</p>,
+      body: (revealed) => <p className="fig text-[0.78rem] text-soft">{revealed ? `judge: ${c.narrative?.hit} of ${c.narrative?.total} points confirmed` : `${c.narrative?.total} narrative ${c.narrative?.total === 1 ? 'point' : 'points'} for the judge`}</p>,
     });
   }
   return out;
 }
 
 const STEP_MS = 850;
+const VERDICT_TONE: Record<string, string> = {
+  CORRECT: 'text-good border-good',
+  CORRECT_ABSTAIN: 'text-good border-good',
+  PARTIAL: 'text-signal border-[var(--signal-text)]',
+  FALSE_ABSTAIN: 'text-bad border-bad',
+  CONFIDENT_ERROR: 'text-bad border-bad',
+};
 
-export function ScoreWalkthrough({ cases }: { cases: ScoreCase[] }) {
+export interface ScorePreset { id: string; label: string }
+
+/** The scoring sheet for one saved run. `current` is the run under the glass; when it changes, the checks
+ *  replay from the top (or the result shows at once with reduced motion). The first time the sheet is seen it
+ *  plays by itself. Server render, no JavaScript and reduced motion all show the finished scoring. */
+export function ScoreWalkthrough({ current, presets = [], onPreset, heading }: { current: ScoreCase; presets?: ScorePreset[]; onPreset?: (id: string) => void; heading?: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const seen = useInView(root, { once: true, margin: '0px 0px -25% 0px' });
   const reduced = useReducedMotionPref();
-  const [index, setIndex] = useState(0);
-  const c = cases[index] ?? cases[0];
-  const checks = c ? checksOf(c) : [];
+  const c = current;
+  const checks = checksOf(c);
   const total = checks.length;
-  // Server render, no JavaScript and reduced motion all show the finished scoring.
   const [step, setStep] = useState<number | null>(null);
+  const shownId = useRef(c.id);
   const done = step == null || step >= total;
   const at = step == null ? total : step;
 
-  // First time the block is seen: play it once from the start.
+  // First time the sheet is seen: play it once from the start.
   useEffect(() => {
     if (!seen || reduced) return;
     const t = window.setTimeout(() => setStep(0), 250);
     return () => window.clearTimeout(t);
   }, [seen, reduced]);
+
+  // A different run under the glass: score it from the top.
+  useEffect(() => {
+    if (shownId.current === c.id) return;
+    shownId.current = c.id;
+    setStep(reduced ? null : 0);
+  }, [c.id, reduced]);
 
   useEffect(() => {
     if (step == null || step >= total) return;
@@ -160,28 +186,16 @@ export function ScoreWalkthrough({ cases }: { cases: ScoreCase[] }) {
     return () => window.clearTimeout(t);
   }, [step, total]);
 
-  if (!c) return null;
-  const play = (i: number) => {
-    setIndex(i);
-    setStep(reduced ? null : 0);
-  };
   const passed = checks.slice(0, at).filter((k) => k.verdict === 'pass').length;
   const failed = checks.slice(0, at).filter((k) => k.verdict === 'fail').length;
-  const partial = c.outcome === 'PARTIAL' || c.outcome === 'FALSE_ABSTAIN';
 
   return (
-    <div ref={root} className="panel overflow-hidden" data-testid="score-walkthrough" data-case={c.id} data-done={done}>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Saved run to score">
-          {cases.map((k, i) => (
-            <button key={k.id} type="button" className="btn fig !min-h-10 !px-3 text-[0.82rem]" aria-pressed={i === index} onClick={() => play(i)} data-case-button={k.id}>
-              {k.exp} {k.qid} r{k.repeat}
-            </button>
-          ))}
-        </div>
+    <div ref={root} className="score-sheet" data-testid="score-walkthrough" data-case={c.id} data-done={done}>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-[var(--line-strong)] pb-3">
+        <div className="min-w-0">{heading ?? <p className="fig text-sm text-soft">{c.exp} / {c.qid} / repeat {c.repeat}</p>}</div>
         <div className="flex items-center gap-2">
-          <Provenance kind="measured" />
-          <button type="button" className="btn !min-h-10 !px-3" onClick={() => play(index)} data-testid="score-replay">
+          <Chip kind="measured" />
+          <button type="button" className="btn !min-h-10 !px-3" onClick={() => setStep(reduced ? null : 0)} data-testid="score-replay">
             <Icon name="rotate-ccw" size={15} /> Replay
           </button>
           {!done ? (
@@ -192,70 +206,74 @@ export function ScoreWalkthrough({ cases }: { cases: ScoreCase[] }) {
         </div>
       </div>
 
-      <div className="grid gap-0 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <div className="px-4 py-4 sm:px-5">
-          <p className="fig text-sm text-ledger">{c.exp} / {c.qid} / repeat {c.repeat}</p>
-          <p className="mt-1 max-w-2xl font-display text-[1.25rem] leading-snug text-paper">{c.question}</p>
-          <ol className="mt-5 grid gap-2.5" aria-label="Checks applied by the scorer, in order">
-            {checks.map((k, i) => {
-              const state = i < at ? 'done' : i === at && !done ? 'active' : 'pending';
-              return (
-                <li key={`${c.id}-${k.key}`} className="score-row relative rounded-md border border-rule bg-ink px-3 py-3 sm:px-4" data-state={state} data-check={k.key}>
-                  <div className="flex items-start gap-3">
-                    <span className={`mt-0.5 ${state === 'pending' ? 'text-muted' : 'text-ledger'}`}><Icon name={k.icon} size={18} /></span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-start justify-between gap-3">
-                        <h4 className="font-sans text-[0.95rem] font-medium tracking-normal text-paper">{k.title}</h4>
-                        <Mark verdict={k.verdict} shown={state === 'done'} />
-                      </div>
-                      <p className="mt-0.5 text-sm text-soft">{state === 'done' ? k.plain : k.ask}</p>
-                      <div className="mt-2">{k.body(state === 'done')}</div>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+      {presets.length ? (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Runs worth studying">
+          <span className="mr-1 text-xs text-muted">Worth studying:</span>
+          {presets.map((p) => (
+            <button key={p.id} type="button" className="btn fig !min-h-9 !px-2.5 text-[0.78rem]" aria-pressed={p.id === c.id} onClick={() => onPreset?.(p.id)} data-case-button={p.id}>
+              {p.label}
+            </button>
+          ))}
         </div>
+      ) : null}
 
-        <aside className="border-t border-rule bg-ink-3/50 px-4 py-5 sm:px-5 lg:border-l lg:border-t-0" aria-label="Result of the scoring">
-          <div className="lg:sticky lg:top-24">
-            <p className="text-sm text-muted">Checks so far</p>
-            <div className="mt-2 flex gap-1" aria-hidden="true">
+      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <ol className="grid" aria-label="Checks applied by the scorer, in order">
+          {checks.map((k, i) => {
+            const state = i < at ? 'done' : i === at && !done ? 'active' : 'pending';
+            return (
+              <li key={`${c.id}-${k.key}`} className="score-row relative grid grid-cols-[1.5rem_minmax(0,1fr)_auto] gap-x-3 border-b border-rule py-3" data-state={state} data-check={k.key}>
+                <span className={`fig pt-0.5 text-xs ${state === 'pending' ? 'text-muted' : 'text-signal'}`}>{String(i + 1).padStart(2, '0')}</span>
+                <div className="min-w-0">
+                  <h4 className="flex items-center gap-2 font-sans text-[0.95rem] font-medium tracking-normal text-fg">
+                    <Icon name={k.icon} size={15} className="shrink-0 text-muted" />
+                    <span className="min-w-0">{k.title}</span>
+                  </h4>
+                  <p className="mt-0.5 text-[0.86rem] text-soft">{state === 'done' ? k.plain : k.ask}</p>
+                  <div className="mt-2">{k.body(state === 'done')}</div>
+                </div>
+                <Mark verdict={k.verdict} shown={state === 'done'} />
+              </li>
+            );
+          })}
+        </ol>
+
+        <aside aria-label="Result of the scoring" className="lg:border-l lg:border-rule lg:pl-6">
+          <div className="lg:sticky lg:top-28">
+            <p className="label">Checks so far</p>
+            <div className="mt-2 flex gap-[3px]" aria-hidden="true">
               {checks.map((k, i) => (
-                <span key={k.key} className={`h-2 flex-1 rounded-sm transition-colors duration-300 ${i >= at ? 'bg-ink-3 ring-1 ring-inset ring-rule' : k.verdict === 'pass' ? 'bg-ledger' : k.verdict === 'fail' ? 'bg-amber' : 'bg-muted/60'}`} />
+                <span key={k.key} className={`h-1.5 flex-1 transition-colors duration-300 ${i >= at ? 'bg-[var(--line)]' : k.verdict === 'pass' ? 'bg-[var(--good-fill)]' : k.verdict === 'fail' ? 'bg-[var(--bad-fill)]' : 'bg-[var(--fg-muted)]'}`} />
               ))}
             </div>
-            <p className="fig mt-2 text-sm text-soft">
+            <p className="fig mt-2 text-[0.78rem] text-soft">
               {passed} passed, {failed} failed, {at - passed - failed} not applicable, {total - at} to go
             </p>
 
-            <div className="mt-6 border-t border-rule pt-5" role="status" aria-live="polite">
+            <div className="mt-6 border-t border-[var(--line-strong)] pt-5" role="status" aria-live="polite">
               {done ? (
                 <div className="score-verdict" data-testid="score-verdict">
-                  <p className="text-sm text-muted">Outcome class</p>
-                  <p className="mt-1.5">
-                    <span className={`inline-block rounded-sm px-2.5 py-1 text-sm font-semibold ${outcomeClass(c.outcome)}`}>{OUTCOME_LABEL[c.outcome] ?? c.outcome}</span>
-                  </p>
+                  <p className="label">Outcome class</p>
+                  <p className={`score-stamp mt-3 inline-block border-2 px-3 py-1.5 font-display text-[1.6rem] leading-none ${VERDICT_TONE[c.outcome] ?? 'text-soft border-rule'}`}>{OUTCOME_LABEL[c.outcome] ?? c.outcome}</p>
                   {c.numericScore != null ? (
                     <>
-                      <p className="mt-5 text-sm text-muted">Numeric score</p>
-                      <p className={`fig mt-1 text-[2.6rem] leading-none ${partial ? 'text-amber' : 'text-ledger'}`} data-testid="score-numeric">
+                      <p className="label mt-6">Numeric score</p>
+                      <p className="numeral mt-2 text-[3.2rem]" data-testid="score-numeric">
                         {c.numericScore}
-                        <span className="ml-2 text-base text-muted">of 1</span>
+                        <span className="ml-2 font-sans text-base tracking-normal text-muted">of 1</span>
                       </p>
-                      <div className="mt-3 h-2 overflow-hidden rounded-sm bg-ink-3 ring-1 ring-inset ring-rule" aria-hidden="true">
-                        <div className={`score-fill h-full ${partial ? 'bg-amber' : 'bg-ledger'}`} style={{ width: `${c.numericScore * 100}%` }} />
+                      <div className="mt-3 h-1.5 bg-[var(--line)]" aria-hidden="true">
+                        <div className="score-fill h-full bg-[var(--fg)]" style={{ width: `${c.numericScore * 100}%` }} />
                       </div>
-                      <p className="mt-2 text-sm text-soft">Only components that are right in value, unit and basis earn their weight. The outcome is correct only at a score of 1.</p>
+                      <p className="mt-3 text-[0.86rem] text-soft">Only figures right in value, unit and basis earn their weight. The outcome is correct only at 1.</p>
                     </>
                   ) : (
-                    <p className="mt-4 text-sm text-soft">An unanswerable question has no figure to grade, so it has no numeric score. Declining without stating a figure is the correct outcome.</p>
+                    <p className="mt-4 text-[0.86rem] text-soft">No figure to grade, so no numeric score. Declining without stating a figure is the correct outcome.</p>
                   )}
                   {c.tags.length ? (
-                    <ul className="mt-4 flex flex-wrap gap-2" aria-label="Error tags">
+                    <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[0.78rem] text-soft" aria-label="Error tags">
                       {c.tags.map((t) => (
-                        <li key={t} className="rounded-full border border-rule px-2 py-0.5 text-xs text-soft">{TAG_LABEL[t] ?? t}</li>
+                        <li key={t} className="border-b border-dotted border-[var(--fg-muted)]">{TAG_LABEL[t] ?? t}</li>
                       ))}
                     </ul>
                   ) : null}

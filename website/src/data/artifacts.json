@@ -1,0 +1,257 @@
+{
+ "answer_prompt": {
+  "version": "ANS_v2",
+  "file": "prompts/answer_v2.txt",
+  "system": [
+   "You are a financial analyst assistant. Answer ONLY from the provided CONTEXT.",
+   "Use the company's own definitions.",
+   "",
+   "If the CONTEXT does not contain the information, set answerable=false, leave values",
+   "empty, and do not state or estimate a figure for the missing item in answer_text.",
+   "",
+   "For each figure in your answer, add one entry to values. Give it a label that names the",
+   "financial metric, the company it belongs to, the fiscal year it belongs to, its unit and",
+   "its basis. For a change between two fiscal years, use the later year as the period.",
+   "",
+   "In evidence, copy verbatim from the CONTEXT every passage or table row your answer",
+   "relies on, one entry per passage or row. For a calculated figure, include the row for",
+   "each input. Set source to \"costco\" for text from Costco's 10-K and \"nike\" for text from",
+   "Nike's 10-K."
+  ],
+  "user": [
+   "CONTEXT:",
+   "{{context}}",
+   "",
+   "QUESTION ({{qid}}): {{question}}"
+  ]
+ },
+ "judge_prompt": {
+  "version": "JUDGE_v2",
+  "file": "prompts/judge_v2.txt",
+  "opening": [
+   "You are checking one answer produced by another AI system about a company's Form 10-K.",
+   "You are not answering the question yourself. Judge only what is in the INPUT. Do not use",
+   "outside knowledge about the companies, and do not give credit for anything the answer",
+   "does not actually say."
+  ],
+  "sections": [
+   "quote_supports_answer",
+   "key_points_total",
+   "key_points_hit",
+   "contradiction_found",
+   "reasoning"
+  ]
+ },
+ "answer_schema": {
+  "version": "ANSWER_SCHEMA_v2",
+  "file": "schema/answer_schema_v2.json",
+  "fields": [
+   {
+    "name": "answerable",
+    "type": "boolean",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": "false if the provided context does not contain enough information"
+   },
+   {
+    "name": "company",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "Costco",
+     "Nike",
+     "Both",
+     "Unknown"
+    ],
+    "nullable": false,
+    "description": "the company or companies the question is about"
+   },
+   {
+    "name": "fiscal_period",
+    "type": "string",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": "the main fiscal period of the answer, e.g. FY2026 (52 weeks ended 2026-08-30)"
+   },
+   {
+    "name": "values",
+    "type": "array of object",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": "one entry per figure in the answer; empty when answerable is false"
+   },
+   {
+    "name": "values[].label",
+    "type": "string",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": "the financial metric, named as the filing names it"
+   },
+   {
+    "name": "values[].company",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "Costco",
+     "Nike"
+    ],
+    "nullable": false,
+    "description": "the company this figure belongs to"
+   },
+   {
+    "name": "values[].period",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "FY2026",
+     "FY2025",
+     "FY2024",
+     "other"
+    ],
+    "nullable": false,
+    "description": "the fiscal year this figure belongs to; for a change between two years, the later year"
+   },
+   {
+    "name": "values[].value",
+    "type": "number",
+    "required": true,
+    "enum": null,
+    "nullable": true,
+    "description": null
+   },
+   {
+    "name": "values[].unit",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "USD_millions",
+     "USD_per_share",
+     "percent",
+     "percentage_points",
+     "basis_points",
+     "count",
+     "other"
+    ],
+    "nullable": false,
+    "description": null
+   },
+   {
+    "name": "values[].basis",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "GAAP_reported",
+     "derived_from_GAAP",
+     "non_GAAP",
+     "company_defined_KPI",
+     "not_applicable"
+    ],
+    "nullable": false,
+    "description": null
+   },
+   {
+    "name": "answer_text",
+    "type": "string",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": null
+   },
+   {
+    "name": "evidence",
+    "type": "array of object",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": "verbatim passages copied from the context, one entry per passage or table row; empty if none"
+   },
+   {
+    "name": "evidence[].source",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "costco",
+     "nike"
+    ],
+    "nullable": false,
+    "description": "costco = Costco's 10-K, nike = Nike's 10-K"
+   },
+   {
+    "name": "evidence[].quote",
+    "type": "string",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": "verbatim text copied from that filing in the context"
+   }
+  ]
+ },
+ "judge_schema": {
+  "file": "schema/judge_schema.json",
+  "fields": [
+   {
+    "name": "quote_supports_answer",
+    "type": "boolean",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": null
+   },
+   {
+    "name": "key_points_hit",
+    "type": "integer",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": null
+   },
+   {
+    "name": "key_points_total",
+    "type": "integer",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": null
+   },
+   {
+    "name": "contradiction_found",
+    "type": "boolean",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": null
+   },
+   {
+    "name": "reasoning",
+    "type": "string",
+    "required": true,
+    "enum": null,
+    "nullable": false,
+    "description": null
+   }
+  ]
+ },
+ "rebuild": {
+  "file": "tools/build_final_results.py",
+  "doc": [
+   "Build the final, canonical FinBench-10K results from the saved spreadsheet snapshot.",
+   "",
+   "    python3 tools/build_final_results.py",
+   "",
+   "Reads   results/raw/sheet_snapshot_2026-12-05/*.csv   (export of the live results spreadsheet)",
+   "Writes  results/final/                                 (see results/final/README.md)",
+   "",
+   "No network call is made and no model is called. WF-C is executed locally with tests/n8n_sim.js on",
+   "the saved rows; judge results stored in the snapshot's Scored Results tab are reused. If a judge",
+   "call would be needed, the build stops instead of calling anything.",
+   "",
+   "The script then recomputes every headline metric in Python, independently of the workflow code,",
+   "and stops if the two disagree. results/final/metrics.json is the single source of the numbers",
+   "used in the report, the deck and the website."
+  ]
+ }
+}

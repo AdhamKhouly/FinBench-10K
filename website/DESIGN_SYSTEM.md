@@ -48,6 +48,10 @@ Grotesk (text) `--font-sans`; IBM Plex Mono (figures from filings, JSON) `--font
 
 Headlines: sentence case, end with a full stop when they are statements, no accented word.
 
+**Figures.** `font-variant-numeric: tabular-nums` is applied only where figures line up in columns: `.fig`, `td.fig`,
+`.table-set td`, `.numeral`. Never on a whole table or on text in Schibsted Grotesk: in that face tabular figures also
+give the full stop and comma a figure's width, which printed "Gemini 3 . 8" in table cells (fixed in phase 2).
+
 **Grid.** `.wrap` (max 84rem, fluid margins) and `.grid-12` (12 columns; children default to full width, place
 them with `lg:col-span-*` / `lg:col-start-*`). Asymmetry is the default: headline in 7 columns, lede in 4
 starting at 9 (`lg:col-span-4 lg:col-start-9 lg:self-end`). `.section-pad` for vertical rhythm; `.screen` for a
@@ -104,8 +108,8 @@ Label scenes **Illustration** unless every element is data.
 
 Assets: `public/assets/redesign/{models,hdri,textures,photos}`, index in `assets-src/redesign/MANIFEST.md`,
 credits in `ASSET_CREDITS.md` (and the list on `/resources`). Two photographs need a visible credit wherever
-they are shown: `contract-lamplight` ("Photo: Blogtrepreneur, CC BY 2.0") and `account-book-1766` ("Wellcome
-Collection, CC BY 4.0"). Neither is used yet.
+they are shown: `contract-lamplight` ("Photo: Blogtrepreneur, CC BY 2.0", on `/experiments`) and `account-book-1766`
+("Wellcome Collection, CC BY 4.0", on `/results`). Both credit lines are printed in the figure caption and on `/resources`.
 
 ## 4. Page rules
 
@@ -119,3 +123,32 @@ Collection, CC BY 4.0"). Neither is used yet.
 5. Test ids the suites rely on: `headline-E*` (Ticker), `[data-needle]`, `pipeline-reduced`,
    `pipeline-static`, `hero-stage`, `hero-fallback`, `plausible`, `filing-explorer`, `chunk-panel`.
 6. Cut text: a sentence and a figure beat a paragraph.
+
+## 5. Phase 2 pages and pieces (6 December 2026)
+
+Each inner page is its own composition on the same tokens. Night hero with a photograph placed differently on each
+page (hanging figure right on `/experiments`, portrait plate left on `/results`, a bleed on the right half of
+`/methodology`, a framed plate on `/resources`), then sections alternating paper and night.
+
+| File | What | Notes |
+|---|---|---|
+| `lib/lab.ts` | Server-side builder for the laboratory | Turns canonical runs into small `LabQuestion` / `LabRun` objects (answer text, values with saved component status, evidence quotes clipped to 260 characters, tokens, latency, cost, `ScoreCase`). E2 becomes `LabAttempt` (completed or not, HTTP code, attempts), never an outcome. |
+| `components/lab/Bench.tsx` | `/experiments` bench | Question picker (radios), expected answer from the key, four columns E0/E1/E3/E4 with tokens read to scale, repeat pips, the recorded answer and saved outcome; the chosen run goes "under the glass" (full answer, evidence, run facts, scoring sheet). `data-bench-run`, `data-focus`, `bench-e2`. |
+| `components/ScoreWalkthrough.tsx` | The scoring sheet | Controlled: `current` is a `ScoreCase`; replays from the top when it changes; plays once when first seen; finished result with reduced motion, without JS and on the server. Presets are the five runs worth studying (`data-case-button`). |
+| `components/ExperimentExplorer.tsx` | "The five set-ups" tabs | Typeset tab index, slivers of paper for context size (one per 1,000 tokens), measured figures as a definition list, E2 as execution reliability, the E3 retrieved-chunk inspector, specimens (`AnswerCard`). |
+| `components/charts.tsx` | Results chart primitives | `ChartFrame` (title, chip, note, table fallback), `BarRows` (bar plus optional tick), `StackRows` (stacked parts), `Dumbbell` (with and without cache), `Legend`, `ChartDefs` (hatch pattern), `DataTable`. Marks are SVG scaled with CSS transforms (`transform-box: view-box`) so filter changes animate; rows are focusable with a CSS tooltip. |
+| `components/ResultsDashboard.tsx` | `/results` | Filters (sticky from `md`), six parts with a finding as headline, accuracy-vs-cost scatter drawn at its measured width with a cache toggle, question grid with arrow-key navigation (one tab stop), reliability by attempt result. E2 is a hatched placeholder or a completion count only. |
+| `components/ArchitectureExplorer.tsx` | `/methodology` | Ten parts in a CSS grid (container query at 700 px), connections measured with a ResizeObserver and routed orthogonally; `data-beam` for workflow/service hand-offs, `data-edge` for links from the inputs. Steps light the hand-offs and move marks along them (SMIL `animateMotion`; arrowheads only with reduced motion). Inspector bodies are rendered on the server from the real artifacts and passed in. |
+| `components/filing/TableScroll.tsx` | Wide filing tables | A table wider than five columns scrolls in its own focusable box with a cue ("8 columns: scroll the table sideways") and a fading right edge; the page never scrolls sideways. |
+| `data/artifacts.json` | Prompt and schema excerpts | Written by `scripts/sync-data.mjs`: the ANS_v2 system and user text, the opening and output fields of JUDGE_v2, field names, types and allowed values of both schemas, the docstring of `tools/build_final_results.py`. Passes the forbidden-string check; nothing from the answer key. |
+
+CSS families added in `globals.css` (all on the existing tokens): `.lab-*` (recorded stamp, question picker, bench
+columns, tabs, slivers), `.score-*` (scoring sheet), `.chart-*` (rows, tooltips, transitions), `.arch-*` (grid,
+nodes, inspector), `.table-scroll*`.
+
+The home pipeline scene (`story/FilingScene.tsx`) now uses the hero's language: fireplace HDRI at low intensity,
+one warm key light that follows the story with soft shadows on a dark-wood desk, fog to the night colour, Paper 001
+roughness and normal maps on the chunks, the model drawn as brass and ink rings round a dark lens (amber only on
+the light path of the retrieved chunks and, faintly, the lens rim while they arrive), and the answer as a paper
+slip with ledger-green ticks and a stamp. Steps, chunk picking, labels, reduced-motion and no-WebGL fallbacks are
+unchanged.

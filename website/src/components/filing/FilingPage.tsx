@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { int } from '@/lib/format';
+import { TableScroll } from './TableScroll';
 
 export interface FilingLine { n: number; text: string; evidence?: boolean }
 export type LineMark = 'evidence' | 'right' | 'wrong' | 'dim';
@@ -43,18 +44,17 @@ export function FilingPage({
   }
   flush();
 
-  return (
-    <div className={`sheet ${className}`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper-ink/15 px-4 py-2.5 sm:px-6">
-        <p className="fig text-[0.68rem] text-paper-ink/75">{title}</p>
-        <p className="fig text-[0.68rem] text-paper-ink/75">
-          lines {int(first)} to {int(last)}{totalLines ? ` of ${int(totalLines)}` : ''}
-        </p>
-      </div>
-      {header}
-      <div className="overflow-x-auto py-3">
-        <ol className="min-w-[19rem] text-[0.74rem] leading-[1.45] sm:text-[0.84rem]" aria-label={`${title}, lines ${first} to ${last}`}>
-          {lines.map((l) => {
+  // A table wider than five columns gets its own scroll box (TableScroll), so the page never scrolls sideways.
+  type Segment = { kind: 'line'; line: FilingLine } | { kind: 'wide'; lines: FilingLine[]; cols: number };
+  const segments: Segment[] = [];
+  for (const l of lines) {
+    const wideRow = isRow(l.text) && (width.get(l.n) ?? 0) > 5;
+    const prev = segments.at(-1);
+    if (wideRow && prev?.kind === 'wide') prev.lines.push(l);
+    else if (wideRow) segments.push({ kind: 'wide', lines: [l], cols: width.get(l.n) ?? 0 });
+    else segments.push({ kind: 'line', line: l });
+  }
+  const renderLine = (l: FilingLine) => {
             const mark = marks[l.n] ?? (highlightEvidence && l.evidence ? 'evidence' : undefined);
             const state = mark === 'evidence' || mark === 'right' ? 'right' : mark === 'wrong' ? 'wrong' : undefined;
             const cells = isRow(l.text) ? cellsOf(l.text) : null;
@@ -68,7 +68,7 @@ export function FilingPage({
               cells.length === 1 ? (
                 <span className="block py-1 text-[0.7rem] font-medium tracking-wide text-paper-ink/75">{label}</span>
               ) : (
-                <span className="grid items-baseline gap-x-3 py-1" style={{ gridTemplateColumns: `minmax(5.5rem, 1fr) repeat(${Math.max(1, max - 1)}, ${max > 5 ? 'clamp(3.4rem, 8.5vw, 4.6rem)' : 'clamp(3.6rem, 9vw, 4.9rem)'})` }}>
+                <span className="grid items-baseline gap-x-3 py-1" style={{ gridTemplateColumns: max > 5 ? `minmax(7rem, 12rem) repeat(${max - 1}, 4.1rem)` : `minmax(5.5rem, 1fr) repeat(${Math.max(1, max - 1)}, clamp(3.6rem, 9vw, 4.9rem))` }}>
                   <span className={head ? '' : state === 'right' ? 'font-medium' : ''}>{label}</span>
                   {(numeric ?? []).map((c, i) => (
                     <span key={i} className={`fig text-right ${head ? 'text-[0.64rem] leading-tight text-paper-ink/75' : i > 0 ? 'text-paper-ink/75' : state === 'right' ? 'font-medium' : ''}`}>{c}</span>
@@ -94,7 +94,30 @@ export function FilingPage({
                 )}
               </li>
             );
-          })}
+  };
+
+  return (
+    <div className={`sheet ${className}`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper-ink/15 px-4 py-2.5 sm:px-6">
+        <p className="fig text-[0.68rem] text-paper-ink/75">{title}</p>
+        <p className="fig text-[0.68rem] text-paper-ink/75">
+          lines {int(first)} to {int(last)}{totalLines ? ` of ${int(totalLines)}` : ''}
+        </p>
+      </div>
+      {header}
+      <div className="py-3">
+        <ol className="min-w-[19rem] text-[0.74rem] leading-[1.45] sm:text-[0.84rem]" aria-label={`${title}, lines ${first} to ${last}`}>
+          {segments.map((seg) =>
+            seg.kind === 'line' ? (
+              renderLine(seg.line)
+            ) : (
+              <li key={`t-${seg.lines[0]?.n}`} className="my-1" data-wide-table>
+                <TableScroll cols={seg.cols} label={`${title}, lines ${seg.lines[0]?.n} to ${seg.lines.at(-1)?.n}`}>
+                  <ol className="min-w-max text-[0.68rem] sm:text-[0.76rem]">{seg.lines.map(renderLine)}</ol>
+                </TableScroll>
+              </li>
+            ),
+          )}
         </ol>
       </div>
       {footer}

@@ -25,14 +25,7 @@ export interface SceneFonts { mono: string; sans: string; serif: string }
 
 const PAPER = '#f3eee3';
 const PAPER_INK = '#14110f';
-const LEDGER = '#63c79a';
-const SIGNAL = '#f2a531';
 const SIGNAL_DEEP = '#8a5300';
-const INK = '#0c0b0a';
-const INK_2 = '#161412';
-const RULE = '#34302a';
-const MUTED = '#9c9486';
-const SOFT = '#cfc8ba';
 const MISS = '#ef7d62';
 
 /** Logical size of one page drawing. The four strips a page is cut into are 256 units tall each. */
@@ -224,47 +217,48 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 /** The structured answer: one row per field, with an empty slot where each check will land. */
 export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneFonts): void {
+  // A slip of paper with the JSON fields typed on it, ink on cream, ruled like a ledger.
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const INK_SOFT = '#3f3930';
+  const INK_MUTED = '#665e52';
+  const HAIR = 'rgba(20,17,15,0.16)';
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
   ctx.scale(canvas.width / CARD_W, canvas.height / CARD_H);
-  roundRect(ctx, 3, 3, CARD_W - 6, CARD_H - 6, 4);
-  const bg = ctx.createLinearGradient(0, 0, 0, CARD_H);
-  bg.addColorStop(0, '#1f1c19');
-  bg.addColorStop(1, INK_2);
-  ctx.fillStyle = bg;
+  roundRect(ctx, 3, 3, CARD_W - 6, CARD_H - 6, 3);
+  ctx.fillStyle = '#f6f1e6';
   ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = 'rgba(242,165,49,0.5)';
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(20,17,15,0.25)';
   ctx.stroke();
 
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = SOFT;
+  ctx.fillStyle = PAPER_INK;
   ctx.font = `500 26px ${fonts.sans}`;
   ctx.fillText('Structured answer', 48, 66);
   ctx.textAlign = 'right';
-  ctx.fillStyle = MUTED;
+  ctx.fillStyle = INK_MUTED;
   ctx.font = `400 22px ${fonts.mono}`;
   ctx.fillText('JSON', CARD_W - 48, 66);
   ctx.textAlign = 'left';
-  ctx.fillStyle = RULE;
+  ctx.fillStyle = PAPER_INK;
   ctx.fillRect(48, 108, CARD_W - 96, 2);
 
   const rows: [string, string, string, string][] = [
-    ['answerable', 'true', 'abstention', SOFT],
-    ['value', String(f.value), 'value', SIGNAL],
-    ['unit', f.unit, 'unit', PAPER],
-    ['basis', f.basis, 'basis', PAPER],
-    ['evidence', `"${f.evidence}"`, 'evidence', SOFT],
+    ['answerable', 'true', 'abstention', INK_SOFT],
+    ['value', String(f.value), 'value', SIGNAL_DEEP],
+    ['unit', f.unit, 'unit', PAPER_INK],
+    ['basis', f.basis, 'basis', PAPER_INK],
+    ['evidence', `"${f.evidence}"`, 'evidence', INK_SOFT],
   ];
   rows.forEach(([key, val, check, color], i) => {
     const y = CARD_ROWS[i] ?? 0;
     if (i > 0) {
-      ctx.fillStyle = 'rgba(52,48,42,0.9)';
+      ctx.fillStyle = HAIR;
       ctx.fillRect(48, y - 46, CARD_W - 96, 1.5);
     }
-    ctx.fillStyle = MUTED;
+    ctx.fillStyle = INK_MUTED;
     ctx.font = `400 26px ${fonts.mono}`;
     ctx.fillText(`${key}:`, 48, y);
     ctx.fillStyle = color;
@@ -272,41 +266,43 @@ export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneF
     ctx.font = `${big ? 500 : 400} ${big ? 38 : i === 4 ? 22 : 28}px ${fonts.mono}`;
     ctx.fillText(fit(ctx, val, CARD_CHECK_X - 30 - 110 - 250), 250, y);
     ctx.textAlign = 'right';
-    ctx.fillStyle = MUTED;
+    ctx.fillStyle = INK_MUTED;
     ctx.font = `400 18px ${fonts.sans}`;
     ctx.fillText(check, CARD_CHECK_X - 34, y);
     ctx.textAlign = 'left';
     ctx.beginPath();
     ctx.arc(CARD_CHECK_X, y, 19, 0, Math.PI * 2);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(156,148,134,0.55)';
+    ctx.strokeStyle = 'rgba(20,17,15,0.3)';
     ctx.stroke();
   });
 
-  ctx.fillStyle = RULE;
+  ctx.fillStyle = PAPER_INK;
   ctx.fillRect(48, 596, CARD_W - 96, 2);
-  ctx.fillStyle = MUTED;
+  ctx.fillStyle = INK_MUTED;
   ctx.font = `400 24px ${fonts.sans}`;
   ctx.fillText('Scored against the answer key', 48, CARD_STAMP.y + CARD_STAMP.h / 2);
   ctx.setLineDash([8, 7]);
   ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(156,148,134,0.5)';
+  ctx.strokeStyle = 'rgba(20,17,15,0.3)';
   roundRect(ctx, CARD_STAMP.x, CARD_STAMP.y, CARD_STAMP.w, CARD_STAMP.h, 3);
   ctx.stroke();
   ctx.restore();
 }
 
+/** A tick in ledger green, drawn as if by pen: an open circle and a check. */
 export function drawCheck(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const s = canvas.width;
+  const GREEN = '#2f7d5b';
   ctx.clearRect(0, 0, s, s);
-  ctx.fillStyle = LEDGER;
+  ctx.strokeStyle = GREEN;
+  ctx.lineWidth = s * 0.07;
   ctx.beginPath();
-  ctx.arc(s / 2, s / 2, s / 2 - 2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = s * 0.12;
+  ctx.arc(s / 2, s / 2, s / 2 - s * 0.06, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = s * 0.11;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.beginPath();
@@ -316,16 +312,19 @@ export function drawCheck(canvas: HTMLCanvasElement): void {
   ctx.stroke();
 }
 
+/** The verdict as a rubber stamp: green ink outline and letters, no fill. */
 export function drawStamp(canvas: HTMLCanvasElement, text: string, fonts: SceneFonts): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const w = canvas.width;
   const h = canvas.height;
+  const GREEN = '#2f7d5b';
   ctx.clearRect(0, 0, w, h);
-  roundRect(ctx, 1, 1, w - 2, h - 2, h * 0.05);
-  ctx.fillStyle = LEDGER;
-  ctx.fill();
-  ctx.fillStyle = INK;
+  roundRect(ctx, 3, 3, w - 6, h - 6, h * 0.05);
+  ctx.lineWidth = h * 0.06;
+  ctx.strokeStyle = GREEN;
+  ctx.stroke();
+  ctx.fillStyle = GREEN;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = `600 ${h * 0.5}px ${fonts.sans}`;

@@ -271,6 +271,61 @@ if (wfFiles.every(([, f]) => existsSync(join(repo, 'workflows', f)))) {
   log('data workflows.json');
 }
 
+// ---------------------------------------------------------------- 3b. artifacts for the methodology inspector
+// Short, non-secret excerpts only: the system text of the answer prompt and its user template, the opening
+// and the output fields of the judge prompt, field names and allowed values of the two JSON schemas, and the
+// description at the top of the offline rebuild script. Nothing from the answer key is read here.
+const promptPart = (text, section) => {
+  const body = text.split('\n').filter((l) => !l.startsWith('#'));
+  const at = body.findIndex((l) => l.trim() === `=== ${section} ===`);
+  if (at < 0) return [];
+  const out = [];
+  for (const l of body.slice(at + 1)) {
+    if (/^=== .* ===$/.test(l.trim())) break;
+    out.push(l);
+  }
+  while (out.length && !out.at(-1).trim()) out.pop();
+  return out;
+};
+const versionOf = (text, key) => (text.match(new RegExp(`^# ${key}: (\\S+)`, 'm')) ?? [])[1] ?? null;
+const schemaFields = (schema) => {
+  const fields = [];
+  const walk = (props, prefix, required) => {
+    for (const [name, def] of Object.entries(props ?? {})) {
+      const type = def.type === 'array' ? `array of ${def.items?.type ?? 'items'}` : def.type;
+      fields.push({ name: prefix + name, type, required: (required ?? []).includes(name), enum: def.enum ?? null, nullable: def.nullable ?? false, description: def.description ?? null });
+      if (def.type === 'array' && def.items?.properties) walk(def.items.properties, `${prefix}${name}[].`, def.items.required);
+    }
+  };
+  walk(schema.properties, '', schema.required);
+  return fields;
+};
+const promptFiles = { answer: join(repo, 'prompts', 'answer_v2.txt'), judge: join(repo, 'prompts', 'judge_v2.txt') };
+const schemaFiles = { answer: join(repo, 'schema', 'answer_schema_v2.json'), judge: join(repo, 'schema', 'judge_schema.json') };
+const rebuildPath = join(repo, 'tools', 'build_final_results.py');
+if (Object.values(promptFiles).every(existsSync) && Object.values(schemaFiles).every(existsSync)) {
+  const answer = readFileSync(promptFiles.answer, 'utf8');
+  const judge = readFileSync(promptFiles.judge, 'utf8');
+  const judgeSystem = promptPart(judge, 'SYSTEM');
+  const artifacts = {
+    answer_prompt: { version: versionOf(answer, 'prompt_version'), file: 'prompts/answer_v2.txt', system: promptPart(answer, 'SYSTEM'), user: promptPart(answer, 'USER') },
+    judge_prompt: {
+      version: versionOf(judge, 'judge_version'),
+      file: 'prompts/judge_v2.txt',
+      opening: judgeSystem.slice(0, judgeSystem.findIndex((l) => !l.trim())),
+      sections: judgeSystem.filter((l) => /^[a-z_]+$/.test(l.trim())).map((l) => l.trim()),
+    },
+    answer_schema: { version: versionOf(answer, 'schema_version'), file: 'schema/answer_schema_v2.json', fields: schemaFields(readJson(schemaFiles.answer)) },
+    judge_schema: { file: 'schema/judge_schema.json', fields: schemaFields(readJson(schemaFiles.judge)) },
+    rebuild: existsSync(rebuildPath)
+      ? { file: 'tools/build_final_results.py', doc: (readFileSync(rebuildPath, 'utf8').match(/"""([\s\S]*?)"""/) ?? [])[1]?.trim().split('\n').map((l) => l.trimEnd()) ?? [] }
+      : null,
+  };
+  assertClean('artifacts.json', JSON.stringify(artifacts));
+  writeJson('artifacts.json', artifacts);
+  log('data artifacts.json');
+} else writeIfAbsent('artifacts.json', {});
+
 // ---------------------------------------------------------------- 4. n8n screenshots (optional)
 const shotsDir = join(repo, 'docs', 'screenshots');
 const shots = existsSync(shotsDir) ? readdirSync(shotsDir).filter((f) => /^n8n-.*\.png$/i.test(f)).sort() : [];

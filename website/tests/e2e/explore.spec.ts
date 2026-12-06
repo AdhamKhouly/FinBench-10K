@@ -82,14 +82,16 @@ test.describe('results dashboard', () => {
   });
 });
 
-test('methodology stepper moves between stages', async ({ page }) => {
+test('methodology inspector moves between parts of the architecture', async ({ page }) => {
   await page.goto('/methodology/');
   await ready(page);
-  const detail = page.getByTestId('stage-detail');
-  await expect(detail).toContainText('Stage 1 of 6');
-  await page.getByRole('button', { name: /Vertex AI/ }).click();
-  await expect(detail).toContainText('Stage 4 of 6');
-  await expect(detail).toContainText('WF-B');
-  await detail.getByRole('button', { name: 'Next stage' }).click();
-  await expect(detail).toContainText('Structured answer');
+  const inspector = page.getByTestId('arch-inspector');
+  await expect(inspector).toContainText('1 of 10');
+  await expect(page.getByTestId('arch-title')).toHaveText('Frozen filings');
+  await page.locator('[data-node="vertex"]').click();
+  await expect(inspector).toContainText('7 of 10');
+  await expect(inspector).toContainText('WF-B');
+  await expect(inspector).toContainText('Gemini 4 Argon');
+  await inspector.getByRole('button', { name: 'Next part' }).click();
+  await expect(page.getByTestId('arch-title')).toHaveText('Google Sheets run log');
 });

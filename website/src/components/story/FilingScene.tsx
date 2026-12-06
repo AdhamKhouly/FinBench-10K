@@ -4,8 +4,7 @@ import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import type { MotionValue } from 'motion/react';
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
-import { StageCanvas } from '@/components/stage3d/StageCanvas';
+import { Environment, StageCanvas, useTexture } from '@/components/stage3d/StageCanvas';
 import {
   CARD_CHECK_X, CARD_H, CARD_ROWS, CARD_STAMP, CARD_W,
   drawAtlas, drawCard, drawCheck, drawGlow, drawMissFrame, drawStamp, drawSweep, readFonts,
@@ -13,10 +12,18 @@ import {
 } from './sceneTextures';
 
 /* ---------------------------------------------------------------- downloaded assets (see ASSET_CREDITS.md)
-   Studio Small 03 by Greg Zaal, Poly Haven, CC0: a photographed dark studio with one soft box, used as
-   the environment the model core and its inner ring reflect. It is optional: the scene is complete
-   without it and gains the reflections when the file arrives, after the scene has mounted. */
-const ENV_URL = '/assets/3d/studio-small-03-256.hdr';
+   The reading room: the same CC0 files as the home hero. Fireplace HDRI (Greg Zaal, Poly Haven) as warm,
+   low environment light; the Dark Wood texture (Poly Haven) for the desk under the chunks; Paper 001
+   (ambientCG) roughness and normal maps so each chunk reads as a slip of paper. Every file is optional: the
+   scene is complete without it and gains it when it arrives. */
+const ASSETS = {
+  env: '/assets/redesign/hdri/fireplace-256.hdr',
+  wood: { map: '/assets/redesign/textures/dark-wood-diff-1024.webp', normal: '/assets/redesign/textures/dark-wood-nor-gl-1024.webp', rough: '/assets/redesign/textures/dark-wood-rough-1024.webp' },
+  paper: { normal: '/assets/redesign/textures/paper001-normal-1024.webp', rough: '/assets/redesign/textures/paper001-rough-1024.webp' },
+};
+// The model is an instrument, not a light source: brass and ink rings round a dark lens.
+const BRASS = '#a8844f';
+const INK = '#1c1915';
 
 /* ---------------------------------------------------------------- layout (world units)
    The story runs left to right: filing, chunk grid, model, answer. The camera follows it. */
@@ -154,9 +161,7 @@ interface Kit {
   glowAttr: THREE.InstancedBufferAttribute;
   tileMat: THREE.MeshStandardMaterial;
   trailGeo: THREE.BufferGeometry;
-  floorMat: THREE.ShaderMaterial;
-  coreGeo: THREE.IcosahedronGeometry;
-  coreEdges: THREE.EdgesGeometry;
+  lensGeo: THREE.CylinderGeometry;
   dispose: () => void;
 }
 
@@ -206,7 +211,7 @@ function buildKit(tiles: Tile[], facts: SceneFacts, small: boolean): Kit {
   const glowAttr = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3);
   glowAttr.setUsage(THREE.DynamicDrawUsage);
   tileGeo.setAttribute('aGlow', glowAttr);
-  const tileMat = new THREE.MeshStandardMaterial({ map: tex.atlas, roughness: 0.82, metalness: 0 });
+  const tileMat = new THREE.MeshStandardMaterial({ map: tex.atlas, roughness: 0.92, metalness: 0, envMapIntensity: 0.6 });
   tileMat.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nattribute vec4 aUv;\nattribute vec3 aGlow;\nvarying vec3 vGlow;')
@@ -231,45 +236,19 @@ function buildKit(tiles: Tile[], facts: SceneFacts, small: boolean): Kit {
   const trailGeo = new THREE.BufferGeometry();
   trailGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
 
-  // Ledger-grid floor that fades into the page background around the point of interest.
-  const floorMat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: {
-      uFocus: { value: new THREE.Vector3() }, // x, z, radius
-      uGlow: { value: new THREE.Vector3() }, // x, z, strength
-      uLine: { value: new THREE.Color('#4d463a') },
-      uAccent: { value: LIGHT.clone() },
-    },
-    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `
-      uniform vec3 uFocus; uniform vec3 uGlow; uniform vec3 uLine; uniform vec3 uAccent; varying vec3 vW;
-      float grid(vec2 p){ vec2 g = abs(fract(p - 0.5) - 0.5) / fwidth(p); return 1.0 - min(min(g.x, g.y), 1.0); }
-      void main(){
-        vec2 p = vW.xz;
-        float a = grid(p / 0.45) * 0.3 + grid(p / 1.8) * 0.55;
-        float d = length(p - uFocus.xy);
-        float fade = pow(smoothstep(uFocus.z, uFocus.z * 0.1, d), 1.6);
-        float gl = uGlow.z * smoothstep(3.2, 0.0, length(p - uGlow.xy));
-        vec3 col = mix(uLine, uAccent, clamp(gl, 0.0, 1.0));
-        gl_FragColor = vec4(col, a * fade * (0.75 + gl) + gl * 0.05 * fade);
-      }`,
-  });
-
-  const coreGeo = new THREE.IcosahedronGeometry(0.42, 0);
-  const coreEdges = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.56, 1));
+  // The lens at the centre of the instrument: a thin disc, faced towards the camera.
+  const lensGeo = new THREE.CylinderGeometry(0.6, 0.6, 0.035, 96, 1);
+  lensGeo.rotateX(Math.PI / 2);
 
   return {
     canvases: { atlas: atlasC, card: cardC, stamp: stampC },
-    tex, tileGeo, glowAttr, tileMat, trailGeo, floorMat, coreGeo, coreEdges,
+    tex, tileGeo, glowAttr, tileMat, trailGeo, lensGeo,
     dispose: () => {
       Object.values(tex).forEach((t) => t.dispose());
       tileGeo.dispose();
       tileMat.dispose();
       trailGeo.dispose();
-      floorMat.dispose();
-      coreGeo.dispose();
-      coreEdges.dispose();
+      lensGeo.dispose();
     },
   };
 }
@@ -302,24 +281,25 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
   const miss = tiles[MISS];
 
   const inst = useRef<THREE.InstancedMesh>(null);
-  const floor = useRef<THREE.Mesh>(null);
+  const desk = useRef<THREE.Mesh>(null);
+  const keyLight = useRef<THREE.DirectionalLight>(null);
+  const paperNormal = useTexture(ASSETS.paper.normal, { srgb: false, repeat: 1 });
+  const paperRough = useTexture(ASSETS.paper.rough, { srgb: false, repeat: 1 });
+  const woodMap = useTexture(ASSETS.wood.map, { repeat: 9, anisotropy: 8 });
+  const woodNormal = useTexture(ASSETS.wood.normal, { srgb: false, repeat: 9 });
+  const woodRough = useTexture(ASSETS.wood.rough, { srgb: false, repeat: 9 });
   const sweepG = useRef<THREE.Group>(null);
   const sweepMat = useRef<THREE.MeshBasicMaterial>(null);
   const missMat = useRef<THREE.MeshBasicMaterial>(null);
   const trailMat = useRef<THREE.LineBasicMaterial>(null);
   const model = useRef<THREE.Group>(null);
   const rings = useRef<(THREE.Mesh | null)[]>([]);
-  const core = useRef<THREE.Mesh>(null);
-  const coreMat = useRef<THREE.MeshPhysicalMaterial>(null);
-  const ringMat = useRef<THREE.MeshStandardMaterial>(null);
-  const lit = useRef(false);
-  const gl = useThree((s) => s.gl);
-  const halo = useRef<THREE.Mesh>(null);
-  const haloMat = useRef<THREE.MeshBasicMaterial>(null);
+  const lensMat = useRef<THREE.MeshPhysicalMaterial>(null);
+  const rimMat = useRef<THREE.MeshStandardMaterial>(null);
+  const scene3 = useThree((s) => s.scene);
   const beam = useRef<THREE.Mesh>(null);
   const beamMat = useRef<THREE.MeshBasicMaterial>(null);
   const card = useRef<THREE.Group>(null);
-  const cardGlow = useRef<THREE.MeshBasicMaterial>(null);
   const checks = useRef<(THREE.Mesh | null)[]>([]);
   const stamp = useRef<THREE.Mesh>(null);
   const stampMat = useRef<THREE.MeshBasicMaterial>(null);
@@ -362,35 +342,23 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
   }, [kit, facts, invalidate]);
   useEffect(() => () => kit.dispose(), [kit]);
 
-  // Studio reflections. Loaded after the first frames; a failure leaves the scene as it was.
+  // Paper relief on every chunk once the maps arrive.
   useEffect(() => {
-    let live = true;
-    const made: { dispose: () => void }[] = [];
-    new HDRLoader().load(ENV_URL, (hdr) => {
-      if (!live) {
-        hdr.dispose();
-        return;
-      }
-      hdr.mapping = THREE.EquirectangularReflectionMapping;
-      const pmrem = new THREE.PMREMGenerator(gl);
-      const env = pmrem.fromEquirectangular(hdr);
-      pmrem.dispose();
-      hdr.dispose();
-      made.push(env);
-      for (const m of [coreMat.current, ringMat.current]) {
-        if (!m) continue;
-        m.envMap = env.texture;
-        m.envMapRotation.set(0.35, 2.2, 0);
-        m.needsUpdate = true;
-      }
-      lit.current = true;
-      invalidate();
-    }, undefined, () => {});
-    return () => {
-      live = false;
-      made.forEach((m) => m.dispose());
-    };
-  }, [gl, kit, invalidate]);
+    const m = inst.current?.material as THREE.MeshStandardMaterial | undefined;
+    if (!paperNormal || !paperRough || !m) return;
+    m.normalMap = paperNormal;
+    m.normalScale.set(0.35, 0.35);
+    m.roughnessMap = paperRough;
+    m.needsUpdate = true;
+    invalidate();
+  }, [paperNormal, paperRough, invalidate]);
+  // The key light follows the story along the desk; its target has to be in the scene to be updated.
+  useEffect(() => {
+    const l = keyLight.current;
+    if (!l) return;
+    scene3.add(l.target);
+    return () => { scene3.remove(l.target); };
+  }, [scene3]);
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.1);
@@ -423,10 +391,12 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
     state.camera.position.set(cx + Math.sin(yaw) * dist, cy + dist * 0.085, Math.cos(yaw) * dist);
     state.camera.lookAt(_look.set(cx, cy, 0));
 
-    if (floor.current) floor.current.position.x = cx;
-    kit.floorMat.uniforms.uFocus!.value.set(cx, 0, 5 + dist * 0.75);
+    if (desk.current) desk.current.position.x = cx;
+    if (keyLight.current) {
+      keyLight.current.position.set(cx - 2.6, 5.2, 4.2);
+      keyLight.current.target.position.set(cx, FLOOR_Y, -0.4);
+    }
     const absorb = smooth(clamp01((travel - 0.3) / 0.5)) * (1 - 0.6 * smooth(reply)) + Math.sin(reply * Math.PI) * 0.35;
-    kit.floorMat.uniforms.uGlow!.value.set(MODEL.x, MODEL.z, 0.25 + absorb * 0.75);
 
     /* chunks */
     const mesh = inst.current;
@@ -457,7 +427,7 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
             sc *= (1 - 0.5 * tt) * (1 - smooth(clamp01((tt - 0.8) / 0.2)));
             glow += tt * 0.5;
           }
-          glowAttr.setXYZ(i, LIGHT.r * glow, LIGHT.g * glow, LIGHT.b * glow);
+          glowAttr.setXYZ(i, LIGHT.r * glow * 0.6, LIGHT.g * glow * 0.6, LIGHT.b * glow * 0.6);
         } else if (t.missed) {
           _c.lerp(MISSED, hit);
           glowAttr.setXYZ(i, MISS_C.r * hit * 0.14, MISS_C.g * hit * 0.14, MISS_C.b * hit * 0.14);
@@ -479,7 +449,7 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
         sweepG.current.position.set(GRID.x, lerp(half, -half, clamp01(sweep / 0.9)), 0).addScaledVector(GRID_N, 0.5);
         sweepG.current.visible = band > 0.01;
       }
-      if (sweepMat.current) sweepMat.current.opacity = band * 0.85;
+      if (sweepMat.current) sweepMat.current.opacity = band * 0.6;
       if (sweepG.current) {
         _p.set(-GRID_HALF_W - 0.3, 0.12, 0).applyQuaternion(GRID_Q).add(sweepG.current.position);
         place(labels.query.current, _p, state.camera, state.size.width, state.size.height, clamp01(band * 1.6));
@@ -496,19 +466,17 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
 
     if (trailMat.current) trailMat.current.opacity = Math.sin(clamp01(travel) * Math.PI) ** 0.7 * 0.55;
 
-    /* model: rings turn slowly on their own and faster as the chunks arrive */
-    if (model.current) model.current.scale.setScalar(1 + absorb * 0.1 + Math.sin(time * 1.3) * 0.012);
-    const spin = time * 0.22 + p * 0.9;
+    /* the instrument: two rings turn slowly like a gimbal, faster while the chunks arrive; the lens rim takes a
+       little of the amber light it receives, nothing more */
+    if (model.current) model.current.scale.setScalar(1 + absorb * 0.04);
+    const spin = time * 0.18 + p * 0.8;
     rings.current.forEach((r, i) => {
       if (!r) return;
       const dir = i % 2 ? -1 : 1;
-      r.rotation.set(1.15 + i * 0.5 + Math.sin(time * 0.2 + i) * 0.08, spin * dir * (1 + i * 0.35), i * 0.9);
+      r.rotation.set(i ? 1.2 + Math.sin(time * 0.2) * 0.05 : 0.18, spin * dir * (i ? 0.8 : 0.35), i ? 0.5 : 0);
     });
-    if (core.current) core.current.rotation.set(time * 0.11, spin * 0.6, 0);
-    // With the studio light loaded the core reads as cut glass, so it needs less glow of its own.
-    if (coreMat.current) coreMat.current.emissiveIntensity = (lit.current ? 0.12 : 0.35) + absorb * (lit.current ? 0.6 : 0.95) + Math.sin(time * 1.7) * 0.05;
-    if (halo.current) halo.current.quaternion.copy(state.camera.quaternion);
-    if (haloMat.current) haloMat.current.opacity = 0.2 + absorb * 0.5;
+    if (rimMat.current) rimMat.current.emissiveIntensity = absorb * 0.35;
+    if (lensMat.current) lensMat.current.opacity = 0.62 + absorb * 0.1;
 
     /* answer card */
     if (card.current) {
@@ -533,20 +501,39 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
     const settle = clamp01((check - 0.72) / 0.22);
     if (stamp.current) stamp.current.scale.setScalar(Math.max(0.0001, settle <= 0 ? 0 : lerp(1.5, 1, outCubic(settle))));
     if (stampMat.current) stampMat.current.opacity = clamp01(settle * 2);
-    if (cardGlow.current) cardGlow.current.opacity = reply * 0.06 + smooth(settle) * 0.22;
   });
 
   return (
     <>
-      <hemisphereLight args={['#fff4e0', '#2a241c', 1.35]} />
-      <directionalLight position={[3.5, 5, 7]} intensity={2.3} color="#ffeed2" />
-      <directionalLight position={[-6, 2.5, -5]} intensity={2.2} color="#f2a531" />
+      <fog attach="fog" args={['#0c0b0a', 7, 17]} />
+      <Environment url={ASSETS.env} intensity={0.45} rotation={1.1} />
+      <hemisphereLight args={['#ffe2bd', '#120e0a', 0.55]} />
+      {/* the lamp: one warm key light from the upper left, soft shadows on the desk */}
+      <directionalLight
+        ref={keyLight}
+        position={[-6, 5.2, 4.2]}
+        intensity={2.6}
+        color="#ffd9a8"
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-camera-left={-6}
+        shadow-camera-right={6}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
+        shadow-camera-near={0.5}
+        shadow-camera-far={20}
+        shadow-bias={-0.0008}
+        shadow-radius={8}
+      />
+      <pointLight position={[MODEL.x - 0.6, 1.4, 1.6]} intensity={1.2} distance={6} decay={2} color="#ffcf94" />
 
-      <mesh ref={floor} rotation-x={-Math.PI / 2} position={[0, FLOOR_Y, 0]} material={kit.floorMat} renderOrder={-2}>
-        <planeGeometry args={[60, 60]} />
+      <mesh ref={desk} rotation-x={-Math.PI / 2} position={[0, FLOOR_Y, 0]} receiveShadow>
+        <planeGeometry args={[46, 60]} />
+        <meshStandardMaterial color={woodMap ? '#8a7666' : '#2a1d13'} map={woodMap} normalMap={woodNormal} roughnessMap={woodRough} roughness={woodRough ? 1 : 0.7} metalness={0} envMapIntensity={0.35} />
       </mesh>
 
-      <instancedMesh ref={inst} args={[kit.tileGeo, kit.tileMat, N]} frustumCulled={false} onClick={onClick} onPointerMove={onMove} onPointerOut={onOut} />
+      <instancedMesh ref={inst} args={[kit.tileGeo, kit.tileMat, N]} frustumCulled={false} castShadow receiveShadow onClick={onClick} onPointerMove={onMove} onPointerOut={onOut} />
 
       <group ref={sweepG} quaternion={GRID_Q} visible={false}>
         <mesh position={[0, 0.2, 0]} renderOrder={3}>
@@ -569,30 +556,28 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
       </lineSegments>
 
       <group ref={model} position={MODEL}>
-        <mesh ref={halo} renderOrder={-1}>
-          <planeGeometry args={[3.6, 3.6]} />
-          <meshBasicMaterial ref={haloMat} map={kit.tex.glow} color="#d98a1c" transparent opacity={0.2} depthWrite={false} blending={THREE.AdditiveBlending} />
+        {/* the lens: dark glass with a brass rim */}
+        <mesh geometry={kit.lensGeo} castShadow>
+          <meshPhysicalMaterial ref={lensMat} color="#15130f" roughness={0.06} metalness={0.1} clearcoat={1} clearcoatRoughness={0.04} envMapIntensity={1.4} transparent opacity={0.62} />
         </mesh>
-        <mesh ref={core} geometry={kit.coreGeo}>
-          <meshPhysicalMaterial ref={coreMat} color="#3a2606" emissive="#f2a531" emissiveIntensity={0.35} roughness={0.12} metalness={0.7} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={1.5} flatShading />
+        <mesh castShadow>
+          <torusGeometry args={[0.62, 0.028, 16, 128]} />
+          <meshStandardMaterial ref={rimMat} color={BRASS} metalness={1} roughness={0.28} emissive="#f2a531" emissiveIntensity={0} envMapIntensity={1.2} />
         </mesh>
-        <lineSegments geometry={kit.coreEdges}>
-          <lineBasicMaterial color="#f2a531" transparent opacity={0.28} depthWrite={false} blending={THREE.AdditiveBlending} />
-        </lineSegments>
-        {[0.74, 0.9, 1.06].map((r, i) => (
+        <mesh>
+          <sphereGeometry args={[0.05, 24, 16]} />
+          <meshStandardMaterial color={BRASS} metalness={1} roughness={0.3} />
+        </mesh>
+        {[0.86, 1.02].map((r, i) => (
           <mesh
             key={r}
+            castShadow
             ref={(el) => {
               rings.current[i] = el;
             }}
           >
-            <torusGeometry args={[r, i === 0 ? 0.018 : 0.01, i === 0 ? 12 : 6, 120, i === 1 ? Math.PI * 1.55 : Math.PI * 2]} />
-            {i === 0 ? (
-              // The inner ring is polished metal: it shows the studio light once that has loaded.
-              <meshStandardMaterial ref={ringMat} color="#f2a531" emissive="#f2a531" emissiveIntensity={0.3} metalness={1} roughness={0.25} envMapIntensity={1} />
-            ) : (
-              <meshBasicMaterial color={i === 2 ? '#cfc8ba' : '#f2a531'} transparent opacity={[0.95, 0.7, 0.32][i]} depthWrite={false} blending={THREE.AdditiveBlending} />
-            )}
+            <torusGeometry args={[r, i ? 0.012 : 0.022, 12, 160, i ? Math.PI * 1.7 : Math.PI * 2]} />
+            <meshStandardMaterial color={i ? INK : BRASS} metalness={i ? 0.5 : 1} roughness={i ? 0.45 : 0.3} envMapIntensity={1} />
           </mesh>
         ))}
       </group>
@@ -603,10 +588,6 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
       </mesh>
 
       <group ref={card} position={ANSWER} scale={0.0001}>
-        <mesh position={[0, 0, -0.02]} renderOrder={4}>
-          <planeGeometry args={[CARD_WU * 1.45, CARD_HU * 1.5]} />
-          <meshBasicMaterial ref={cardGlow} map={kit.tex.glow} color="#63c79a" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
-        </mesh>
         <mesh renderOrder={5}>
           <planeGeometry args={[CARD_WU, CARD_HU]} />
           <meshBasicMaterial map={kit.tex.card} transparent depthWrite={false} />
@@ -639,7 +620,7 @@ export default function FilingScene({ progress, topK, facts, active = true, onRe
   const miss = useRef<HTMLDivElement>(null);
   return (
     <>
-      <StageCanvas flat active={active} onReady={onReady} camera={{ position: [DOC.x, 0.3, 9], fov: FOV, near: 0.1, far: 90 }} data-testid="pipeline-3d">
+      <StageCanvas active={active} onReady={onReady} shadows="soft" gl={{ toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }} camera={{ position: [DOC.x, 0.3, 9], fov: FOV, near: 0.1, far: 90 }} data-testid="pipeline-3d">
         <Scene progress={progress} topK={topK} facts={facts} labels={{ query, miss }} onPick={onPick} />
       </StageCanvas>
       {/* Labels follow points in the scene; the scene positions them every frame. */}
