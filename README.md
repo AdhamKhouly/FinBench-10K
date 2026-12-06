@@ -91,8 +91,6 @@ We also built a website that explains the project step by step:
 
 ## Limitations
 
-This is a small study: eight questions on two companies. The answer key still needs to be checked by a
-second team member, and the costs are estimates from Google's price list, not real bills. More detail is in
-the [report](report/FinBench-10K_Report.pdf).
+This is a small study: eight questions on two companies. 
 
 The filings are public documents from SEC EDGAR. MIT licence.
