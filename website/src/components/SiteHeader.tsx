@@ -3,8 +3,19 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Icon } from '@/components/icons';
 import { ROUTES } from '@/lib/site';
+
+/** The folded-corner page with one amber line: the filing and the row the model has to find. */
+export function Mark({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={(size * 26) / 22} viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M1 1h14l6 6v18H1z" fill="#f3eee3" />
+      <path d="M15 1v6h6" fill="none" stroke="#0c0b0a" strokeWidth="1.2" />
+      <path d="M5 12h12M5 20h7" stroke="#14110f" strokeOpacity="0.45" strokeWidth="1.4" />
+      <path d="M4 16h14" stroke="#f2a531" strokeWidth="3.2" />
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname() ?? '/';
@@ -19,27 +30,23 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-ink/90 backdrop-blur-md">
-      <div className="wrap flex h-14 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 rounded-sm" aria-label="FinBench-10K home" onClick={() => setOpen(false)}>
-          <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true">
-            <path d="M1 1h14l6 6v18H1z" fill="#eef2ea" />
-            <path d="M15 1v6h6" fill="none" stroke="#0b1215" strokeWidth="1.2" />
-            <path d="M5 12h12M5 16h12M5 20h7" stroke="#1c6e56" strokeWidth="1.6" />
-          </svg>
-          <span className="font-display text-[1.2rem] leading-none tracking-tight">
-            FinBench<span className="fig text-[0.95rem] text-ledger">-10K</span>
+    <header className="night sticky top-0 z-50 border-b border-rule bg-night/92 backdrop-blur-md">
+      <div className="wrap flex h-14 items-center justify-between gap-6">
+        <Link href="/" className="flex items-center gap-3 rounded-sm" aria-label="FinBench-10K home" onClick={() => setOpen(false)}>
+          <Mark />
+          <span className="font-display text-[1.28rem] leading-none tracking-[-0.02em]">
+            FinBench<span className="text-muted">-10K</span>
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-7">
             {ROUTES.map((r) => (
               <li key={r.href}>
                 <Link
                   href={r.href}
                   aria-current={isActive(r.href) ? 'page' : undefined}
-                  className="rounded-sm px-3 py-2 text-[0.9rem] text-soft transition-colors hover:text-paper aria-[current=page]:text-ledger"
+                  className="relative block py-4 text-[0.86rem] text-soft transition-colors after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-amber after:transition-transform after:duration-300 hover:text-fg hover:after:scale-x-100 aria-[current=page]:text-fg aria-[current=page]:after:scale-x-100"
                 >
                   {r.label}
                 </Link>
@@ -48,30 +55,25 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="btn md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <Icon name={open ? 'x' : 'menu'} size={18} />
+        <button type="button" className="btn min-w-[5.5rem] lg:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
           {open ? 'Close' : 'Menu'}
         </button>
       </div>
 
       {open ? (
-        <nav id="mobile-nav" aria-label="Primary, mobile" className="border-t border-rule bg-ink md:hidden">
-          <ul className="wrap grid gap-1 py-3">
-            {ROUTES.map((r) => (
-              <li key={r.href}>
+        <nav id="mobile-nav" aria-label="Primary, mobile" className="night absolute inset-x-0 top-full h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-rule lg:hidden">
+          <ul className="wrap py-4">
+            {ROUTES.map((r, i) => (
+              <li key={r.href} className="border-b border-rule">
                 <Link
                   href={r.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(r.href) ? 'page' : undefined}
-                  className="block rounded-sm px-2 py-3 text-lg text-soft aria-[current=page]:text-ledger"
+                  className="flex items-baseline gap-4 py-4 font-display text-[2rem] leading-none tracking-[-0.02em] text-soft aria-[current=page]:text-fg"
                 >
+                  <span className="fig w-6 text-xs text-muted" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   {r.label}
+                  {isActive(r.href) ? <span aria-hidden="true" className="ml-auto h-[3px] w-8 self-center bg-amber" /> : null}
                 </Link>
               </li>
             ))}

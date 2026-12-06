@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
+import { Fraunces, IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { metrics } from '@/lib/data';
@@ -7,9 +7,10 @@ import { pct } from '@/lib/format';
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const display = Newsreader({ subsets: ['latin'], variable: '--font-newsreader', display: 'swap', style: ['normal', 'italic'] });
-const sans = IBM_Plex_Sans({ subsets: ['latin'], variable: '--font-plex-sans', display: 'swap', weight: ['400', '500', '600'] });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono', display: 'swap', weight: ['400', '500'] });
+// Self-hosted at build time by next/font. Families and licences: ASSETS.md.
+const display = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap', axes: ['opsz'] });
+const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono', display: 'swap', weight: ['400', '500'], preload: false });
 
 const b = metrics.by_experiment;
 const description = `A benchmark of how much of a 10-K a language model needs to answer financial questions. ${metrics.counts.questions} questions on two fiscal 2026 filings: no context ${pct(b.E0.accuracy)}, full filing ${pct(b.E1.accuracy)}, retrieval ${pct(b.E3.accuracy)}, oracle excerpt ${pct(b.E4.accuracy)}.`;
@@ -24,12 +25,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: '#0b1215', colorScheme: 'dark', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0c0b0a', colorScheme: 'dark', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
-      <body className="min-h-dvh bg-ink text-paper">
+      <body className="night min-h-dvh">
         <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100]">
           Skip to content
         </a>

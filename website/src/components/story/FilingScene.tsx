@@ -1,10 +1,11 @@
 'use client';
 
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import type { MotionValue } from 'motion/react';
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
+import { StageCanvas } from '@/components/stage3d/StageCanvas';
 import {
   CARD_CHECK_X, CARD_H, CARD_ROWS, CARD_STAMP, CARD_W,
   drawAtlas, drawCard, drawCheck, drawGlow, drawMissFrame, drawStamp, drawSweep, readFonts,
@@ -59,11 +60,12 @@ const AXIS_Y = new THREE.Vector3(0, 1, 0);
 const AXIS_Z = new THREE.Vector3(0, 0, 1);
 
 const WHITE = new THREE.Color(1, 1, 1);
-const SELECTED = new THREE.Color(0.56, 1, 0.84);
-const DIMMED = new THREE.Color(0.13, 0.18, 0.21);
-const MISSED = new THREE.Color(0.5, 0.4, 0.26);
-const LEDGER = new THREE.Color('#5fd0a8');
-const AMBER = new THREE.Color('#f0b354');
+const SELECTED = new THREE.Color(1, 0.86, 0.6);
+const DIMMED = new THREE.Color(0.16, 0.145, 0.125);
+const MISSED = new THREE.Color(0.52, 0.3, 0.24);
+// The model's light is amber; vermilion marks what retrieval missed; green appears only on the verdict.
+const LIGHT = new THREE.Color('#f2a531');
+const MISS_C = new THREE.Color('#ef7d62');
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -236,8 +238,8 @@ function buildKit(tiles: Tile[], facts: SceneFacts, small: boolean): Kit {
     uniforms: {
       uFocus: { value: new THREE.Vector3() }, // x, z, radius
       uGlow: { value: new THREE.Vector3() }, // x, z, strength
-      uLine: { value: new THREE.Color('#3c5560') },
-      uAccent: { value: LEDGER.clone() },
+      uLine: { value: new THREE.Color('#4d463a') },
+      uAccent: { value: LIGHT.clone() },
     },
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: `
@@ -288,7 +290,10 @@ const cardY = (ly: number) => (0.5 - ly / CARD_H) * CARD_HU;
 
 interface Labels { query: RefObject<HTMLDivElement | null>; miss: RefObject<HTMLDivElement | null> }
 
-function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number>; topK: number; facts: SceneFacts; labels: Labels }) {
+/** What a click on the chunk grid selected: a retrieved chunk (by its place in the retrieval order) or the missed passage. */
+export type ScenePick = { kind: 'chunk'; order: number } | { kind: 'miss' };
+
+function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValue<number>; topK: number; facts: SceneFacts; labels: Labels; onPick?: (p: ScenePick) => void }) {
   const tiles = useMemo(() => buildTiles(topK), [topK]);
   const small = useThree((s) => s.size.width < 480);
   const invalidate = useThree((s) => s.invalidate);
@@ -320,6 +325,29 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
   const stampMat = useRef<THREE.MeshBasicMaterial>(null);
   const smoothP = useRef(progress.get());
   const clock = useRef(0);
+
+  // Chunks can be read while the grid is on show: from the retrieval sweep until they leave for the model.
+  const pickable = (id: number | undefined): ScenePick | null => {
+    const p = smoothP.current;
+    if (id === undefined || p < 1.55 || p > 2.75) return null;
+    const t = tiles[id];
+    if (t?.selected) return { kind: 'chunk', order: t.order };
+    if (t?.missed) return { kind: 'miss' };
+    return null;
+  };
+  const onClick = (e: ThreeEvent<MouseEvent>) => {
+    const hit = pickable(e.instanceId);
+    if (!hit) return;
+    e.stopPropagation();
+    onPick?.(hit);
+  };
+  // The cursor is set on the element the event came from (the canvas), not through the renderer.
+  const cursor = (e: ThreeEvent<PointerEvent>, value: string) => {
+    const el = e.nativeEvent.target as HTMLElement | null;
+    if (el?.style) el.style.cursor = value;
+  };
+  const onMove = (e: ThreeEvent<PointerEvent>) => cursor(e, pickable(e.instanceId) ? 'pointer' : '');
+  const onOut = (e: ThreeEvent<PointerEvent>) => cursor(e, '');
 
   useEffect(() => {
     let live = true;
@@ -429,10 +457,10 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
             sc *= (1 - 0.5 * tt) * (1 - smooth(clamp01((tt - 0.8) / 0.2)));
             glow += tt * 0.5;
           }
-          glowAttr.setXYZ(i, LEDGER.r * glow, LEDGER.g * glow, LEDGER.b * glow);
+          glowAttr.setXYZ(i, LIGHT.r * glow, LIGHT.g * glow, LIGHT.b * glow);
         } else if (t.missed) {
           _c.lerp(MISSED, hit);
-          glowAttr.setXYZ(i, AMBER.r * hit * 0.12, AMBER.g * hit * 0.12, AMBER.b * hit * 0.12);
+          glowAttr.setXYZ(i, MISS_C.r * hit * 0.14, MISS_C.g * hit * 0.14, MISS_C.b * hit * 0.14);
         } else {
           _c.lerp(DIMMED, hit * 0.9);
         }
@@ -510,20 +538,20 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
 
   return (
     <>
-      <hemisphereLight args={['#f4f8f4', '#2c3d44', 1.6]} />
-      <directionalLight position={[3.5, 5, 7]} intensity={2.25} color="#fff8ec" />
-      <directionalLight position={[-6, 2.5, -5]} intensity={2.6} color="#5fd0a8" />
+      <hemisphereLight args={['#fff4e0', '#2a241c', 1.35]} />
+      <directionalLight position={[3.5, 5, 7]} intensity={2.3} color="#ffeed2" />
+      <directionalLight position={[-6, 2.5, -5]} intensity={2.2} color="#f2a531" />
 
       <mesh ref={floor} rotation-x={-Math.PI / 2} position={[0, FLOOR_Y, 0]} material={kit.floorMat} renderOrder={-2}>
         <planeGeometry args={[60, 60]} />
       </mesh>
 
-      <instancedMesh ref={inst} args={[kit.tileGeo, kit.tileMat, N]} frustumCulled={false} />
+      <instancedMesh ref={inst} args={[kit.tileGeo, kit.tileMat, N]} frustumCulled={false} onClick={onClick} onPointerMove={onMove} onPointerOut={onOut} />
 
       <group ref={sweepG} quaternion={GRID_Q} visible={false}>
         <mesh position={[0, 0.2, 0]} renderOrder={3}>
           <planeGeometry args={[GRID_HALF_W * 2 + 0.7, 0.5]} />
-          <meshBasicMaterial ref={sweepMat} map={kit.tex.sweep} color="#5fd0a8" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <meshBasicMaterial ref={sweepMat} map={kit.tex.sweep} color="#f2a531" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
         </mesh>
       </group>
 
@@ -537,19 +565,19 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
       ) : null}
 
       <lineSegments geometry={kit.trailGeo} renderOrder={1}>
-        <lineBasicMaterial ref={trailMat} color="#5fd0a8" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <lineBasicMaterial ref={trailMat} color="#f2a531" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </lineSegments>
 
       <group ref={model} position={MODEL}>
         <mesh ref={halo} renderOrder={-1}>
           <planeGeometry args={[3.6, 3.6]} />
-          <meshBasicMaterial ref={haloMat} map={kit.tex.glow} color="#3fb892" transparent opacity={0.2} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <meshBasicMaterial ref={haloMat} map={kit.tex.glow} color="#d98a1c" transparent opacity={0.2} depthWrite={false} blending={THREE.AdditiveBlending} />
         </mesh>
         <mesh ref={core} geometry={kit.coreGeo}>
-          <meshPhysicalMaterial ref={coreMat} color="#0b3a31" emissive="#5fd0a8" emissiveIntensity={0.35} roughness={0.12} metalness={0.7} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={1.5} flatShading />
+          <meshPhysicalMaterial ref={coreMat} color="#3a2606" emissive="#f2a531" emissiveIntensity={0.35} roughness={0.12} metalness={0.7} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={1.5} flatShading />
         </mesh>
         <lineSegments geometry={kit.coreEdges}>
-          <lineBasicMaterial color="#5fd0a8" transparent opacity={0.28} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <lineBasicMaterial color="#f2a531" transparent opacity={0.28} depthWrite={false} blending={THREE.AdditiveBlending} />
         </lineSegments>
         {[0.74, 0.9, 1.06].map((r, i) => (
           <mesh
@@ -561,9 +589,9 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
             <torusGeometry args={[r, i === 0 ? 0.018 : 0.01, i === 0 ? 12 : 6, 120, i === 1 ? Math.PI * 1.55 : Math.PI * 2]} />
             {i === 0 ? (
               // The inner ring is polished metal: it shows the studio light once that has loaded.
-              <meshStandardMaterial ref={ringMat} color="#5fd0a8" emissive="#5fd0a8" emissiveIntensity={0.3} metalness={1} roughness={0.25} envMapIntensity={1} />
+              <meshStandardMaterial ref={ringMat} color="#f2a531" emissive="#f2a531" emissiveIntensity={0.3} metalness={1} roughness={0.25} envMapIntensity={1} />
             ) : (
-              <meshBasicMaterial color={i === 2 ? '#c3cfc9' : '#5fd0a8'} transparent opacity={[0.95, 0.7, 0.32][i]} depthWrite={false} blending={THREE.AdditiveBlending} />
+              <meshBasicMaterial color={i === 2 ? '#cfc8ba' : '#f2a531'} transparent opacity={[0.95, 0.7, 0.32][i]} depthWrite={false} blending={THREE.AdditiveBlending} />
             )}
           </mesh>
         ))}
@@ -571,13 +599,13 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
 
       <mesh ref={beam} renderOrder={1}>
         <planeGeometry args={[1, 0.02]} />
-        <meshBasicMaterial ref={beamMat} color="#5fd0a8" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial ref={beamMat} color="#f2a531" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
 
       <group ref={card} position={ANSWER} scale={0.0001}>
         <mesh position={[0, 0, -0.02]} renderOrder={4}>
           <planeGeometry args={[CARD_WU * 1.45, CARD_HU * 1.5]} />
-          <meshBasicMaterial ref={cardGlow} map={kit.tex.glow} color="#5fd0a8" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <meshBasicMaterial ref={cardGlow} map={kit.tex.glow} color="#63c79a" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
         </mesh>
         <mesh renderOrder={5}>
           <planeGeometry args={[CARD_WU, CARD_HU]} />
@@ -606,22 +634,14 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
   );
 }
 
-export default function FilingScene({ progress, topK, facts, active = true }: { progress: MotionValue<number>; topK: number; facts: SceneFacts; active?: boolean }) {
+export default function FilingScene({ progress, topK, facts, active = true, onReady, onPick }: { progress: MotionValue<number>; topK: number; facts: SceneFacts; active?: boolean; onReady?: () => void; onPick?: (p: ScenePick) => void }) {
   const query = useRef<HTMLDivElement>(null);
   const miss = useRef<HTMLDivElement>(null);
   return (
     <>
-      <Canvas
-        flat
-        frameloop={active ? 'always' : 'never'}
-        dpr={[1, 1.75]}
-        camera={{ position: [DOC.x, 0.3, 9], fov: FOV, near: 0.1, far: 90 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        aria-hidden="true"
-        data-testid="pipeline-3d"
-      >
-        <Scene progress={progress} topK={topK} facts={facts} labels={{ query, miss }} />
-      </Canvas>
+      <StageCanvas flat active={active} onReady={onReady} camera={{ position: [DOC.x, 0.3, 9], fov: FOV, near: 0.1, far: 90 }} data-testid="pipeline-3d">
+        <Scene progress={progress} topK={topK} facts={facts} labels={{ query, miss }} onPick={onPick} />
+      </StageCanvas>
       {/* Labels follow points in the scene; the scene positions them every frame. */}
       <div ref={query} className="scene-anchor" style={{ opacity: 0 }}>
         <div className="scene-label scene-label-query">question: {facts.query}</div>

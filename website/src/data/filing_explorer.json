@@ -1,0 +1,1026 @@
+{
+ "total_lines": {
+  "costco": 1732,
+  "nike": 2604
+ },
+ "find": {
+  "qid": "C01",
+  "rows": [
+   {
+    "key": "net_sales",
+    "source": "costco",
+    "n": 751
+   },
+   {
+    "key": "total_revenue",
+    "source": "costco",
+    "n": 753
+   },
+   {
+    "key": "us_segment",
+    "source": "costco",
+    "n": 1506
+   }
+  ]
+ },
+ "questions": {
+  "C01": {
+   "location": "Item 8, Consolidated Statements of Income, line 753 (row repeats in Note 11, line 1521)",
+   "calculation": null,
+   "formulas": [],
+   "windows": [
+    {
+     "source": "costco",
+     "start": 747,
+     "end": 759,
+     "lines": [
+      {
+       "n": 747,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 748,
+       "text": "| 52 Weeks Ended |"
+      },
+      {
+       "n": 749,
+       "text": "| August 30, 2026 | August 31, 2025 | September 1, 2024 |"
+      },
+      {
+       "n": 750,
+       "text": "| REVENUE |"
+      },
+      {
+       "n": 751,
+       "text": "| Net sales | 297,247 | 269,912 | 249,625 |"
+      },
+      {
+       "n": 752,
+       "text": "| Membership fees | 5,907 | 5,323 | 4,828 |"
+      },
+      {
+       "n": 753,
+       "text": "| Total revenue | 303,154 | 275,235 | 254,453 |",
+       "evidence": true
+      },
+      {
+       "n": 754,
+       "text": "| OPERATING EXPENSES |"
+      },
+      {
+       "n": 755,
+       "text": "| Merchandise costs | 264,279 | 239,886 | 222,358 |"
+      },
+      {
+       "n": 756,
+       "text": "| Selling, general and administrative | 27,190 | 24,966 | 22,810 |"
+      },
+      {
+       "n": 757,
+       "text": "| Operating income | 11,685 | 10,383 | 9,285 |"
+      },
+      {
+       "n": 758,
+       "text": "| OTHER INCOME (EXPENSE) |"
+      },
+      {
+       "n": 759,
+       "text": "| Interest expense | (145) | (154) | (169) |"
+      }
+     ]
+    },
+    {
+     "source": "costco",
+     "start": 1500,
+     "end": 1512,
+     "lines": [
+      {
+       "n": 1500,
+       "text": "The chief operating decision maker (CODM) is the Company's Chief Executive Officer, President, and Director. The CODM uses the metrics outlined in the table below, along with internal management reports, to evaluate performance, monitor actual results versus budget and prior year results, and make s …"
+      },
+      {
+       "n": 1501,
+       "text": "The following table provides the revenue, significant expenses, and operating income for the Company's reportable segments:"
+      },
+      {
+       "n": 1502,
+       "text": ""
+      },
+      {
+       "n": 1503,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 1504,
+       "text": "| 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 1505,
+       "text": "| United States |"
+      },
+      {
+       "n": 1506,
+       "text": "| Total revenue | 219,823 | 200,046 | 184,143 |"
+      },
+      {
+       "n": 1507,
+       "text": "| Merchandise costs | 191,440 | 174,021 | 160,573 |"
+      },
+      {
+       "n": 1508,
+       "text": "| Selling, general and administrative expenses | 20,736 | 19,147 | 17,353 |"
+      },
+      {
+       "n": 1509,
+       "text": "| Operating income | 7,647 | 6,878 | 6,217 |"
+      },
+      {
+       "n": 1510,
+       "text": "| Canada |"
+      },
+      {
+       "n": 1511,
+       "text": "| Total revenue | 40,561 | 36,923 | 34,874 |"
+      },
+      {
+       "n": 1512,
+       "text": "| Merchandise costs | 35,287 | 32,204 | 30,543 |"
+      }
+     ]
+    }
+   ]
+  },
+  "C02": {
+   "location": "Item 7 MD&A, \"Gross Margin\" table, lines 549 (net sales), 551 (gross margin), 552 (percentage)",
+   "calculation": "32,968 / 297,247 = 11.0911% → 11.09%",
+   "formulas": [
+    {
+     "label": "Gross margin percentage",
+     "formula": "32968/297247*100"
+    }
+   ],
+   "windows": [
+    {
+     "source": "costco",
+     "start": 543,
+     "end": 557,
+     "lines": [
+      {
+       "n": 543,
+       "text": "As previously reported, we increased annual membership fees in the U.S. and Canada, effective September 1, 2024. We account for membership fee revenue on a deferred basis, recognized ratably over the one-year membership period. The fee income increase accounted for approximately 30% and 40% of membe …"
+      },
+      {
+       "n": 544,
+       "text": ""
+      },
+      {
+       "n": 545,
+       "text": "Gross Margin"
+      },
+      {
+       "n": 546,
+       "text": ""
+      },
+      {
+       "n": 547,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 548,
+       "text": "| 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 549,
+       "text": "| Net sales | 297,247 | 269,912 | 249,625 |",
+       "evidence": true
+      },
+      {
+       "n": 550,
+       "text": "| Less merchandise costs | 264,279 | 239,886 | 222,358 |"
+      },
+      {
+       "n": 551,
+       "text": "| Gross margin | 32,968 | 30,026 | 27,267 |",
+       "evidence": true
+      },
+      {
+       "n": 552,
+       "text": "| Gross margin percentage | 11.09% | 11.12% | 10.92% |",
+       "evidence": true
+      },
+      {
+       "n": 553,
+       "text": "[/TABLE]"
+      },
+      {
+       "n": 554,
+       "text": ""
+      },
+      {
+       "n": 555,
+       "text": "Gross margin percentage decreased three basis points. Excluding the impact of gasoline price inflation on net sales, gross margin percentage was 11.22%, an increase of 10 basis points. This increase was positively impacted by 19 basis points in warehouse ancillary and other businesses, primarily gas …"
+      },
+      {
+       "n": 556,
+       "text": "The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points. The increase was across all categories. Gross margin in warehouse ancillary and other businesses when expressed as a percentage of their own sales decreased 14 basis points, p …"
+      },
+      {
+       "n": 557,
+       "text": "Changes in foreign currencies relative to the U.S. dollar positively impacted gross margin by $137, attributable to our Other International and Canadian operations."
+      }
+     ]
+    }
+   ]
+  },
+  "C03": {
+   "location": "Item 8, Note 11 Segment Reporting, line 1506 (United States); consolidated total at line 753 (and 1521)",
+   "calculation": "219,823 / 303,154 = 72.512% → 72.51%",
+   "formulas": [
+    {
+     "label": "United States share of total revenue",
+     "formula": "219823/303154*100"
+    }
+   ],
+   "windows": [
+    {
+     "source": "costco",
+     "start": 1500,
+     "end": 1512,
+     "lines": [
+      {
+       "n": 1500,
+       "text": "The chief operating decision maker (CODM) is the Company's Chief Executive Officer, President, and Director. The CODM uses the metrics outlined in the table below, along with internal management reports, to evaluate performance, monitor actual results versus budget and prior year results, and make s …"
+      },
+      {
+       "n": 1501,
+       "text": "The following table provides the revenue, significant expenses, and operating income for the Company's reportable segments:"
+      },
+      {
+       "n": 1502,
+       "text": ""
+      },
+      {
+       "n": 1503,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 1504,
+       "text": "| 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 1505,
+       "text": "| United States |"
+      },
+      {
+       "n": 1506,
+       "text": "| Total revenue | 219,823 | 200,046 | 184,143 |",
+       "evidence": true
+      },
+      {
+       "n": 1507,
+       "text": "| Merchandise costs | 191,440 | 174,021 | 160,573 |"
+      },
+      {
+       "n": 1508,
+       "text": "| Selling, general and administrative expenses | 20,736 | 19,147 | 17,353 |"
+      },
+      {
+       "n": 1509,
+       "text": "| Operating income | 7,647 | 6,878 | 6,217 |"
+      },
+      {
+       "n": 1510,
+       "text": "| Canada |"
+      },
+      {
+       "n": 1511,
+       "text": "| Total revenue | 40,561 | 36,923 | 34,874 |"
+      },
+      {
+       "n": 1512,
+       "text": "| Merchandise costs | 35,287 | 32,204 | 30,543 |"
+      }
+     ]
+    },
+    {
+     "source": "costco",
+     "start": 1515,
+     "end": 1527,
+     "lines": [
+      {
+       "n": 1515,
+       "text": "| Other International |"
+      },
+      {
+       "n": 1516,
+       "text": "| Total revenue | 42,770 | 38,266 | 35,436 |"
+      },
+      {
+       "n": 1517,
+       "text": "| Merchandise costs | 37,552 | 33,661 | 31,242 |"
+      },
+      {
+       "n": 1518,
+       "text": "| Selling, general and administrative expenses | 3,287 | 2,949 | 2,774 |"
+      },
+      {
+       "n": 1519,
+       "text": "| Operating income | 1,931 | 1,656 | 1,420 |"
+      },
+      {
+       "n": 1520,
+       "text": "| Total |"
+      },
+      {
+       "n": 1521,
+       "text": "| Total revenue | 303,154 | 275,235 | 254,453 |",
+       "evidence": true
+      },
+      {
+       "n": 1522,
+       "text": "| Merchandise costs | 264,279 | 239,886 | 222,358 |"
+      },
+      {
+       "n": 1523,
+       "text": "| Selling, general and administrative expenses | 27,190 | 24,966 | 22,810 |"
+      },
+      {
+       "n": 1524,
+       "text": "| Operating income | 11,685 | 10,383 | 9,285 |"
+      },
+      {
+       "n": 1525,
+       "text": "| Other income (1) | 566 | 435 | 455 |"
+      },
+      {
+       "n": 1526,
+       "text": "| Income before income taxes | 12,251 | 10,818 | 9,740 |"
+      },
+      {
+       "n": 1527,
+       "text": "[/TABLE]"
+      }
+     ]
+    }
+   ]
+  },
+  "C04": {
+   "location": "Item 1 \"Other Businesses\" (line 154); Note 11 (lines 1499 and 1561)",
+   "calculation": null,
+   "formulas": [],
+   "windows": [
+    {
+     "source": "costco",
+     "start": 148,
+     "end": 160,
+     "lines": [
+      {
+       "n": 148,
+       "text": "We offer merchandise and services in the following categories:"
+      },
+      {
+       "n": 149,
+       "text": "■Core Merchandise Categories:"
+      },
+      {
+       "n": 150,
+       "text": "•Foods and Sundries (including sundries, dry grocery, candy, cooler, freezer, liquor, and tobacco)"
+      },
+      {
+       "n": 151,
+       "text": "•Non-Foods (including consumer electronics, appliances, small electrics, health and beauty aids, hardware, lawn and garden, sporting goods, tires, toys and seasonal, automotive, stamps, tickets, apparel, furniture, domestics, housewares, special order kiosk, and jewelry)"
+      },
+      {
+       "n": 152,
+       "text": "•Fresh Foods (including meat, produce, deli, and bakery)"
+      },
+      {
+       "n": 153,
+       "text": "■Warehouse Ancillary (includes gasoline, pharmacy, food court, optical, hearing aids, and tire installation)"
+      },
+      {
+       "n": 154,
+       "text": "■Other Businesses (includes e-commerce, business centers, travel, and other)",
+       "evidence": true
+      },
+      {
+       "n": 155,
+       "text": "Warehouse ancillary operate primarily within, next to or near our warehouses, encouraging more frequent shopping. The number of warehouses with gas stations varies significantly by country. We operated 774 gas stations at the end of 2026. Our gasoline business represented 11% of total net sales in 2 …"
+      },
+      {
+       "n": 156,
+       "text": "4"
+      },
+      {
+       "n": 157,
+       "text": ""
+      },
+      {
+       "n": 158,
+       "text": "Table of Contents"
+      },
+      {
+       "n": 159,
+       "text": ""
+      },
+      {
+       "n": 160,
+       "text": "Our other businesses sell products and services that largely complement our warehouse operations. Our business centers carry items tailored for food services, convenience stores, and offices, and offer walk-in shopping and deliveries. Business centers are included in our total warehouse count. Our e …"
+      }
+     ]
+    },
+    {
+     "source": "costco",
+     "start": 1493,
+     "end": 1505,
+     "lines": [
+      {
+       "n": 1493,
+       "text": "The Company does not believe that any pending claim, proceeding, or litigation, either alone or in the aggregate, will have a material adverse effect on the Company’s financial position, results of operations, or cash flows; it is possible that an unfavorable outcome of some or all of the matters, h …"
+      },
+      {
+       "n": 1494,
+       "text": "62"
+      },
+      {
+       "n": 1495,
+       "text": ""
+      },
+      {
+       "n": 1496,
+       "text": "Table of Contents"
+      },
+      {
+       "n": 1497,
+       "text": ""
+      },
+      {
+       "n": 1498,
+       "text": "Note 11—Segment Reporting"
+      },
+      {
+       "n": 1499,
+       "text": "… an, China, Spain, France, Sweden, Iceland, and New Zealand. Reportable segments are largely based on management’s organization of the operating segments for operational decisions and assessments of financial performance, which considers geographic locations. The material accounting policies of the segments are as des …",
+       "evidence": true
+      },
+      {
+       "n": 1500,
+       "text": "The chief operating decision maker (CODM) is the Company's Chief Executive Officer, President, and Director. The CODM uses the metrics outlined in the table below, along with internal management reports, to evaluate performance, monitor actual results versus budget and prior year results, and make s …"
+      },
+      {
+       "n": 1501,
+       "text": "The following table provides the revenue, significant expenses, and operating income for the Company's reportable segments:"
+      },
+      {
+       "n": 1502,
+       "text": ""
+      },
+      {
+       "n": 1503,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 1504,
+       "text": "| 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 1505,
+       "text": "| United States |"
+      }
+     ]
+    },
+    {
+     "source": "costco",
+     "start": 1555,
+     "end": 1567,
+     "lines": [
+      {
+       "n": 1555,
+       "text": "| Additions to property and equipment | 6,435 | 5,498 | 4,710 |"
+      },
+      {
+       "n": 1556,
+       "text": "| Property and equipment, net | 35,633 | 31,909 | 29,032 |"
+      },
+      {
+       "n": 1557,
+       "text": "| Total assets | 89,045 | 77,099 | 69,831 |"
+      },
+      {
+       "n": 1558,
+       "text": "[/TABLE]"
+      },
+      {
+       "n": 1559,
+       "text": ""
+      },
+      {
+       "n": 1560,
+       "text": "Disaggregated Revenue"
+      },
+      {
+       "n": 1561,
+       "text": "The following table summarizes net sales by merchandise category; sales from e-commerce sites and business centers have been allocated to the applicable merchandise categories:",
+       "evidence": true
+      },
+      {
+       "n": 1562,
+       "text": ""
+      },
+      {
+       "n": 1563,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 1564,
+       "text": "| 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 1565,
+       "text": "| Foods and Sundries | 116,788 | 109,564 | 101,463 |"
+      },
+      {
+       "n": 1566,
+       "text": "| Non-Foods | 77,375 | 71,190 | 63,973 |"
+      },
+      {
+       "n": 1567,
+       "text": "| Fresh Foods | 41,715 | 37,988 | 34,220 |"
+      }
+     ]
+    }
+   ]
+  },
+  "N01": {
+   "location": "Item 7 MD&A, \"Use of Non-GAAP Financial Measures\": definition at line 602, table rows at lines 607 to 610",
+   "calculation": "3,108 + (−50) + 792 = 3,850",
+   "formulas": [
+    {
+     "label": "EBIT",
+     "formula": "3108+(-50)+792"
+    }
+   ],
+   "windows": [
+    {
+     "source": "nike",
+     "start": 596,
+     "end": 616,
+     "lines": [
+      {
+       "n": 596,
+       "text": "USE OF NON-GAAP FINANCIAL MEASURES"
+      },
+      {
+       "n": 597,
+       "text": "Throughout this Annual Report on Form 10-K, we discuss non-GAAP financial measures, which should be considered in addition to, and not in lieu of, the financial measures calculated and presented in accordance with generally accepted accounting principles in the United States of America (\"U.S. GAAP\") …"
+      },
+      {
+       "n": 598,
+       "text": "2026 FORM 10-K 30"
+      },
+      {
+       "n": 599,
+       "text": ""
+      },
+      {
+       "n": 600,
+       "text": "Table of Contents"
+      },
+      {
+       "n": 601,
+       "text": ""
+      },
+      {
+       "n": 602,
+       "text": "Earnings Before Interest and Taxes (\"EBIT\") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respectively. …",
+       "evidence": true
+      },
+      {
+       "n": 603,
+       "text": ""
+      },
+      {
+       "n": 604,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 605,
+       "text": "| YEAR ENDED MAY 31, |"
+      },
+      {
+       "n": 606,
+       "text": "| (Dollars in millions) | 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 607,
+       "text": "| Net income | 3,108 | 3,219 | 5,700 |",
+       "evidence": true
+      },
+      {
+       "n": 608,
+       "text": "| Add: Interest (income) expense, net | (50) | (107) | (161) |",
+       "evidence": true
+      },
+      {
+       "n": 609,
+       "text": "| Add: Income tax expense | 792 | 666 | 1,000 |",
+       "evidence": true
+      },
+      {
+       "n": 610,
+       "text": "| EBIT | 3,850 | 3,778 | 6,539 |",
+       "evidence": true
+      },
+      {
+       "n": 611,
+       "text": "| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |"
+      },
+      {
+       "n": 612,
+       "text": "| Net income margin | 6.7% | 7.0% | 11.1% |"
+      },
+      {
+       "n": 613,
+       "text": "| EBIT margin | 8.3% | 8.2% | 12.7% |"
+      },
+      {
+       "n": 614,
+       "text": "[/TABLE]"
+      },
+      {
+       "n": 615,
+       "text": ""
+      },
+      {
+       "n": 616,
+       "text": "Return on Invested Capital (\"ROIC\"): Represents a performance measure that management believes is useful information in understanding the Company's ability to effectively manage invested capital. Our ROIC calculation as of May 31, 2026 and 2025 is as follows:"
+      }
+     ]
+    }
+   ]
+  },
+  "N02": {
+   "location": "Item 7 MD&A, EBIT reconciliation table, lines 607 to 610",
+   "calculation": "3,108 + (−50) + 792 = 3,850",
+   "formulas": [
+    {
+     "label": "EBIT",
+     "formula": "3108+(-50)+792"
+    }
+   ],
+   "windows": [
+    {
+     "source": "nike",
+     "start": 602,
+     "end": 616,
+     "lines": [
+      {
+       "n": 602,
+       "text": "Earnings Before Interest and Taxes (\"EBIT\") and EBIT margin: Calculated as Net income before Interest (income) expense, net and Income tax expense in the Consolidated Statements of Income and total NIKE, Inc. EBIT divided by total NIKE, Inc. Revenues in the Consolidated Statements of Income, respect …"
+      },
+      {
+       "n": 603,
+       "text": ""
+      },
+      {
+       "n": 604,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 605,
+       "text": "| YEAR ENDED MAY 31, |"
+      },
+      {
+       "n": 606,
+       "text": "| (Dollars in millions) | 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 607,
+       "text": "| Net income | 3,108 | 3,219 | 5,700 |",
+       "evidence": true
+      },
+      {
+       "n": 608,
+       "text": "| Add: Interest (income) expense, net | (50) | (107) | (161) |",
+       "evidence": true
+      },
+      {
+       "n": 609,
+       "text": "| Add: Income tax expense | 792 | 666 | 1,000 |",
+       "evidence": true
+      },
+      {
+       "n": 610,
+       "text": "| EBIT | 3,850 | 3,778 | 6,539 |",
+       "evidence": true
+      },
+      {
+       "n": 611,
+       "text": "| Total NIKE, Inc. Revenues | 46,398 | 46,309 | 51,362 |"
+      },
+      {
+       "n": 612,
+       "text": "| Net income margin | 6.7% | 7.0% | 11.1% |"
+      },
+      {
+       "n": 613,
+       "text": "| EBIT margin | 8.3% | 8.2% | 12.7% |"
+      },
+      {
+       "n": 614,
+       "text": "[/TABLE]"
+      },
+      {
+       "n": 615,
+       "text": ""
+      },
+      {
+       "n": 616,
+       "text": "Return on Invested Capital (\"ROIC\"): Represents a performance measure that management believes is useful information in understanding the Company's ability to effectively manage invested capital. Our ROIC calculation as of May 31, 2026 and 2025 is as follows:"
+      }
+     ]
+    }
+   ]
+  },
+  "N03": {
+   "location": "Item 7 MD&A, revenue breakdown table: header at line 673 (repeated at 781), Greater China row at line 784, footnote at line 793",
+   "calculation": "(5,847 − 6,586) / 6,586 = −11.22%, printed as −11%",
+   "formulas": [
+    {
+     "label": "Greater China revenue change, as reported",
+     "formula": "(5847-6586)/6586*100"
+    }
+   ],
+   "windows": [
+    {
+     "source": "nike",
+     "start": 776,
+     "end": 799,
+     "lines": [
+      {
+       "n": 776,
+       "text": "SEGMENT INFORMATION"
+      },
+      {
+       "n": 777,
+       "text": "See Note 15 — Segment Information in the accompanying Notes to the Consolidated Financial Statements for a description of our segments and related information."
+      },
+      {
+       "n": 778,
+       "text": "The breakdown of Revenues is as follows:"
+      },
+      {
+       "n": 779,
+       "text": ""
+      },
+      {
+       "n": 780,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 781,
+       "text": "| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) | FISCAL 2024 | % CHANGE | % CHANGE EXCLUDING CURRENCY CHANGES (1) |",
+       "evidence": true
+      },
+      {
+       "n": 782,
+       "text": "| North America | 20,511 | 19,572 | 5% | 5% | 21,396 | -9% | -8% |"
+      },
+      {
+       "n": 783,
+       "text": "| Europe, Middle East & Africa | 12,572 | 12,257 | 3% | -3% | 13,607 | -10% | -10% |"
+      },
+      {
+       "n": 784,
+       "text": "| Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12% |",
+       "evidence": true
+      },
+      {
+       "n": 785,
+       "text": "| Asia Pacific & Latin America | 6,243 | 6,251 | 0% | -1% | 6,729 | -7% | -3% |"
+      },
+      {
+       "n": 786,
+       "text": "| Global Brand Divisions (2) | 49 | 48 | 2% | 2% | 45 | 7% | 10% |"
+      },
+      {
+       "n": 787,
+       "text": "| TOTAL NIKE BRAND | 45,222 | 44,714 | 1% | -1% | 49,322 | -9% | -9% |"
+      },
+      {
+       "n": 788,
+       "text": "| Converse | 1,174 | 1,692 | -31% | -32% | 2,082 | -19% | -18% |"
+      },
+      {
+       "n": 789,
+       "text": "| Corporate (3) | 2 | (97) | — | — | (42) | — | — |"
+      },
+      {
+       "n": 790,
+       "text": "| TOTAL NIKE, INC. REVENUES | 46,398 | 46,309 | 0% | -2% | 51,362 | -10% | -9% |"
+      },
+      {
+       "n": 791,
+       "text": "[/TABLE]"
+      },
+      {
+       "n": 792,
+       "text": ""
+      },
+      {
+       "n": 793,
+       "text": "(1) The percent change excluding currency changes represents a non-GAAP financial measure. For additional information, see \"Use of Non-GAAP Financial Measures\".",
+       "evidence": true
+      },
+      {
+       "n": 794,
+       "text": "(2) Global Brand Divisions revenues include NIKE Brand licensing and other miscellaneous revenues that are not part of a geographic operating segment."
+      },
+      {
+       "n": 795,
+       "text": "(3) Corporate revenues primarily consist of foreign currency hedge gains and losses related to revenues generated by entities within the NIKE Brand geographic operating segments and Converse, but managed through our central foreign exchange risk management program."
+      },
+      {
+       "n": 796,
+       "text": "The Company uses EBIT as the primary financial measure to evaluate performance of its segments. The breakdown of EBIT is as follows:"
+      },
+      {
+       "n": 797,
+       "text": ""
+      },
+      {
+       "n": 798,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 799,
+       "text": "| (Dollars in millions) | FISCAL 2026 | FISCAL 2025 | % CHANGE | FISCAL 2024 | % CHANGE |"
+      }
+     ]
+    }
+   ]
+  },
+  "X01": {
+   "location": "Costco Item 8 income statement, lines 749 (period header) and 753; Nike Item 8 income statement, lines 1261 (header, first seen at 605) and 1263",
+   "calculation": "(303,154 − 275,235) / 275,235 = 10.1437% → 10.14%; (46,398 − 46,309) / 46,309 = 0.1922% → 0.19%",
+   "formulas": [
+    {
+     "label": "Total revenue growth",
+     "formula": "(303154-275235)/275235*100"
+    },
+    {
+     "label": "Revenue growth",
+     "formula": "(46398-46309)/46309*100"
+    }
+   ],
+   "windows": [
+    {
+     "source": "costco",
+     "start": 743,
+     "end": 759,
+     "lines": [
+      {
+       "n": 743,
+       "text": "COSTCO WHOLESALE CORPORATION"
+      },
+      {
+       "n": 744,
+       "text": "CONSOLIDATED STATEMENTS OF INCOME"
+      },
+      {
+       "n": 745,
+       "text": "(amounts in millions, except per share data)"
+      },
+      {
+       "n": 746,
+       "text": ""
+      },
+      {
+       "n": 747,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 748,
+       "text": "| 52 Weeks Ended |"
+      },
+      {
+       "n": 749,
+       "text": "| August 30, 2026 | August 31, 2025 | September 1, 2024 |",
+       "evidence": true
+      },
+      {
+       "n": 750,
+       "text": "| REVENUE |"
+      },
+      {
+       "n": 751,
+       "text": "| Net sales | 297,247 | 269,912 | 249,625 |"
+      },
+      {
+       "n": 752,
+       "text": "| Membership fees | 5,907 | 5,323 | 4,828 |"
+      },
+      {
+       "n": 753,
+       "text": "| Total revenue | 303,154 | 275,235 | 254,453 |",
+       "evidence": true
+      },
+      {
+       "n": 754,
+       "text": "| OPERATING EXPENSES |"
+      },
+      {
+       "n": 755,
+       "text": "| Merchandise costs | 264,279 | 239,886 | 222,358 |"
+      },
+      {
+       "n": 756,
+       "text": "| Selling, general and administrative | 27,190 | 24,966 | 22,810 |"
+      },
+      {
+       "n": 757,
+       "text": "| Operating income | 11,685 | 10,383 | 9,285 |"
+      },
+      {
+       "n": 758,
+       "text": "| OTHER INCOME (EXPENSE) |"
+      },
+      {
+       "n": 759,
+       "text": "| Interest expense | (145) | (154) | (169) |"
+      }
+     ]
+    },
+    {
+     "source": "nike",
+     "start": 1255,
+     "end": 1269,
+     "lines": [
+      {
+       "n": 1255,
+       "text": "Table of Contents"
+      },
+      {
+       "n": 1256,
+       "text": ""
+      },
+      {
+       "n": 1257,
+       "text": "NIKE, INC."
+      },
+      {
+       "n": 1258,
+       "text": "CONSOLIDATED STATEMENTS OF INCOME"
+      },
+      {
+       "n": 1259,
+       "text": ""
+      },
+      {
+       "n": 1260,
+       "text": "[TABLE]"
+      },
+      {
+       "n": 1261,
+       "text": "| YEAR ENDED MAY 31, |",
+       "evidence": true
+      },
+      {
+       "n": 1262,
+       "text": "| (In millions, except per share data) | 2026 | 2025 | 2024 |"
+      },
+      {
+       "n": 1263,
+       "text": "| Revenues | 46,398 | 46,309 | 51,362 |",
+       "evidence": true
+      },
+      {
+       "n": 1264,
+       "text": "| Cost of sales | 26,487 | 26,519 | 28,475 |"
+      },
+      {
+       "n": 1265,
+       "text": "| Gross profit | 19,911 | 19,790 | 22,887 |"
+      },
+      {
+       "n": 1266,
+       "text": "| Demand creation expense | 4,754 | 4,689 | 4,285 |"
+      },
+      {
+       "n": 1267,
+       "text": "| Operating overhead expense | 11,360 | 11,399 | 12,291 |"
+      },
+      {
+       "n": 1268,
+       "text": "| Total selling and administrative expense | 16,114 | 16,088 | 16,576 |"
+      },
+      {
+       "n": 1269,
+       "text": "| Interest (income) expense, net | (50) | (107) | (161) |"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

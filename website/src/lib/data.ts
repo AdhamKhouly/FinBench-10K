@@ -57,3 +57,7 @@ export function parseAnswer(run: Pick<Run, 'model_answer'>): ModelAnswer | null 
     return null;
   }
 }
+
+/** Company names as written in prose, keyed the way the data files key the two filings. */
+export const SOURCE_KEY: Record<string, 'costco' | 'nike'> = { COST: 'costco', NKE: 'nike' };
+export const filingBySource = (source: 'costco' | 'nike') => filings.find((f) => SOURCE_KEY[f.ticker] === source);

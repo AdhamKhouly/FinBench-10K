@@ -23,16 +23,17 @@ export interface SceneFacts {
 
 export interface SceneFonts { mono: string; sans: string; serif: string }
 
-const PAPER = '#eef2ea';
-const PAPER_INK = '#16211f';
-const LEDGER = '#5fd0a8';
-const LEDGER_DEEP = '#1c6e56';
-const INK = '#0b1215';
-const INK_2 = '#111a1e';
-const RULE = '#2b3b42';
-const MUTED = '#93a5a1';
-const SOFT = '#c3cfc9';
-const AMBER = '#f0b354';
+const PAPER = '#f3eee3';
+const PAPER_INK = '#14110f';
+const LEDGER = '#63c79a';
+const SIGNAL = '#f2a531';
+const SIGNAL_DEEP = '#8a5300';
+const INK = '#0c0b0a';
+const INK_2 = '#161412';
+const RULE = '#34302a';
+const MUTED = '#9c9486';
+const SOFT = '#cfc8ba';
+const MISS = '#ef7d62';
 
 /** Logical size of one page drawing. The four strips a page is cut into are 256 units tall each. */
 const PW = 768;
@@ -52,8 +53,8 @@ export function readFonts(): SceneFonts {
   };
   return {
     mono: v('--font-plex-mono', 'ui-monospace, Menlo, monospace'),
-    sans: v('--font-plex-sans', 'system-ui, sans-serif'),
-    serif: v('--font-newsreader', 'Georgia, serif'),
+    sans: v('--font-schibsted', 'system-ui, sans-serif'),
+    serif: v('--font-fraunces', 'Georgia, serif'),
   };
 }
 
@@ -76,21 +77,21 @@ function pageBase(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, PW, PH);
   // faint ledger rules, the same motif as the sheet in the hero
-  ctx.fillStyle = 'rgba(28,110,86,0.07)';
+  ctx.fillStyle = 'rgba(20,17,15,0.045)';
   for (let y = 31; y < PH; y += 32) ctx.fillRect(0, y, PW, 1.5);
 }
 
 function pageShade(ctx: CanvasRenderingContext2D): void {
   const g = ctx.createLinearGradient(0, 0, PW, 0);
-  g.addColorStop(0, 'rgba(11,18,21,0.16)');
-  g.addColorStop(0.05, 'rgba(11,18,21,0.02)');
-  g.addColorStop(0.9, 'rgba(11,18,21,0)');
-  g.addColorStop(1, 'rgba(11,18,21,0.08)');
+  g.addColorStop(0, 'rgba(12,11,10,0.16)');
+  g.addColorStop(0.05, 'rgba(12,11,10,0.02)');
+  g.addColorStop(0.9, 'rgba(12,11,10,0)');
+  g.addColorStop(1, 'rgba(12,11,10,0.08)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, PW, PH);
   const v = ctx.createLinearGradient(0, 0, 0, PH);
   v.addColorStop(0, 'rgba(255,255,255,0.10)');
-  v.addColorStop(1, 'rgba(11,18,21,0.07)');
+  v.addColorStop(1, 'rgba(12,11,10,0.07)');
   ctx.fillStyle = v;
   ctx.fillRect(0, 0, PW, PH);
 }
@@ -102,28 +103,28 @@ function prose(ctx: CanvasRenderingContext2D, r: () => number, y0: number, y1: n
     if (left === 0) {
       left = 4 + Math.floor(r() * 4);
       if (r() < 0.45 && y + 42 <= y1) {
-        ctx.fillStyle = 'rgba(22,33,31,0.62)';
+        ctx.fillStyle = 'rgba(20,17,15,0.62)';
         ctx.fillRect(64, y - 1, 150 + r() * 150, 12);
         continue;
       }
       if (y > y0) continue; // blank line between paragraphs
     }
     left -= 1;
-    ctx.fillStyle = 'rgba(22,33,31,0.24)';
+    ctx.fillStyle = 'rgba(20,17,15,0.24)';
     ctx.fillRect(64, y, (left === 0 ? 0.35 + r() * 0.4 : 0.9 + r() * 0.1) * (PW - 128), 9);
   }
 }
 
-function statementPage(ctx: CanvasRenderingContext2D, f: SceneFacts, fonts: SceneFonts): void {
+function statementPage(ctx: CanvasRenderingContext2D, f: SceneFacts, fonts: SceneFonts, mark = true): void {
   pageBase(ctx);
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(22,33,31,0.7)';
+  ctx.fillStyle = 'rgba(20,17,15,0.7)';
   ctx.font = `400 21px ${fonts.mono}`;
   ctx.fillText(fit(ctx, f.source, PW - 128), 64, 64);
   ctx.fillStyle = PAPER_INK;
   ctx.font = `400 44px ${fonts.serif}`;
   ctx.fillText(fit(ctx, f.heading, PW - 128), 64, 124);
-  ctx.fillStyle = 'rgba(22,33,31,0.3)';
+  ctx.fillStyle = 'rgba(20,17,15,0.3)';
   ctx.fillRect(64, 176, PW - 128, 2);
   // numeric columns, right aligned
   const cols = [PW - 64, PW - 64 - 150];
@@ -132,18 +133,18 @@ function statementPage(ctx: CanvasRenderingContext2D, f: SceneFacts, fonts: Scen
     const label = row[0] ?? '';
     if (row.length === 1) {
       ctx.font = `500 21px ${fonts.sans}`;
-      ctx.fillStyle = 'rgba(22,33,31,0.66)';
+      ctx.fillStyle = 'rgba(20,17,15,0.66)';
       ctx.textAlign = 'left';
       ctx.fillText(label, 64, y + 4);
     } else {
       const hit = label === f.target;
-      if (hit) {
-        ctx.fillStyle = 'rgba(95,208,168,0.62)';
+      if (hit && mark) {
+        ctx.fillStyle = 'rgba(242,165,49,0.66)';
         ctx.fillRect(40, y - 27, PW - 80, 54);
-        ctx.fillStyle = LEDGER_DEEP;
+        ctx.fillStyle = SIGNAL_DEEP;
         ctx.fillRect(40, y - 27, 7, 54);
-      } else {
-        ctx.fillStyle = 'rgba(22,33,31,0.12)';
+      } else if (!hit) {
+        ctx.fillStyle = 'rgba(20,17,15,0.12)';
         ctx.fillRect(64, y - 30, PW - 128, 1.5);
       }
       ctx.fillStyle = PAPER_INK;
@@ -153,7 +154,7 @@ function statementPage(ctx: CanvasRenderingContext2D, f: SceneFacts, fonts: Scen
       ctx.textAlign = 'right';
       ctx.font = `${hit ? 500 : 400} 28px ${fonts.mono}`;
       ctx.fillText(row[1] ?? '', cols[1] ?? 0, y);
-      ctx.fillStyle = hit ? PAPER_INK : 'rgba(22,33,31,0.6)';
+      ctx.fillStyle = hit ? PAPER_INK : 'rgba(20,17,15,0.6)';
       ctx.fillText(row[2] ?? '', cols[0] ?? 0, y);
     }
     y += 62;
@@ -174,13 +175,13 @@ function tablePage(ctx: CanvasRenderingContext2D): void {
   pageBase(ctx);
   const r = rng(29);
   prose(ctx, r, 56, 500);
-  ctx.fillStyle = 'rgba(22,33,31,0.62)';
+  ctx.fillStyle = 'rgba(20,17,15,0.62)';
   ctx.fillRect(64, 536, 250, 12);
   for (let i = 0; i < 5; i++) {
     const y = 586 + i * 36;
-    ctx.fillStyle = 'rgba(22,33,31,0.14)';
+    ctx.fillStyle = 'rgba(20,17,15,0.14)';
     ctx.fillRect(64, y - 13, PW - 128, 1.5);
-    ctx.fillStyle = i === 4 ? 'rgba(22,33,31,0.6)' : 'rgba(22,33,31,0.3)';
+    ctx.fillStyle = i === 4 ? 'rgba(20,17,15,0.6)' : 'rgba(20,17,15,0.3)';
     ctx.fillRect(64, y, 150 + r() * 110, 10);
     for (let c = 0; c < 3; c++) ctx.fillRect(PW - 64 - c * 132 - 84, y, 84, 10);
   }
@@ -228,14 +229,14 @@ export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneF
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
   ctx.scale(canvas.width / CARD_W, canvas.height / CARD_H);
-  roundRect(ctx, 3, 3, CARD_W - 6, CARD_H - 6, 18);
+  roundRect(ctx, 3, 3, CARD_W - 6, CARD_H - 6, 4);
   const bg = ctx.createLinearGradient(0, 0, 0, CARD_H);
-  bg.addColorStop(0, '#16232a');
+  bg.addColorStop(0, '#1f1c19');
   bg.addColorStop(1, INK_2);
   ctx.fillStyle = bg;
   ctx.fill();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = 'rgba(95,208,168,0.55)';
+  ctx.strokeStyle = 'rgba(242,165,49,0.5)';
   ctx.stroke();
 
   ctx.textBaseline = 'middle';
@@ -252,7 +253,7 @@ export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneF
 
   const rows: [string, string, string, string][] = [
     ['answerable', 'true', 'abstention', SOFT],
-    ['value', String(f.value), 'value', LEDGER],
+    ['value', String(f.value), 'value', SIGNAL],
     ['unit', f.unit, 'unit', PAPER],
     ['basis', f.basis, 'basis', PAPER],
     ['evidence', `"${f.evidence}"`, 'evidence', SOFT],
@@ -260,7 +261,7 @@ export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneF
   rows.forEach(([key, val, check, color], i) => {
     const y = CARD_ROWS[i] ?? 0;
     if (i > 0) {
-      ctx.fillStyle = 'rgba(43,59,66,0.7)';
+      ctx.fillStyle = 'rgba(52,48,42,0.9)';
       ctx.fillRect(48, y - 46, CARD_W - 96, 1.5);
     }
     ctx.fillStyle = MUTED;
@@ -278,7 +279,7 @@ export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneF
     ctx.beginPath();
     ctx.arc(CARD_CHECK_X, y, 19, 0, Math.PI * 2);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(147,165,161,0.55)';
+    ctx.strokeStyle = 'rgba(156,148,134,0.55)';
     ctx.stroke();
   });
 
@@ -289,8 +290,8 @@ export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneF
   ctx.fillText('Scored against the answer key', 48, CARD_STAMP.y + CARD_STAMP.h / 2);
   ctx.setLineDash([8, 7]);
   ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(147,165,161,0.5)';
-  roundRect(ctx, CARD_STAMP.x, CARD_STAMP.y, CARD_STAMP.w, CARD_STAMP.h, 8);
+  ctx.strokeStyle = 'rgba(156,148,134,0.5)';
+  roundRect(ctx, CARD_STAMP.x, CARD_STAMP.y, CARD_STAMP.w, CARD_STAMP.h, 3);
   ctx.stroke();
   ctx.restore();
 }
@@ -321,7 +322,7 @@ export function drawStamp(canvas: HTMLCanvasElement, text: string, fonts: SceneF
   const w = canvas.width;
   const h = canvas.height;
   ctx.clearRect(0, 0, w, h);
-  roundRect(ctx, 1, 1, w - 2, h - 2, h * 0.125);
+  roundRect(ctx, 1, 1, w - 2, h - 2, h * 0.05);
   ctx.fillStyle = LEDGER;
   ctx.fill();
   ctx.fillStyle = INK;
@@ -378,11 +379,39 @@ export function drawMissFrame(canvas: HTMLCanvasElement): void {
   const w = canvas.width;
   const h = canvas.height;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(240,179,84,0.10)';
-  roundRect(ctx, 5, 5, w - 10, h - 10, 7);
+  ctx.fillStyle = 'rgba(239,125,98,0.12)';
+  roundRect(ctx, 5, 5, w - 10, h - 10, 3);
   ctx.fill();
   ctx.setLineDash([14, 9]);
   ctx.lineWidth = 6;
-  ctx.strokeStyle = AMBER;
+  ctx.strokeStyle = MISS;
   ctx.stroke();
+}
+
+/** One page of the statement on its own canvas (3:4), for a scene that lights the answer row itself. */
+export function drawStatement(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneFonts, mark = false): void {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.save();
+  ctx.scale(canvas.width / PW, canvas.height / PH);
+  statementPage(ctx, f, fonts, mark);
+  ctx.restore();
+}
+
+/** Where the answer row sits on the statement page, as fractions of the page: its centre from the top, its
+ *  height, and the left and right edges of the band. Null if the target row is not among the rows drawn. */
+export function statementBand(f: SceneFacts): { y: number; h: number; x0: number; x1: number } | null {
+  const i = f.rows.slice(0, 8).findIndex((r) => r.length > 1 && r[0] === f.target);
+  if (i < 0) return null;
+  return { y: (290 + i * 62) / PH, h: 54 / PH, x0: 40 / PW, x1: (PW - 40) / PW };
+}
+
+/** A plain page of grey text bars, for the loose sheets under the statement. */
+export function drawProsePage(canvas: HTMLCanvasElement, seed: number): void {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.save();
+  ctx.scale(canvas.width / PW, canvas.height / PH);
+  prosePage(ctx, seed);
+  ctx.restore();
 }

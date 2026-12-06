@@ -20,8 +20,8 @@ export interface FlowStep { title: string; text: string; nodes: string[]; edges:
 
 interface Line { key: string; x: number; y1: number; y2: number; active: boolean; down: boolean }
 
-const LEDGER = '#5fd0a8';
-const RULE = '#2b3b42';
+const LEDGER = '#63c79a';
+const RULE = '#34302a';
 const STEP_MS = 3600;
 
 export function WorkflowFlow({ workflows, steps, vertexModels, sheetTabs }: { workflows: FlowWorkflow[]; steps: FlowStep[]; vertexModels: string[]; sheetTabs: string[] }) {
@@ -122,7 +122,7 @@ export function WorkflowFlow({ workflows, steps, vertexModels, sheetTabs }: { wo
                   >
                     <stop stopColor={LEDGER} stopOpacity="0" />
                     <stop offset="70%" stopColor={LEDGER} />
-                    <stop offset="100%" stopColor="#eef2ea" />
+                    <stop offset="100%" stopColor="#f3eee3" />
                     <stop offset="100%" stopColor={LEDGER} stopOpacity="0" />
                   </motion.linearGradient>
                 );

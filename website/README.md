@@ -1,12 +1,14 @@
 # FinBench-10K website
 
 Static research site for FinBench-10K: "From financial filings to financial intelligence".
-Next.js (App Router, TypeScript strict, static export), Tailwind CSS, Motion, and one React Three Fiber scene.
+Next.js (App Router, TypeScript strict, static export), Tailwind CSS, Motion, and two React Three Fiber scenes.
+Design system and component rules: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md); art direction: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md).
 There is no backend and no API call at run time.
 
 | Route | What it is |
 |---|---|
-| `/` | Scroll-driven research story, with the 3D document-to-answer scene |
+| `/` | Scroll-driven story: 3D still-life hero, the plausible-numbers problem, filing sizes, four context strategies, the 3D pipeline with real retrieved chunks, findings and frontier, two case files, limits |
+| `/filings` | Filing explorer: each question on its page of the frozen 10-K, find-the-number, expected answer and derivation, results by experiment (`?q=C03` deep link) |
 | `/experiments` | Experiment Explorer: E0 to E4, context sizes, measured results, real saved answers (`?e=E3` deep link) |
 | `/results` | Results dashboard with filters, computed from the canonical runs |
 | `/methodology` | Pipeline stepper, the three n8n workflows, scoring layers, definitions |
@@ -37,6 +39,8 @@ No result is typed into a component. `scripts/sync-data.mjs` copies the verified
 | `results/final/metrics.json`, `canonical_runs.json` | `src/data/` | Every figure, chart and example answer |
 | `frozen/MANIFEST.json` | `src/data/filings.json` (public SEC facts only) | Filing sizes, dates, EDGAR links |
 | `frozen/costco_fy2026.txt` | `src/data/filing_excerpt.json` | The income-statement rows on the home page |
+| `frozen/*.txt`, `data/answer_key.csv` (question id, evidence quotes, line hints, formulas only), `docs/ANSWER_KEY_AUDIT.md` | `src/data/filing_explorer.json` | 13 to 24 real lines around each evidence quote for all 8 questions; the three "revenue" rows |
+| `frozen/*.txt` + `metrics.json` retrieval | `src/data/retrieval_chunks.json` | Text of the chunks retrieved for C01 and C03, and the missed segment rows |
 | `workflows/WF-*.json` | `src/data/workflows.json` (node names and types only, no credentials or parameters) | Methodology page |
 | `docs/diagrams/WF-*.png`, `docs/screenshots/n8n-*.png` | `public/diagrams/`, `public/n8n/` | Methodology page (shown only if present) |
 | `presentation/deck.json` | `src/data/deck.json` | Slides |

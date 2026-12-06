@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export const ROUTES = ['/', '/experiments/', '/results/', '/methodology/', '/presentation/', '/resources/'];
+export const ROUTES = ['/', '/filings/', '/experiments/', '/results/', '/methodology/', '/presentation/', '/resources/'];
 
 /** Collects console errors and uncaught exceptions for the life of the page. */
 export function watchErrors(page: Page): string[] {

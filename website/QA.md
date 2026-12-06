@@ -246,3 +246,60 @@ Not verified in this pass: frame rate of the 3D scene and of the slide wipe on a
 software renderer); the pointer spotlight and the border light by eye in Safari and Firefox (the tests run
 there and log no errors, but only Chromium screenshots were inspected); `offset-path: rect()` support in
 older browsers, where the border light is simply hidden; screen readers; real phones.
+
+## 6 December 2026: phase-1 redesign ("The reading room"): design system, home, filing explorer
+
+Scope: new design system (tokens, Fraunces / Schibsted Grotesk / IBM Plex Mono, 12-column grid, paper and
+night surfaces, `<Photo>`, `<Reveal>`, shared 3D stage), the home page rebuilt as an eight-section story, a
+new `/filings` route, and the other pages moved onto the tokens without redesign. Documented in
+`DESIGN_SYSTEM.md`. No commit, no deploy. The presentation was not touched.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` | Passed, 0 problems |
+| Types | `npx tsc --noEmit` | Passed |
+| Data | `npm run test:data` | 1 test, passed |
+| Build | `npm run build` (sync, then 13 static routes) | Passed; sync forbidden-string check passed on the two new data files |
+| Browser tests | `npx playwright test`, five projects | 232 passed, 8 skipped (the usual touch / keyboard / WebKit skips), 0 failed |
+
+New tests (`tests/e2e/redesign.spec.ts`, 8 per project, 40 in all): hero fallback with reduced motion (photo
+and typeset statement shown, `data-3d=false`, no canvas, needle row 303,154); hero fallback with WebGL
+refused; the plausible-numbers comparison (default on total revenue, net sales and the US segment row each
+marked wrong on the page with their notes; the two recorded E0/E1 answers); pipeline chunk panel shows the
+real retrieved text (chunk 4 holds `Total revenue | 303,154`) and the missed C03 rows (219,823); filing
+explorer find-the-number (near rows answer back, the evidence row reveals `$303,154 million` and E3 3 of 3),
+C02 derivation equals the synced calculation and 11.09%, C03 shows E3 0 of 3 and updates the URL, C04
+"not in the filing" path shows the explanation, company switch lists N01-N03 and X01 with the EDGAR link.
+One existing helper changed: `/filings/` added to `ROUTES` (so every route-level test covers it).
+
+Lighthouse 13.7, local server, simulated throttling:
+
+| Preset | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Transfer |
+|---|---|---:|---:|---:|---:|---|---|---|---:|
+| mobile | `/` run 1 | 100 | 100 | 100 | 100 | 1.5 s | 0.004 | 50 ms | 486 KB |
+| mobile | `/` run 2 | 100 | 100 | 100 | 100 | 1.5 s | 0.004 | 10 ms | 486 KB |
+| desktop | `/` | 100 | 100 | 100 | 100 | 0.6 s | 0.005 | 0 ms | 922 KB |
+| mobile | `/filings/` | 100 | 100 | 100 | 100 | 1.8 s | 0 | 20 ms | 396 KB |
+| desktop | `/filings/` | 100 | 100 | 100 | 100 | 0.2 s | 0.001 | 0 ms | 582 KB |
+
+Found by Lighthouse and fixed before those runs: the first home runs scored 82 mobile / 66 desktop on total
+blocking time, because the hero scene mounted 0.6 s after load (three.js parse and shader compile, 2.5 s in
+one task under the software renderer). The hero scene now waits for the first pointer, scroll, key or touch,
+or 6 s; the photograph-and-statement fallback shows until then. Accessibility was 97: a `<dl>` held `<p>`
+children and the pipeline step buttons had labels that did not contain their visible text. Both fixed.
+
+Visual review. Screenshots with Chromium (`--use-gl=swiftshader`) at 1440 x 900, 1024 x 768, 390 x 844, with
+reduced motion and with WebGL disabled, opened and critiqued section by section; final set in
+`tests/artifacts/redesign/` (`home/`, `filings/`). Changed during review: the hero camera was too close and
+the page sat under the headline (now an off-axis lens shift puts it right of the type, page at about a third
+of the frame); props were sized by guess (now auto-fitted to real sizes from their bounding boxes); the pen
+cup sat behind the headline (moved); the lamp's orange-red enamel was re-tinted to bronze-black; light
+falloff and exposure lowered for a low-key still life; the problem section's two filing pages were trimmed to
+the rows that matter; the C03 exhibit trimmed to the segment table; the N02 score was red although 2 of 3 were
+correct; the 1895 statement behind "What a 10-K is" competed with the figures (overlay darkened); mobile
+filing pages hid the figures off the right edge (columns now shrink and labels wrap); the mobile hero showed
+an empty band before the scene (stage shortened, text tightened).
+
+Not verified: frame rate on a real GPU; Safari and Firefox by eye (tests pass there); screen readers; real
+phones. The desk lamp is in the hero scene but mostly outside the frame at rest (its light and silhouette
+read; turning the scene shows more of it).

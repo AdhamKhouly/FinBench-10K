@@ -35,9 +35,13 @@ const COMMANDS: [string, string][] = [
 ];
 
 const LICENCES: [string, string, string][] = [
-  ['Newsreader, IBM Plex Sans, IBM Plex Mono', 'Typefaces, served from this site via next/font', 'SIL Open Font License 1.1'],
+  ['Fraunces, Schibsted Grotesk, IBM Plex Mono', 'Typefaces, served from this site via next/font', 'SIL Open Font License 1.1'],
   ['Next.js, React, Motion, three.js, React Three Fiber, drei, Tailwind CSS', 'Libraries', 'MIT'],
-  ['3D scene, diagrams, social image', 'Drawn in code for this site; no third-party models or images', 'Same licence as the repository (MIT)'],
+  ['Pipeline scene, diagrams, social image', 'Drawn in code for this site', 'Same licence as the repository (MIT)'],
+  ['Poly Haven models: Wooden Table 01 (Ethan Place), Desk Lamp Arm 01 (Yann Kervran, Kuutti Siitonen), Office Notepads (Ulan Cabanilla), Round Spectacles (Sean Buckley), Stationery Supplies (Mateusz Sadek)', 'The still life in the home page hero', 'CC0 1.0'],
+  ['Fireplace HDRI by Greg Zaal (Poly Haven); Dark Wood texture (Poly Haven); Paper 006 (ambientCG)', 'Hero lighting and table; paper grain on light sections', 'CC0 1.0'],
+  ['Photographs: "Vintage lamp and books" (Jez Timms), "Boston Public Library" (Sanwal Deen), "Starting line" (Kolleen Gladden), "Getting cozy with a book" (Alice Hampson)', 'Hero fallback, retrieval section, filing sizes, limits; via Wikimedia Commons', 'CC0 1.0'],
+  ['Photographs: Minsk Commercial Bank statement of accounts, 1895 (Museum of the National Bank of the Republic of Belarus); Houston Food Bank warehouse (U.S. Department of Agriculture)', 'Behind and beside the filing sizes on the home page', 'Public domain'],
   ['Studio Small 03, by Greg Zaal (Poly Haven)', 'Studio lighting reflected by the model in the 3D scene', 'CC0 1.0'],
   ['Lucide icons', 'Interface icons, inlined as SVG', 'ISC'],
   ['Magic UI: Animated Beam, Number Ticker, Border Beam, Magic Card, Text Animate', 'Source adapted for the workflow diagram, the counting figures and card highlights', 'MIT'],

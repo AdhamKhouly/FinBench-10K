@@ -14,7 +14,7 @@ export interface BarRow {
   placeholder?: string;
 }
 
-const FILL: Record<string, string> = { ledger: '#5fd0a8', paper: '#eef2ea', amber: '#f0b354', muted: '#93a5a1' };
+const FILL: Record<string, string> = { ledger: '#63c79a', paper: '#f3eee3', amber: '#f2a531', muted: '#9c9486' };
 
 export function ChartFrame({ id, title, note, children, table }: { id: string; title: string; note?: ReactNode; children: ReactNode; table?: ReactNode }) {
   return (
@@ -48,9 +48,9 @@ export function BarRows({ rows, label }: { rows: BarRow[]; label: string }) {
           ) : (
             <>
               <svg width="100%" height="18" aria-hidden="true" className="col-start-2 block">
-                <rect x="0" y="2" width="100%" height="14" rx="2" fill="#18242a" />
+                <rect x="0" y="2" width="100%" height="14" rx="2" fill="#1f1c19" />
                 {r.share != null ? <rect x="0" y="2" width={`${Math.max(0.6, r.share * 100)}%`} height="14" rx="2" fill={FILL[r.tone ?? 'ledger']} className="bar-grow" /> : null}
-                {r.mark != null ? <rect x={`${Math.min(99.4, r.mark * 100)}%`} y="0" width="2.5" height="18" fill="#f0b354" /> : null}
+                {r.mark != null ? <rect x={`${Math.min(99.4, r.mark * 100)}%`} y="0" width="2.5" height="18" fill="#f2a531" /> : null}
               </svg>
               <span className="fig col-start-2 text-sm text-paper sm:col-start-3 sm:min-w-[9rem] sm:text-right">{r.display}</span>
             </>

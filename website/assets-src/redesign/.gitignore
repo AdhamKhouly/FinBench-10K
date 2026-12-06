@@ -1,0 +1,13 @@
+# Untouched originals over 3 MB. Re-fetch from the URLs in MANIFEST.md / ASSET_CREDITS.md.
+photos/printed-accounts-1895-original.jpg
+photos/card-catalogue-original.jpg
+photos/warehouse-racking-original.jpg
+photos/account-book-1766-original.jpg
+textures/Paper001/Paper001_1K-JPG.blend
+textures/Paper006/Paper006_1K-JPG.blend
+# Untouched originals: fetch again from the URLs in ASSET_CREDITS.md. Only the manifest, previews and component sources are kept.
+models-polyhaven/
+hdri/
+textures/
+photos/
+illustrations/

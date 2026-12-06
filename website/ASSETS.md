@@ -1,8 +1,11 @@
 # Assets and licences
 
-The 3D scene is procedural geometry (boxes, an icosahedron, a disc) written in
-`src/components/story/FilingScene.tsx`; the diagrams, the favicon and the social image are drawn in code.
-No third-party 3D model, photograph or illustration is used.
+The pipeline scene is procedural geometry written in `src/components/story/FilingScene.tsx`; the diagrams,
+the favicon and the social image are drawn in code. Since the redesign ("The reading room", 6 December 2026)
+the home hero is a still life built from CC0 Poly Haven models, an HDRI and textures, and the site uses
+photographs from Wikimedia Commons (CC0 and public domain). All of them, with sizes and credit lines, are in
+`assets-src/redesign/MANIFEST.md` and [ASSET_CREDITS.md](ASSET_CREDITS.md). No npm dependency was added for
+the redesign: GLB loading uses `GLTFLoader` and `MeshoptDecoder` from the installed `three` package.
 
 Since 6 December 2026 the site also uses one downloaded HDRI, one icon family, three technology marks and
 source adapted from five Magic UI components. Those, with creator, source URL, licence, local path and the
@@ -20,8 +23,8 @@ The rest of this file lists what was already there.
 
 | Asset | Where it is used | Source | Licence |
 |---|---|---|---|
-| Newsreader (typeface) | Headlines | Google Fonts, fetched at build time by `next/font/google` and served from the site itself | SIL Open Font License 1.1 |
-| IBM Plex Sans (typeface) | Body text | Google Fonts via `next/font/google` | SIL Open Font License 1.1 |
+| Fraunces (typeface, variable, optical size axis) | Headlines and big numerals | Google Fonts, fetched at build time by `next/font/google` and served from the site itself | SIL Open Font License 1.1 |
+| Schibsted Grotesk (typeface) | Body text and interface | Google Fonts via `next/font/google` | SIL Open Font License 1.1 |
 | IBM Plex Mono (typeface) | Figures, code | Google Fonts via `next/font/google` | SIL Open Font License 1.1 |
 | Next.js, React, React DOM | Framework | npm | MIT |
 | Motion (`motion`) | Scroll progress, slide transitions | npm | MIT |

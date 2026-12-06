@@ -6,6 +6,7 @@ export const SITE_TAGLINE = 'From financial filings to financial intelligence';
 export const REPO_URL = 'https://github.com/AdhamKhouly/FinBench-10K';
 export const ROUTES = [
   { href: '/', label: 'Story' },
+  { href: '/filings', label: 'Filings' },
   { href: '/experiments', label: 'Experiments' },
   { href: '/results', label: 'Results' },
   { href: '/methodology', label: 'Methodology' },

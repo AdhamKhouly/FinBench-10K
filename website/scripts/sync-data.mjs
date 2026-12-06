@@ -109,6 +109,149 @@ if (existsSync(costcoText)) {
   }
 }
 
+// ---------------------------------------------------------------- 2c. filing explorer: the filing text around each question's evidence
+// Public SEC filing text only. From the answer key this reads the question id, the evidence quotes,
+// the line hints in evidence_location and the formula of a derived figure; nothing about how answers
+// are matched or scored. The location and calculation wording comes from docs/ANSWER_KEY_AUDIT.md.
+const frozenText = { costco: join(repo, 'frozen', 'costco_fy2026.txt'), nike: join(repo, 'frozen', 'nike_fy2026.txt') };
+const keyPath = join(repo, 'data', 'answer_key.csv');
+const auditPath = join(repo, 'docs', 'ANSWER_KEY_AUDIT.md');
+const parseCsv = (text) => {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') quoted = false; else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(cell); cell = ''; } else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; } else if (ch !== '\r') cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows;
+  return body.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+};
+const MAX_LINE = 300;
+const clip = (text, around) => {
+  if (text.length <= MAX_LINE) return text;
+  if (around) {
+    const at = text.indexOf(around);
+    if (at >= 0) {
+      const from = Math.max(0, Math.min(at - 60, text.length - MAX_LINE));
+      const cut = text.slice(from, from + Math.max(MAX_LINE, around.length + 120));
+      return `${from > 0 ? '… ' : ''}${cut.trim()}${from + cut.length < text.length ? ' …' : ''}`;
+    }
+  }
+  return `${text.slice(0, MAX_LINE).trimEnd()} …`;
+};
+if (Object.values(frozenText).every(existsSync) && existsSync(keyPath)) {
+  const text = Object.fromEntries(Object.entries(frozenText).map(([k, p]) => [k, readFileSync(p, 'utf8').split('\n')]));
+  const audit = {};
+  if (existsSync(auditPath)) {
+    for (const l of readFileSync(auditPath, 'utf8').split('\n')) {
+      const c = l.split('|').map((s) => s.trim());
+      if (/^[CNX]\d\d$/.test(c[1] ?? '')) audit[c[1]] = { location: c[3], calculation: /^none$/i.test(c[4]) ? null : c[4].replace(/`/g, '') };
+    }
+  }
+  const hintsOf = (s) => [...s.matchAll(/lines?\s+([\d,\s\-–toand]+)/gi)].flatMap((m) => (m[1].match(/\d+/g) ?? []).map(Number));
+  const CONTEXT = 6;
+  const questions = {};
+  for (const row of parseCsv(readFileSync(keyPath, 'utf8'))) {
+    const quotes = JSON.parse(row.evidence_quote_key);
+    const keyHints = hintsOf(row.evidence_location);
+    const hints = keyHints.length ? keyHints : hintsOf(audit[row.qid]?.location ?? '');
+    // The line of each evidence quote: where a row repeats in the filing, the occurrence nearest a cited line.
+    const marks = { costco: new Map(), nike: new Map() };
+    for (const q of quotes) {
+      const lines = text[q.source];
+      const found = lines.map((l, i) => (l.includes(q.quote) ? i + 1 : 0)).filter(Boolean);
+      if (!found.length) throw new Error(`[sync] ${row.qid}: evidence quote not found in the ${q.source} filing text.`);
+      const dist = (n) => (hints.length ? Math.min(...hints.map((h) => Math.abs(h - n))) : n);
+      marks[q.source].set(found.sort((a, b) => dist(a) - dist(b))[0], q.quote);
+    }
+    // The revenue question also shows the segment row that carries the same label, for the "find the number" exercise.
+    const extra = { costco: [], nike: [] };
+    if (row.qid === 'C01') {
+      const at = text.costco.findIndex((l) => l.startsWith('| Total revenue | 219,823 |')) + 1;
+      if (at > 0) extra.costco.push(at);
+    }
+    const windows = [];
+    for (const source of ['costco', 'nike']) {
+      const lines = text[source];
+      const points = [...marks[source].keys(), ...extra[source]].sort((a, b) => a - b);
+      const groups = [];
+      for (const n of points) {
+        const g = groups.at(-1);
+        if (g && n - g.at(-1) <= 2 * CONTEXT) g.push(n);
+        else groups.push([n]);
+      }
+      for (const g of groups) {
+        let start = Math.max(1, g[0] - CONTEXT);
+        let end = Math.min(lines.length, g.at(-1) + CONTEXT);
+        // Do not open in the middle of a table when its first line is close.
+        for (let n = start; n >= Math.max(1, start - 4); n--) if (lines[n - 1].trim() === '[TABLE]') start = n;
+        while (end - start + 1 > 25) { if (end - g.at(-1) > g[0] - start) end--; else start++; }
+        while (start < g[0] && !lines[start - 1].trim()) start++;
+        while (end > g.at(-1) && !lines[end - 1].trim()) end--;
+        windows.push({
+          source,
+          start,
+          end,
+          lines: lines.slice(start - 1, end).map((l, i) => {
+            const n = start + i;
+            const quote = marks[source].get(n);
+            return { n, text: clip(l.trim(), quote), ...(quote ? { evidence: true } : {}) };
+          }),
+        });
+      }
+    }
+    const formulas = JSON.parse(row.components).filter((c) => c.formula).map((c) => ({ label: c.label, formula: c.formula }));
+    questions[row.qid] = { location: audit[row.qid]?.location ?? '', calculation: audit[row.qid]?.calculation ?? null, formulas, windows };
+  }
+  const revenueLine = text.costco.findIndex((l) => l.startsWith('| Total revenue | 303,154 |')) + 1;
+  // The occurrence of a row nearest the income statement's revenue line.
+  const lineOf = (needle) =>
+    text.costco.map((l, i) => (l.startsWith(needle) ? i + 1 : 0)).filter(Boolean).sort((x, y) => Math.abs(x - revenueLine) - Math.abs(y - revenueLine))[0] ?? 0;
+  const out = {
+    total_lines: { costco: text.costco.length, nike: text.nike.length },
+    // Three rows of the Costco filing that could each be taken for "revenue".
+    find: {
+      qid: 'C01',
+      rows: [
+        { key: 'net_sales', source: 'costco', n: lineOf('| Net sales | 297,247 |') },
+        { key: 'total_revenue', source: 'costco', n: lineOf('| Total revenue | 303,154 |') },
+        { key: 'us_segment', source: 'costco', n: text.costco.findIndex((l) => l.startsWith('| Total revenue | 219,823 |')) + 1 },
+      ],
+    },
+    questions,
+  };
+  assertClean('filing_explorer.json', JSON.stringify(out));
+  writeJson('filing_explorer.json', out);
+  log('data filing_explorer.json', Object.keys(questions).length, 'questions');
+
+  // ------------------------------------------------------------ 2d. the text of the chunks retrieval returned (two questions)
+  const metricsPath = join(dataDir, 'metrics.json');
+  if (existsSync(metricsPath)) {
+    const retrieval = readJson(metricsPath).retrieval;
+    const chunkText = (c) => {
+      const source = c.id.split('-')[0];
+      const [a, b] = c.lines.split('-').map(Number);
+      const joined = text[source].slice(a - 1, b).join('\n');
+      const at = joined.indexOf(c.preview);
+      return joined.slice(Math.max(0, at), Math.max(0, at) + 1000).trim();
+    };
+    const chunks = {};
+    for (const qid of ['C01', 'C03']) chunks[qid] = retrieval[qid].chunks.map((c) => ({ rank: c.rank, id: c.id, lines: c.lines, score: c.score, text: chunkText(c) }));
+    // The segment rows question C03 needed, which no retrieved chunk contained.
+    const seg = out.find.rows[2].n;
+    const missed = { source: 'costco', start: seg - 3, end: seg + 3, text: text.costco.slice(seg - 4, seg + 3).join('\n') };
+    assertClean('retrieval_chunks.json', JSON.stringify({ chunks, missed }));
+    writeJson('retrieval_chunks.json', { chunks, missed });
+    log('data retrieval_chunks.json');
+  }
+}
+
 // ---------------------------------------------------------------- 3. workflows (node names and types only)
 const wfFiles = [
   ['WF-A', 'WF-A-data-preparation.json'],
