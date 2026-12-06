@@ -78,7 +78,8 @@ two that carry meaning: **Measured** and **Illustration**.
   are labelled **Illustration**; measured figures **Measured**.
 - E2 (Gemini 4 Argon) is never drawn as an accuracy result: 1 of 24 runs completed, a service-capacity
   limit.
-- Recorded experiments are labelled as recorded. There is no live model call anywhere on the site.
+- Recorded experiments are labelled as recorded. The only live model call is the chat assistant's AI fallback
+  (CHATBOT.md), which runs after a deterministic layer and is labelled as AI.
 - No private data, emails, spreadsheet links, project ids.
 - Accessibility: contrast AA on both surfaces, keyboard access to every interaction, focus visible, skip
   link, table fallbacks for charts, captions and transcript for narration.

@@ -14,7 +14,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   use: { baseURL: REMOTE || `http://localhost:${PORT}`, trace: 'retain-on-failure' },
-  webServer: REMOTE ? undefined : { command: `npx serve out -l ${PORT} --no-clipboard`, url: `http://localhost:${PORT}`, reuseExistingServer: true, timeout: 60_000 },
+  webServer: REMOTE ? undefined : { command: `npx next start -p ${PORT}`, url: `http://localhost:${PORT}`, reuseExistingServer: true, timeout: 60_000 },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },

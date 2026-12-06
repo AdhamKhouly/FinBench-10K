@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { metrics } from '@/lib/data';
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <ChatWidget />
       </body>
     </html>
   );

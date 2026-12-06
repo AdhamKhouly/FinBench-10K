@@ -10,3 +10,4 @@ playwright-report/
 .env*
 assets-src/**/*.hdr
 assets-src/**/*.zip
+!.env.example

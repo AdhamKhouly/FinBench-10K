@@ -8,7 +8,7 @@
     "dev": "npm run sync && next dev",
     "prebuild": "node scripts/sync-data.mjs",
     "build": "next build",
-    "start": "serve out -l 4173 --no-clipboard",
+    "start": "next start -p 4173",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:data": "node --test tests/unit/",
