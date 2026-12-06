@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { FilingSheet } from '@/components/FilingSheet';
 import { PipelineStory, type StoryStep } from '@/components/story/PipelineStory';
 import type { SceneFacts } from '@/components/story/sceneTextures';
+import { Icon } from '@/components/icons';
+import { Spotlight } from '@/components/Spotlight';
+import { Ticker } from '@/components/Ticker';
 import { Provenance, Section, outcomeClass } from '@/components/ui';
 import { COMPARABLE, MODEL_LABEL, filingExcerpt, OUTCOME_LABEL, QIDS, QUESTION_SHORT, SHORT_LABEL, filings, metrics, parseAnswer } from '@/lib/data';
 import { frac, int, longDate, pct, pct0, points, secs, usd } from '@/lib/format';
@@ -10,6 +13,8 @@ import { findRun } from '@/lib/runs';
 const b = metrics.by_experiment;
 const cmp = metrics.comparisons;
 const counts = metrics.counts;
+// The no-break space keeps "fiscal 2026?" on one line.
+const HERO_QUESTION = 'What was Costco’s total revenue in fiscal 2026?';
 
 export default function HomePage() {
   const e0 = findRun('E0', 'C01', 1);
@@ -90,7 +95,12 @@ export default function HomePage() {
           </h1>
           <p className="mt-6 font-display text-[clamp(2.5rem,7.2vw,5.6rem)] leading-[0.98] tracking-[-0.02em]">
             <span aria-hidden="true" className="text-muted">&ldquo;</span>
-            {'What was Costco’s total revenue in fiscal 2026?'}
+            {HERO_QUESTION.split(' ').map((w, i, all) => (
+              <span key={i}>
+                <span className="reveal-word" style={{ '--i': i } as React.CSSProperties}>{w}</span>
+                {i < all.length - 1 ? ' ' : ''}
+              </span>
+            ))}
             <span aria-hidden="true" className="text-muted">&rdquo;</span>
           </p>
           <p className="prose-fb mt-7 text-lg">
@@ -98,8 +108,8 @@ export default function HomePage() {
             model the same question four ways, changing only how much of the filing it was given, and scored every reply.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/results" className="btn btn-primary">See the results</Link>
-            <Link href="/presentation" className="btn">Open the presentation</Link>
+            <Link href="/results" className="btn btn-primary">See the results<Icon name="arrow-right" size={17} /></Link>
+            <Link href="/presentation" className="btn"><Icon name="play" size={15} />Open the presentation</Link>
           </div>
         </div>
         <div className="lg:pt-10">
@@ -197,7 +207,7 @@ export default function HomePage() {
           {filings.map((f) => {
             const max = Math.max(...filings.map((x) => x.text_chars));
             return (
-              <article key={f.ticker} className="panel p-5">
+              <Spotlight as="article" key={f.ticker} className="panel p-5">
                 <h3 className="text-2xl">{f.company}</h3>
                 <p className="mt-1 text-sm text-muted">
                   Form {f.form}, fiscal {f.fiscal_year}. Year ended {longDate(f.period_end)}, filed {longDate(f.filing_date)}.
@@ -211,9 +221,9 @@ export default function HomePage() {
                   <div><dt className="text-muted">Tokens, approx.</dt><dd className="fig text-lg">{int(f.approx_tokens)}</dd></div>
                 </dl>
                 <p className="mt-4 text-sm">
-                  <a className="link" href={f.source_url} rel="noopener noreferrer">Read the filing on SEC EDGAR</a>
+                  <a className="link inline-flex items-center gap-1.5" href={f.source_url} rel="noopener noreferrer">Read the filing on SEC EDGAR<Icon name="external-link" size={14} /></a>
                 </p>
-              </article>
+              </Spotlight>
             );
           })}
         </div>
@@ -243,7 +253,7 @@ export default function HomePage() {
           {COMPARABLE.map((e) => {
             const squares = Math.max(1, Math.round((b[e].mean_input_tokens ?? 0) / 1000));
             return (
-              <li key={e} className="panel flex flex-col p-5">
+              <Spotlight as="li" key={e} className="panel flex flex-col p-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-2xl"><span className="fig mr-2 text-base text-ledger">{e}</span>{metrics.experiments[e].label}</h3>
                   <span className="fig text-sm text-muted">{int(b[e].mean_input_tokens)} tokens</span>
@@ -257,7 +267,7 @@ export default function HomePage() {
                 <p className="mt-auto pt-4 text-sm text-muted">
                   Accuracy <span className="fig text-paper">{pct(b[e].accuracy)}</span> ({frac(b[e].n_correct, b[e].n_completed)})
                 </p>
-              </li>
+              </Spotlight>
             );
           })}
         </ul>
@@ -276,7 +286,7 @@ export default function HomePage() {
             {COMPARABLE.map((e) => (
               <div key={e} className="border-t-2 pt-4" style={{ borderColor: e === 'E0' ? 'var(--color-amber)' : 'var(--color-ledger)' }}>
                 <dt className="text-sm text-soft"><span className="fig text-ledger">{e}</span> {SHORT_LABEL[e]}</dt>
-                <dd className="fig mt-2 text-[clamp(2.4rem,6vw,4.2rem)] leading-none" data-testid={`headline-${e}`}>{pct(b[e].accuracy)}</dd>
+                <dd className="fig mt-2 text-[clamp(2.4rem,6vw,4.2rem)] leading-none" data-testid={`headline-${e}`}><Ticker text={pct(b[e].accuracy)} /></dd>
                 <dd className="mt-2 text-sm text-muted">{frac(b[e].n_correct, b[e].n_completed)} correct</dd>
               </div>
             ))}
@@ -285,10 +295,10 @@ export default function HomePage() {
             <div>
               <h3 className="text-2xl">Retrieval against the full filing</h3>
               <ul className="mt-4 space-y-3 text-soft">
-                <li><span className="fig text-xl text-ledger">{pct0(cmp.e3_vs_e1_input_token_reduction)}</span> fewer input tokens</li>
-                <li><span className="fig text-xl text-ledger">{pct0(cmp.e3_vs_e1_cost_per_call_reduction)}</span> lower estimated cost per call</li>
-                <li><span className="fig text-xl text-ledger">{pct0(cmp.e3_vs_e1_median_latency_reduction)}</span> lower median latency ({secs(b.E3.latency_median_ms)} against {secs(b.E1.latency_median_ms)})</li>
-                <li><span className="fig text-xl text-amber">{points((b.E1.accuracy ?? 0) - (b.E3.accuracy ?? 0))}</span> of accuracy given up</li>
+                <li><Ticker className="fig text-xl text-ledger" text={pct0(cmp.e3_vs_e1_input_token_reduction)} /> fewer input tokens</li>
+                <li><Ticker className="fig text-xl text-ledger" text={pct0(cmp.e3_vs_e1_cost_per_call_reduction)} /> lower estimated cost per call</li>
+                <li><Ticker className="fig text-xl text-ledger" text={pct0(cmp.e3_vs_e1_median_latency_reduction)} /> lower median latency ({secs(b.E3.latency_median_ms)} against {secs(b.E1.latency_median_ms)})</li>
+                <li><Ticker className="fig text-xl text-amber" text={points((b.E1.accuracy ?? 0) - (b.E3.accuracy ?? 0))} /> of accuracy given up</li>
               </ul>
             </div>
             <div>
@@ -312,7 +322,7 @@ export default function HomePage() {
           </div>
           <p className="mt-8 flex flex-wrap items-center gap-3">
             <Provenance kind="measured" />
-            <Link href="/results" className="link">Open the full results dashboard</Link>
+            <Link href="/results" className="link inline-flex items-center gap-1.5">Open the full results dashboard<Icon name="arrow-right" size={15} /></Link>
           </p>
         </div>
       </section>
@@ -324,7 +334,7 @@ export default function HomePage() {
         lead={<p>All four misses in the retrieval experiment trace to two questions. They failed for different reasons.</p>}
       >
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <article className="panel p-5">
+          <Spotlight as="article" className="panel p-5">
             <h3 className="text-2xl"><span className="fig mr-2 text-base text-amber">C03</span>The passage was never retrieved</h3>
             <p className="mt-1 text-sm text-muted">{QUESTION_SHORT.C03}. {frac(metrics.by_experiment_question.E3.C03?.n_correct ?? 0, metrics.by_experiment_question.E3.C03?.n_completed ?? 0)} correct.</p>
             <p className="mt-4 text-soft">
@@ -332,8 +342,8 @@ export default function HomePage() {
             </p>
             <p className="fig mt-3 overflow-x-auto whitespace-nowrap rounded-sm bg-ink-3 px-3 py-2 text-sm text-amber">{c03Missing}</p>
             <p className="mt-4 text-soft">In all three repeats the model said the context did not contain segment revenue and declined. It did not guess.</p>
-          </article>
-          <article className="panel p-5">
+          </Spotlight>
+          <Spotlight as="article" className="panel p-5">
             <h3 className="text-2xl"><span className="fig mr-2 text-base text-amber">N02</span>Right numbers, wrong label, once</h3>
             <p className="mt-1 text-sm text-muted">{QUESTION_SHORT.N02}. {frac(metrics.by_experiment_question.E3.N02?.n_correct ?? 0, metrics.by_experiment_question.E3.N02?.n_completed ?? 0)} correct.</p>
             <p className="mt-4 text-soft">
@@ -349,12 +359,12 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-          </article>
+          </Spotlight>
         </div>
         <p className="prose-fb mt-6">
           Under a strict test (every key evidence passage present in the retrieved context) retrieval hit on {frac(strictHits, strictTotal)} answerable
           questions. Two of the strict misses were still answered correctly every time, because the chunks held enough of the table.{' '}
-          <Link href="/experiments?e=E3" className="link">See the retrieved chunks</Link>
+          <Link href="/experiments?e=E3" className="link inline-flex items-center gap-1">See the retrieved chunks<Icon name="arrow-right" size={15} /></Link>
         </p>
       </Section>
 

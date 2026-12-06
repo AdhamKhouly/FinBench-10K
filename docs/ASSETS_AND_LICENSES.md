@@ -26,3 +26,7 @@ are placeholders: their content must be copied from the file named in the row, n
 - **Before submission.** Replace every placeholder row with one row per asset: name, where it is used,
   source URL, licence, and whether attribution is required. If `website/ASSETS.md` or `presentation/README.md`
   does not list an asset that is in use, add it there first.
+
+Third-party visual assets and copied component source added to the website on 6 December 2026 (a CC0 studio
+HDRI from Poly Haven, Lucide icons, Simple Icons technology marks and adapted Magic UI components) are credited
+row by row, with licences and the candidates that were rejected, in [`website/ASSET_CREDITS.md`](../website/ASSET_CREDITS.md).

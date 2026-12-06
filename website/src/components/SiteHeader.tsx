@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { Icon } from '@/components/icons';
 import { ROUTES } from '@/lib/site';
 
 export function SiteHeader() {
@@ -54,6 +55,7 @@ export function SiteHeader() {
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
+          <Icon name={open ? 'x' : 'menu'} size={18} />
           {open ? 'Close' : 'Menu'}
         </button>
       </div>

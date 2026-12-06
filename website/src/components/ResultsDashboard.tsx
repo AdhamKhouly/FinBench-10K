@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { BarRows, ChartFrame, DataTable, type BarRow } from '@/components/charts';
+import { Ticker } from '@/components/Ticker';
 import { Provenance, outcomeClass } from '@/components/ui';
 import { aggregate, type Aggregate } from '@/lib/aggregate';
 import { CATEGORY_LABEL, COMPARABLE, EXP_IDS, OUTCOME_LABEL, QIDS, QUESTION_SHORT, SHORT_LABEL, TAG_LABEL, metrics } from '@/lib/data';
@@ -125,6 +126,39 @@ export function ResultsDashboard() {
         </div>
       ) : (
         <>
+          {/* ------------------------------------------------------------ at a glance */}
+          <section aria-labelledby="glance-h" className="mt-10" data-testid="kpis">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 id="glance-h" className="text-[clamp(1.6rem,3vw,2.2rem)]">At a glance</h2>
+              <Provenance kind="measured" />
+            </div>
+            <ul className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-5">
+              {shown.map((e) => {
+                const a = agg[e];
+                return (
+                  <li key={e} className="kpi pt-3" data-kpi={e} data-tone={e === 'E0' ? 'amber' : 'ledger'}>
+                    <p className="text-sm text-soft">{expLabel(e)}</p>
+                    <p className="fig mt-2 text-[clamp(2rem,4.4vw,3.1rem)] leading-none text-paper">
+                      <Ticker text={pct(a.accuracy)} />
+                    </p>
+                    <p className="mt-2 text-sm text-muted">accuracy, {frac(a.n_correct, a.n_completed)} correct</p>
+                    <dl className="fig mt-3 grid gap-1 border-t border-rule/70 pt-3 text-xs text-soft">
+                      <div className="flex justify-between gap-2"><dt className="font-sans text-muted">input tokens</dt><dd>{int(a.mean_input_tokens)}</dd></div>
+                      <div className="flex justify-between gap-2"><dt className="font-sans text-muted">est. cost per call</dt><dd>{usd(a.est_cost_per_call_usd)}</dd></div>
+                      <div className="flex justify-between gap-2"><dt className="font-sans text-muted">median latency</dt><dd>{secs(a.latency_median_ms)}</dd></div>
+                    </dl>
+                  </li>
+                );
+              })}
+              <li className="kpi pt-3" data-kpi="E2" data-tone="none">
+                <p className="text-sm text-soft">{expLabel('E2')}</p>
+                <p className="hatch mt-2 flex min-h-[clamp(2rem,4.4vw,3.1rem)] items-center rounded-sm border border-rule px-2 text-sm text-soft">Not comparable</p>
+                <p className="mt-2 text-sm text-muted">{frac(e2.n_completed, e2.n_planned)} completed</p>
+                <p className="mt-3 border-t border-rule/70 pt-3 text-xs text-muted">A service-capacity limit (HTTP 429), not a result about the model.</p>
+              </li>
+            </ul>
+          </section>
+
           {/* ------------------------------------------------------------ quality */}
           <h2 className="mt-12 text-[clamp(1.6rem,3vw,2.2rem)]">Answer quality</h2>
           <div className="mt-5 grid gap-5 lg:grid-cols-2">

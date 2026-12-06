@@ -90,6 +90,8 @@ No environment variables or secrets are needed. Do not add any.
 scripts/sync-data.mjs        data and asset sync (prebuild)
 scripts/screenshots.mjs      page screenshots for docs/
 scripts/review.mjs           viewport-by-viewport captures for visual review
+scripts/shot.mjs             one targeted capture (element, pipeline step, phone, reduced motion), WebGL on
+scripts/shot-transition.mjs  frames of a slide change
 src/app/                     routes, metadata, sitemap, robots, og.png
 src/components/              header, charts, explorer, dashboard, story (3D + SVG fallback), presentation
 src/lib/                     typed data access, formatting, aggregation
@@ -107,4 +109,5 @@ the 3D scene, and slide builds appear at once. The 3D code is fetched only when 
 viewport. Narration never starts without a click, and there is one shared audio element, so two clips cannot
 play at once.
 
-Assets and licences: [ASSETS.md](ASSETS.md).
+Assets and licences: [ASSETS.md](ASSETS.md). Third-party assets and adapted component source, with what was
+rejected and why: [ASSET_CREDITS.md](ASSET_CREDITS.md). Originals are kept in `assets-src/`, which is not shipped.

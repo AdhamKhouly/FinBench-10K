@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Icon, type IconName } from '@/components/icons';
 import { PipelineStepper, type Stage } from '@/components/PipelineStepper';
+import { WorkflowFlow, type FlowEdge, type FlowStep } from '@/components/WorkflowFlow';
 import { PageIntro, Provenance, Section, outcomeClass } from '@/components/ui';
 import { MODEL_LABEL, OUTCOME_LABEL, filings, metrics, n8nScreenshots, workflowDiagrams, workflows } from '@/lib/data';
 import { int, longDate, pct } from '@/lib/format';
@@ -110,6 +113,55 @@ export default function MethodologyPage() {
     },
   };
 
+  // The animated hand-off diagram. Node counts and node names come from the exported workflow files;
+  // a node name is quoted only if that node exists in the file.
+  const wf = (id: string) => workflows.find((w) => w.id === id);
+  const named = (id: string, ...names: string[]) => names.filter((n) => wf(id)?.nodes.some((x) => x.name === n));
+  const count = (id: string, type: string) => wf(id)?.nodes.filter((n) => n.type === type).length ?? 0;
+  const flowWorkflows = workflows.map((w) => ({ id: w.id, name: w.name.replace(/^WF-\w\s*/, ''), nodeCount: w.node_count, http: count(w.id, 'httpRequest'), code: count(w.id, 'code'), sheets: count(w.id, 'googleSheets') }));
+  const vertexNodes = workflows.flatMap((w) => w.nodes.filter((n) => /Vertex AI/.test(n.name)).map((n) => n.name));
+  const sheetSaves = workflows.flatMap((w) => w.nodes.filter((n) => n.type === 'googleSheets' && /^Save /.test(n.name)).map((n) => n.name.replace(/^Save /, '')));
+  const edge = (w: string, service: FlowEdge['service'], dir: FlowEdge['dir']): FlowEdge => ({ wf: w, service, dir });
+  const flowSteps: FlowStep[] = [
+    {
+      title: 'Prepare',
+      workflow: 'WF-A',
+      text: `WF-A checks the frozen filings against their checksums, cuts them into chunks and asks Vertex AI for an embedding of every chunk and question. It ranks the chunks, keeps the top ${r?.top_k} per company and saves that context to the sheet. It runs once.`,
+      nodes: named('WF-A', 'Verify Inputs & Chunk Filings', 'Embed Texts (Vertex AI)', 'Rank & Freeze Retrieval Contexts', 'Save Retrieval Contexts'),
+      edges: [edge('WF-A', 'vertex', 'both'), edge('WF-A', 'sheet', 'to')],
+    },
+    {
+      title: 'Plan',
+      workflow: 'WF-B',
+      text: `WF-B reads the saved retrieval contexts and the results already in the sheet, then builds the run plan: ${metrics.counts.planned_runs} runs in all. A run that already has an answer is skipped, so a second execution retries only the failures.`,
+      nodes: named('WF-B', 'Read Retrieval Contexts', 'Read Existing Results', 'Build Run Plan'),
+      edges: [edge('WF-B', 'sheet', 'from')],
+    },
+    {
+      title: 'Ask the model',
+      workflow: 'WF-B',
+      text: `One request per run goes to Vertex AI with the context, the question and the fixed prompt. The call is timed and the reply is checked against the JSON schema. ${metrics.counts.completed_runs} of the ${metrics.counts.planned_runs} planned runs returned an answer.`,
+      nodes: named('WF-B', 'Loop Over Runs', 'Start Timer', 'Call Vertex AI', 'Parse & Validate Response'),
+      edges: [edge('WF-B', 'vertex', 'both')],
+    },
+    {
+      title: 'Log',
+      workflow: 'WF-B',
+      text: 'Every call, successful or not, is appended to the sheet as one row with its status, token counts and latency. A failed call is logged as an execution failure, not as a wrong answer.',
+      nodes: named('WF-B', 'Save Benchmark Results', 'Wait', 'Run Summary'),
+      edges: [edge('WF-B', 'sheet', 'to')],
+    },
+    {
+      title: 'Evaluate',
+      workflow: 'WF-C',
+      text: `WF-C reads the logged rows and scores each one with fixed rules. It calls a judge model only where the key lists narrative points or a refusal's text contains a figure (${metrics.pricing.judge_calls} calls), then writes the scored rows and the summary tables this site reads.`,
+      nodes: named('WF-C', 'Read Benchmark Results', 'Score Runs', 'Call Judge (Vertex AI)', 'Save Scored Results', 'Save Summary'),
+      edges: [edge('WF-C', 'sheet', 'both'), edge('WF-C', 'vertex', 'both')],
+    },
+  ];
+  const stageIcons: IconName[] = ['file-text', 'list-checks', 'layers', 'cpu', 'braces', 'scale'];
+  const layerIcons: IconName[] = ['hash', 'building-2', 'circle-slash', 'quote', 'message-square-text'];
+
   const layers: [string, string, string][] = [
     ['Values', 'Deterministic', 'Each returned value is matched to a key component by company, period, unit type and label, never by the number itself. It is then graded: value within tolerance, unit equal, basis equal. A right number with the wrong basis is not correct.'],
     ['Company and period', 'Deterministic', 'The answer must name the expected company and fiscal year. If it does not, the case is a confident error whatever the numbers say.'],
@@ -148,11 +200,12 @@ export default function MethodologyPage() {
       </PageIntro>
 
       <Section id="pipeline" title="The pipeline, stage by stage" lead={<p>Select a stage. The bands underneath show which workflow covers it.</p>}>
-        <PipelineStepper stages={stages} workflows={workflows.map((w) => ({ id: w.id, name: w.name.replace(/^WF-\w\s*/, ''), covers: wfMeta[w.id]?.covers ?? [] }))} />
+        <PipelineStepper stages={stages} icons={stageIcons} workflows={workflows.map((w) => ({ id: w.id, name: w.name.replace(/^WF-\w\s*/, ''), covers: wfMeta[w.id]?.covers ?? [] }))} />
       </Section>
 
       <Section id="workflows" title="Three n8n workflows" lead={<p>n8n is a visual workflow tool: each box is a node that loads a file, runs code, calls an API or writes a row. The node lists below are read from the exported workflow files.</p>}>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <WorkflowFlow workflows={flowWorkflows} steps={flowSteps} vertexModels={vertexNodes} sheetTabs={sheetSaves} />
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {workflows.map((w) => (
             <article key={w.id} className="panel flex flex-col p-5">
               <p className="fig text-ledger">{w.id}</p>
@@ -200,17 +253,20 @@ export default function MethodologyPage() {
           </div>
         ) : (
           <p className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted">
-            <Provenance kind="illustration" /> The stage diagram above is drawn for this page. It is not a screenshot of the n8n editor.
+            <Provenance kind="illustration" /> The diagrams on this page are drawn from the workflow files. They are not screenshots of the n8n editor.
           </p>
         )}
       </Section>
 
-      <Section id="scoring" title="Scoring layers" lead={<p>The right number is not enough. A reply is checked on five things, four of them with fixed rules.</p>}>
+      <Section id="scoring" title="Scoring layers" lead={<p>The right number is not enough. A reply is checked on five things, four of them with fixed rules. <Link href="/experiments#scoring" className="link inline-flex items-center gap-1">Watch a saved answer go through them<Icon name="arrow-right" size={15} /></Link></p>}>
         <ol className="grid gap-4 md:grid-cols-2">
-          {layers.map(([name, how, text]) => (
+          {layers.map(([name, how, text], i) => (
             <li key={name} className="border-t border-rule pt-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-2xl">{name}</h3>
+                <h3 className="flex items-center gap-2.5 text-2xl">
+                  <Icon name={layerIcons[i] ?? 'check'} size={20} className="text-ledger" />
+                  {name}
+                </h3>
                 <span className={`rounded-full border px-2 py-0.5 text-xs ${how.startsWith('LLM') ? 'border-amber/60 text-amber' : 'border-ledger/60 text-ledger'}`}>{how}</span>
               </div>
               <p className="mt-2 text-soft">{text}</p>

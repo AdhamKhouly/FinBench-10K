@@ -1,13 +1,39 @@
 'use client';
 
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, type Variants } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Downloads } from '@/components/Downloads';
+import { Icon } from '@/components/icons';
+import { useReducedMotionPref } from '@/lib/hooks';
 import type { Deck, NarrationEntry } from '@/lib/types';
 import { SlideView } from './SlideView';
 
 const RATES = [0.75, 1, 1.25, 1.5];
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/* Slide changes. Inside a chapter the next slide wipes in from the side it comes from, over the old
+   slide, which dims and settles back. Across chapters the old slide pushes through and the new one
+   resolves out of a short blur. Both finish in about half a second; reduced motion gets a plain fade. */
+interface Cut { dir: number; chapter: boolean; reduced: boolean }
+const REST = { opacity: 1, scale: 1, x: '0%', filter: 'blur(0px) brightness(1)', clipPath: 'inset(0% 0% 0% 0%)' };
+const SLIDE_VARIANTS: Variants = {
+  enter: ({ dir, chapter, reduced }: Cut) =>
+    reduced ? { opacity: 0 }
+    : chapter ? { ...REST, opacity: 0, scale: 0.94, filter: 'blur(10px) brightness(1)' }
+    : { ...REST, x: `${dir * 3.5}%`, clipPath: dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' },
+  center: ({ chapter, reduced }: Cut) => ({
+    ...(reduced ? { opacity: 1 } : REST),
+    zIndex: 2,
+    transition: reduced ? { duration: 0.01 } : { duration: chapter ? 0.6 : 0.52, ease: chapter ? [0.2, 0.7, 0.2, 1] : [0.65, 0, 0.2, 1] },
+  }),
+  exit: ({ dir, chapter, reduced }: Cut) => ({
+    ...(reduced ? { opacity: 0 }
+      : chapter ? { ...REST, opacity: 0, scale: 1.07, filter: 'blur(10px) brightness(1)' }
+      : { ...REST, opacity: 0.35, scale: 0.965, x: `${dir * -2.5}%`, filter: 'blur(0px) brightness(0.55)' }),
+    zIndex: 1,
+    transition: reduced ? { duration: 0.01 } : { duration: chapter ? 0.45 : 0.52, ease: [0.65, 0, 0.2, 1] },
+  }),
+};
 
 type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> };
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> };
@@ -17,6 +43,9 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
   const count = slides.length;
   const [index, setIndex] = useState(initial);
   const [dir, setDir] = useState(1);
+  const [chapterCut, setChapterCut] = useState(false);
+  const [moved, setMoved] = useState(false);
+  const reduced = useReducedMotionPref();
   const [staged, setStaged] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -64,10 +93,12 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
       setAudioError(false);
       setStaged(1);
       setDir(target > index ? 1 : -1);
+      setChapterCut((slides[target]?.chapter ?? '') !== (slides[index]?.chapter ?? ''));
+      setMoved(true);
       setIndex(target);
       window.history.replaceState(null, '', `?slide=${target + 1}`);
     },
-    [count, index],
+    [count, index, slides],
   );
   const next = useCallback(() => goTo(index + 1), [goTo, index]);
   const prev = useCallback(() => goTo(index - 1), [goTo, index]);
@@ -197,6 +228,7 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
   const cue = entry?.cues.find((c) => time >= c.start && time <= c.end) ?? null;
   const nextSlide = slides[index + 1];
   const chapterNow = chapters.filter((c) => c.first <= index).pop()?.name;
+  const cut: Cut = { dir, chapter: chapterCut, reduced };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -241,19 +273,22 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
                 if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? next : prev)();
               }}
             >
-              <AnimatePresence initial={false} custom={dir} mode="popLayout">
-                <motion.div
-                  key={slide.id}
-                  custom={dir}
-                  className="absolute inset-0"
-                  initial={{ opacity: 0, x: dir * 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: dir * -40 }}
-                  transition={{ duration: 0.32, ease: [0.2, 0.7, 0.2, 1] }}
-                >
+              <AnimatePresence initial={false} custom={cut} mode="popLayout">
+                <motion.div key={slide.id} custom={cut} variants={SLIDE_VARIANTS} initial="enter" animate="center" exit="exit" className="absolute inset-0 will-change-transform" data-cut={chapterCut ? 'chapter' : 'slide'}>
                   <SlideView slide={slide} count={count} revealed={revealed} sourceLine={typeof deck.source_line === 'string' ? deck.source_line : undefined} />
                 </motion.div>
               </AnimatePresence>
+              {/* the lit edge of the wipe */}
+              {moved && !reduced && !chapterCut ? (
+                <motion.span
+                  key={`seam-${slide.id}`}
+                  aria-hidden="true"
+                  className="slide-seam"
+                  initial={{ left: dir > 0 ? '100%' : '0%', opacity: 1 }}
+                  animate={{ left: dir > 0 ? '0%' : '100%', opacity: [1, 1, 0] }}
+                  transition={{ duration: 0.52, ease: [0.65, 0, 0.2, 1], opacity: { duration: 0.6, times: [0, 0.8, 1] } }}
+                />
+              ) : null}
 
               {captions ? (
                 <p className="pointer-events-none absolute inset-x-0 bottom-[7%] z-10 flex justify-center px-4" aria-live="off" data-testid="caption">
@@ -311,19 +346,20 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
         <div className="mt-3 grid gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn" onClick={prev} disabled={index === 0} aria-label="Previous slide" data-testid="prev">
-              <span aria-hidden="true">&larr;</span> <span className="hidden sm:inline">Previous</span>
+              <Icon name="arrow-left" size={17} /> <span className="hidden sm:inline">Previous</span>
             </button>
             <p className="fig min-w-[4.5rem] text-center text-sm text-paper" aria-live="polite" data-testid="counter">
               {index + 1} / {count}
             </p>
             <button type="button" className="btn btn-primary" onClick={next} disabled={index === count - 1} aria-label="Next slide" data-testid="next">
-              <span className="hidden sm:inline">Next</span> <span aria-hidden="true">&rarr;</span>
+              <span className="hidden sm:inline">Next</span> <Icon name="arrow-right" size={17} />
             </button>
             <span className="mx-1 hidden h-6 w-px bg-rule sm:block" aria-hidden="true" />
-            <button type="button" className="btn" aria-pressed={captions} onClick={() => setCaptions((v) => !v)} data-testid="captions-toggle" title="Captions (C)">Captions</button>
-            <button type="button" className="btn" aria-pressed={transcript} onClick={() => setTranscript((v) => !v)} data-testid="transcript-toggle" title="Transcript (T)">Transcript</button>
-            <button type="button" className="btn" aria-pressed={presenter} onClick={() => setPresenter((v) => !v)} data-testid="presenter-toggle" title="Speaker notes and next slide (N)">Notes</button>
+            <button type="button" className="btn" aria-pressed={captions} onClick={() => setCaptions((v) => !v)} data-testid="captions-toggle" title="Captions (C)"><Icon name="captions" size={17} className="hidden sm:block" />Captions</button>
+            <button type="button" className="btn" aria-pressed={transcript} onClick={() => setTranscript((v) => !v)} data-testid="transcript-toggle" title="Transcript (T)"><Icon name="scroll-text" size={17} className="hidden sm:block" />Transcript</button>
+            <button type="button" className="btn" aria-pressed={presenter} onClick={() => setPresenter((v) => !v)} data-testid="presenter-toggle" title="Speaker notes and next slide (N)"><Icon name="notebook-pen" size={17} className="hidden sm:block" />Notes</button>
             <button type="button" className="btn ml-auto" aria-pressed={full} onClick={toggleFull} data-testid="fullscreen" title="Fullscreen (F)">
+              <Icon name={full ? 'minimize' : 'maximize'} size={16} className="hidden sm:block" />
               {full ? 'Exit fullscreen' : 'Fullscreen'}
             </button>
           </div>
@@ -349,9 +385,10 @@ export function Player({ deck, narration, initial = 0 }: { deck: Deck; narration
             {hasAudio ? (
               <>
                 <button type="button" className="btn btn-primary !min-h-10 min-w-[5.5rem]" onClick={togglePlay} data-testid="play" aria-label={playing ? 'Pause narration' : 'Play narration'}>
+                  <Icon name={playing ? 'pause' : 'play'} size={16} />
                   {playing ? 'Pause' : 'Play'}
                 </button>
-                <button type="button" className="btn !min-h-10" onClick={restart} data-testid="restart" aria-label="Restart narration">Restart</button>
+                <button type="button" className="btn !min-h-10" onClick={restart} data-testid="restart" aria-label="Restart narration"><Icon name="rotate-ccw" size={16} className="hidden sm:block" />Restart</button>
                 <label className="flex min-w-[9rem] flex-1 items-center gap-2 text-xs text-muted">
                   <span className="sr-only">Narration position</span>
                   <input

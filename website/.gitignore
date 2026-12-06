@@ -8,3 +8,5 @@ playwright-report/
 *.tsbuildinfo
 .vercel
 .env*
+assets-src/**/*.hdr
+assets-src/**/*.zip

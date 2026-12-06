@@ -37,7 +37,11 @@ const COMMANDS: [string, string][] = [
 const LICENCES: [string, string, string][] = [
   ['Newsreader, IBM Plex Sans, IBM Plex Mono', 'Typefaces, served from this site via next/font', 'SIL Open Font License 1.1'],
   ['Next.js, React, Motion, three.js, React Three Fiber, drei, Tailwind CSS', 'Libraries', 'MIT'],
-  ['3D scene, diagrams, icons, social image', 'Drawn in code for this site; no third-party models or images', 'Same licence as the repository (MIT)'],
+  ['3D scene, diagrams, social image', 'Drawn in code for this site; no third-party models or images', 'Same licence as the repository (MIT)'],
+  ['Studio Small 03, by Greg Zaal (Poly Haven)', 'Studio lighting reflected by the model in the 3D scene', 'CC0 1.0'],
+  ['Lucide icons', 'Interface icons, inlined as SVG', 'ISC'],
+  ['Magic UI: Animated Beam, Number Ticker, Border Beam, Magic Card, Text Animate', 'Source adapted for the workflow diagram, the counting figures and card highlights', 'MIT'],
+  ['Simple Icons: n8n, Google Cloud, Google Sheets marks', 'Shown on the methodology page only to name the tools. The marks are trademarks of their owners.', 'CC0 1.0 (files)'],
   ['Costco and Nike Form 10-K filings', 'Public documents from SEC EDGAR; short excerpts quoted', 'Public record'],
 ];
 

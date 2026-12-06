@@ -160,3 +160,89 @@ below ran against that URL after the final deployment (revised deck and narratio
 Not verified on production: real phones and real Safari (emulation only), screen readers, native fullscreen in
 a headed browser, frame rate of the 3D scene on a real GPU (headless Chromium used the software renderer), and
 how the narration sounds to a listener.
+
+## Re-check after the asset and component pass (6 December 2026)
+
+Scope: one downloaded HDRI for the 3D scene, an inline icon set, technology marks, an animated workflow
+diagram on the methodology page, counting headline figures on the home and results pages, a scoring
+walkthrough on the experiments page, new slide transitions, card and headline effects. Sources and licences
+are in `ASSET_CREDITS.md`. No npm dependency was added and no data file changed (`npm run build` ran the sync;
+`git status` showed no change under `src/data/` or the synced `public/` folders). Run on the local production
+build in `out/`, served by `serve` on port 4173. Nothing here was run against the deployed site, which still
+has the previous version.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` | 0 errors, 0 warnings |
+| Types | `npx tsc --noEmit` | 0 errors |
+| Data | `npm run test:data` | 1 test passed |
+| Build | `npm run build` | Passed; 12 static routes |
+| Browser tests | `npx playwright test`, five projects | 195 tests (39 per project; 9 per project are new): see the runs below |
+
+The full suite was run five times. Two runs had one failure each, both in WebKit, both different, neither
+reproduced:
+
+| Run | Result | Note |
+|---|---|---|
+| 1 | 186 passed, 8 skipped, 1 failed | WebKit, new scoring-walkthrough test: a console error was logged; its text was not captured. The same test then passed 3 times alone, 3 times in a `--repeat-each=3` run of the file, once in a WebKit-only run of the whole suite, and in every later full run. |
+| 2 | 187 passed, 8 skipped, 0 failed | |
+| 3 | 186 passed, 8 skipped, 1 failed | WebKit, existing link test: `page.goto('/resources/')` did not reach `load` in 90 s. The local server had been up for the whole session and screenshots were being taken shortly before; machine load average about 10. |
+| 4 | 187 passed, 8 skipped, 0 failed | After restarting the local server |
+| 5 | 187 passed, 8 skipped, 0 failed | |
+
+The eight skips are the same as before (touch on desktop, keyboard on mobile, skip-link order on WebKit and
+mobile). The two failures are recorded as unexplained flakes, not as fixed.
+
+New tests (`tests/e2e/enhancements.spec.ts`), each on all five projects:
+
+- Workflow diagram: the three node counts equal `node_count` in `src/data/workflows.json`; choosing "Ask the model" lights WF-B and Vertex AI with two beams and names the node `Call Vertex AI`, which the test confirms exists in the workflow file; a chosen step stays put (automatic stepping stops); "Evaluate" names `Call Judge (Vertex AI)`.
+- Workflow diagram with reduced motion: no play button, no animated gradient, no automatic stepping, three static beams.
+- Scoring walkthrough: starts running when first seen, ends on "Partially correct", 0.6, exactly two failed basis fields and four passed value fields for E3 N02 repeat 2; E1 C01 ends "Correct" with 1; E3 C03 "Wrongly declined" with 0; E0 C04 "Correctly declined" with no numeric score.
+- Scoring walkthrough with reduced motion: the finished result is shown at once.
+- Without JavaScript: the home headline figures, the results tiles, the scoring verdict and the workflow node counts are in the HTML.
+- Results tiles: E3 83.3% and 20 of 24; E2 shows "1 of 24 completed" and "Not comparable" and no percent sign, also after filtering; Nike filter gives E3 88.9%, 8 of 9.
+- Home headline figures end on 12.5%, 100%, 83.3%, 100% and the counter is at rest.
+- Presentation: after each of four slide changes exactly one slide remains on the stage.
+- The HDR file is served and is under 200 KB.
+
+Lighthouse 13.7 (local server, simulated throttling), in the order run:
+
+| Preset | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Transfer |
+|---|---|---:|---:|---:|---:|---|---|---|---:|
+| mobile | `/` run 1 | 72 | 100 | 100 | 100 | 0.9 s | 0 | 2,190 ms | 522 KB |
+| desktop | `/` | 100 | 100 | 100 | 100 | 0.2 s | 0 | 80 ms | 580 KB |
+| mobile | `/results/` | 100 | 100 | 100 | 100 | 0.8 s | 0 | 10 ms | 456 KB |
+| desktop | `/results/` | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 573 KB |
+| mobile | `/methodology/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 30 ms | 445 KB |
+| desktop | `/methodology/` | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 969 KB |
+| mobile | `/presentation/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 10 ms | 474 KB |
+| desktop | `/presentation/` | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 592 KB |
+| mobile | `/` run 2 | 100 | 100 | 100 | 100 | 0.9 s | 0 | 40 ms | |
+| mobile | `/` run 3 | 100 | 100 | 100 | 100 | 0.9 s | 0 | 50 ms | |
+| mobile | `/` run 4 | 100 | 100 | 100 | 100 | 0.9 s | 0 | 10 ms | 522 KB |
+
+The first mobile run on `/` scored 72, on total blocking time alone; it started seconds after the browser test
+suites finished. Three repeats gave 100. As on 5 December, the score depends on what else the machine is doing;
+72 was measured and is reported, and it was not reproduced.
+
+Weight. Compared with the Lighthouse reports saved on 5 December, page transfer grew by 38 KB on `/` mobile
+(484 to 522 KB), 50 KB on `/results/` mobile (406 to 456 KB) and 23 KB on `/presentation/` mobile (451 to
+474 KB); the earlier reports predate a deck revision, so these are approximate. The HDR (105 KB) is not in
+those figures: it is requested only after the 3D scene has mounted, which itself happens only near the
+pipeline section. `public/assets/` holds that one file.
+
+Visual review. Screenshots at 1440 x 900 and 390 x 844 were opened and inspected for every changed page and
+each new component, in motion, at rest and with reduced motion. Kept in `tests/artifacts/assets/` (with the
+earlier state in `tests/artifacts/assets/before/`): workflow diagram (step 3, reduced motion, phone), scoring
+walkthrough (running, finished, reduced motion on a phone), results tiles (desktop, phone), 3D scene steps 4
+and 5 and the core before and after, hero, findings, and four frames of a slide wipe.
+`docs/screenshots/website-*.png` were retaken with `npm run screenshots`.
+
+Found and changed during review: the scoring walkthrough showed the amber "wrong basis" boxes before their
+check had run (verdict details are now revealed with each check); the first HDRI made the model core dull grey
+(replaced); a paper normal map and environment light on the pages made no visible improvement (removed).
+
+Not verified in this pass: frame rate of the 3D scene and of the slide wipe on a real GPU (screenshots use the
+software renderer); the pointer spotlight and the border light by eye in Safari and Firefox (the tests run
+there and log no errors, but only Chromium screenshots were inspected); `offset-path: rect()` support in
+older browsers, where the border light is simply hidden; screen readers; real phones.

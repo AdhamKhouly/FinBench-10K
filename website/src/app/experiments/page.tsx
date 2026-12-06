@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ExperimentExplorer, type Example } from '@/components/ExperimentExplorer';
-import { PageIntro } from '@/components/ui';
+import { ScoreWalkthrough } from '@/components/ScoreWalkthrough';
+import { PageIntro, Section } from '@/components/ui';
 import { metrics } from '@/lib/data';
 import { findRun } from '@/lib/runs';
+import { buildScoreCase, type ScoreCase } from '@/lib/scorecase';
 import type { ExpId } from '@/lib/types';
 
 export const metadata: Metadata = {
@@ -40,7 +42,18 @@ const PICKS: Record<ExpId, [string, number, string][]> = {
   ],
 };
 
+// Saved runs the scoring walkthrough can replay: a partial score, a correct answer, a wrong refusal,
+// a correct refusal and an answer that also needed the judge.
+const SCORED: [ExpId, string, number][] = [['E3', 'N02', 2], ['E1', 'C01', 1], ['E3', 'C03', 1], ['E0', 'C04', 1], ['E1', 'N01', 1]];
+
 export default function ExperimentsPage() {
+  const scored = SCORED.flatMap(([e, qid, rep]): ScoreCase[] => {
+    const run = findRun(e, qid, rep);
+    const q = metrics.questions[qid];
+    const c = run && q ? buildScoreCase(run, q) : null;
+    return c ? [c] : [];
+  });
+
   const examples = Object.fromEntries(
     (Object.keys(PICKS) as ExpId[]).map((e) => [
       e,
@@ -62,6 +75,20 @@ export default function ExperimentsPage() {
       <Suspense fallback={<ExperimentExplorer examples={examples} selected="E0" />}>
         <ExperimentExplorer examples={examples} />
       </Suspense>
+      {scored.length ? (
+        <Section
+          id="scoring"
+          title="Watch one saved answer get scored"
+          lead={
+            <p>
+              The scorer applies the same fixed checks to every reply, in this order. Pick a saved run and follow it through. Each verdict shown is the
+              one stored with that run; nothing is re-scored in your browser.
+            </p>
+          }
+        >
+          <ScoreWalkthrough cases={scored} />
+        </Section>
+      ) : null}
     </>
   );
 }

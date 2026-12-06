@@ -262,3 +262,84 @@
     @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   }
 }
+
+/* ------------------------------------------------------------------ adapted third-party effects
+   Sources and licences are in ASSET_CREDITS.md. Everything here is transform, mask or background
+   work: no layout changes, and nothing runs with reduced motion. */
+@layer components {
+  /* Workflow diagram: the dotted canvas an n8n user will recognise, and nodes that light up in turn. */
+  .flow-canvas {
+    background-image: radial-gradient(rgb(147 165 161 / 0.2) 1px, transparent 1.4px);
+    background-size: 20px 20px;
+    background-position: 10px 10px;
+  }
+  .flow-node { border-color: var(--color-rule); transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out); }
+  .flow-node[data-active='true'] { border-color: rgb(95 208 168 / 0.65); box-shadow: 0 14px 34px -20px rgb(95 208 168 / 0.55); }
+
+  /* Border beam (after Magic UI, MIT): a light travelling round the border of the element it sits in. */
+  .border-beam { display: none; }
+  @supports (offset-path: rect(0 auto auto 0 round 6px)) {
+    .border-beam {
+      display: block; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid transparent; pointer-events: none;
+      -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+      mask: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+      -webkit-mask-composite: source-in; mask-composite: intersect;
+      -webkit-mask-clip: padding-box, border-box; mask-clip: padding-box, border-box;
+    }
+    .border-beam > span {
+      position: absolute; width: 5.5rem; aspect-ratio: 1;
+      background: linear-gradient(to left, #eef2ea, var(--color-ledger) 35%, transparent);
+      offset-path: rect(0 auto auto 0 round 5.5rem); offset-distance: 0%;
+      animation: border-beam 5.5s linear infinite;
+    }
+  }
+  @keyframes border-beam { to { offset-distance: 100%; } }
+
+  /* Scoring walkthrough. */
+  .score-row { transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out); overflow: hidden; }
+  .score-row[data-state='done'] { border-color: rgb(95 208 168 / 0.28); }
+  .score-row[data-state='active'] { border-color: var(--color-ledger); background: var(--color-ink-2); }
+  .score-row[data-state='active']::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 0 35%, rgb(95 208 168 / 0.16) 50%, transparent 65% 100%) no-repeat;
+    background-size: 250% 100%; animation: score-scan 0.85s linear both;
+  }
+  @keyframes score-scan { from { background-position: 140% 0; } to { background-position: -40% 0; } }
+  .score-mark[data-shown='true'] { animation: mark-pop 0.38s var(--ease-out) both; }
+  @keyframes mark-pop { 0% { transform: scale(0.2); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .score-verdict { animation: rise-in 0.45s var(--ease-out) both; }
+  @keyframes rise-in { from { transform: translateY(0.6rem); } to { transform: none; } }
+  .score-fill { transform-origin: left center; animation: grow-x 0.8s 0.15s var(--ease-out) both; }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* Hero question: the words settle in one after another (after Magic UI "Text Animate", MIT, as CSS).
+     Words start faint, never invisible, so the text is painted from the first frame. */
+  .reveal-word { display: inline-block; animation: word-in 0.75s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+  @keyframes word-in { from { opacity: 0.22; transform: translateY(0.16em); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+  /* Spotlight (after Magic UI "Magic Card", MIT): a soft light under the pointer on cards that hold a finding. */
+  .spot { position: relative; isolation: isolate; }
+  .spot::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), rgb(95 208 168 / 0.13), transparent 70%);
+    transition: opacity 0.3s var(--ease-out);
+  }
+  @media (hover: hover) { .spot:hover::before { opacity: 1; } }
+
+  /* Presentation: the lit edge that leads a slide wipe. */
+  .slide-seam {
+    position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; z-index: 3; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--color-ledger) 18%, #eef2ea 50%, var(--color-ledger) 82%, transparent);
+    box-shadow: 0 0 22px 3px rgb(95 208 168 / 0.45);
+  }
+
+  /* Headline tiles on the results page. */
+  .kpi { border-top: 2px solid var(--color-ledger); }
+  .kpi[data-tone='amber'] { border-top-color: var(--color-amber); }
+  .kpi[data-tone='none'] { border-top-color: var(--color-rule); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam { display: none !important; }
+  .score-row[data-state='active']::after { display: none; }
+}

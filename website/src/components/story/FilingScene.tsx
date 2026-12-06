@@ -4,11 +4,18 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type { MotionValue } from 'motion/react';
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import {
   CARD_CHECK_X, CARD_H, CARD_ROWS, CARD_STAMP, CARD_W,
   drawAtlas, drawCard, drawCheck, drawGlow, drawMissFrame, drawStamp, drawSweep, readFonts,
   type SceneFacts,
 } from './sceneTextures';
+
+/* ---------------------------------------------------------------- downloaded assets (see ASSET_CREDITS.md)
+   Studio Small 03 by Greg Zaal, Poly Haven, CC0: a photographed dark studio with one soft box, used as
+   the environment the model core and its inner ring reflect. It is optional: the scene is complete
+   without it and gains the reflections when the file arrives, after the scene has mounted. */
+const ENV_URL = '/assets/3d/studio-small-03-256.hdr';
 
 /* ---------------------------------------------------------------- layout (world units)
    The story runs left to right: filing, chunk grid, model, answer. The camera follows it. */
@@ -298,7 +305,10 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
   const model = useRef<THREE.Group>(null);
   const rings = useRef<(THREE.Mesh | null)[]>([]);
   const core = useRef<THREE.Mesh>(null);
-  const coreMat = useRef<THREE.MeshStandardMaterial>(null);
+  const coreMat = useRef<THREE.MeshPhysicalMaterial>(null);
+  const ringMat = useRef<THREE.MeshStandardMaterial>(null);
+  const lit = useRef(false);
+  const gl = useThree((s) => s.gl);
   const halo = useRef<THREE.Mesh>(null);
   const haloMat = useRef<THREE.MeshBasicMaterial>(null);
   const beam = useRef<THREE.Mesh>(null);
@@ -323,6 +333,36 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
     };
   }, [kit, facts, invalidate]);
   useEffect(() => () => kit.dispose(), [kit]);
+
+  // Studio reflections. Loaded after the first frames; a failure leaves the scene as it was.
+  useEffect(() => {
+    let live = true;
+    const made: { dispose: () => void }[] = [];
+    new HDRLoader().load(ENV_URL, (hdr) => {
+      if (!live) {
+        hdr.dispose();
+        return;
+      }
+      hdr.mapping = THREE.EquirectangularReflectionMapping;
+      const pmrem = new THREE.PMREMGenerator(gl);
+      const env = pmrem.fromEquirectangular(hdr);
+      pmrem.dispose();
+      hdr.dispose();
+      made.push(env);
+      for (const m of [coreMat.current, ringMat.current]) {
+        if (!m) continue;
+        m.envMap = env.texture;
+        m.envMapRotation.set(0.35, 2.2, 0);
+        m.needsUpdate = true;
+      }
+      lit.current = true;
+      invalidate();
+    }, undefined, () => {});
+    return () => {
+      live = false;
+      made.forEach((m) => m.dispose());
+    };
+  }, [gl, kit, invalidate]);
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.1);
@@ -437,7 +477,8 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
       r.rotation.set(1.15 + i * 0.5 + Math.sin(time * 0.2 + i) * 0.08, spin * dir * (1 + i * 0.35), i * 0.9);
     });
     if (core.current) core.current.rotation.set(time * 0.11, spin * 0.6, 0);
-    if (coreMat.current) coreMat.current.emissiveIntensity = 0.35 + absorb * 0.95 + Math.sin(time * 1.7) * 0.05;
+    // With the studio light loaded the core reads as cut glass, so it needs less glow of its own.
+    if (coreMat.current) coreMat.current.emissiveIntensity = (lit.current ? 0.12 : 0.35) + absorb * (lit.current ? 0.6 : 0.95) + Math.sin(time * 1.7) * 0.05;
     if (halo.current) halo.current.quaternion.copy(state.camera.quaternion);
     if (haloMat.current) haloMat.current.opacity = 0.2 + absorb * 0.5;
 
@@ -505,7 +546,7 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
           <meshBasicMaterial ref={haloMat} map={kit.tex.glow} color="#3fb892" transparent opacity={0.2} depthWrite={false} blending={THREE.AdditiveBlending} />
         </mesh>
         <mesh ref={core} geometry={kit.coreGeo}>
-          <meshStandardMaterial ref={coreMat} color="#0f2a26" emissive="#5fd0a8" emissiveIntensity={0.35} roughness={0.35} flatShading />
+          <meshPhysicalMaterial ref={coreMat} color="#0b3a31" emissive="#5fd0a8" emissiveIntensity={0.35} roughness={0.12} metalness={0.7} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={1.5} flatShading />
         </mesh>
         <lineSegments geometry={kit.coreEdges}>
           <lineBasicMaterial color="#5fd0a8" transparent opacity={0.28} depthWrite={false} blending={THREE.AdditiveBlending} />
@@ -517,8 +558,13 @@ function Scene({ progress, topK, facts, labels }: { progress: MotionValue<number
               rings.current[i] = el;
             }}
           >
-            <torusGeometry args={[r, i === 0 ? 0.016 : 0.01, 6, 120, i === 1 ? Math.PI * 1.55 : Math.PI * 2]} />
-            <meshBasicMaterial color={i === 2 ? '#c3cfc9' : '#5fd0a8'} transparent opacity={[0.95, 0.7, 0.32][i]} depthWrite={false} blending={THREE.AdditiveBlending} />
+            <torusGeometry args={[r, i === 0 ? 0.018 : 0.01, i === 0 ? 12 : 6, 120, i === 1 ? Math.PI * 1.55 : Math.PI * 2]} />
+            {i === 0 ? (
+              // The inner ring is polished metal: it shows the studio light once that has loaded.
+              <meshStandardMaterial ref={ringMat} color="#5fd0a8" emissive="#5fd0a8" emissiveIntensity={0.3} metalness={1} roughness={0.25} envMapIntensity={1} />
+            ) : (
+              <meshBasicMaterial color={i === 2 ? '#c3cfc9' : '#5fd0a8'} transparent opacity={[0.95, 0.7, 0.32][i]} depthWrite={false} blending={THREE.AdditiveBlending} />
+            )}
           </mesh>
         ))}
       </group>
