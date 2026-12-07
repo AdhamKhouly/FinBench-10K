@@ -90,6 +90,9 @@ async function freeCatalog(): Promise<CatalogEntry[] | null> {
   }
 }
 
+// A model that answered 429 is skipped for a minute, so later visitors are not kept waiting on it.
+const cooling = new Map<string, number>();
+
 async function callModel(key: string, model: string, messages: unknown[], host: string | null, timeout: number):
   Promise<{ text: string; served: string } | null> {
   try {
@@ -104,18 +107,28 @@ async function callModel(key: string, model: string, messages: unknown[], host: 
       body: JSON.stringify({
         model,
         temperature: 0,
-        max_tokens: 400,
+        // Room for models that think before answering; the visible answer is still asked to stay under 120 words.
+        max_tokens: 1200,
+        reasoning: { effort: 'low', exclude: true },
         messages,
         // OpenRouter must not route this request to any paid endpoint.
         provider: { max_price: { prompt: 0, completion: 0 } },
       }),
       signal: AbortSignal.timeout(timeout),
     });
-    if (!r.ok) return null; // 429 rate limit, 402, 404 no free endpoint, 5xx: next model
+    if (!r.ok) {
+      // 429 rate limit, 402, 404 no free endpoint, 5xx: next model. Logs the model and status only, never the message.
+      const err = ((await r.json().catch(() => null)) as { error?: { message?: string } } | null)?.error?.message ?? '';
+      console.warn(`[chat] ${model} -> HTTP ${r.status} ${err.slice(0, 160)}`);
+      if (r.status === 429) cooling.set(model, Date.now() + 60_000);
+      return null;
+    }
     const data = (await r.json()) as { model?: string; choices?: { message?: { content?: string } }[] };
     const text = (data.choices?.[0]?.message?.content ?? '').trim();
+    if (!text) console.warn(`[chat] ${model} -> empty answer from ${data.model ?? 'unknown'}`);
     return text ? { text, served: data.model ?? model } : null;
-  } catch {
+  } catch (e) {
+    console.warn(`[chat] ${model} -> ${e instanceof Error ? e.name : 'error'}`);
     return null; // timeout or network error: next model
   }
 }
@@ -163,11 +176,15 @@ export async function POST(req: Request): Promise<Response> {
   let reply = '';
   let model = '';
   const deadline = Date.now() + TOTAL_BUDGET_MS;
-  for (const candidate of models) {
+  const ready = models.filter((m) => (cooling.get(m) ?? 0) < Date.now());
+  // The free router picks a different model each time, so it gets a second try.
+  const attempts = [...(ready.length ? ready : models), ...(models.includes('openrouter/free') ? ['openrouter/free'] : [])];
+  for (const candidate of attempts) {
     const left = deadline - Date.now();
     if (left < 3_000) break;
     const got = await callModel(key, candidate, messages, host, Math.min(PER_MODEL_MS, left));
     if (got && servedModelIsFree(got.served, catalog)) { reply = got.text; model = got.served; break; }
+    if (got) console.warn(`[chat] ${candidate} answered with ${got.served}, not confirmed free: reply dropped`);
     // Rate-limited, unavailable, empty, or answered by a model we cannot confirm is free: try the next one.
   }
   if (!reply) return offline("I couldn't match that to the study's data, and the free AI models are busy right now.");
@@ -177,5 +194,7 @@ export async function POST(req: Request): Promise<Response> {
   if (!check.ok) {
     return json({ source: 'withheld', text: 'The AI\'s answer contained a figure I could not find in the study\'s data, so I did not show it. Try asking more directly, for example "What was the accuracy of retrieval?"' });
   }
-  return json({ source: 'ai', text: reply.slice(0, 1500), model });
+  // The box shows plain text: drop markdown emphasis and heading marks.
+  const plain = reply.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/^#+\s*/gm, '');
+  return json({ source: 'ai', text: plain.slice(0, 1500), model });
 }

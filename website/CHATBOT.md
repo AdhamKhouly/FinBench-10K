@@ -11,8 +11,9 @@ The "Ask about the study" box on every page except the presentation.
    again on the server.
 2. **AI fallback, free models only** (`src/app/api/chat/route.ts`, `src/lib/chat/models.ts`). Only a message
    the first layer cannot place goes to OpenRouter, with a fact sheet built from `metrics.json`, temperature 0
-   and at most 400 output tokens. Models are tried in this order, moving on when one is rate-limited,
-   unavailable or slow:
+   and a short answer. Models are tried in this order, moving on when one is rate-limited,
+   unavailable or slow (a rate-limited model is skipped for a minute, and the free
+   router gets a second try):
    1. `google/gemma-4-31b-it:free`
    2. `google/gemma-4-26b-a4b-it:free`
    3. `openrouter/free`
