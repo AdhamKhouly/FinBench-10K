@@ -6,7 +6,10 @@
 .columns { display: grid; gap: 1rem; min-height: 0; }
 .columns[data-presenter='true'] { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 64rem) { .columns[data-presenter='true'] { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); } }
-.shell[data-full='true'] .columns { flex: 1; }
+.shell[data-full='true'] .columns { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+/* Fullscreen: the slide takes exactly the space left above the controls, never more. */
+.shell[data-full='true'] .stageWrap { container-type: size; height: 100%; }
+@media (max-width: 63.99rem) { .shell[data-full='true'] .columns[data-presenter='true'] { grid-template-rows: minmax(0, 1fr) minmax(0, 35%); } }
 
 .stageWrap { position: relative; z-index: 1; display: flex; justify-content: center; min-width: 0; min-height: 0; align-items: center; }
 .stage {
@@ -20,8 +23,10 @@
   outline: 1px solid var(--line);
   touch-action: pan-y;
 }
-.shell[data-full='true'] .stage { width: min(100%, calc((100dvh - 6.5rem) * 16 / 9)); outline: 0; }
 .columns[data-presenter='true'] .stage { width: 100%; }
+.shell[data-full='true'] .columns .stage { width: min(100cqw, 100cqh * 16 / 9); min-width: 0; outline: 0; }
+.shell[data-full='true'] .bar { flex: none; margin-top: 0.5rem; }
+.shell[data-full='true'] .glossary { display: none; }
 .slides { position: absolute; inset: 0; z-index: 1; }
 .slideBox { position: absolute; inset: 0; will-change: clip-path, opacity, transform; }
 
@@ -91,14 +96,14 @@
 .transcript { margin-top: 0.75rem; }
 .transcript p { max-width: 48rem; font-size: 1.02rem; line-height: 1.6; color: var(--fg-soft); margin-top: 0.4rem; }
 .transcript mark { background: color-mix(in srgb, var(--color-highlight, #f5b83d) 30%, transparent); color: var(--fg); }
-.shell[data-full='true'] .transcript { max-height: 20dvh; overflow-y: auto; }
+.shell[data-full='true'] .transcript { flex: none; max-height: 20dvh; overflow-y: auto; }
 .foot { margin-top: 1.75rem; display: grid; gap: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
 @media (min-width: 48rem) { .foot { grid-template-columns: 1fr 1fr; } }
 .foot kbd { font-family: var(--font-mono); font-size: 0.8em; border: 1px solid var(--line-strong); padding: 0 0.35em; }
 
 @media (max-width: 40rem) and (orientation: portrait) {
   .stage[data-main='true'] { aspect-ratio: 3 / 4; width: 100%; min-width: 0; }
-  .shell[data-full='true'] .stage[data-main='true'] { width: min(100%, calc((100dvh - 15rem) * 3 / 4)); }
+  .shell[data-full='true'] .columns .stage[data-main='true'] { width: min(100cqw, 100cqh * 3 / 4); }
 }
 
 @media (prefers-reduced-motion: reduce) {
