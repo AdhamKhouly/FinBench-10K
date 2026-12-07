@@ -580,7 +580,7 @@
   .lab-q[data-on='true'] { background: var(--fg); color: var(--surface); }
   .lab-q:has(input:focus-visible) { outline: 2px solid var(--fg); outline-offset: 2px; }
 
-  /* A column of the bench. The chosen one carries the amber rule and the paper lifts to the sheet colour. */
+  /* A column of the "Compare AI responses" view. The chosen one carries the amber rule and the paper lifts to the sheet colour. */
   .lab-col { position: relative; display: flex; flex-direction: column; transition: background-color 0.35s var(--ease-out); }
   .lab-col::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: transparent; transition: background-color 0.35s var(--ease-out); }
   .lab-col[data-on='true'] { background: var(--sheet); }

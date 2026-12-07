@@ -82,6 +82,17 @@ if (existsSync(manifestPath)) {
     })),
   );
   log('data filings.json');
+  // Download date, original HTML size and converter: shown on the Our Data page. Public facts only.
+  writeJson('filing_manifest.json', {
+    converter: m.converter,
+    filings: m.filings.map((f) => ({
+      ticker: f.ticker,
+      download_date: f.download_date,
+      html: { file: f.html.file, bytes: f.html.bytes, sha256: f.html.sha256 },
+      text: { file: f.text.file, bytes: f.text.bytes, sha256: f.text.sha256 },
+    })),
+  });
+  log('data filing_manifest.json');
 }
 
 

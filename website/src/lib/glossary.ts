@@ -24,6 +24,23 @@ export const GLOSSARY = {
   'ideal-case': 'An ideal-case comparison shows how well the AI does when it is handed exactly the right text. It isn’t automatic: we picked the section ourselves, knowing where the answer was.',
   'capacity-limit': 'Google’s service returned error 429: it had no capacity left for our requests. That says nothing about how good the model is.',
   provisional: 'Our answer key has not yet had manual verification by a second person, so every score on this site could still change.',
+  'thinking-level': 'Gemini can reason step by step before it writes its answer. The thinking level sets how much of that it may do. We used MEDIUM for every test.',
+  'output-limit': 'The most tokens the AI may write in one response, including its step-by-step reasoning. We set it to 8,192 so long answers were not cut off.',
+  'prompt-version': 'The exact instructions sent with every question. ANS_v2 tells the AI to answer only from the text it is given and to reply in a fixed JSON layout.',
+  sec: 'The Securities and Exchange Commission: the US government agency that regulates the stock markets. Public companies must file their annual reports with it.',
+  edgar: 'The SEC’s free public database of company filings. Anyone can look up a company and download its annual reports there.',
+  'accession-number': 'The unique ID the SEC gives every filing. With it, anyone can find exactly the same document on EDGAR.',
+  'sha-256': 'A checksum: a 64-character fingerprint calculated from a file. Change a single character and the fingerprint changes completely, so matching fingerprints show two copies are identical.',
+  mda: 'Management’s discussion and analysis (Item 7 of a 10-K): management explains the year’s results in its own words, often with extra tables and non-GAAP figures.',
+  segment: 'A part of the business that a company reports separately, such as a country or region, with its own revenue and profit figures. They are listed in a note to the financial statements.',
+  'estimated-cost': 'Recorded token counts multiplied by Google’s published list prices. It is our estimate, not an invoice: we did not compare it with a billing report.',
+  'confident-error': 'An answer that states a wrong figure (or the wrong company or year) as if it were right, or that answers a question the report cannot answer. Partially correct answers are counted separately.',
+  'knowing-when': 'Whether the AI’s own judgement of “can this be answered from the report?” matched our answer key: answer the answerable questions, decline the one that isn’t.',
+  consistency: 'A question counts as consistent when every attempt got the same outcome and the same figures. Questions asked only once are left out.',
+  'cost-per-correct': 'The total estimated cost of a set-up divided by the number of tests it got right. Wrong answers still cost money, so this rises when accuracy falls.',
+  'response-time': 'The time from sending the request to receiving the full answer, as recorded by our workflow.',
+  similarity: 'A score for how close two embeddings are, from the angle between the two lists of numbers (cosine similarity). Higher means closer in meaning. We kept the chunks with the highest scores.',
+  'google-sheets': 'Google’s online spreadsheet. Our three workflows wrote every request, response and score to one shared spreadsheet, so the whole team could open it and check any row.',
 } as const;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

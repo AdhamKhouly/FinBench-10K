@@ -1,17 +1,19 @@
 'use client';
 
-/* The pipeline as an architecture you can open. Ten boxes: the frozen inputs, the three n8n workflows, the
- * two services they talk to (Vertex AI and the Google Sheets run log), the offline rebuild and what it
- * publishes. Click a box to open its real artifact in the inspector (prompt text, schema fields, node lists,
- * scoring rules, counts). Choose a step of a run to see which hand-offs carry data: the connections light up
- * and, unless reduced motion is on, small marks travel along them.
+/* The pipeline as an architecture you can open. Ten boxes: the saved inputs, the three n8n workflows, the
+ * two services they talk to (Vertex AI and the Google Sheets log), the rebuild script and what it
+ * publishes. Click a box to open its real file in the inspector (prompt text, response format fields, node
+ * lists, scoring rules, counts). Choose a step to see which hand-offs carry data: the connections light up
+ * and, unless reduced motion is on, a packet travels along each hand-off in turn. The packet runs through a
+ * step once; while the walkthrough plays it then moves on to the next step. Pause stops both, Replay runs the
+ * current step again. The hand-offs of each step are also listed as text under the diagram.
  *
  * Connections are measured from the boxes with a ResizeObserver (after Magic UI "Animated Beam", MIT, as in
  * the earlier workflow diagram), so the same component draws the four-column layout and the one-column phone
  * layout. Hand-offs between a workflow and a service carry data-beam; links from the inputs carry data-edge. */
 
 import { useInView } from 'motion/react';
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { BrandMark, Icon } from '@/components/icons';
 import { Chip } from '@/components/ds';
 import { useReducedMotionPref } from '@/lib/hooks';
@@ -34,7 +36,8 @@ export interface ArchStep { title: string; workflow: string; text: string; nodes
 const AREA: Record<ArchNodeId, string> = {
   filings: 'fil', questions: 'que', prompts: 'pro', 'WF-A': 'wfa', 'WF-B': 'wfb', 'WF-C': 'wfc', vertex: 'ver', sheet: 'she', rebuild: 'reb', outputs: 'out',
 };
-const STEP_MS = 3800;
+const HOP_MS = 1150;
+const HOLD_MS = 1300;
 const WIDE = 700;
 
 interface Box { x: number; y: number; w: number; h: number }
@@ -69,6 +72,9 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
   const onScreen = useInView(stage, { margin: '-15% 0px -15% 0px' });
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [run, setRun] = useState(0);
+  const [hop, setHop] = useState(-1);
   const [sel, setSel] = useState<ArchNodeId>('filings');
   const [geo, setGeo] = useState<{ w: number; h: number; boxes: Partial<Record<ArchNodeId, Box>> }>({ w: 0, h: 0, boxes: {} });
 
@@ -90,12 +96,11 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
     return () => ro.disconnect();
   }, []);
 
-  const playing = auto && !reduced && onScreen;
-  useEffect(() => {
-    if (!playing) return;
-    const t = window.setTimeout(() => setStep((v) => (v + 1) % steps.length), STEP_MS);
-    return () => window.clearTimeout(t);
-  }, [playing, step, steps.length]);
+  const moving = !reduced && onScreen && !paused;
+  const onDone = useCallback(() => {
+    setHop(-1);
+    if (auto) setStep((v) => (v + 1) % steps.length);
+  }, [auto, steps.length]);
 
   const s = steps[step] ?? steps[0]!;
   const activeEdges = new Set(s.edges);
@@ -104,7 +109,13 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
   const wide = geo.w >= WIDE;
   const go = (i: number) => {
     setAuto(false);
+    setPaused(false);
     setStep(i);
+    setRun((v) => v + 1);
+  };
+  const replay = () => {
+    setPaused(false);
+    setRun((v) => v + 1);
   };
   const order = nodes.map((n) => n.id);
   const selIndex = order.indexOf(sel);
@@ -165,6 +176,8 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
     return `M ${cx(a)},${cy(a)} L ${cx(b)},${cy(b)}`;
   };
   const cur = nodes[selIndex] ?? nodes[0]!;
+  const byId: Record<string, ArchEdge> = Object.fromEntries(edges.map((x) => [x.id, x]));
+  const nameOf = (id: ArchNodeId) => nodes.find((n) => n.id === id)?.title ?? id;
 
   return (
     <div className="grid-12 gap-y-10" data-testid="workflow-flow" data-step={step + 1}>
@@ -174,7 +187,7 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
             <svg className="pointer-events-none absolute inset-0 z-0" width={geo.w} height={geo.h} viewBox={`0 0 ${geo.w || 1} ${geo.h || 1}`} fill="none" aria-hidden="true">
               <defs>
                 <marker id={`${uid}-arrow`} viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--color-amber)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--signal-text)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                 </marker>
               </defs>
               {edges.map((e, i) => {
@@ -189,22 +202,18 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
                       id={`${uid}-${e.id}`}
                       d={d}
                       className="arch-edge"
-                      stroke={on ? 'var(--color-amber)' : picked ? 'var(--fg-soft)' : 'var(--line-strong)'}
+                      stroke={on ? 'var(--signal-text)' : picked ? 'var(--fg-soft)' : 'var(--line-strong)'}
                       strokeOpacity={show ? (on ? 0.95 : picked ? 0.8 : 0.55) : 0}
                       strokeWidth={on ? 1.6 : 1}
                       strokeDasharray={on || picked ? undefined : '2 4'}
-                      markerEnd={on && (reduced || !wide) ? `url(#${uid}-arrow)` : undefined}
+                      markerEnd={on ? `url(#${uid}-arrow)` : undefined}
                     />
-                    {on && !reduced && d ? (
-                      [0, 0.5].map((k) => (
-                        <circle key={k} r="2.6" fill="var(--color-amber)">
-                          <animateMotion dur="1.8s" begin={`${k * 1.8}s`} repeatCount="indefinite" rotate="auto" path={d} />
-                        </circle>
-                      ))
-                    ) : null}
                   </g>
                 );
               })}
+              {!reduced && geo.w ? (
+                <Packet key={`${step}-${run}`} uid={uid} order={s.edges} playing={moving} onHop={setHop} onDone={onDone} />
+              ) : null}
             </svg>
 
             <ul className="arch-grid relative z-10" aria-label="Parts of the pipeline. Choose one to inspect it.">
@@ -248,15 +257,46 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
               </button>
             ))}
             {!reduced ? (
-              <button type="button" className="btn ml-auto !min-h-10 !px-3" onClick={() => setAuto((v) => !v)} data-testid="flow-auto" aria-label={auto ? 'Pause the walkthrough' : 'Play the walkthrough'}>
-                <Icon name={auto ? 'pause' : 'play'} size={15} />
-                <span className="hidden sm:inline">{auto ? 'Pause' : 'Play'}</span>
-              </button>
+              <span className="ml-auto flex gap-1.5">
+                <button
+                  type="button"
+                  className="btn !min-h-10 !px-3"
+                  onClick={() => {
+                    if (!auto) { setAuto(true); setPaused(false); setRun((v) => v + 1); } else setPaused((v) => !v);
+                  }}
+                  data-testid="flow-auto"
+                  aria-label={auto && !paused ? 'Pause the walkthrough' : 'Play the walkthrough'}
+                >
+                  <Icon name={auto && !paused ? 'pause' : 'play'} size={15} />
+                  <span className="hidden sm:inline">{auto && !paused ? 'Pause' : 'Play'}</span>
+                </button>
+                <button type="button" className="btn !min-h-10 !px-3" onClick={replay} data-testid="flow-replay" aria-label="Replay this step">
+                  <Icon name="rotate-ccw" size={15} />
+                  <span className="hidden sm:inline">Replay</span>
+                </button>
+              </span>
             ) : null}
           </div>
-          <div className="mt-4 min-h-[9rem] sm:min-h-[7rem]" aria-live={auto ? 'off' : 'polite'} data-testid="flow-detail">
+          <div className="mt-4 min-h-[9rem] sm:min-h-[7rem]" aria-live={auto && !paused ? 'off' : 'polite'} data-testid="flow-detail">
             <p className="fig text-[0.8rem] text-signal">Step {step + 1} of {steps.length} / {s.workflow}</p>
             <p className="mt-1 max-w-[46rem] text-fg">{s.text}</p>
+            <p className="fig mt-3 min-h-[1.4rem] text-[0.78rem] text-soft" aria-hidden="true" data-testid="flow-moving">
+              {hop >= 0 && byId[s.edges[hop] ?? ''] ? (
+                <>
+                  <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--color-accent)] align-middle" />
+                  {nameOf(byId[s.edges[hop]!]!.from)} <span className="text-muted">&rarr;</span> {nameOf(byId[s.edges[hop]!]!.to)}: {byId[s.edges[hop]!]!.label}
+                </>
+              ) : null}
+            </p>
+            <details className="mt-2 text-[0.82rem]">
+              <summary className="cursor-pointer text-muted">What moves in this step ({s.edges.length} hand-offs), as text</summary>
+              <ol className="mt-2 grid gap-1 border-l border-rule pl-3 text-soft">
+                {s.edges.map((id) => {
+                  const e = byId[id];
+                  return e ? <li key={id}>{nameOf(e.from)} &rarr; {nameOf(e.to)}: {e.label}</li> : null;
+                })}
+              </ol>
+            </details>
             {s.nodes.length ? (
               <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.75rem] text-muted">
                 <span>Nodes in the workflow file:</span>
@@ -266,6 +306,10 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
               </p>
             ) : null}
           </div>
+          <p className="small mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-1.5"><svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="var(--line-strong)" strokeDasharray="2 4" /></svg>connection not used in this step</span>
+            <span className="inline-flex items-center gap-1.5"><svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="var(--signal-text)" strokeWidth="1.6" /></svg>hand-off in this step (arrow shows the direction)</span>
+          </p>
           <div className="small mt-3 flex flex-wrap items-center gap-x-3 gap-y-1"><Chip kind="illustration" /> {note}</div>
         </div>
       </div>
@@ -291,5 +335,54 @@ export function ArchitectureExplorer({ nodes, edges, steps, note }: { nodes: Arc
         </div>
       </aside>
     </div>
+  );
+}
+
+/** One packet that travels along each hand-off of a step in turn, drawn with requestAnimationFrame and moved
+ *  through refs so the rest of the diagram does not re-render on every frame. */
+function Packet({ uid, order, playing, onHop, onDone }: { uid: string; order: string[]; playing: boolean; onHop: (i: number) => void; onDone: () => void }) {
+  const dot = useRef<SVGGElement>(null);
+  const elapsed = useRef(0);
+  const hopRef = useRef(-1);
+  const done = useRef(false);
+
+  useEffect(() => {
+    if (!playing || done.current) return;
+    let raf = 0;
+    let prev = performance.now();
+    const total = order.length * HOP_MS + HOLD_MS;
+    const frame = (now: number) => {
+      elapsed.current += now - prev;
+      prev = now;
+      const t = elapsed.current;
+      const i = Math.floor(t / HOP_MS);
+      const g = dot.current;
+      if (i < order.length) {
+        if (i !== hopRef.current) { hopRef.current = i; onHop(i); }
+        const path = document.getElementById(`${uid}-${order[i]}`) as SVGPathElement | null;
+        const len = path?.getTotalLength?.() ?? 0;
+        if (g && path && len > 0) {
+          const k = (t - i * HOP_MS) / HOP_MS;
+          const eased = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          const p = path.getPointAtLength(eased * len);
+          g.setAttribute('transform', `translate(${p.x} ${p.y})`);
+          g.style.opacity = k > 0.92 ? String((1 - k) / 0.08) : '1';
+        } else if (g) g.style.opacity = '0';
+      } else {
+        if (g) g.style.opacity = '0';
+        if (hopRef.current !== -1) { hopRef.current = -1; onHop(-1); }
+      }
+      if (t >= total) { done.current = true; onDone(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, order, uid, onHop, onDone]);
+
+  return (
+    <g ref={dot} style={{ opacity: 0 }} data-testid="flow-packet">
+      <circle r="9" fill="var(--color-accent)" fillOpacity="0.22" />
+      <circle r="4.2" fill="var(--color-accent)" stroke="var(--surface)" strokeWidth="1.5" />
+    </g>
   );
 }

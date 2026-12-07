@@ -1,0 +1,40 @@
+{
+ "converter": {
+  "script": "tools/prep_filings.py",
+  "sha256": "3e8036c47417e109e88798812136b96cbd9bd1ee074baa8b66cbca58445d73de",
+  "python": "3.13.9",
+  "beautifulsoup4": "4.13.5",
+  "lxml": "5.3.0",
+  "command": "python3 tools/prep_filings.py <html> <text>"
+ },
+ "filings": [
+  {
+   "ticker": "COST",
+   "download_date": "2026-12-02",
+   "html": {
+    "file": "frozen/cost-20260830.htm",
+    "bytes": 1456604,
+    "sha256": "752ff1f47ca83b057535f4dc8bc5e0a5119383f789c8f3dc0995a097f4f5c228"
+   },
+   "text": {
+    "file": "frozen/costco_fy2026.txt",
+    "bytes": 217142,
+    "sha256": "f95e694c4e94cd9f1b1feee9a4b1a725ef616f0c46e5db35f6b025b7ba330672"
+   }
+  },
+  {
+   "ticker": "NKE",
+   "download_date": "2026-12-02",
+   "html": {
+    "file": "frozen/nke-20260531.htm",
+    "bytes": 2824480,
+    "sha256": "615415b4ce02385265b4404be8390ff48197d8096e73162b823c36bd0ee00526"
+   },
+   "text": {
+    "file": "frozen/nike_fy2026.txt",
+    "bytes": 380954,
+    "sha256": "b309448dc2293f434e420bdef7f3e21582f5c06702bd9422c609b2bf89e38f23"
+   }
+  }
+ ]
+}

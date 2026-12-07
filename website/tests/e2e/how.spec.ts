@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { ready, watchErrors } from './helpers';
+
+// The "How it works" page (/methodology): the seven-step pipeline, the RAG walkthrough on C03, the C03 / N02
+// contrast and the outcome classes. Figures are read from the data files, not typed in.
+const metrics = JSON.parse(readFileSync(new URL('../../src/data/metrics.json', import.meta.url), 'utf8'));
+
+test.describe('how it works', () => {
+  test('pipeline, RAG walkthrough and outcomes', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/methodology/');
+    await ready(page);
+    await expect(page.locator('h1')).toHaveText('How we built the benchmark');
+
+    // Seven steps, chosen by button or arrow key.
+    const pipe = page.getByTestId('pipeline-overview');
+    await pipe.scrollIntoViewIfNeeded();
+    await pipe.getByRole('button', { name: /Check answers/ }).click();
+    await expect(pipe).toHaveAttribute('data-step', '6');
+    await expect(page.getByTestId('pipeline-detail')).toContainText('WF-C');
+    // WebKit does not focus a clicked button, so focus it before using the keyboard.
+    await pipe.getByRole('button', { name: /Check answers/ }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(pipe).toHaveAttribute('data-step', '7');
+
+    // RAG, step by step, with the real counts and the C03 miss.
+    const rag = page.getByTestId('rag-walkthrough');
+    await rag.scrollIntoViewIfNeeded();
+    const [costco, nike] = String(metrics.retrieval.C03.chunks_indexed).split(';').map((p: string) => p.split(':')[1]);
+    await expect(rag).toContainText(`${costco} Costco chunks`);
+    await expect(rag).toContainText(`${nike} Nike chunks`);
+    await rag.getByRole('button', { name: 'Next step' }).click();
+    await rag.getByRole('button', { name: 'Next step' }).click();
+    await expect(rag).toHaveAttribute('data-step', '3');
+    for (const c of metrics.retrieval.C03.chunks) await expect(rag).toContainText(c.id);
+    await rag.getByRole('button', { name: 'Next step' }).click();
+    await rag.getByRole('button', { name: 'Next step' }).click();
+    await expect(rag).toHaveAttribute('data-step', '5');
+    await expect(rag).toContainText('Not retrieved');
+    await expect(rag).toContainText('219,823');
+    await expect(rag.locator('[data-outcome="FALSE_ABSTAIN"]')).toHaveCount(3);
+
+    // N02 is a labelling slip, shown apart from the search miss.
+    await expect(page.locator('#rag')).toContainText('The search worked; one label slipped');
+    await expect(page.locator('#rag [data-outcome="PARTIAL"]')).toHaveCount(1);
+
+    // Outcome classes: confident error shown as zero, partial answers counted separately.
+    const classes = page.getByTestId('outcome-classes');
+    await expect(classes.locator('[data-outcome-class]')).toHaveCount(6);
+    await expect(classes.locator('[data-outcome-class="CONFIDENT_ERROR"]')).toContainText('None occurred');
+    await expect(classes.locator('[data-outcome-class="CONFIDENT_ERROR"]')).toContainText('counted separately');
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
+  test('the data packet can be paused and replayed', async ({ page }) => {
+    await page.goto('/methodology/');
+    await ready(page);
+    const flow = page.getByTestId('workflow-flow');
+    await flow.scrollIntoViewIfNeeded();
+    await expect(flow.getByTestId('flow-packet')).toHaveCount(1);
+    await flow.getByTestId('flow-auto').click();
+    await expect(flow.getByTestId('flow-auto')).toHaveAccessibleName('Play the walkthrough');
+    await flow.getByTestId('flow-replay').click();
+    await expect(flow.getByTestId('flow-auto')).toHaveAccessibleName('Pause the walkthrough');
+  });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+    test('has no sideways scroll', async ({ page }) => {
+      await page.goto('/methodology/');
+      await ready(page);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+    });
+  });
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('nothing plays by itself and steps still work', async ({ page }) => {
+      await page.goto('/methodology/');
+      await ready(page);
+      await expect(page.getByTestId('pipeline-play')).toHaveCount(0);
+      await expect(page.getByTestId('rag-play')).toHaveCount(0);
+      await expect(page.getByTestId('flow-packet')).toHaveCount(0);
+      const pipe = page.getByTestId('pipeline-overview');
+      await pipe.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(3800);
+      await expect(pipe).toHaveAttribute('data-step', '1');
+      await page.getByTestId('rag-walkthrough').getByRole('button', { name: 'Next step' }).click();
+      await expect(page.getByTestId('rag-walkthrough')).toHaveAttribute('data-step', '2');
+    });
+  });
+});

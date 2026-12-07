@@ -11,7 +11,7 @@ const cells = (n: number) => explorer.questions.C01!.windows.flatMap((w) => w.li
 test.describe('home hero', () => {
   test.describe('with reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
-    test('shows the photograph and the typeset statement, and no canvas', async ({ page }) => {
+    test('shows the typeset statement and no canvas', async ({ page }) => {
       const errors = watchErrors(page);
       await page.goto('/');
       await ready(page);
@@ -46,6 +46,7 @@ test.describe('home hero', () => {
 });
 
 test('the problem comparison lights the chosen row and says why', async ({ page }) => {
+  // Four revenue-like figures: net sales, membership fees, total revenue, the US segment.
   await page.goto('/');
   await ready(page);
   const box = page.getByTestId('plausible');
@@ -66,11 +67,12 @@ test('the problem comparison lights the chosen row and says why', async ({ page 
   await expect(box.locator('[data-candidate="us_segment"]')).toContainText('219,823');
   await expect(box.locator(`[data-line="${row('us_segment')}"]`).first()).toHaveAttribute('data-mark', 'wrong');
   await expect(page.getByTestId('plausible-note')).toContainText('United States');
+  await expect(box.getByRole('radio')).toHaveCount(4);
   await expect(box.getByRole('radio', { checked: true })).toHaveCount(1);
 
   // The two recorded answers to the same question.
   await expect(page.getByTestId('answers')).toContainText('$303,154 million');
-  await expect(page.getByTestId('answers')).toContainText('Wrongly declined');
+  await expect(page.getByTestId('answers')).toContainText('Failed to answer an answerable question');
 });
 
 test.describe('pipeline chunks', () => {
@@ -141,6 +143,43 @@ test.describe('filing explorer', () => {
     await ex.locator('[data-company="nike"]').click();
     await expect(ex).toHaveAttribute('data-q', 'N01');
     await expect(ex.locator('[data-qid]')).toHaveText([/Nike/, /Nike/, /Nike/, /Costco vs Nike/]);
-    await expect(ex.getByRole('link', { name: 'Nike 10-K on SEC EDGAR' })).toHaveAttribute('href', /sec\.gov/);
+    await expect(ex.getByRole('link', { name: 'Original Nike report on SEC EDGAR' })).toHaveAttribute('href', /sec\.gov/);
+  });
+
+  test('question browser: arrow keys move between cards, and a card opens its question in the report text', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/filings/');
+    await ready(page);
+    const qb = page.getByTestId('question-browser');
+    await expect(qb).toHaveAttribute('data-q', 'C01');
+    await expect(qb.getByRole('radio')).toHaveCount(8);
+    await qb.locator('[data-card="C01"]').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(qb).toHaveAttribute('data-q', 'C02');
+    await expect(qb.locator('[data-card="C02"]')).toBeFocused();
+    await expect(page.getByTestId('question-tricky')).toContainText('12.82%');
+    await qb.locator('[data-card="N01"]').click();
+    await expect(page.getByTestId('question-tricky')).toContainText('3,797');
+    await page.getByTestId('show-in-report').click();
+    const ex = page.getByTestId('filing-explorer');
+    await expect(ex).toHaveAttribute('data-q', 'N01');
+    await expect(ex.locator('[data-company="nike"]')).toHaveAttribute('aria-checked', 'true');
+    await expect(page.locator('#find-question')).toBeFocused();
+    await qb.locator('[data-card="C04"]').click();
+    await expect(page.getByTestId('question-detail')).toContainText('Not in the report');
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
+  test('our data: company cards read their figures and EDGAR links from the data', async ({ page }) => {
+    await page.goto('/filings/');
+    await ready(page);
+    await expect(page.locator('main h1')).toHaveText('Two annual reports and eight questions');
+    const costco = page.locator('[data-company-card="costco"]');
+    await expect(costco.locator('[data-highlight="Total revenue"]')).toContainText('$303,154');
+    await expect(costco.locator('[data-highlight="Total revenue"]')).toContainText('line 753');
+    await expect(costco.getByRole('link', { name: /Original Costco report on SEC EDGAR/ })).toHaveAttribute('href', /sec\.gov\/Archives/);
+    await expect(page.locator('[data-company-card="nike"] [data-highlight="EBIT (non-GAAP)"]')).toContainText('$3,850');
+    await expect(page.getByTestId('size-table')).toContainText('54,120');
+    await expect(page.getByTestId('categories').locator('[data-category]')).toHaveCount(6);
   });
 });

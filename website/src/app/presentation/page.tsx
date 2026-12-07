@@ -8,7 +8,7 @@ import type { Deck, NarrationEntry } from '@/lib/types';
 
 export const metadata: Metadata = {
   title: 'Presentation',
-  description: 'The FinBench-10K talk as an interactive deck: 18 slides with synthetic-voice narration, captions, a transcript, speaker notes and keyboard control.',
+  description: 'Our FinBench-10K presentation as an interactive slide deck, with narration, captions, a full transcript, speaker notes and keyboard controls.',
   alternates: { canonical: '/presentation' },
 };
 

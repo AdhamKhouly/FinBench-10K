@@ -23,7 +23,7 @@ export const QIDS = Object.keys(metrics.questions);
 
 export const MODEL_LABEL: Record<string, string> = { 'gemini-3.8-flash': 'Gemini 3.8 Flash', 'gemini-4-argon': 'Gemini 4 Argon' };
 export const SHORT_LABEL: Record<ExpId, string> = {
-  E0: 'No context', E1: 'Full filing', E2: 'Larger model', E3: 'Retrieval', E4: 'Oracle excerpt',
+  E0: 'Without the report', E1: 'Entire report', E2: 'Larger model', E3: 'Selected sections (RAG)', E4: 'Manually selected',
 };
 export const QUESTION_SHORT: Record<string, string> = {
   C01: 'Costco total revenue',

@@ -38,7 +38,7 @@ test.describe('chat assistant', () => {
     await page.getByTestId('chat-open').click();
     const input = page.getByLabel('Your question');
     await input.fill('Explain overlap like I am five');
-    await page.getByRole('button', { name: 'Send' }).click();
+    await page.getByRole('button', { name: 'Send', exact: true }).click();
     const reply = page.locator('[data-source="ai"]').last();
     await expect(reply).toContainText('AI answer, figures checked');
     await expect(reply).toContainText('test/model');

@@ -10,7 +10,15 @@ export interface Explorer {
   find: { qid: string; rows: { key: string; source: Source; n: number }[] };
   questions: Record<string, ExplorerQuestion>;
 }
-/** Filing text around each question's evidence, cut from the frozen filings by scripts/sync-data.mjs. */
+/** Short names of the comparable experiments, as the Our Data page shows them (CONTENT_GUIDE.md wording).
+ *  Server side only: pass the strings to client components as props. */
+export const EXPERIMENT_NAME: Record<string, string> = {
+  E0: 'Without the report',
+  E1: 'Entire report',
+  E3: 'Relevant sections (RAG)',
+  E4: 'Manually selected section',
+};
+/** Filing text around each question's evidence, cut from the saved copies of the reports by scripts/sync-data.mjs. */
 export const explorer = explorerJson as Explorer;
 
 export interface ChunkText { rank: number; id: string; lines: string; score: number; text: string }

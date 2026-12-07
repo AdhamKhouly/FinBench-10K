@@ -13,10 +13,10 @@ test.describe('workflow diagram', () => {
     const flow = page.getByTestId('workflow-flow');
     await flow.scrollIntoViewIfNeeded();
     for (const w of workflows) await expect(page.getByTestId(`flow-count-${w.id}`)).toHaveText(`${w.node_count} nodes`);
-    await flow.getByRole('button', { name: /Ask the model/ }).click();
+    await flow.getByRole('button', { name: /Ask the AI/ }).click();
     await expect(flow).toHaveAttribute('data-step', '3');
     const detail = page.getByTestId('flow-detail');
-    await expect(detail).toContainText('Step 3 of 5');
+    await expect(detail).toContainText('Step 3 of 6');
     await expect(detail).toContainText('Call Vertex AI');
     expect(workflows.find((w) => w.id === 'WF-B')?.nodes.some((n) => n.name === 'Call Vertex AI')).toBe(true);
     await expect(flow.locator('[data-node="WF-B"]')).toHaveAttribute('data-active', 'true');
@@ -26,7 +26,7 @@ test.describe('workflow diagram', () => {
     // Choosing a step stops the automatic walkthrough.
     await page.waitForTimeout(4200);
     await expect(flow).toHaveAttribute('data-step', '3');
-    await flow.getByRole('button', { name: /Evaluate/ }).click();
+    await flow.getByRole('button', { name: /Check answers/ }).click();
     await expect(detail).toContainText('Call Judge (Vertex AI)');
     await expect(flow.locator('[data-node="sheet"]')).toHaveAttribute('data-active', 'true');
     expect(errors, errors.join('\n')).toEqual([]);
@@ -67,7 +67,7 @@ test.describe('scoring walkthrough', () => {
     await expect(walk.locator('[data-field="basis"][data-verdict="fail"]')).toHaveCount(2);
     await expect(walk.locator('[data-field="value"][data-verdict="fail"]')).toHaveCount(0);
     await expect(walk.locator('[data-field="value"][data-verdict="pass"]')).toHaveCount(4);
-    await expect(walk).toContainText('4 of 4 quotes found verbatim');
+    await expect(walk).toContainText('4 of 4 quotes found word for word');
 
     await walk.locator('[data-case-button="E1-C01-r1"]').click();
     await expect(walk).toHaveAttribute('data-case', 'E1-C01-r1');
@@ -78,12 +78,12 @@ test.describe('scoring walkthrough', () => {
 
     await walk.locator('[data-case-button="E3-C03-r1"]').click();
     if (await page.getByTestId('score-skip').count()) await page.getByTestId('score-skip').click();
-    await expect(verdict).toContainText('Wrongly declined');
+    await expect(verdict).toContainText('Failed to answer an answerable question');
     await expect(page.getByTestId('score-numeric')).toContainText('0');
 
     await walk.locator('[data-case-button="E0-C04-r1"]').click();
     if (await page.getByTestId('score-skip').count()) await page.getByTestId('score-skip').click();
-    await expect(verdict).toContainText('Correctly declined');
+    await expect(verdict).toContainText('Correctly said the answer wasn\'t in the report');
     await expect(page.getByTestId('score-numeric')).toHaveCount(0);
     expect(errors, errors.join('\n')).toEqual([]);
   });
@@ -111,7 +111,8 @@ test.describe('without JavaScript', () => {
     await expect(page.getByTestId('headline-E0')).toHaveText('12.5%');
     await expect(page.getByTestId('headline-E3')).toHaveText('83.3%');
     await page.goto('/results/');
-    await expect(page.locator('[data-kpi="E3"]')).toContainText('83.3%');
+    await expect(page.locator('[data-chart="accuracy"] [data-row="E3"]')).toContainText('20 of 24 · 83.3%');
+    await expect(page.getByTestId('short-answer')).toContainText('$0.0066');
     await page.goto('/experiments/');
     await expect(page.getByTestId('score-verdict')).toContainText('Partially correct');
     await page.goto('/methodology/');
@@ -119,19 +120,19 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('results headline tiles follow the filters and never give E2 a percentage', async ({ page }) => {
+test('results: the main accuracy chart covers all tests while the detailed one follows the filters', async ({ page }) => {
   await page.goto('/results/');
   await ready(page);
-  const e3 = page.locator('[data-kpi="E3"]');
-  await expect(e3).toContainText('83.3%');
-  await expect(e3).toContainText('20 of 24 correct');
-  const e2 = page.locator('[data-kpi="E2"]');
-  await expect(e2).toContainText('1 of 24 completed');
-  await expect(e2).toContainText('Not comparable');
+  const main = page.locator('[data-chart="accuracy"] [data-row="E3"]');
+  const detail = page.locator('[data-chart="accuracy-filtered"] [data-row="E3"]');
+  await expect(main).toContainText('20 of 24 · 83.3%');
+  await expect(detail).toContainText('20 of 24 · 83.3%');
+  const e2 = page.locator('[data-chart="accuracy-filtered"] [data-row="E2"]');
+  await expect(e2).toContainText('1 of 24 returned an answer');
   await expect(e2).not.toContainText('%');
   await page.getByTestId('filter-company').selectOption('nike');
-  await expect(e3).toContainText('8 of 9 correct');
-  await expect(e3).toContainText('88.9%');
+  await expect(detail).toContainText('8 of 9 · 88.9%');
+  await expect(main).toContainText('20 of 24 · 83.3%');
   await expect(e2).not.toContainText('%');
 });
 

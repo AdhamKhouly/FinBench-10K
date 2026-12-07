@@ -30,12 +30,13 @@ test('navigation reaches every page', async ({ page, isMobile }) => {
   await page.goto('/');
   await ready(page);
   for (const [label, path, heading] of [
+    ['Our Data', '/filings/', /Two annual reports and eight questions/],
     ['Experiments', '/experiments/', /Five experiments/],
-    ['Results', '/results/', /Results from the canonical runs/],
-    ['Methodology', '/methodology/', /How a filing becomes/],
+    ['Results', '/results/', /What did we find\?/],
+    ['How It Works', '/methodology/', /How we built the benchmark/],
     ['Presentation', '/presentation/', /Presentation/],
-    ['Resources', '/resources/', /Report, data/],
-    ['Story', '/', /financial filings to financial intelligence/],
+    ['Project Files', '/resources/', /Our report, our data/],
+    ['Overview', '/', /Can AI reliably answer financial questions\?/],
   ] as const) {
     if (isMobile) {
       await page.getByRole('button', { name: 'Menu' }).click();
@@ -66,7 +67,10 @@ test('home shows the headline figures from metrics.json', async ({ page }) => {
   await expect(page.getByTestId('headline-E1')).toHaveText('100%');
   await expect(page.getByTestId('headline-E3')).toHaveText('83.3%');
   await expect(page.getByTestId('headline-E4')).toHaveText('100%');
-  await expect(page.getByText('E2 was not completed')).toBeVisible();
+  await expect(page.getByTestId('e2-note')).toContainText('The larger model (E2) was not completed');
+  await expect(page.getByTestId('counts')).toContainText(/104\s*planned tests/);
+  await expect(page.getByTestId('test-grid').locator('[data-cell="failed"]')).toHaveCount(23);
+  await expect(page.getByTestId('test-grid').locator('[data-cell]')).toHaveCount(104);
   await expect(page.locator('[data-needle]')).toContainText('303,154');
 });
 

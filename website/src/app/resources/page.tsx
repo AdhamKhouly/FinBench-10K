@@ -8,29 +8,29 @@ import { bytes, longDate } from '@/lib/format';
 import { REPO_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Resources',
-  description: 'Report, memo, slides, source filings on SEC EDGAR, reproducibility commands, AI-assistance disclosure and complete asset licences for FinBench-10K.',
+  title: 'Project Files',
+  description: 'Our report, memo and slides, the two annual reports on SEC EDGAR, how to rerun our analysis, where we used AI tools, and the licence for every asset on the site.',
   alternates: { canonical: '/resources' },
 };
 
 const DOCS: [string, string][] = [
-  ['docs/FINDINGS.md', 'The verified numbers, definitions and limits. The reference for every figure on this site.'],
-  ['docs/METHODOLOGY.md', 'Design of the benchmark and the experiments.'],
-  ['docs/EVALUATION.md', 'Scoring rules, outcome classes and the judge.'],
-  ['docs/DATA_CLEANING.md', 'How the spreadsheet rows became the canonical runs.'],
-  ['docs/COSTS.md', 'Price sources, dates and what was and was not verified.'],
-  ['docs/LIMITATIONS.md', 'What the results do not show.'],
-  ['docs/REPRODUCE.md', 'Step-by-step reproduction.'],
-  ['docs/AI_DISCLOSURE.md', 'Where AI tools were used and what people still have to check.'],
+  ['docs/FINDINGS.md', 'Our verified numbers, definitions and limits. Every figure on this site comes from here.'],
+  ['docs/METHODOLOGY.md', 'How we designed the benchmark and the experiments.'],
+  ['docs/EVALUATION.md', 'How our automated scoring system works, the outcome types and the AI judge.'],
+  ['docs/DATA_CLEANING.md', 'How we turned the rows in our results spreadsheet into the official test runs.'],
+  ['docs/COSTS.md', 'Where our price figures come from, and what we could and couldn\'t verify.'],
+  ['docs/LIMITATIONS.md', 'What our results can\'t tell you.'],
+  ['docs/REPRODUCE.md', 'Step by step: how to rerun everything.'],
+  ['docs/AI_DISCLOSURE.md', 'Where we used AI tools, and what still needs checking by a person.'],
   ['docs/ASSETS_AND_LICENSES.md', 'Every third-party asset and its licence.'],
-  ['results/final/', 'metrics.json, canonical_runs.json, the attempt history and the scored results.'],
-  ['workflows/', 'The three n8n workflows and their setup guide.'],
+  ['results/final/', 'metrics.json, canonical_runs.json (the official test runs), the history of every attempt and the scored results.'],
+  ['workflows/', 'Our three n8n workflows and how to set them up.'],
 ];
 
 const COMMANDS: [string, string][] = [
-  ['Rebuild the canonical results from the saved snapshot. No network, no model call.', 'python3 tools/build_final_results.py'],
-  ['Test the workflows locally with mocked model responses.', 'python3 tests/test_workflows.py'],
-  ['Check the dataset and the answer key.', 'python3 tools/check_dataset.py'],
+  ['Rebuild the official results from our saved spreadsheet snapshot. No internet and no AI calls needed.', 'python3 tools/build_final_results.py'],
+  ['Test the workflows on your computer with stand-in AI responses.', 'python3 tests/test_workflows.py'],
+  ['Check the questions and the answer key.', 'python3 tools/check_dataset.py'],
   ['Build this website from the results.', 'cd website && npm install && npm run build'],
   ['Run the website tests.', 'cd website && npm run test:data && npx playwright test'],
 ];
@@ -55,13 +55,13 @@ export default function ResourcesPage() {
   const meta = narrationMeta as Record<string, string | number>;
   return (
     <>
-      {/* ================================================================ night: the archive */}
+      {/* ================================================================ night: intro */}
       <section className="night relative overflow-hidden" aria-labelledby="res-h">
         <div className="wrap grid-12 gap-y-10 pb-14 pt-14 lg:pb-20 lg:pt-20">
           <div className="lg:col-span-6 lg:self-end">
-            <Label>Resources</Label>
-            <h1 id="res-h" className="display-l mt-6">Report, data and how to check our work.</h1>
-            <p className="lede mt-7">Everything needed to read the full study, rerun the analysis and see where each number comes from.</p>
+            <Label>Project files</Label>
+            <h1 id="res-h" className="display-l mt-6">Our report, our data, and how to check our work</h1>
+            <p className="lede mt-7">Here&apos;s everything you need to read the full project, rerun our analysis and see where each number on this site comes from.</p>
           </div>
           <figure className="lg:col-span-5 lg:col-start-8">
             <Photo name="n8n-evaluation" alt="Part of our evaluation workflow in the n8n editor: notes for the automated scoring system and the versioned AI judge, above the nodes that score each run and send the narrative checks to the judge." ratio={820 / 300} sizes="(min-width: 1024px) 38vw, 100vw" priority />
@@ -75,7 +75,7 @@ export default function ResourcesPage() {
         <div className="wrap grid-12 gap-y-12">
           <div className="lg:col-span-4">
             <Label n="01">Documents</Label>
-            <h2 id="docs-h" className="display-m mt-4">The study, in four files.</h2>
+            <h2 id="docs-h" className="display-m mt-4">Download the report, memo and slides</h2>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             {downloads.length ? (
@@ -98,8 +98,8 @@ export default function ResourcesPage() {
 
           <div id="code" className="mt-8 lg:col-span-4">
             <Label n="02">Code and data</Label>
-            <h2 className="display-m mt-4">Everything is in the repository.</h2>
-            <p className="mt-5 text-soft">The frozen filing text, the questions and answer key, the n8n workflows, every saved run and the scripts that produce the metrics.</p>
+            <h2 className="display-m mt-4">All our code and data are on GitHub</h2>
+            <p className="mt-5 text-soft">Our saved copies of the two annual reports, the questions and answer key, the n8n workflows, every recorded AI response and the scripts that calculate the results.</p>
             <p className="mt-6"><a className="btn btn-primary" href={REPO_URL} rel="noopener noreferrer">Open the repository on GitHub</a></p>
           </div>
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6 lg:mt-8">
@@ -117,8 +117,8 @@ export default function ResourcesPage() {
       <section id="references" className="night section-pad" aria-labelledby="src-h">
         <div className="wrap grid-12 gap-y-12">
           <div className="lg:col-span-5">
-            <Label n="03">Source filings</Label>
-            <h2 id="src-h" className="display-m mt-4">Two public documents from SEC EDGAR.</h2>
+            <Label n="03">Source reports</Label>
+            <h2 id="src-h" className="display-m mt-4">The two annual reports we used, on SEC EDGAR</h2>
             <ul className="mt-8 border-t border-[var(--line-strong)]">
               {filings.map((f) => (
                 <li key={f.ticker} className="border-b border-rule py-5">
@@ -135,8 +135,8 @@ export default function ResourcesPage() {
           </div>
           <div id="reproduce" className="scroll-mt-20 lg:col-span-6 lg:col-start-7">
             <Label n="04">Reproduce it</Label>
-            <h2 className="display-m mt-4">Five commands from the repository root.</h2>
-            <p className="mt-4 text-soft">Rebuilding the results makes no network call and calls no model.</p>
+            <h2 className="display-m mt-4">How to rerun our analysis</h2>
+            <p className="mt-4 text-soft">Run these from the repository folder. Rebuilding the results doesn&apos;t call any AI model, so it&apos;s free.</p>
             <ol className="mt-8 grid gap-5">
               {COMMANDS.map(([what, cmd], i) => (
                 <li key={cmd} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3">
@@ -156,16 +156,16 @@ export default function ResourcesPage() {
       <section id="ai" className="paper section-pad" aria-labelledby="ai-h">
         <div className="wrap grid-12 gap-y-12">
           <div className="lg:col-span-4">
-            <Label n="05">AI assistance</Label>
-            <h2 id="ai-h" className="display-m mt-4">Where AI was used, and what still needs a person.</h2>
+            <Label n="05">Use of AI tools</Label>
+            <h2 id="ai-h" className="display-m mt-4">Where we used AI tools, and what still needs a person</h2>
           </div>
           <ul className="lg:col-span-7 lg:col-start-6">
             {[
-              'The answer key was drafted with AI assistance and checked by an AI-assisted audit. A human sign-off is still open, so scores are provisional.',
-              'An LLM judge decided the narrative points on two questions. It has not been validated against human labels.',
-              'The workflow code, the analysis scripts, the report, the slides and this website were drafted with Claude (Anthropic) through Claude Code, working from the saved results.',
+              'We drafted the answer key with AI assistance and checked it with an AI-assisted audit. Manual verification by a second person is still outstanding, so our scores are provisional.',
+              'An AI judge checked the written explanation points on two questions (N01 and X01). We haven\'t yet compared its decisions with human labels.',
+              'We used Claude (Anthropic), through Claude Code, to help draft the workflow code, the analysis scripts, the report, the slides and this website, working from our saved results.',
               `The narration in the presentation is synthetic speech${meta.engine ? `, generated with ${String(meta.engine).split(' (')[0]}` : ''}${meta.voice ? `. Voice: ${String(meta.voice)}` : ''}.`,
-              'The models under test are the subject of the study. Their answers are shown as saved, unedited. Nothing on this site calls a model.',
+              'The AI answers shown on the Experiments and Results pages are our recorded test runs, exactly as saved. The only live AI on the site is the "Ask about the study" chat box: it answers from our data first and uses a free AI model only for other questions, with every figure checked against our data.',
             ].map((t) => (
               <li key={t} className="border-t border-rule py-4 text-soft first:border-t-[var(--line-strong)]">{t}</li>
             ))}
@@ -173,7 +173,7 @@ export default function ResourcesPage() {
 
           <div id="licences" className="mt-10 lg:col-span-12">
             <Label n="06">Licences</Label>
-            <h2 className="display-m mt-4">Every asset, its source and its licence.</h2>
+            <h2 className="display-m mt-4">Credits and licences for everything on this site</h2>
             <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Asset licences, table">
               <table className="table-set min-w-[44rem]">
                 <caption className="sr-only">Assets used by this site and their licences</caption>

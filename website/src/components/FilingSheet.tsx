@@ -1,8 +1,8 @@
 import { filingExcerpt } from '@/lib/data';
 import { int } from '@/lib/format';
 
-/** The income-statement rows around the revenue line, copied from the frozen filing text by the sync script,
- *  set as a page of the filing with the answer row under the highlighter. */
+/** The income-statement rows around the revenue line, copied from our saved copy of Costco's annual report by the
+ *  sync script, set as a page of the report with the answer row under the highlighter. */
 export function FilingSheet({ animate = false, className = '' }: { animate?: boolean; className?: string }) {
   const x = filingExcerpt;
   const target = x.highlight.split('|').map((c) => c.trim()).filter(Boolean)[0];
@@ -15,7 +15,7 @@ export function FilingSheet({ animate = false, className = '' }: { animate?: boo
       </div>
       <div className="overflow-x-auto px-2 py-2 sm:px-4">
         <table className="w-full min-w-[19rem] border-collapse text-[0.74rem] sm:text-[0.82rem]">
-          <caption className="sr-only">Excerpt of the consolidated statements of income from the filing text</caption>
+          <caption className="sr-only">Excerpt of Costco&rsquo;s consolidated statements of income, from the annual report</caption>
           <thead>
             <tr className="fig text-[0.66rem] text-paper-ink/75">
               <th scope="col" className="px-2 py-1.5 text-left font-normal">52 weeks ended</th>
@@ -43,7 +43,7 @@ export function FilingSheet({ animate = false, className = '' }: { animate?: boo
         </table>
       </div>
       <figcaption className="border-t border-paper-ink/15 px-4 py-2 text-xs text-paper-ink/75 sm:px-6">
-        Line {int(x.line_number)} of {int(x.total_lines)} in the plain-text copy of the filing used by the benchmark.
+        Line {int(x.line_number)} of {int(x.total_lines)} in our saved plain-text copy of the annual report. Highlight added by us.
       </figcaption>
     </figure>
   );

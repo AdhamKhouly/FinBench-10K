@@ -4,13 +4,14 @@ import { useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Icon, type IconName } from '@/components/icons';
 import { Chip } from '@/components/ds';
-import { OUTCOME_LABEL, TAG_LABEL } from '@/lib/data';
+import { OutcomeBadge } from '@/components/OutcomeBadge';
+import { TAG_LABEL } from '@/lib/data';
 import { useReducedMotionPref } from '@/lib/hooks';
 import type { ScoreCase, Verdict } from '@/lib/scorecase';
 
-/* The scoring sheet. One saved run goes through the scorer's checks in order: answer or decline, each
- * figure (value, then unit, then basis), company and period, evidence quotes, and the judge's narrative
- * points where the key has them. Every verdict shown is the one stored with the run (components_json and
+/* The scoring walkthrough. One recorded answer goes through the automated scoring system's checks in order:
+ * answer or decline, each figure (value, then unit, then accounting label), company and period, evidence
+ * quotes, and the AI judge's written points where the answer key has them. Every verdict shown is the one stored with the run (components_json and
  * the saved l2/l7/quote/narrative fields); nothing is re-scored here. */
 
 interface Check {
@@ -27,7 +28,7 @@ interface Check {
 }
 
 const FIELD_ICON: Record<string, IconName> = { value: 'hash', unit: 'ruler', basis: 'tag' };
-const FIELD_NAME: Record<string, string> = { value: 'Value', unit: 'Unit', basis: 'Basis' };
+const FIELD_NAME: Record<string, string> = { value: 'Value', unit: 'Unit', basis: 'Label' };
 
 function Mark({ verdict, shown }: { verdict: Verdict; shown: boolean }) {
   const tone = verdict === 'pass' ? 'border-good text-good' : verdict === 'fail' ? 'border-bad text-bad' : 'border-rule text-muted';
@@ -49,12 +50,12 @@ function checksOf(c: ScoreCase): Check[] {
     key: 'abstention',
     icon: 'circle-slash',
     title: 'Answer or decline',
-    ask: 'Did the model answer when it should, and decline when it should?',
-    plain: c.abstention.key ? 'The filing holds the answer, so the model should answer.' : 'The filing does not disclose this figure, so the right reply is to decline.',
+    ask: 'Did the AI answer when the report has the answer, and decline when it does not?',
+    plain: c.abstention.key ? 'The report has the answer, so the AI should answer.' : 'The report does not disclose this figure, so the right reply is to say so.',
     verdict: c.abstention.verdict,
     body: () => (
       <p className="fig text-[0.78rem] text-soft">
-        model: answerable = {String(c.abstention.model)} <span className="text-muted">/ key: {String(c.abstention.key)}</span>
+        AI: answerable = {String(c.abstention.model)} <span className="text-muted">/ answer key: {String(c.abstention.key)}</span>
       </p>
     ),
   });
@@ -62,9 +63,9 @@ function checksOf(c: ScoreCase): Check[] {
     out.push({
       key: 'values',
       icon: 'hash',
-      title: 'Value, unit and basis',
-      ask: 'Is every expected figure there, with the right value, unit and accounting basis?',
-      plain: c.abstention.key ? 'The model returned no figure, so there is nothing to grade and the numeric score is 0.' : 'No figure was returned, which is what the key expects here.',
+      title: 'Value, unit and accounting label',
+      ask: 'Is every expected figure there, with the right value, unit and accounting label?',
+      plain: c.abstention.key ? 'The AI gave no figure, so there is nothing to grade and the numeric score is 0.' : 'No figure was given, which is what the answer key expects here.',
       verdict: c.abstention.key ? 'fail' : 'pass',
       body: () => <p className="fig text-[0.78rem] text-soft">values returned: 0</p>,
     });
@@ -74,12 +75,12 @@ function checksOf(c: ScoreCase): Check[] {
         key: `c-${comp.name}`,
         icon: 'scale',
         title: comp.keyLabel,
-        ask: 'Does this figure match the key in value, then unit, then accounting basis?',
+        ask: 'Does this figure match the answer key in value, then unit, then accounting label (GAAP or non-GAAP)?',
         plain:
           comp.status === 'correct'
-            ? 'Matches the key in value, unit and basis.'
+            ? 'Matches the answer key in value, unit and accounting label.'
             : comp.status === 'wrong_basis'
-              ? 'Right number and unit, filed under the wrong accounting basis: no credit.'
+              ? 'Right number and unit, but the wrong accounting label: no credit for this line.'
               : `Scored as ${comp.status.replace(/_/g, ' ')}.`,
         verdict: comp.status === 'correct' ? 'pass' : 'fail',
         body: (revealed) => (
@@ -108,12 +109,12 @@ function checksOf(c: ScoreCase): Check[] {
     icon: 'building-2',
     title: 'Company and period',
     ask: 'Is the answer about the right company and the right fiscal year?',
-    plain: c.entity.verdict === 'skipped' ? 'Checked only when the model gives an answer to grade.' : 'The answer must name the expected company and fiscal year.',
+    plain: c.entity.verdict === 'skipped' ? 'Checked only when the AI gives an answer to grade.' : 'The answer must name the expected company and fiscal year.',
     verdict: c.entity.verdict,
     body: () => (
       <p className="fig text-[0.78rem] text-soft">
         {c.entity.company}, {c.entity.period}
-        {c.entity.wantCompany && c.entity.verdict !== 'skipped' ? <span className="text-muted"> / key: {c.entity.wantCompany}, {c.entity.wantPeriod}</span> : null}
+        {c.entity.wantCompany && c.entity.verdict !== 'skipped' ? <span className="text-muted"> / answer key: {c.entity.wantCompany}, {c.entity.wantPeriod}</span> : null}
       </p>
     ),
   });
@@ -121,20 +122,20 @@ function checksOf(c: ScoreCase): Check[] {
     key: 'evidence',
     icon: 'quote',
     title: 'Evidence quotes',
-    ask: 'Can each quoted passage be found, word for word, in the filing it names?',
-    plain: c.evidence.total === 0 ? 'No passage quoted, so nothing to look up.' : 'Each quote is searched for, word for word, in the filing it names. Reported beside the outcome; it does not change it.',
+    ask: 'Can each quoted passage be found, word for word, in the report it names?',
+    plain: c.evidence.total === 0 ? 'No passage quoted, so nothing to look up.' : 'Each quote is searched for, word for word, in the report it names. We report this next to the result; it does not change it.',
     verdict: c.evidence.verdict,
-    body: (revealed) => <p className="fig text-[0.78rem] text-soft">{revealed ? `${c.evidence.found} of ${c.evidence.total} quotes found verbatim` : `${c.evidence.total} ${c.evidence.total === 1 ? 'quote' : 'quotes'} to look up`}</p>,
+    body: (revealed) => <p className="fig text-[0.78rem] text-soft">{revealed ? `${c.evidence.found} of ${c.evidence.total} quotes found word for word` : `${c.evidence.total} ${c.evidence.total === 1 ? 'quote' : 'quotes'} to look up`}</p>,
   });
   if (c.narrative) {
     out.push({
       key: 'narrative',
       icon: 'message-square-text',
-      title: 'Narrative point',
-      ask: 'Does the answer also make the statement the key requires?',
-      plain: 'This question also needs a statement. An LLM judge confirms it; the judge never changes the numeric score.',
+      title: 'Written point',
+      ask: 'Does the answer also make the statement the answer key requires?',
+      plain: 'This question also needs a written statement. A separate AI call (the AI judge) checks it; the judge never changes the numeric score.',
       verdict: c.narrative.verdict,
-      body: (revealed) => <p className="fig text-[0.78rem] text-soft">{revealed ? `judge: ${c.narrative?.hit} of ${c.narrative?.total} points confirmed` : `${c.narrative?.total} narrative ${c.narrative?.total === 1 ? 'point' : 'points'} for the judge`}</p>,
+      body: (revealed) => <p className="fig text-[0.78rem] text-soft">{revealed ? `AI judge: ${c.narrative?.hit} of ${c.narrative?.total} points confirmed` : `${c.narrative?.total} written ${c.narrative?.total === 1 ? 'point' : 'points'} for the AI judge`}</p>,
     });
   }
   return out;
@@ -142,16 +143,16 @@ function checksOf(c: ScoreCase): Check[] {
 
 const STEP_MS = 850;
 const VERDICT_TONE: Record<string, string> = {
-  CORRECT: 'text-good border-good',
-  CORRECT_ABSTAIN: 'text-good border-good',
-  PARTIAL: 'text-signal border-[var(--signal-text)]',
-  FALSE_ABSTAIN: 'text-bad border-bad',
-  CONFIDENT_ERROR: 'text-bad border-bad',
+  CORRECT: 'border-good',
+  CORRECT_ABSTAIN: 'border-good',
+  PARTIAL: 'border-[var(--signal-text)] border-dashed',
+  FALSE_ABSTAIN: 'border-bad',
+  CONFIDENT_ERROR: 'border-bad',
 };
 
-export interface ScorePreset { id: string; label: string }
+export interface ScorePreset { id: string; label: string; why?: string }
 
-/** The scoring sheet for one saved run. `current` is the run under the glass; when it changes, the checks
+/** The scoring walkthrough for one recorded answer. `current` is the answer in the breakdown; when it changes, the checks
  *  replay from the top (or the result shows at once with reduced motion). The first time the sheet is seen it
  *  plays by itself. Server render, no JavaScript and reduced motion all show the finished scoring. */
 export function ScoreWalkthrough({ current, presets = [], onPreset, heading }: { current: ScoreCase; presets?: ScorePreset[]; onPreset?: (id: string) => void; heading?: React.ReactNode }) {
@@ -207,18 +208,23 @@ export function ScoreWalkthrough({ current, presets = [], onPreset, heading }: {
       </div>
 
       {presets.length ? (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Runs worth studying">
-          <span className="mr-1 text-xs text-muted">Worth studying:</span>
-          {presets.map((p) => (
-            <button key={p.id} type="button" className="btn fig !min-h-9 !px-2.5 text-[0.78rem]" aria-pressed={p.id === c.id} onClick={() => onPreset?.(p.id)} data-case-button={p.id}>
-              {p.label}
-            </button>
-          ))}
+        <div className="mt-3" role="group" aria-labelledby="score-presets-label">
+          <p id="score-presets-label" className="text-[0.8rem] text-muted">Five answers worth looking at:</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {presets.map((p) => (
+              <button key={p.id} type="button" className="btn !min-h-10 !items-start !justify-start !px-2.5 !py-1.5 text-left" aria-pressed={p.id === c.id} onClick={() => onPreset?.(p.id)} data-case-button={p.id}>
+                <span className="flex flex-col">
+                  <span className="fig text-[0.72rem] opacity-80">{p.label}</span>
+                  {p.why ? <span className="text-[0.8rem] leading-tight">{p.why}</span> : null}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
 
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <ol className="grid" aria-label="Checks applied by the scorer, in order">
+        <ol className="grid" aria-label="Checks applied by our scoring system, in order">
           {checks.map((k, i) => {
             const state = i < at ? 'done' : i === at && !done ? 'active' : 'pending';
             return (
@@ -253,8 +259,9 @@ export function ScoreWalkthrough({ current, presets = [], onPreset, heading }: {
             <div className="mt-6 border-t border-[var(--line-strong)] pt-5" role="status" aria-live="polite">
               {done ? (
                 <div className="score-verdict" data-testid="score-verdict">
-                  <p className="label">Outcome class</p>
-                  <p className={`score-stamp mt-3 inline-block border-2 px-3 py-1.5 font-display text-[1.6rem] leading-none ${VERDICT_TONE[c.outcome] ?? 'text-soft border-rule'}`}>{OUTCOME_LABEL[c.outcome] ?? c.outcome}</p>
+                  <p className="label">Result</p>
+                  <p className={`score-stamp mt-3 inline-block max-w-full border-2 px-3 py-2 font-display text-[1.2rem] leading-tight ${VERDICT_TONE[c.outcome] ?? 'border-rule'}`}><OutcomeBadge outcome={c.outcome} className="!items-start [&>svg]:mt-1" /></p>
+                  <p className="fig mt-2 text-[0.7rem] text-muted">Outcome code: {c.outcome}</p>
                   {c.numericScore != null ? (
                     <>
                       <p className="label mt-6">Numeric score</p>
@@ -265,13 +272,13 @@ export function ScoreWalkthrough({ current, presets = [], onPreset, heading }: {
                       <div className="mt-3 h-1.5 bg-[var(--line)]" aria-hidden="true">
                         <div className="score-fill h-full bg-[var(--fg)]" style={{ width: `${c.numericScore * 100}%` }} />
                       </div>
-                      <p className="mt-3 text-[0.86rem] text-soft">Only figures right in value, unit and basis earn their weight. The outcome is correct only at 1.</p>
+                      <p className="mt-3 text-[0.86rem] text-soft">Each expected figure carries a weight set in the answer key, and earns it only if the value, unit and accounting label are all right. The score is the sum of the weights earned. An answer counts as correct only at 1.</p>
                     </>
                   ) : (
-                    <p className="mt-4 text-[0.86rem] text-soft">No figure to grade, so no numeric score. Declining without stating a figure is the correct outcome.</p>
+                    <p className="mt-4 text-[0.86rem] text-soft">No figure to grade, so no numeric score. Saying the answer is not in the report, without stating a number, is the correct result here.</p>
                   )}
                   {c.tags.length ? (
-                    <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[0.78rem] text-soft" aria-label="Error tags">
+                    <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[0.78rem] text-soft" aria-label="What went wrong">
                       {c.tags.map((t) => (
                         <li key={t} className="border-b border-dotted border-[var(--fg-muted)]">{TAG_LABEL[t] ?? t}</li>
                       ))}

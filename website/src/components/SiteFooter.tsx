@@ -9,8 +9,12 @@ export function SiteFooter() {
         <div className="md:col-span-6">
           <p className="display-m text-fg">FinBench-10K</p>
           <p className="mt-4 max-w-sm">
-            A graduate course project. {metrics.counts.questions} questions, {metrics.counts.companies} filings, {metrics.counts.planned_runs} planned
-            runs. Scores are provisional until the answer key has human sign-off.
+            A graduate student project for BA808 Generative AI for Business Analytics, Boston University, Fall 2026: Adham Elkhouly, Ashwin
+            Pillanda Ravindra, Sanjay Kumar and Xiaoquan Dai.
+          </p>
+          <p className="mt-3 max-w-sm">
+            {metrics.counts.questions} questions, {metrics.counts.companies} annual reports, {metrics.counts.planned_runs} planned tests. Results are
+            provisional until a second person has checked the answer key.
           </p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3">
@@ -30,7 +34,7 @@ export function SiteFooter() {
               Source code and data on GitHub
             </a>
           </p>
-          <p>Filings: SEC EDGAR, public documents.</p>
+          <p>Annual reports: SEC EDGAR, public documents.</p>
           <p>
             Every figure on this site is read from <span className="fig text-soft">results/final/metrics.json</span>.
           </p>

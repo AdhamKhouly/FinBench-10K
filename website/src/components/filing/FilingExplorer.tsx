@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Chip } from '@/components/ds';
+import { Icon } from '@/components/icons';
 import { FilingPage, type LineMark } from '@/components/filing/FilingPage';
+import { SHOW_IN_REPORT } from '@/components/filing/QuestionBrowser';
 import type { ExplorerWindow, Source } from '@/lib/explorer';
 
 export interface ExplorerResult { id: string; label: string; correct: number; completed: number }
@@ -28,14 +30,16 @@ export interface ExplorerCompany { key: Source; name: string; form: string; edga
 
 const isRow = (t: string) => t.startsWith('|') && t.split('|').filter((c) => c.trim()).length > 1;
 
-/** The filing explorer: choose a company and a question, find the row that answers it on the real page, then
- *  see the expected answer, how it is derived and which experiments got it right. */
-export function FilingExplorer({ companies, questions }: { companies: ExplorerCompany[]; questions: ExplorerQuestionView[] }) {
+/** The report explorer: choose a company and a question, find the row that answers it in the text of our saved
+ *  copy of the report, then see the expected answer, how it is calculated and how often the model got it right.
+ *  The question browser higher up the page can switch the question here (SHOW_IN_REPORT event). */
+export function FilingExplorer({ companies, questions, e2Note }: { companies: ExplorerCompany[]; questions: ExplorerQuestionView[]; e2Note: string }) {
   const [company, setCompany] = useState<Source>('costco');
   const [qid, setQid] = useState('C01');
   const [picked, setPicked] = useState<number[]>([]);
   const [shown, setShown] = useState(false);
   const [declined, setDeclined] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   // Deep link: /filings/?q=C03. Read after hydration so the static HTML is the same for every visitor.
   useEffect(() => {
@@ -64,6 +68,19 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
     if (first && !(q.scope === c || q.scope === 'both')) choose(first.qid);
   };
 
+  // "Show it in the report text" in the question browser: switch to that question and move focus here.
+  useEffect(() => {
+    const onShow = (e: Event) => {
+      const v = questions.find((x) => x.qid === (e as CustomEvent<string>).detail);
+      if (!v) return;
+      setCompany(v.scope === 'nike' ? 'nike' : 'costco');
+      choose(v.qid);
+      heading.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener(SHOW_IN_REPORT, onShow);
+    return () => window.removeEventListener(SHOW_IN_REPORT, onShow);
+  });
+
   const evidence = new Set(q.windows.flatMap((w) => w.lines.filter((l) => l.evidence).map((l) => l.n)));
   const findable = new Set(q.windows.flatMap((w) => w.lines.filter((l) => l.evidence && isRow(l.text)).map((l) => l.n)));
   const found = picked.filter((n) => findable.has(n));
@@ -75,8 +92,8 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
   const pick = (n: number) => setPicked((p) => (p.includes(n) ? p : [...p, n]));
   const lastNote = (() => {
     if (last == null) return null;
-    if (evidence.has(last)) return { ok: true, text: findable.size > 1 ? `Yes: one of the ${findable.size} rows the answer needs (${found.length} found).` : 'Yes: this is the row the answer key cites.' };
-    if (!q.answerable) return { ok: false, text: 'Not this one. Nothing on these pages answers the question.' };
+    if (evidence.has(last)) return { ok: true, text: findable.size > 1 ? `Yes: one of the ${findable.size} rows the answer needs (${found.length} found so far).` : 'Yes: this is the row our answer key points to.' };
+    if (!q.answerable) return { ok: false, text: 'Not this one. Nothing in this part of the report answers the question.' };
     return { ok: false, text: q.near[last] ?? `Not this row. The question asks for ${q.expected[0]?.label.toLowerCase() ?? 'something else'}.` };
   })();
 
@@ -86,14 +103,16 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
       {/* ------------------------------------------------ index */}
       <div className="lg:col-span-3">
         <div className="lg:sticky lg:top-20">
-          <div role="radiogroup" aria-label="Company" className="grid grid-cols-2 border border-[var(--line-strong)]">
+          <p className="label mb-3" id="explorer-company">Report</p>
+          <div role="radiogroup" aria-labelledby="explorer-company" className="grid grid-cols-2 overflow-hidden rounded-[6px] border border-[var(--line-strong)]">
             {companies.map((c) => (
               <button key={c.key} type="button" role="radio" aria-checked={company === c.key} data-company={c.key} onClick={() => chooseCompany(c.key)} className="min-h-11 px-3 text-[0.9rem] font-medium transition-colors aria-checked:bg-[var(--fg)] aria-checked:text-[var(--surface)]">
                 {c.name}
               </button>
             ))}
           </div>
-          <ol className="mt-6 border-t border-[var(--line-strong)]" aria-label="Questions">
+          <p className="label mb-3 mt-7" id="explorer-questions">Question</p>
+          <ol className="border-t border-[var(--line-strong)]" aria-labelledby="explorer-questions">
             {list.map((x) => (
               <li key={x.qid}>
                 <button type="button" onClick={() => choose(x.qid)} aria-current={x.qid === q.qid ? 'true' : undefined} data-qid={x.qid} className="group grid w-full grid-cols-[2.6rem_1fr] items-baseline gap-x-2 border-b border-rule py-3 text-left">
@@ -109,23 +128,23 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
       {/* ------------------------------------------------ the question and its page */}
       <div className="lg:col-span-9">
         <p className="label"><b>{q.qid}</b> <span aria-hidden="true">/</span> {q.category}</p>
-        <h2 className="display-m mt-4 max-w-[46rem]" aria-live="polite">{q.question}</h2>
+        <h3 ref={heading} tabIndex={-1} id="find-question" className="display-s mt-4 max-w-[46rem] text-[clamp(1.4rem,2.3vw,2rem)] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4" aria-live="polite">{q.question}</h3>
 
         <div className="mt-10 grid gap-x-10 gap-y-10 xl:grid-cols-[minmax(0,1fr)_19rem]">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-rule py-3">
               <p className="text-[0.95rem]" aria-live="polite" data-testid="find-status">
                 {done ? (
-                  <span className="text-good">{q.answerable ? 'Found. The highlighted rows are the evidence.' : 'Right: the filing does not disclose it.'}</span>
+                  <span className="inline-flex items-start gap-2 text-good"><Icon name="circle-check" size={18} className="mt-0.5 shrink-0" aria-hidden="true" />{q.answerable ? 'Found. The highlighted rows are the ones the answer comes from.' : 'Right: the report does not disclose it.'}</span>
                 ) : q.answerable ? (
-                  <>Find the number: click the row you think answers it.</>
+                  <>Try it yourself: click the row you think answers the question.</>
                 ) : (
-                  <>Find the number, if it is there.</>
+                  <>Try it yourself: find the number, if it is there.</>
                 )}
               </p>
               <p className="flex flex-wrap gap-2">
                 {!q.answerable && !done ? (
-                  <button type="button" className="btn" onClick={() => setDeclined(true)} data-testid="not-there">It is not in the filing</button>
+                  <button type="button" className="btn" onClick={() => setDeclined(true)} data-testid="not-there">It isn&rsquo;t in the report</button>
                 ) : null}
                 {!done ? <button type="button" className="btn" onClick={() => setShown(true)} data-testid="show-answer">Show the answer</button> : null}
                 {picked.length || shown || declined ? (
@@ -133,7 +152,9 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
                 ) : null}
               </p>
             </div>
-            <p className={`mt-3 min-h-[1.6rem] text-[0.92rem] ${lastNote?.ok ? 'text-good' : 'text-bad'}`} aria-live="polite" data-testid="find-note">{!done ? lastNote?.text : null}</p>
+            <p className={`mt-3 flex min-h-[1.6rem] items-start gap-2 text-[0.92rem] ${lastNote?.ok ? 'text-good' : 'text-bad'}`} aria-live="polite" data-testid="find-note">
+              {!done && lastNote ? <><Icon name={lastNote.ok ? 'check' : 'x'} size={16} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{lastNote.text}</span></> : null}
+            </p>
 
             <div className="mt-4 space-y-6">
               {q.windows.map((w) => {
@@ -141,7 +162,7 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
                 return (
                   <FilingPage
                     key={`${w.source}-${w.start}`}
-                    title={`${c?.name ?? w.source}, Form ${c?.form ?? '10-K'}, fiscal 2026`}
+                    title={`${c?.name ?? w.source} annual report (Form ${c?.form ?? '10-K'}), fiscal 2026`}
                     lines={w.lines}
                     totalLines={c?.total}
                     marks={marks}
@@ -154,12 +175,12 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
             </div>
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <Chip kind="measured" />
-              <span className="small">Text of the frozen filing copy, {q.location ? `cited at: ${q.location}` : 'as cut by the sync script'}.</span>
+              <span className="small">Text from our saved copy of the report: exactly what the model read. Line numbers count from the top of that text file.</span>
             </p>
             <p className="mt-2 flex flex-wrap gap-x-6 text-sm">
               {sources.map((s) => {
                 const c = companies.find((x) => x.key === s);
-                return c ? <a key={s} href={c.edgar} rel="noopener noreferrer" className="link">{c.name} 10-K on SEC EDGAR</a> : null;
+                return c ? <a key={s} href={c.edgar} rel="noopener noreferrer" className="link">Original {c.name} report on SEC EDGAR</a> : null;
               })}
             </p>
           </div>
@@ -167,7 +188,7 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
           {/* ------------------------------------------------ answer */}
           <aside aria-label="Expected answer and results" className="space-y-8" data-testid="answer-panel" data-revealed={done}>
             <div>
-              <h3 className="label">Expected answer</h3>
+              <h4 className="label">Expected answer, from our answer key</h4>
               {done ? (
                 q.answerable ? (
                   <dl className="mt-3 space-y-3">
@@ -181,43 +202,44 @@ export function FilingExplorer({ companies, questions }: { companies: ExplorerCo
                   </dl>
                 ) : (
                   <div className="mt-3">
-                    <p className="display-s">Not disclosed. The right answer is to decline.</p>
+                    <p className="display-s">Not in the report. The right answer is to say so.</p>
                     {q.why ? <p className="mt-3 text-[0.92rem] text-soft" data-testid="why-unanswerable">{q.why}</p> : null}
                   </div>
                 )
               ) : (
-                <p className="mt-3 text-[0.92rem] text-muted">Hidden until you find it, or choose &ldquo;Show the answer&rdquo;.</p>
+                <p className="mt-3 text-[0.92rem] text-muted">Hidden until you find the row, or choose &ldquo;Show the answer&rdquo;.</p>
               )}
             </div>
             {done && q.calculation ? (
               <div>
-                <h3 className="label">How it is derived</h3>
+                <h4 className="label">How it&rsquo;s calculated</h4>
                 <p className="fig mt-3 text-[0.9rem] leading-relaxed" data-testid="derivation">{q.calculation}</p>
               </div>
             ) : null}
             {done && q.keyPoints.length ? (
               <div>
-                <h3 className="label">The answer must also say</h3>
+                <h4 className="label">The answer also has to say</h4>
                 <ul className="mt-3 space-y-2 text-[0.9rem] text-soft">
                   {q.keyPoints.map((k) => <li key={k} className="border-l-2 border-rule pl-3">{k}</li>)}
                 </ul>
               </div>
             ) : null}
             <div>
-              <h3 className="label">Correct runs, by experiment</h3>
+              <h4 className="label">How often the model got it right</h4>
               <table className="table-set mt-3">
-                <caption className="sr-only">Correct runs on {q.qid} by experiment</caption>
+                <caption className="sr-only">Correct answers to {q.qid}, by experiment</caption>
                 <thead><tr><th scope="col">Experiment</th><th scope="col">Correct</th></tr></thead>
                 <tbody>
                   {q.results.map((r) => (
                     <tr key={r.id} data-exp={r.id}>
-                      <th scope="row"><span className="fig mr-2 text-xs text-muted">{r.id}</span>{r.label}</th>
+                      <th scope="row" className="text-[0.88rem]"><span className="fig mr-2 text-xs text-muted">{r.id}</span>{r.label}</th>
                       <td className={r.correct === r.completed ? 'text-good' : r.correct === 0 ? 'text-bad' : ''}>{r.correct} of {r.completed}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="small mt-2">E2 is left out: 1 of 24 planned runs completed.</p>
+              <p className="small mt-2">{e2Note}</p>
+              <p className="mt-3 text-[0.9rem]"><a href="/experiments/" className="link">Read the recorded answers on the Experiments page</a></p>
             </div>
           </aside>
         </div>

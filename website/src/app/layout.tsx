@@ -13,7 +13,8 @@ const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument'
 const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono', display: 'swap', weight: ['400', '500'], preload: false });
 
 const b = metrics.by_experiment;
-const description = `A benchmark of how much of a 10-K a language model needs to answer financial questions. ${metrics.counts.questions} questions on two fiscal 2026 filings: no context ${pct(b.E0.accuracy)}, full filing ${pct(b.E1.accuracy)}, retrieval ${pct(b.E3.accuracy)}, oracle excerpt ${pct(b.E4.accuracy)}.`;
+const right = (e: keyof typeof b) => `${b[e].n_correct} of ${b[e].n_completed} (${pct(b[e].accuracy)})`;
+const description = `A graduate student project (BA808, Boston University) testing how accurately Gemini answers ${metrics.counts.questions} questions from Costco's and Nike's fiscal 2026 Form 10-K annual reports. Correct answers: without the report ${right('E0')}, entire report ${right('E1')}, automatically selected sections (RAG) ${right('E3')}, manually selected section ${right('E4')}. Results are provisional.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
