@@ -30,3 +30,4 @@ export function ProjectSteps({ steps }: { steps: ProjectStep[] }) {
 }
 
 export const STEPS_DOC_URL = `${REPO_URL}/blob/main/docs/HOW_WE_DID_IT.md`;
+export const GUIDE_URL = `${REPO_URL}/blob/main/docs/EXPERIMENT_GUIDE.md`;

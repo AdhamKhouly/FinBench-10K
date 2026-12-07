@@ -120,7 +120,7 @@ The pipeline slide is drawn with native shapes. The rendered n8n workflow diagra
   "C oh three" and "N oh two" for question IDs, numbers in words).
   Two names have their phonemes set directly (Adham, Xiaoquan). Each form was checked against the phonemes
   the engine produces. The transcripts and captions keep the normal written form.
-- **Total runtime:** 623.59 seconds (10 min 24 s) across 16 slides, 30.7 to 43.8 seconds per slide.
+- **Total runtime:** 646.27 seconds (10 min 46 s) across 16 slides, 30.7 to 53.6 seconds per slide.
 - **Checked by measurement, not by ear.** Nobody has listened to it. `AUDIO_REVIEW.md` has the numbers and a
   checklist for a person to fill in. Start with `audio/review_sample.mp3`.
 

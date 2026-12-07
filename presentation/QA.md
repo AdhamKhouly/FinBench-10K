@@ -21,7 +21,7 @@ Three kinds of evidence are kept apart below:
   except slide 8 ("How we built it"), whose opening now links back to slide 7 and was re-synthesized
   (41.69 s). The review sample now uses slides 1, 6, 10 and 13 (the same content as before).
 - Limits slide: "the 26 questions we planned" (the planned target), instead of "20 to 30".
-- Total narration 623.59 s (10 min 24 s). `verify_deck.py` output below is from this build; the rest of
+- Total narration 646.27 s (10 min 46 s). `verify_deck.py` output below is from this build; the rest of
   this file describes the 15-slide revision, with slide numbers from 7 on now one higher.
 - The 3D-canvas Playwright test no longer assumes the pipeline slide directly follows the RAG slide.
 
@@ -86,9 +86,9 @@ slides: 16; size 13.333 x 7.500 in
 | 3 | push/l spd=med | 3 | 10 | 0 | 0 | 54 | media3.mp3 | audio | media | 41.38 | -17.4 | -1.8 |
 | 4 | fade spd=med | 1 | 9 | 0 | 1 | 53 | media4.mp3 | audio | media | 40.03 | -17.4 | -1.8 |
 | 5 | fade spd=med | 4 | 24 | 0 | 0 | 56 | media5.mp3 | audio | media | 37.96 | -17.1 | -1.8 |
-| 6 | fade spd=med | 4 | 34 | 0 | 0 | 59 | media6.mp3 | audio | media | 39.88 | -17.4 | -1.8 |
+| 6 | fade spd=med | 4 | 34 | 0 | 0 | 116 | media6.mp3 | audio | media | 53.60 | -17.4 | -1.8 |
 | 7 | fade spd=med | 3 | 24 | 0 | 0 | 58 | media7.mp3 | audio | media | 39.96 | -17.3 | -1.8 |
-| 8 | fade spd=med | 4 | 35 | 0 | 0 | 55 | media8.mp3 | audio | media | 41.69 | -17.2 | -1.8 |
+| 8 | fade spd=med | 4 | 35 | 0 | 0 | 84 | media8.mp3 | audio | media | 50.65 | -17.2 | -1.8 |
 | 9 | fade spd=med | 5 | 25 | 0 | 0 | 61 | media9.mp3 | audio | media | 38.36 | -17.3 | -1.9 |
 | 10 | push/l spd=med | 2 | 6 | 1 | 0 | 57 | media10.mp3 | audio | media | 39.09 | -17.2 | -1.7 |
 | 11 | fade spd=med | 2 | 5 | 3 | 0 | 56 | media11.mp3 | audio | media | 37.56 | -17.4 | -1.9 |
@@ -98,7 +98,7 @@ slides: 16; size 13.333 x 7.500 in
 | 15 | fade spd=med | 1 | 10 | 0 | 0 | 56 | media15.mp3 | audio | media | 36.51 | -17.1 | -1.7 |
 | 16 | fade spd=med | 3 | 9 | 0 | 0 | 51 | media16.mp3 | audio | media | 30.66 | -17.0 | -1.9 |
 
-total narration: 623.58 s (10 min 24 s)
+total narration: 646.26 s (10 min 46 s)
 checks: all passed
 
 ## Looked at

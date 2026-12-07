@@ -13,22 +13,34 @@ We built them in n8n, a tool where you build automated workflows by connecting b
 The first prepares the data.
 
 4
-00:00:12.623 --> 00:00:19.471
-It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question.
+00:00:12.623 --> 00:00:18.425
+It checks our saved reports, cuts them into chunks, and finds the closest ones for each question.
 
 5
-00:00:19.921 --> 00:00:21.542
+00:00:18.875 --> 00:00:20.497
 The second runs the tests.
 
 6
-00:00:21.992 --> 00:00:33.640
-It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time.
+00:00:20.947 --> 00:00:27.923
+It sends each question to Gemini through Vertex AI, and saves every answer as a row in Google Sheets.
 
 7
-00:00:34.090 --> 00:00:35.818
-The third scores those rows.
+00:00:28.373 --> 00:00:33.365
+A free preview and a limit on calls let us check the plan before spending anything.
 
 8
-00:00:36.718 --> 00:00:41.091
-Because everything is saved, we can re-score without asking the model again.
+00:00:33.815 --> 00:00:35.543
+The third scores those rows.
+
+9
+00:00:35.993 --> 00:00:36.846
+Why three?
+
+10
+00:00:37.546 --> 00:00:42.645
+The first runs once and saves the passages, so every repeat sees the same text.
+
+11
+00:00:43.095 --> 00:00:50.049
+Only the third reads the answer key, so it can't leak into a prompt, and we can re-score without asking the model again.
 

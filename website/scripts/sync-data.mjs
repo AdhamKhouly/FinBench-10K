@@ -241,7 +241,7 @@ if (Object.values(frozenText).every(existsSync) && existsSync(keyPath)) {
   writeJson('filing_explorer.json', out);
   log('data filing_explorer.json', Object.keys(questions).length, 'questions');
 
-  // ------------------------------------------------------------ 2d. the text of the chunks retrieval returned (two questions)
+  // ------------------------------------------------------------ 2d. the text of the chunks retrieval returned (all questions)
   const metricsPath = join(dataDir, 'metrics.json');
   if (existsSync(metricsPath)) {
     const retrieval = readJson(metricsPath).retrieval;
@@ -253,7 +253,7 @@ if (Object.values(frozenText).every(existsSync) && existsSync(keyPath)) {
       return joined.slice(Math.max(0, at), Math.max(0, at) + 1000).trim();
     };
     const chunks = {};
-    for (const qid of ['C01', 'C03']) chunks[qid] = retrieval[qid].chunks.map((c) => ({ rank: c.rank, id: c.id, lines: c.lines, score: c.score, text: chunkText(c) }));
+    for (const qid of Object.keys(retrieval)) chunks[qid] = retrieval[qid].chunks.map((c) => ({ rank: c.rank, id: c.id, lines: c.lines, score: c.score, text: chunkText(c) }));
     // The segment rows question C03 needed, which no retrieved chunk contained.
     const seg = out.find.rows[2].n;
     const missed = { source: 'costco', start: seg - 3, end: seg + 3, text: text.costco.slice(seg - 4, seg + 3).join('\n') };
@@ -280,6 +280,20 @@ if (wfFiles.every(([, f]) => existsSync(join(repo, 'workflows', f)))) {
   assertClean('workflows', JSON.stringify(out));
   writeJson('workflows.json', out);
   log('data workflows.json');
+
+  // The settings node of each workflow (the first Set node), as exported. Cloud project and other
+  // placeholders are left out: they are not settings of the experiment.
+  const settings = Object.fromEntries(wfFiles.map(([id, f]) => {
+    const w = readJson(join(repo, 'workflows', f));
+    const node = w.nodes.find((n) => /Configuration$/.test(n.name) && /\.set$/.test(n.type));
+    const items = (node?.parameters?.assignments?.assignments ?? [])
+      .filter((x) => !['project_id'].includes(x.name))
+      .map((x) => ({ name: x.name, type: x.type, value: x.value }));
+    return [id, { node: node?.name ?? '', items }];
+  }));
+  assertClean('workflow_settings', JSON.stringify(settings));
+  writeJson('workflow_settings.json', settings);
+  log('data workflow_settings.json');
 }
 
 // ---------------------------------------------------------------- 3b. artifacts for the methodology inspector

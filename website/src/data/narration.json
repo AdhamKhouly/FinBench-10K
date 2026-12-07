@@ -358,27 +358,42 @@
    },
    {
     "start": 24.422,
-    "end": 30.054,
-    "text": "Then we keep the eight chunks closest in meaning to the question, and send only those to the AI."
+    "end": 31.313,
+    "text": "Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company."
    },
    {
-    "start": 30.504,
-    "end": 32.403,
+    "start": 31.763,
+    "end": 33.576,
+    "text": "The search doesn't know the answer."
+   },
+   {
+    "start": 34.026,
+    "end": 41.109,
+    "text": "It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value."
+   },
+   {
+    "start": 41.559,
+    "end": 43.777,
+    "text": "We send only those chunks to the AI."
+   },
+   {
+    "start": 44.227,
+    "end": 46.126,
     "text": "That's about a twentieth of the text."
    },
    {
-    "start": 33.303,
-    "end": 34.604,
+    "start": 47.026,
+    "end": 48.327,
     "text": "The risk is simple."
    },
    {
-    "start": 35.054,
-    "end": 39.278,
+    "start": 48.777,
+    "end": 53.001,
     "text": "If the search misses the right section, the AI never sees the answer."
    }
   ],
-  "transcript": "So how does RAG work? RAG stands for retrieval-augmented generation. In plain words: search first, then answer. First, we cut each report into small pieces, called chunks, about a thousand characters each. Next, a model turns every chunk into a list of numbers that captures its meaning. That's called an embedding. The question gets one too. Then we keep the eight chunks closest in meaning to the question, and send only those to the AI. That's about a twentieth of the text. The risk is simple. If the search misses the right section, the AI never sees the answer.",
-  "duration_seconds": 39.88
+  "transcript": "So how does RAG work? RAG stands for retrieval-augmented generation. In plain words: search first, then answer. First, we cut each report into small pieces, called chunks, about a thousand characters each. Next, a model turns every chunk into a list of numbers that captures its meaning. That's called an embedding. The question gets one too. Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company. The search doesn't know the answer. It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value. We send only those chunks to the AI. That's about a twentieth of the text. The risk is simple. If the search misses the right section, the AI never sees the answer.",
+  "duration_seconds": 53.6
  },
  {
   "slide": 7,
@@ -450,32 +465,47 @@
    },
    {
     "start": 12.623,
-    "end": 19.471,
-    "text": "It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question."
+    "end": 18.425,
+    "text": "It checks our saved reports, cuts them into chunks, and finds the closest ones for each question."
    },
    {
-    "start": 19.921,
-    "end": 21.542,
+    "start": 18.875,
+    "end": 20.497,
     "text": "The second runs the tests."
    },
    {
-    "start": 21.992,
-    "end": 33.64,
-    "text": "It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time."
+    "start": 20.947,
+    "end": 27.923,
+    "text": "It sends each question to Gemini through Vertex AI, and saves every answer as a row in Google Sheets."
    },
    {
-    "start": 34.09,
-    "end": 35.818,
+    "start": 28.373,
+    "end": 33.365,
+    "text": "A free preview and a limit on calls let us check the plan before spending anything."
+   },
+   {
+    "start": 33.815,
+    "end": 35.543,
     "text": "The third scores those rows."
    },
    {
-    "start": 36.718,
-    "end": 41.091,
-    "text": "Because everything is saved, we can re-score without asking the model again."
+    "start": 35.993,
+    "end": 36.846,
+    "text": "Why three?"
+   },
+   {
+    "start": 37.546,
+    "end": 42.645,
+    "text": "The first runs once and saves the passages, so every repeat sees the same text."
+   },
+   {
+    "start": 43.095,
+    "end": 50.049,
+    "text": "Only the third reads the answer key, so it can't leak into a prompt, and we can re-score without asking the model again."
    }
   ],
-  "transcript": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time. The third scores those rows. Because everything is saved, we can re-score without asking the model again.",
-  "duration_seconds": 41.69
+  "transcript": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, and saves every answer as a row in Google Sheets. A free preview and a limit on calls let us check the plan before spending anything. The third scores those rows. Why three? The first runs once and saves the passages, so every repeat sees the same text. Only the third reads the answer key, so it can't leak into a prompt, and we can re-score without asking the model again.",
+  "duration_seconds": 50.65
  },
  {
   "slide": 9,

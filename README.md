@@ -36,23 +36,23 @@ because the service was out of capacity, so we left it out of the results.
 
 Each question was asked three times (once for E0), which gives 104 runs.
 
-## How we did it, step by step
+## How We Ran the Experiment
 
-1. **Planned the study**: the question, five experiments, the metrics and the scoring rules, before building anything.
-2. **Downloaded the Costco and Nike fiscal 2026 10-Ks** from SEC EDGAR (sec.gov) as HTML, with their accession numbers.
-3. **Converted them to plain text** with [`tools/prep_filings.py`](tools/prep_filings.py) and recorded a SHA-256 fingerprint of every file in [`frozen/MANIFEST.json`](frozen/MANIFEST.json).
-4. **Wrote 8 questions and the answer key** ([`data/`](data/)): value, unit, accounting basis and exact quotes for every expected figure, checked by [`tools/check_dataset.py`](tools/check_dataset.py).
-5. **Fixed the scoring rules** ([`planning/scoring_spec.md`](planning/scoring_spec.md)), the instructions and the JSON answer format, and pinned every input to git commit `d4db9b4`.
-6. **Set up Vertex AI, a Google Sheet and n8n** credentials.
-7. **Built WF-A** in n8n: checks the saved reports, cuts them into chunks and finds the 8 most relevant per question (RAG).
-8. **Built WF-B**: runs every experiment from one settings node, with a dry-run preview and a cost limit, and saves each answer to Google Sheets.
-9. **Ran the 104 planned tests** on 5 December 2026: 81 completed, 23 large-model requests refused by Google for lack of capacity.
-10. **Built WF-C**: scores every answer against the key by code, with an AI judge only for written explanations.
-11. **Exported the sheet and rebuilt the final results offline** ([`tools/build_final_results.py`](tools/build_final_results.py)), so every number can be reproduced for free.
-12. **Analysed the results**, wrote the report and memo, and built the slides and the website.
+1. **Prepared the filings and questions.** We downloaded the Costco and Nike fiscal 2026 10-Ks from SEC EDGAR
+   (sec.gov) as HTML and converted them to plain text. Then we wrote 8 questions with an answer key and
+   pinned every file to git commit `d4db9b4`, so every test read exactly the same text.
+2. **Connected the tools:** n8n for the workflows, Vertex AI for Gemini and embeddings, Google Sheets for the
+   results, GitHub for the files.
+3. **Ran WF-A once** to split the reports into passages and save the 8 most relevant per question for RAG.
+4. **Tested WF-B with one question** (C01), then ran the full plan of 104 runs on 5 December 2026. WF-B has
+   a free `dry_run` preview and a cost limit, so the plan can be checked before any paid call. 81 runs returned an answer. The larger model (Argon) was out of capacity for
+   23 runs.
+5. **Ran WF-C** to score every answer against the answer key and build the summary tables.
+6. **Exported the sheet and cleaned it** into one record per planned test, with no extra API calls.
 
-The full walkthrough, with what each step produced and how we checked it:
-**[docs/HOW_WE_DID_IT.md](docs/HOW_WE_DID_IT.md)**.
+The full guide, with the real settings of every workflow, the run timeline and what went wrong:
+**[docs/EXPERIMENT_GUIDE.md](docs/EXPERIMENT_GUIDE.md)**. The story of the whole project, from planning to
+the website, is in [docs/HOW_WE_DID_IT.md](docs/HOW_WE_DID_IT.md).
 
 ## How it works
 
@@ -81,6 +81,42 @@ We built everything in n8n. There are three workflows:
 The workflow files are in [workflows/](workflows/), with setup steps in
 [workflows/README.md](workflows/README.md).
 
+## How Our RAG Works
+
+In experiment E3 the model does not get the whole report, only the passages a search picks out. That is RAG
+(retrieval-augmented generation).
+
+```mermaid
+flowchart LR
+  F[Financial filing] --> P[Small passages] --> E[Embeddings] --> S[Similarity ranking] --> T[Top 8 passages] --> G[Gemini] --> A[Answer]
+```
+
+1. We split each report into passages of up to 1,000 characters that overlap by 200, so a sentence that
+   falls on a cut is still whole somewhere. That gave 281 Costco and 504 Nike passages.
+2. Google's `text-embedding-005` turns every passage, and the question, into an **embedding**: a list of
+   numbers that stands for the meaning of the text. Texts about similar things get similar numbers.
+3. We score every passage by how close its embedding is to the question's and keep the **8 highest per
+   company**. X01, which needs both companies, gets 16.
+4. Those passages go to Gemini with the question. They were chosen once and saved, so all three repeats saw
+   the same text.
+
+The search never sees the answer; it only finds text that *looks* related. For C03 (Costco's United States
+revenue) it missed the segment table, so the model correctly said it could not find the figure. That is why
+RAG scored 20 of 24 and not 24 of 24.
+
+<details>
+<summary>Technical details</summary>
+
+- Similarity: **cosine similarity**. Each embedding is scaled to length 1, then the two lists are multiplied
+  number by number and summed (`workflows/src/a_rank.js`).
+- Chunks are embedded as `RETRIEVAL_DOCUMENT`, questions as `RETRIEVAL_QUERY`; 768 numbers each; 40 batched
+  requests.
+- Chunks are cut only between lines, so table rows stay whole.
+- `top_k = 8` was a practical setting chosen before the run, not tuned.
+- Real scores for C01, ranks 1 to 8: 0.7437 down to 0.7130. The chunk with the answer ranked 4th.
+- Walkthrough with C01 and C03: [docs/EXPERIMENT_GUIDE.md](docs/EXPERIMENT_GUIDE.md#how-our-rag-picks-the-eight-passages).
+</details>
+
 ## Results
 
 | | E0 question only | E1 whole 10-K | E3 search passages | E4 exact excerpt |
@@ -99,6 +135,37 @@ The workflow files are in [workflows/](workflows/), with setup steps in
 
 Our recommendation: give the model the whole report when accuracy matters, and use search passages to save
 money only after testing that the search finds the right pages.
+
+## Reproduce Our Experiment
+
+1. **Prepare the filings and questions:** they are already in [`frozen/`](frozen/) and [`data/`](data/), pinned
+   to commit `d4db9b4`.
+2. **Configure the connections:** import the three files in [`workflows/`](workflows/) into n8n, add a Bearer
+   Auth credential with a token from `gcloud auth print-access-token` and a Google Sheets credential, and set
+   your own `project_id` and spreadsheet.
+3. **Run WF-A** once to save the RAG passages.
+4. **Preview WF-B** with `dry_run = true` and check that the plan has 104 runs.
+5. **Execute WF-B** with `dry_run = false` and `max_model_calls` of at least the planned number. If requests
+   fail, refresh the token and execute again; finished runs are skipped.
+6. **Run WF-C** to score the answers and build the Summary tab.
+7. **Review the results** in the sheet, or rebuild ours offline with `python3 tools/build_final_results.py`
+   (no API calls).
+
+<details>
+<summary>Main settings we used</summary>
+
+| Workflow | Setting | Value |
+|---|---|---|
+| WF-A | `embedding_model`, `chunk_size`, `chunk_overlap`, `top_k` | `text-embedding-005`, 1000, 200, 8 |
+| WF-B | `experiments`, `question_filter`, `runs`, `e0_runs` | `ALL`, `ALL`, 3, 1 |
+| WF-B | `model_id`, `large_model_id` | `gemini-3.8-flash`, `gemini-4-argon` |
+| WF-B | `thinking_level`, `max_output_tokens`, `temperature` | `MEDIUM`, 8192, not sent |
+| WF-B | `skip_completed`, `wait_seconds` | `true`, 2 |
+| WF-C | `judge_mode`, `judge_model_id`, `max_judge_calls` | `required`, `gemini-3.8-flash`, 60 (18 used) |
+
+Every setting, with example configurations for a one-question test, a dry run, the full run, a retry and a
+Flash-only run, is in [docs/EXPERIMENT_GUIDE.md](docs/EXPERIMENT_GUIDE.md).
+</details>
 
 ## Website
 

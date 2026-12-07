@@ -425,11 +425,11 @@
           },
           {
             "label": "3. Find the closest",
-            "detail": "Keep the 8 chunks whose numbers are closest to the question's"
+            "detail": "Score each chunk's similarity to the question (cosine), rank, keep the top 8 per company"
           },
           {
             "label": "4. Send to the AI",
-            "detail": "The AI sees those 8 chunks and nothing else"
+            "detail": "The AI sees those 8 chunks and nothing else (16 for X01, which needs both reports)"
           }
         ],
         "total_chunks_shown": 40,
@@ -451,8 +451,8 @@
         "Send only those to the AI",
         "The risk: a wrong section"
       ],
-      "notes": "Explain RAG with the picture: cut, embed, find the closest, send. On the web version you can open a chunk and read exactly what the model was given. Plant the C03 example here; it is the main failure in the results. The chunks were chosen once and saved, so all three repeats of a question saw the same text.",
-      "narration": "So how does RAG work? RAG stands for retrieval-augmented generation. In plain words: search first, then answer. First, we cut each report into small pieces, called chunks, about a thousand characters each. Next, a model turns every chunk into a list of numbers that captures its meaning. That's called an embedding. The question gets one too. Then we keep the eight chunks closest in meaning to the question, and send only those to the AI. That's about a twentieth of the text. The risk is simple. If the search misses the right section, the AI never sees the answer."
+      "notes": "Explain RAG with the picture: cut, embed, score and rank, send. Every chunk gets a cosine similarity score against the question's embedding; we keep the 8 highest per company (X01 needs both companies, so it gets 16). The search does not know the answer, it only finds passages that look similar in meaning. Eight was a practical setting chosen before the run; we did not test other values. On the web version you can open a chunk and read exactly what the model was given. Plant the C03 example here; it is the main failure in the results. The chunks were chosen once and saved, so all three repeats of a question saw the same text.",
+      "narration": "So how does RAG work? RAG stands for retrieval-augmented generation. In plain words: search first, then answer. First, we cut each report into small pieces, called chunks, about a thousand characters each. Next, a model turns every chunk into a list of numbers that captures its meaning. That's called an embedding. The question gets one too. Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company. The search doesn't know the answer. It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value. We send only those chunks to the AI. That's about a twentieth of the text. The risk is simple. If the search misses the right section, the AI never sees the answer."
     },
     {
       "n": 7,
@@ -597,7 +597,7 @@
           {
             "id": "WF-A",
             "name": "Data preparation",
-            "detail": "Checks the saved reports, cuts chunks, finds the 8 closest per question",
+            "detail": "Runs once: checks the reports, cuts chunks, saves the 8 closest per question",
             "covers": [
               0,
               1,
@@ -607,7 +607,7 @@
           {
             "id": "WF-B",
             "name": "Benchmark runner",
-            "detail": "Sends each test to Gemini, checks the JSON, saves the row",
+            "detail": "Sends each test to Gemini, saves the row. Never sees the answer key",
             "covers": [
               2,
               3,
@@ -617,7 +617,7 @@
           {
             "id": "WF-C",
             "name": "Evaluation",
-            "detail": "Scores every saved row and builds the summary tables",
+            "detail": "The only one that reads the answer key. Scores every row, re-scores for free",
             "covers": [
               5
             ]
@@ -633,8 +633,8 @@
         "Scoring",
         "Three n8n workflows"
       ],
-      "notes": "Keep this light: the audience only needs to know that one automated pipeline ran every experiment the same way, so nothing differed by accident. The answer key is loaded only by the scoring workflow, so it can never leak into a prompt. Because every answer is saved, we could re-score without calling the model again.",
-      "narration": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time. The third scores those rows. Because everything is saved, we can re-score without asking the model again."
+      "notes": "Keep this light: one automated pipeline ran every experiment the same way, so nothing differed by accident. Why three workflows: WF-A runs once and freezes the retrieved passages, so every repeat of an E3 test sees the same text; WF-B only asks the questions (with a dry-run preview and a max_model_calls cost limit) and never loads the answer key; WF-C is the only workflow that reads the answer key, and because every answer is saved it can re-score for free, reusing earlier judge results.",
+      "narration": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, and saves every answer as a row in Google Sheets. A free preview and a limit on calls let us check the plan before spending anything. The third scores those rows. Why three? The first runs once and saves the passages, so every repeat sees the same text. Only the third reads the answer key, so it can't leak into a prompt, and we can re-score without asking the model again."
     },
     {
       "n": 9,

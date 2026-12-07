@@ -194,8 +194,10 @@ One workflow runs every experiment; the experiment is a setting, not a copy of t
    response format, **parse and validate** the answer, and **save one row** to `Benchmark Results` with the
    raw answer, status, response time and token counts. A failed request is saved too, never dropped.
 
-Before the real run we used the dry-run preview to confirm the plan had exactly 104 tests, and a small live
-test (E1, C01, 3 calls).
+Before the main run we tested with one question: a single E1 call on C01 at 16:08 UTC, then E1 on C01 three
+times at 16:28. The dry-run preview checks that the full plan is exactly 104 tests; it writes nothing to the
+sheet, so there is no saved record of it. The exact settings and the order we ran things in are in
+[EXPERIMENT_GUIDE.md](EXPERIMENT_GUIDE.md).
 
 ## Step 11. Run the experiments (5 December 2026, 16:28 to 17:31 UTC)
 

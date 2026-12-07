@@ -5,14 +5,16 @@ import retrievalChunks from '@/data/retrieval_chunks.json';
 import { Advanced } from '@/components/Advanced';
 import { ArchitectureExplorer, type ArchEdge, type ArchNode, type ArchStep } from '@/components/ArchitectureExplorer';
 import { Chip, Go, Label } from '@/components/ds';
-import { ProjectSteps, STEPS_DOC_URL, type ProjectStep } from '@/components/how/ProjectSteps';
-import { RagWalkthrough, type RagData } from '@/components/how/RagWalkthrough';
+import { GUIDE_URL, ProjectSteps, STEPS_DOC_URL, type ProjectStep } from '@/components/how/ProjectSteps';
+import { RagWalkthrough, type RagData, type RagQuestion } from '@/components/how/RagWalkthrough';
+import { RunWorkflows, type RunCard } from '@/components/how/RunWorkflows';
+import workflowSettings from '@/data/workflow_settings.json';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { OutcomeBadge } from '@/components/OutcomeBadge';
 import { Photo } from '@/components/Photo';
 import { PipelineStepper, type Band, type Stage } from '@/components/PipelineStepper';
 import { Term } from '@/components/Term';
-import { CATEGORY_LABEL, MODEL_LABEL, OUTCOME_LABEL, QUESTION_SHORT, downloads, filings, metrics, parseAnswer, workflowDiagrams, workflows } from '@/lib/data';
+import { CATEGORY_LABEL, MODEL_LABEL, OUTCOME_LABEL, QUESTION_SHORT, SOURCE_KEY, downloads, filings, metrics, parseAnswer, workflowDiagrams, workflows } from '@/lib/data';
 import { int, longDate, unitValue, usd } from '@/lib/format';
 import { findRun } from '@/lib/runs';
 
@@ -99,12 +101,7 @@ export default function MethodologyPage() {
   /* ---------------------------------------------------------------- the RAG example (C03) and the N02 contrast */
   const rc = metrics.retrieval.C03!;
   const qC03 = metrics.questions.C03!;
-  const sample = chunkTexts.chunks.C03?.[0];
-  const c03Run = findRun('E3', 'C03', 1);
-  const c03Answer = c03Run ? parseAnswer(c03Run) : null;
-  const c03E1 = findRun('E1', 'C03', 1);
   const c03Outcomes = rc.e3_outcomes;
-  const e4c03 = metrics.by_experiment_question.E4?.C03;
   const n02 = metrics.retrieval.N02!;
   const n02Run = findRun('E3', 'N02', 2);
   const n02Answer = n02Run ? parseAnswer(n02Run) : null;
@@ -113,36 +110,86 @@ export default function MethodologyPage() {
   const missedRows = chunkTexts.missed.text.split('\n');
   const keyQuoteLabel = (q: string) => (q.includes('219,823') ? 'United States segment total revenue (Note 11)' : q.includes('303,154') ? 'Consolidated total revenue (income statement)' : q);
   const usValue = qC03.expected[0]?.value;
+  const verdictFor = (qid: string, outcomes: string[], allFound: boolean | null): ReactNode => {
+    if (qid === 'C03') return <p>The kept chunks had Costco&rsquo;s consolidated total revenue (on the income statement) but not the Note 11 segment table with the United States figure. The model said it couldn&rsquo;t find the figure and gave no number, all three times. It didn&rsquo;t guess. Because the report does contain the answer, declining counts as a miss: the search, not the model, was the weak link. With the whole report (E1) and with the hand-picked section (E4) the same model got it right in all three attempts.</p>;
+    if (qid === 'N02') return <p>The search found every row of Nike&rsquo;s EBIT reconciliation, and every number was right in all three attempts. In attempt 2 the model labelled two GAAP lines as non-GAAP, so it was scored partially correct. That is a labelling slip, not a search miss.</p>;
+    if (outcomes.every((o) => o === 'CORRECT_ABSTAIN')) return <p>The report doesn&rsquo;t disclose this figure, so there was nothing to find. The model said so in all three attempts, which is the right answer.</p>;
+    if (outcomes.every((o) => o === 'CORRECT') && allFound === false) return <p>Not every line in our answer key was among the kept chunks, but they still held enough for a correct answer in all three attempts.</p>;
+    if (outcomes.every((o) => o === 'CORRECT')) return <p>Every line the answer needs was among the kept chunks, and the model answered correctly in all three attempts.</p>;
+    return <p>Outcomes of the three attempts are below.</p>;
+  };
+  const ragQuestions: RagQuestion[] = Object.keys(metrics.retrieval).map((qid) => {
+    const rq = metrics.retrieval[qid]!;
+    const qq = metrics.questions[qid]!;
+    const e3 = findRun('E3', qid, 1);
+    const e1 = findRun('E1', qid, 1);
+    const scope = qq.company_scope === 'both' ? ['costco', 'nike'] : [qq.company_scope];
+    return {
+      qid,
+      short: QUESTION_SHORT[qid] ?? qid,
+      question: qq.question,
+      companies: scope,
+      ranked: (chunkTexts.chunks[qid] ?? []).map((x) => ({ rank: x.rank, id: x.id, lines: x.lines, score: x.score, text: x.text })),
+      contextChars: rq.context_chars,
+      tokens: { selected: e3?.input_tokens ?? 0, entire: e1?.input_tokens ?? 0 },
+      keyQuotes: rq.key_quotes.map((k) => ({ label: qid === 'C03' ? keyQuoteLabel(k.quote) : 'Line from our answer key', quote: k.quote, found: k.in_retrieved_context })),
+      outcomes: rq.e3_outcomes,
+      outcomeLabels: OUTCOME_LABEL,
+      answerText: (e3 ? parseAnswer(e3)?.answer_text : '') ?? '',
+      verdict: verdictFor(qid, rq.e3_outcomes, rq.all_key_quotes_retrieved),
+      missed: qid === 'C03' ? { label: 'Never retrieved: Note 11 segment table', start: chunkTexts.missed.start, end: chunkTexts.missed.end, rows: missedRows, highlight: usValue != null ? int(usValue) : '' } : undefined,
+    };
+  });
   const rag: RagData = {
-    qid: 'C03',
-    question: qC03.question,
-    company: 'Costco',
     model: flash,
     embedModel: embed,
     chunkSize: rc.chunk_size,
     overlap: rc.chunk_overlap,
     topK: rc.top_k,
-    counts,
-    sample: { id: sample?.id ?? '', lines: sample?.lines ?? '', text: sample?.text ?? '' },
-    ranked: rc.chunks,
-    missed: { start: chunkTexts.missed.start, end: chunkTexts.missed.end, rows: missedRows, highlight: usValue != null ? int(usValue) : '' },
-    maxRetrievedLine: Math.max(...rc.chunks.map((x) => Number(x.lines.split('-')[1]))),
-    contextChars: rc.context_chars,
-    tokens: { selected: c03Run?.input_tokens ?? 0, entire: c03E1?.input_tokens ?? 0 },
-    expected: qC03.expected.map((e) => ({ label: e.label, value: unitValue(e.value, e.unit) })),
-    keyQuotes: rc.key_quotes.map((k) => ({ label: keyQuoteLabel(k.quote), quote: k.quote, found: k.in_retrieved_context })),
-    answerText: c03Answer?.answer_text ?? '',
-    outcomes: (
-      <ul className="grid gap-1" aria-label="Outcome of each of the three attempts">
-        {c03Outcomes.map((o, k) => <li key={k} className="flex items-center gap-2"><span className="fig text-[0.75rem] text-muted">Attempt {k + 1}</span><OutcomeBadge outcome={o} /></li>)}
-      </ul>
-    ),
-    idealCase: e4c03 ? (
-      <p className="border-l-2 border-[var(--signal-text)] pl-3">
-        Check: when we gave the same model the right section by hand (the <Term k="ideal-case">ideal-case comparison</Term>, E4), it answered {e4c03.n_correct} of {e4c03.n_completed} attempts correctly.
-      </p>
-    ) : null,
+    counts: counts.map((x) => {
+      const key = x.company.toLowerCase();
+      const f = filings.find((y) => SOURCE_KEY[y.ticker] === key);
+      return { key, company: x.company, n: x.n, chars: f?.text_chars ?? 0, tables: f?.text_tables ?? 0 };
+    }),
+    questions: ragQuestions,
+    initial: 'C01',
   };
+  const c03MaxLine = Math.max(...rc.chunks.map((x) => Number(x.lines.split('-')[1])));
+
+  /* ---------------------------------------------------------------- how we ran it: the three workflow cards */
+  const ws = workflowSettings as unknown as Record<string, { node: string; items: { name: string; type: string; value: string | number | boolean }[] }>;
+  const runCards: RunCard[] = [
+    {
+      id: 'WF-A', title: 'Prepare the documents', icon: 'layers',
+      input: `The two saved reports, the ${c.questions} questions and the file fingerprints, loaded from GitHub at commit ${meta.git_commit_of_inputs}.`,
+      inside: ['Check every file against its fingerprint; stop if anything changed', `Cut the reports into ${int(r?.chunk_size)}-character chunks`, `Turn every chunk and question into an embedding (${embed})`, `Keep the ${r?.top_k} closest chunks per company for each question`],
+      output: 'The Retrieval Contexts tab in Google Sheets: one row per question with its chunks, scores and a fingerprint.',
+      configured: `Embedding search with ${embed}, chunks of ${int(r?.chunk_size)} characters overlapping by ${r?.chunk_overlap}, top ${r?.top_k}. Run once, on 5 December 2026.`,
+      next: 'WF-B reads the saved chunks for every E3 test, so all repeats see the same text.',
+      node: ws['WF-A']?.node ?? '', settings: ws['WF-A']?.items ?? [],
+    },
+    {
+      id: 'WF-B', title: 'Ask the AI', icon: 'sparkles',
+      input: 'The questions, our instructions, the answer format and the context for each experiment. Never the answer key.',
+      inside: ['Build the plan: every experiment × question × repeat gets a run ID', 'Stop if the plan is bigger than the cost limit', `Send one request at a time to ${flash} (or ${argon} for E2)`, 'Check the reply is valid JSON and save it as a row'],
+      output: `The Benchmark Results tab: one row per request, with the answer, status, tokens and response time (${c.sheet_rows} rows by the end).`,
+      configured: `All five experiments on all ${c.questions} questions, 3 repeats (1 for E0), thinking level ${thinking}, up to ${int(maxOut)} output tokens. We tested one question first.`,
+      next: 'When every run has a row, WF-C scores them.',
+      node: ws['WF-B']?.node ?? '', settings: ws['WF-B']?.items ?? [],
+      used: { experiments: 'ALL', question_filter: 'ALL', dry_run: 'false for the live runs', max_model_calls: 'raised to cover the plan', pilot_mode: 'not recorded (no effect)' },
+    },
+    {
+      id: 'WF-C', title: 'Check the answers', icon: 'list-checks',
+      input: 'Every saved row, the answer key (only this workflow reads it), the reports and the earlier judge results.',
+      inside: ['Keep one result per run ID: the successful try, or the last failure', 'Score every figure by code: value, unit, basis, company and year', `Call the AI judge only for written points (${metrics.pricing.judge_calls} calls)`, 'Work out accuracy, tokens, response time and estimated cost'],
+      output: 'The Scored Results and Summary tabs, plus a Markdown report of the tables.',
+      configured: `judge_mode = required, judge ${judgeModel}, at most 60 judge calls. Re-scoring later reuses the saved judge results, so it costs nothing.`,
+      next: `We exported the sheet and rebuilt the ${c.canonical_runs} final records offline, with no API calls.`,
+      node: ws['WF-C']?.node ?? '', settings: ws['WF-C']?.items ?? [],
+    },
+  ];
+  // E1 C01 ×3 and E2 C01 repeat 1 were done before the main run (results/final/attempt_history.csv).
+  const mainRunSkipped = 4;
 
   /* ---------------------------------------------------------------- the seven steps */
   const stages: Stage[] = [
@@ -611,12 +658,32 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      {/* ================================================================ paper: the seven steps */}
-      <section id="pipeline" className="paper section-pad" aria-labelledby="pipe-h">
+      {/* ================================================================ paper: how we ran it */}
+      <section id="how-we-ran-it" className="paper section-pad" aria-labelledby="ran-h">
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="02">The pipeline</Label>
+              <Label n="02">How we ran it</Label>
+              <h2 id="ran-h" className="display-m mt-4">How We Ran It: three workflows, in order</h2>
+            </div>
+            <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">Each workflow does one job and hands its result to the next through Google Sheets. Open a card to see the real settings from our exported files.</p>
+          </div>
+          <div className="mt-12">
+            <RunWorkflows cards={runCards} preview={{ fullPlan: c.planned_runs, mainRunCalls: c.planned_runs - mainRunSkipped, skipped: mainRunSkipped }} />
+          </div>
+          <p className="small mt-6 max-w-[48rem]">
+            This page describes the experiment we already ran; it doesn&rsquo;t run any model or hold any credential. The settings, example configurations and the run timeline are in{' '}
+            <a className="underline underline-offset-4" href={GUIDE_URL}>docs/EXPERIMENT_GUIDE.md</a>.
+          </p>
+        </div>
+      </section>
+
+      {/* ================================================================ paper: the seven steps */}
+      <section id="pipeline" className="paper border-t border-rule section-pad" aria-labelledby="pipe-h">
+        <div className="wrap">
+          <div className="grid-12 gap-y-5">
+            <div className="lg:col-span-7">
+              <Label n="03">The pipeline</Label>
               <h2 id="pipe-h" className="display-m mt-4">Seven steps from annual report to result</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">Every test went through the same seven steps. Pick a step, or let it play, to see what happens and which part of our setup does it.</p>
@@ -632,7 +699,7 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="03">The tools</Label>
+              <Label n="04">The tools</Label>
               <h2 id="tools-h" className="display-m mt-4">What n8n, Vertex AI and Google Sheets each do</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">We kept the setup small: one tool to run the steps, one service for the AI models, one spreadsheet as the shared record.</p>
@@ -666,7 +733,7 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="04">How data moves</Label>
+              <Label n="05">How data moves</Label>
               <h2 id="arch-h" className="display-m mt-4">How the workflows pass data between the systems</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">Choose a step to watch the data travel along each hand-off. Click any box to open the real file or settings behind it.</p>
@@ -687,12 +754,12 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="05">Retrieval</Label>
+              <Label n="06">Retrieval</Label>
               <h2 id="rag-h" className="display-m mt-4">How RAG picks the parts of the report the AI sees</h2>
             </div>
             <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
               <p className="lede">
-                In one experiment (E3) the AI didn&rsquo;t get the whole report. It got only the passages a search picked out: this is <Term k="rag">RAG</Term>. Here is every step on one real question from our tests, <b className="font-medium text-fg">C03</b>: {QUESTION_SHORT.C03}.
+                In one experiment (E3) the AI didn&rsquo;t get the whole report, only the passages a search picked out: this is <Term k="rag">RAG</Term>. Here is how the search chose them, step by step, with our saved results. Start with <b className="font-medium text-fg">C01</b>, a hit, then pick <b className="font-medium text-fg">C03</b> to see the miss.
               </p>
             </div>
           </div>
@@ -700,13 +767,17 @@ export default function MethodologyPage() {
             <RagWalkthrough data={rag} />
           </div>
 
-          <Advanced title="All five steps as text" hint="The same walkthrough without the visuals" className="mt-12">
+          <Advanced title="All nine steps as text" hint="The same walkthrough without the visuals" className="mt-12">
             <ol className="grid max-w-[46rem] list-decimal gap-3 pl-5 text-soft">
-              <li>Each report was cut into {int(rc.chunk_size)}-character chunks overlapping by {rc.chunk_overlap} characters, cutting only between lines: {counts.map((x) => `${int(x.n)} for ${x.company}`).join(' and ')}.</li>
-              <li>Each chunk and each question was turned into an embedding by {embed} on Vertex AI (chunks as documents, questions as queries).</li>
-              <li>For C03 the {rc.top_k} Costco chunks with the highest similarity scores were kept, scores {rc.chunks[0]?.score.toFixed(4)} to {rc.chunks[rc.chunks.length - 1]?.score.toFixed(4)}, all from lines {Math.min(...rc.chunks.map((x) => Number(x.lines.split('-')[0])))} to {int(rag.maxRetrievedLine)}. Costco&rsquo;s segment table (Note 11) is at lines {int(chunkTexts.missed.start)} to {int(chunkTexts.missed.end)}.</li>
-              <li>The {rc.top_k} chunks ({int(rc.context_chars)} characters), the question and the fixed instructions went to {flash}: {int(rag.tokens.selected)} input tokens, against {int(rag.tokens.entire)} with the entire report.</li>
-              <li>The consolidated total revenue was among the chunks; the United States segment figure was not. In all three attempts the model said the context did not contain the figure and gave no number. Each attempt was scored &ldquo;{OUTCOME_LABEL.FALSE_ABSTAIN}&rdquo;.</li>
+              <li>We start from our saved plain-text copies of the two annual reports.</li>
+              <li>Each report is cut into chunks of at most {int(rc.chunk_size)} characters that overlap by up to {rc.chunk_overlap}, cutting only between lines: {counts.map((x) => `${int(x.n)} for ${x.company}`).join(' and ')}.</li>
+              <li>{embed} on Vertex AI turns every chunk into an embedding, a list of 768 numbers that stands for its meaning.</li>
+              <li>The question is turned into an embedding the same way. The search never sees the answer key.</li>
+              <li>The question&rsquo;s embedding is compared with every chunk&rsquo;s using cosine similarity (scale both to length 1, multiply number by number, add up).</li>
+              <li>The chunks are ranked from the highest score to the lowest, separately in each report.</li>
+              <li>The top {rc.top_k} per company are kept ({rc.top_k} was a practical setting, not a tuned one). For C01 the scores ran from {r?.chunks[0]?.score.toFixed(4)} to {r?.chunks[r.chunks.length - 1]?.score.toFixed(4)}, and the income statement with the answer ranked 4th.</li>
+              <li>The kept chunks are joined and sent to {flash} with the question and our fixed instructions. They were saved once, so all three attempts saw the same text.</li>
+              <li>For C03 the {rc.top_k} chunks (scores {rc.chunks[0]?.score.toFixed(4)} to {rc.chunks[rc.chunks.length - 1]?.score.toFixed(4)}, lines {Math.min(...rc.chunks.map((x) => Number(x.lines.split('-')[0])))} to {int(c03MaxLine)}) missed Costco&rsquo;s segment table at lines {int(chunkTexts.missed.start)} to {int(chunkTexts.missed.end)}. In all three attempts the model said it couldn&rsquo;t find the figure; each was scored &ldquo;{OUTCOME_LABEL.FALSE_ABSTAIN}&rdquo;.</li>
             </ol>
           </Advanced>
 
@@ -779,7 +850,7 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="06">Checking answers</Label>
+              <Label n="07">Checking answers</Label>
               <h2 id="score-h" className="display-m mt-4">How we checked every answer</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">A program, not a person, scored each response against our answer key, using the same rules for every test.</p>
@@ -869,7 +940,7 @@ export default function MethodologyPage() {
       <section id="details" className="paper section-pad" aria-labelledby="details-h">
         <div className="wrap grid-12 gap-y-10">
           <div className="lg:col-span-4">
-            <Label n="07">Implementation details</Label>
+            <Label n="08">Implementation details</Label>
             <h2 id="details-h" className="display-m mt-4">Settings, versions and files</h2>
             <p className="lede mt-5">For anyone who wants to check our work: the exact versions, settings and file paths, and what happened along the way.</p>
           </div>

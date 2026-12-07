@@ -1,0 +1,222 @@
+{
+ "WF-A": {
+  "node": "Data Prep Configuration",
+  "items": [
+   {
+    "name": "embed_location",
+    "type": "string",
+    "value": "us-central1"
+   },
+   {
+    "name": "github_base_url",
+    "type": "string",
+    "value": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4"
+   },
+   {
+    "name": "retrieval_method",
+    "type": "string",
+    "value": "embedding"
+   },
+   {
+    "name": "embedding_model",
+    "type": "string",
+    "value": "text-embedding-005"
+   },
+   {
+    "name": "embedding_dimensions",
+    "type": "number",
+    "value": 0
+   },
+   {
+    "name": "embed_batch_size",
+    "type": "number",
+    "value": 20
+   },
+   {
+    "name": "chunk_size",
+    "type": "number",
+    "value": 1000
+   },
+   {
+    "name": "chunk_overlap",
+    "type": "number",
+    "value": 200
+   },
+   {
+    "name": "top_k",
+    "type": "number",
+    "value": 8
+   }
+  ]
+ },
+ "WF-B": {
+  "node": "Experiment Configuration",
+  "items": [
+   {
+    "name": "location",
+    "type": "string",
+    "value": "global"
+   },
+   {
+    "name": "experiments",
+    "type": "string",
+    "value": "E1"
+   },
+   {
+    "name": "question_filter",
+    "type": "string",
+    "value": "C01"
+   },
+   {
+    "name": "model_id",
+    "type": "string",
+    "value": "gemini-3.8-flash"
+   },
+   {
+    "name": "large_model_id",
+    "type": "string",
+    "value": "gemini-4-argon"
+   },
+   {
+    "name": "runs",
+    "type": "number",
+    "value": 3
+   },
+   {
+    "name": "e0_runs",
+    "type": "number",
+    "value": 1
+   },
+   {
+    "name": "first_run_number",
+    "type": "number",
+    "value": 1
+   },
+   {
+    "name": "temperature",
+    "type": "string",
+    "value": ""
+   },
+   {
+    "name": "max_output_tokens",
+    "type": "number",
+    "value": 8192
+   },
+   {
+    "name": "thinking_level",
+    "type": "string",
+    "value": "MEDIUM"
+   },
+   {
+    "name": "github_base_url",
+    "type": "string",
+    "value": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4"
+   },
+   {
+    "name": "prompt_version",
+    "type": "string",
+    "value": "v2"
+   },
+   {
+    "name": "schema_version",
+    "type": "string",
+    "value": "v2"
+   },
+   {
+    "name": "pilot_mode",
+    "type": "boolean",
+    "value": true
+   },
+   {
+    "name": "dry_run",
+    "type": "boolean",
+    "value": false
+   },
+   {
+    "name": "max_model_calls",
+    "type": "number",
+    "value": 10
+   },
+   {
+    "name": "skip_completed",
+    "type": "boolean",
+    "value": true
+   },
+   {
+    "name": "wait_seconds",
+    "type": "number",
+    "value": 2
+   }
+  ]
+ },
+ "WF-C": {
+  "node": "Evaluation Configuration",
+  "items": [
+   {
+    "name": "location",
+    "type": "string",
+    "value": "global"
+   },
+   {
+    "name": "github_base_url",
+    "type": "string",
+    "value": "https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4"
+   },
+   {
+    "name": "experiments",
+    "type": "string",
+    "value": "ALL"
+   },
+   {
+    "name": "judge_mode",
+    "type": "string",
+    "value": "required"
+   },
+   {
+    "name": "judge_model_id",
+    "type": "string",
+    "value": "gemini-3.8-flash"
+   },
+   {
+    "name": "judge_version",
+    "type": "string",
+    "value": "v2"
+   },
+   {
+    "name": "judge_temperature",
+    "type": "number",
+    "value": 0
+   },
+   {
+    "name": "judge_max_output_tokens",
+    "type": "number",
+    "value": 4096
+   },
+   {
+    "name": "max_judge_calls",
+    "type": "number",
+    "value": 60
+   },
+   {
+    "name": "wait_seconds",
+    "type": "number",
+    "value": 1
+   },
+   {
+    "name": "include_legacy_rows",
+    "type": "boolean",
+    "value": false
+   },
+   {
+    "name": "official_settings",
+    "type": "string",
+    "value": "tdefault-m8192-thMEDIUM"
+   },
+   {
+    "name": "price_sheet_json",
+    "type": "string",
+    "value": "{\"gemini-3.8-flash\": {\"input_per_mtok\": 0.75, \"cached_input_per_mtok\": 0.075, \"output_per_mtok\": 3.75}, \"gemini-4-argon\": {\"input_per_mtok\": 4.0, \"cached_input_per_mtok\": 0.2, \"output_per_mtok\": 20.0}}"
+   }
+  ]
+ }
+}

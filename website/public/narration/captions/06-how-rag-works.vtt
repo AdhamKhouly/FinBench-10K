@@ -29,18 +29,30 @@ That's called an embedding.
 The question gets one too.
 
 8
-00:00:24.422 --> 00:00:30.054
-Then we keep the eight chunks closest in meaning to the question, and send only those to the AI.
+00:00:24.422 --> 00:00:31.313
+Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company.
 
 9
-00:00:30.504 --> 00:00:32.403
-That's about a twentieth of the text.
+00:00:31.763 --> 00:00:33.576
+The search doesn't know the answer.
 
 10
-00:00:33.303 --> 00:00:34.604
-The risk is simple.
+00:00:34.026 --> 00:00:41.109
+It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value.
 
 11
-00:00:35.054 --> 00:00:39.278
+00:00:41.559 --> 00:00:43.777
+We send only those chunks to the AI.
+
+12
+00:00:44.227 --> 00:00:46.126
+That's about a twentieth of the text.
+
+13
+00:00:47.026 --> 00:00:48.327
+The risk is simple.
+
+14
+00:00:48.777 --> 00:00:53.001
 If the search misses the right section, the AI never sees the answer.
 

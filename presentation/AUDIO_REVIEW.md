@@ -21,14 +21,14 @@ Reproduce with `.venv-tts/bin/python audio_check.py` (raw results in `audio/_wor
 
 | Check | Tool | Pass rule | Result |
 |---|---|---|---|
-| Duration | `ffprobe` | every file over 5 s | 30.66 to 43.79 s; total 623.59 s (10 min 24 s) |
+| Duration | `ffprobe` | every file over 5 s | 30.66 to 53.60 s; total 646.27 s (10 min 46 s) |
 | Loudness | `ffmpeg ebur128` | within 1 LU of each other | -16.9 to -16.4 LUFS integrated |
 | Peaks | `ffmpeg ebur128` true peak | below -1 dBFS (no clipping) | -1.9 to -1.6 dBFS |
 | Start not clipped | `ffmpeg silencedetect` (-45 dB) | silence before the first word | 0.37 to 0.42 s on every file |
 | End not clipped | same | silence after the last word | 0.65 to 0.74 s on every file |
 | No dead air | same | no gap inside the speech over 1.5 s | longest gap 1.12 s (slide 2); 0 gaps over 1.5 s |
-| Pace | words in the transcript / file duration | 135 to 165 words per minute | 135 to 164; mean 149 |
-| Intelligibility | Whisper speech recognition (base.en), word error rate against the transcript | no misheard key term | 2.50% (40 of 1,598 words) |
+| Pace | words in the transcript / file duration | 135 to 165 words per minute | 135 to 164; mean 150 |
+| Intelligibility | Whisper speech recognition (base.en), word error rate against the transcript | no misheard key term | 2.22% (37 of 1,668 words) |
 
 Per slide:
 
@@ -39,9 +39,9 @@ Per slide:
 | 3 | 41.38 | 97 | 141 | 145 | -16.9 | -1.8 | 0.42 | 0.69 | 0.99 | 3.1% | 3 / 98 |
 | 4 | 40.03 | 90 | 135 | 139 | -16.9 | -1.7 | 0.42 | 0.65 | 1.04 | 6.5% | 6 / 93 |
 | 5 | 37.96 | 98 | 155 | 160 | -16.7 | -1.8 | 0.41 | 0.74 | 1.04 | 0.0% | 0 / 106 |
-| 6 | 39.88 | 99 | 149 | 153 | -16.7 | -1.8 | 0.38 | 0.67 | 1.07 | 0.0% | 0 / 102 |
+| 6 | 53.60 | 136 | 152 | 155 | -16.7 | -1.8 | 0.38 | 0.67 | 1.07 | 0.7% | 1 / 140 |
 | 7 | 39.96 | 104 | 156 | 160 | -16.9 | -1.8 | 0.39 | 0.68 | 1.01 | 0.9% | 1 / 107 |
-| 8 | 41.69 | 102 | 147 | 151 | -16.7 | -1.8 | 0.40 | 0.67 | 1.04 | 3.8% | 4 / 105 |
+| 8 | 50.65 | 133 | 158 | 161 | -16.8 | -1.8 | 0.40 | 0.67 | 0.86 | 0.0% | 0 / 137 |
 | 9 | 38.36 | 105 | 164 | 169 | -16.6 | -1.8 | 0.38 | 0.66 | 1.08 | 1.9% | 2 / 106 |
 | 10 | 39.09 | 99 | 152 | 156 | -16.7 | -1.6 | 0.40 | 0.67 | 1.07 | 0.0% | 0 / 101 |
 | 11 | 37.56 | 89 | 142 | 147 | -16.8 | -1.9 | 0.41 | 0.72 | 1.10 | 4.6% | 4 / 87 |
@@ -70,11 +70,8 @@ digits, or the team names; none changes a figure or a finding:
 | 4 | insert | - | 100 and |
 | 4 | substitute | 104 | 4 |
 | 4 | substitute | asked | ask |
+| 6 | insert | - | the |
 | 7 | substitute | planned | plan |
-| 8 | insert | - | score |
-| 8 | substitute | scores | is |
-| 8 | substitute | re | rescore |
-| 8 | delete | score | - |
 | 9 | substitute | did | do |
 | 9 | substitute | gaap | gap |
 | 11 | substitute | wait | weight |

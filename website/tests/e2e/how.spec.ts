@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { ready, watchErrors } from './helpers';
 
-// The "How it works" page (/methodology): the seven-step pipeline, the RAG walkthrough on C03, the C03 / N02
+// The "How it works" page (/methodology): the project steps, the three workflow cards, the seven-step pipeline,
+// the nine-step RAG walkthrough on every question, the C03 / N02
 // contrast and the outcome classes. Figures are read from the data files, not typed in.
 const metrics = JSON.parse(readFileSync(new URL('../../src/data/metrics.json', import.meta.url), 'utf8'));
 
@@ -33,22 +34,35 @@ test.describe('how it works', () => {
     await page.keyboard.press('ArrowRight');
     await expect(pipe).toHaveAttribute('data-step', '7');
 
-    // RAG, step by step, with the real counts and the C03 miss.
+    // RAG, step by step: nine steps, any of the eight questions, real scores and the C03 miss.
     const rag = page.getByTestId('rag-walkthrough');
     await rag.scrollIntoViewIfNeeded();
-    const [costco, nike] = String(metrics.retrieval.C03.chunks_indexed).split(';').map((p: string) => p.split(':')[1]);
+    await expect(rag).toHaveAttribute('data-qid', 'C01');
+    await expect(rag.getByTestId('rag-questions').getByRole('button')).toHaveCount(Object.keys(metrics.retrieval).length);
+    await rag.getByRole('button', { name: 'Next step' }).click();
+    const [costco] = String(metrics.retrieval.C01.chunks_indexed).split(';').map((p: string) => p.split(':')[1]);
     await expect(rag).toContainText(`${costco} Costco chunks`);
-    await expect(rag).toContainText(`${nike} Nike chunks`);
-    await rag.getByRole('button', { name: 'Next step' }).click();
-    await rag.getByRole('button', { name: 'Next step' }).click();
-    await expect(rag).toHaveAttribute('data-step', '3');
-    for (const c of metrics.retrieval.C03.chunks) await expect(rag).toContainText(c.id);
-    await rag.getByRole('button', { name: 'Next step' }).click();
-    await rag.getByRole('button', { name: 'Next step' }).click();
-    await expect(rag).toHaveAttribute('data-step', '5');
+    // Step 6 lists the real top 8 with their saved scores; a click shows the chunk's text.
+    await rag.getByRole('button', { name: /^6/ }).click();
+    await expect(rag).toHaveAttribute('data-step', '6');
+    for (const c of metrics.retrieval.C01.chunks) {
+      await expect(rag.getByTestId('rag-ranked')).toContainText(c.id);
+      await expect(rag.getByTestId('rag-ranked')).toContainText(c.score.toFixed(4));
+    }
+    await rag.getByTestId('rag-chunk-button').nth(3).click();
+    await expect(rag.getByTestId('rag-chunk-text')).toContainText('303,154');
+    // Switch to C03 and go to the last step: the segment table was not retrieved.
+    await rag.getByRole('button', { name: /^C03/ }).click();
+    await expect(rag).toHaveAttribute('data-qid', 'C03');
+    await rag.getByRole('button', { name: /^9/ }).click();
+    await expect(rag).toHaveAttribute('data-step', '9');
     await expect(rag).toContainText('Not retrieved');
     await expect(rag).toContainText('219,823');
     await expect(rag.locator('[data-outcome="FALSE_ABSTAIN"]')).toHaveCount(3);
+    // X01 needs both reports, so it keeps 8 chunks from each.
+    await rag.getByRole('button', { name: /^X01/ }).click();
+    await rag.getByRole('button', { name: /^7/ }).click();
+    await expect(rag).toContainText(`gets ${metrics.retrieval.X01.chunks.length}`);
 
     // N02 is a labelling slip, shown apart from the search miss.
     await expect(page.locator('#rag')).toContainText('The search worked; one label slipped');
@@ -59,6 +73,31 @@ test.describe('how it works', () => {
     await expect(classes.locator('[data-outcome-class]')).toHaveCount(6);
     await expect(classes.locator('[data-outcome-class="CONFIDENT_ERROR"]')).toContainText('None occurred');
     await expect(classes.locator('[data-outcome-class="CONFIDENT_ERROR"]')).toContainText('counted separately');
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
+  test('how we ran it: three workflow cards with their real settings', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/methodology/');
+    await ready(page);
+    const run = page.getByTestId('run-workflows');
+    await run.scrollIntoViewIfNeeded();
+    for (const id of ['WF-A', 'WF-B', 'WF-C']) await expect(run.getByTestId(`run-card-${id}`)).toBeVisible();
+    // Preview against real run.
+    const mode = run.getByTestId('run-mode');
+    await expect(mode).toHaveAttribute('data-mode', 'preview');
+    await expect(mode).toContainText(`${metrics.counts.planned_runs} runs`);
+    await mode.getByRole('button', { name: 'dry_run = false' }).click();
+    await expect(mode).toHaveAttribute('data-mode', 'real');
+    await expect(mode).toContainText('max_model_calls');
+    // Settings come from the exported workflow files.
+    await run.getByTestId('run-settings-WF-A').click();
+    await expect(run.getByTestId('run-settings-WF-A')).toHaveAttribute('aria-expanded', 'true');
+    await expect(run.getByTestId('run-settings-panel')).toContainText('text-embedding-005');
+    await expect(run.getByTestId('run-settings-panel')).toContainText('chunk_overlap');
+    await run.getByTestId('run-settings-WF-C').click();
+    await expect(run.getByTestId('run-settings-panel')).toContainText('max_judge_calls');
+    await expect(page.locator('body')).not.toContainText('YOUR_GCP_PROJECT_ID');
     expect(errors, errors.join('\n')).toEqual([]);
   });
 
@@ -98,6 +137,7 @@ test.describe('how it works', () => {
       await expect(pipe).toHaveAttribute('data-step', '1');
       await page.getByTestId('rag-walkthrough').getByRole('button', { name: 'Next step' }).click();
       await expect(page.getByTestId('rag-walkthrough')).toHaveAttribute('data-step', '2');
+      await expect(page.getByTestId('rag-walkthrough')).toHaveAttribute('data-qid', 'C01');
     });
   });
 });
