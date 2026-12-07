@@ -6,6 +6,7 @@ export const SITE_TAGLINE = 'Can AI reliably answer financial questions?';
 export const REPO_URL = 'https://github.com/AdhamKhouly/FinBench-10K';
 export const ROUTES = [
   { href: '/', label: 'Overview' },
+  { href: '/learn', label: 'Learn the Project' },
   { href: '/filings', label: 'Our Data' },
   { href: '/experiments', label: 'Experiments' },
   { href: '/results', label: 'Results' },
