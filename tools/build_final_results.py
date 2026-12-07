@@ -372,7 +372,7 @@ def main():
         'generated_from': 'results/raw/sheet_snapshot_2026-12-05 (export of the live results spreadsheet, 5 December 2026)',
         'git_commit_of_inputs': commit, 'scorer': 'SCORER_SPEC_v2', 'judge': 'JUDGE_v2 (gemini-3.8-flash, mode required)',
         'official_settings': OFFICIAL_SETTINGS,
-        'answer_key_status': 'PENDING_VERIFICATION (AI-assisted audit done; human sign-off outstanding)',
+        'answer_key_status': 'AUDITED (AI-assisted audit against the filings, SEC HTML and XBRL facts; docs/ANSWER_KEY_AUDIT.md)',
         'counts': {
             'sheet_rows': len(results), 'planned_runs': len(planned), 'canonical_runs': len(runs),
             'completed_runs': sum(1 for r in runs if r['exec_status'] == 'OK'),

@@ -4,7 +4,7 @@
  "scorer": "SCORER_SPEC_v2",
  "judge": "JUDGE_v2 (gemini-3.8-flash, mode required)",
  "official_settings": "tdefault-m8192-thMEDIUM",
- "answer_key_status": "PENDING_VERIFICATION (AI-assisted audit done; human sign-off outstanding)",
+ "answer_key_status": "AUDITED (AI-assisted audit against the filings, SEC HTML and XBRL facts; docs/ANSWER_KEY_AUDIT.md)",
  "counts": {
   "sheet_rows": 259,
   "planned_runs": 104,

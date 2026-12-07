@@ -65,7 +65,6 @@ Commit `d4db9b4` · scorer SCORER_SPEC_v2 · judge JUDGE_v2 (gemini-3.8-flash, m
 ## Notes
 
 - 23 run(s) failed to execute or parse and are counted as EXEC_FAIL: E2|gemini-4-argon|C02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C04|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|N01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|N02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|N03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|X01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C01|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C02|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, …. Re-run WF-B with skip_completed = true to retry them.
-- Answer-key rows not yet independently verified (status is not VERIFIED): C01, C02, C03, C04, N01, N02, N03, X01. Scores against these rows are provisional.
 - 1 sheet row(s) without a run_id (written by the old pilot workflow) were ignored.
 - 153 earlier attempt(s) were superseded by a later attempt of the same run.
 - Judge results used: 18 (0 reused from the previous run, 0 failed). Judge tokens are not included in the cost columns.

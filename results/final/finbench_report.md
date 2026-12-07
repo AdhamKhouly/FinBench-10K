@@ -1,6 +1,6 @@
 # FinBench-10K results
 
-Commit `d4db9b4` · scorer SCORER_SPEC_v2 · judge JUDGE_v2 (gemini-3.8-flash, mode required) · 104 scored runs · generated 2026-12-05T18:16:38.981Z
+Commit `d4db9b4` · scorer SCORER_SPEC_v2 · judge JUDGE_v2 (gemini-3.8-flash, mode required) · 104 scored runs · generated 2026-12-07T18:21:49.922Z
 
 ## 1. Quality by configuration
 
@@ -68,7 +68,6 @@ Commit `d4db9b4` · scorer SCORER_SPEC_v2 · judge JUDGE_v2 (gemini-3.8-flash, m
 - 23 run(s) failed to execute or parse and are counted as EXEC_FAIL: E2|gemini-4-argon|C02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C04|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|N01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|N02|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|N03|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|X01|r1|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C01|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C02|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, E2|gemini-4-argon|C03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4, …. Re-run WF-B with skip_completed = true to retry them.
 - E2 (gemini-4-argon): 23 of 24 planned runs got no response from the API. Its quality metrics use the 1 completed run(s) only and are not a fair comparison with the other configurations; an API failure is not a wrong answer.
 - 20 parsed answer(s) quote no evidence at all (tag no_evidence). They are left out of evidence accuracy rather than counted as good or bad citations.
-- Answer-key rows not yet independently verified (status is not VERIFIED): C01, C02, C03, C04, N01, N02, N03, X01. Scores against these rows are provisional.
 - 1 sheet row(s) without a run_id (written by the old pilot workflow) were ignored.
 - 1 sheet row(s) made with generation settings other than tdefault-m8192-thMEDIUM (pilot runs) were ignored.
 - 153 earlier attempt(s) were superseded by a later attempt of the same run.

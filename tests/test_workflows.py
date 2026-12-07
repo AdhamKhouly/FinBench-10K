@@ -100,7 +100,7 @@ PASS_JUDGE = {q: {'quote_supports_answer': True, 'key_points_hit': len(KEY[q]['k
               for q in KEY}
 # Text that exists only in the answer key and must never reach the answering model.
 FORBIDDEN = ['label_all_of', 'label_none_of', 'tolerance_abs', 'accept_alternatives', 'evidence_quote_key', 'key_points',
-             'common_errors', 'PENDING_VERIFICATION']
+             'common_errors', 'PENDING_VERIFICATION', 'AUDITED']
 for _r in KEY_ROWS:
     FORBIDDEN += json.loads(_r['key_points']) + json.loads(_r['common_errors']) + [_r['evidence_location']]
 
@@ -305,7 +305,7 @@ def test_all_experiments():
     check('scored and summary tabs fit 26 columns', len(r['sheets'][SCORED]['header']) <= 26 and len(r['sheets'][SUMMARY]['header']) <= 26)
     report = score['outputs']['Analysis Report'][0]['report_markdown']
     check('report has the comparison tables', all(h in report for h in ('## 1. Quality by configuration', '## 2. Tokens, latency and cost', 'E2 (gemini-4-argon)')))
-    check('report flags the unverified answer key', 'not yet independently verified' in report)
+    check('report has no draft-key note for the audited key', 'still marked as drafts' not in report)
     check('report file is produced', score['outputs']['Report File'][0]['binary']['data']['fileName'] == 'finbench_report.md')
     check_summary(scored, table(r['sheets'], SUMMARY), first_pass + [x for x in rows if x.get('run_id')][104:])
     # Python audit tool agrees with the sheet, and notices a tampered score.

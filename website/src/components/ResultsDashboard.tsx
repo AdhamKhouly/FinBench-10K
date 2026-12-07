@@ -444,7 +444,6 @@ export function ResultsDashboard() {
               `${c.questions} questions about ${c.companies} companies. The ${c.completed_flash_runs} Flash tests are repeats of these questions, not ${c.completed_flash_runs} independent questions, so we report no significance test.`,
               'The larger model could not be tested, so we can say nothing about whether a bigger model helps.',
               `One model, one day and one RAG setting (${rag?.top_k ?? ''} sections per company, ${int(rag?.chunk_size ?? null)}-character pieces). A different setting could change the C03 result.`,
-              `We planned 26 questions; our benchmark has ${c.questions}.`,
               'Costs are estimates from list prices, not invoices. The Flash prices we used are introductory and double on 1 January 2027.',
             ].map((t, i) => (
               <li key={t} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-rule py-4 first:border-t-[var(--line-strong)]">

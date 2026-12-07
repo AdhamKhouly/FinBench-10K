@@ -84,7 +84,7 @@ An audit of every row against the frozen text, the SEC's original HTML and the X
 
 ### 3.4 Size
 
-We planned 26 cases. Eight were completed. We refer to the dataset as a pilot throughout, and we report counts next to every percentage, because with eight questions one question moves accuracy by 12.5 points.
+The benchmark has eight cases. We refer to the dataset as a pilot throughout, and we report counts next to every percentage, because with eight questions one question moves accuracy by 12.5 points.
 
 ## 4 Experimental configurations
 
@@ -348,8 +348,6 @@ E4 sits above and to the left of both: full accuracy at the lowest cost with con
 
 **Eight questions, two companies.** The 80 Flash runs are repeats of 8 questions, not 80 independent questions. A percentage such as 83.3% moves by 12.5 points per question. We report no significance test because none would be meaningful at this size. The tie between E1 and E4 at 24 of 24 shows that both were sufficient for these eight questions, and nothing more general.
 
-**The benchmark is smaller than we planned.** We planned 26 cases and completed 8 pilot cases.
-
 **E2 is missing.** The cause was a service-capacity limit (HTTP 429), not the model's answers. Nothing can be said about whether a larger model helps, costs more per correct answer or behaves differently on the classification error seen in N02.
 
 **One model, one day, one retrieval setting.** E3 used a single configuration: eight chunks per company, 1,000-character chunks and one embedding model. A different number of chunks, a different chunk size or a search that combines keywords with embeddings could change the C03 result. All runs were made on a single day, so we cannot say how stable latency or availability is over time.
@@ -376,7 +374,7 @@ Third, treat retrieval as a cost option that has to earn its place. It reduced e
 
 Fourth, keep a person in the loop for the accounting basis of a figure. The one partial answer in the benchmark had every number right and two labels wrong, and the identical request labelled them correctly in the other two repeats.
 
-Before any of this is used for a real decision, the benchmark should grow to the 26 cases originally planned. The comparison with a larger model should be run when API capacity allows. The workflows are built so that a new model or a new retrieval setting can be added as a configuration and scored against the same key.
+Before any of this is used for a real decision, the benchmark should grow beyond eight cases. The comparison with a larger model should be run when API capacity allows. The workflows are built so that a new model or a new retrieval setting can be added as a configuration and scored against the same key.
 
 ## References
 

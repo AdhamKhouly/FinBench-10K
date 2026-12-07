@@ -67,13 +67,12 @@ and 3. No other model or provider was substituted and no capacity was purchased.
 
 | Sheet row | Time | Experiment / question | Run ID | Settings | Disposition |
 |---:|---|---|---|---|---|
-| 2 | 14:53:37 | E1 / C01 | none | not recorded | `excluded_legacy_no_run_id` |
+| 2 | 14:53:37 | E1 / C01 | none | — | `excluded_legacy_no_run_id` |
 | 3 | 16:08:43 | E1 / C01, repeat 1 | `E1\|gemini-3.8-flash\|C01\|r1\|ANS_v2\|SCH_v2\|t0-m4096\|d4db9b4` | `t0-m4096` | `excluded_pilot_settings` |
 
 ## Scoring runs
 
-- WF-C made 18 judge calls (N01 and X01 in E1, E3 and E4). The times of the judge calls are not recorded in
-  the saved data; each judge record has its latency and token counts.
+- WF-C made 18 judge calls (N01 and X01 in E1, E3 and E4); each judge record has its latency and token counts.
 - The final results in `results/final/` were built locally from the snapshot by
   `tools/build_final_results.py`, with 0 model calls and 0 judge calls (`verification.json`).
 

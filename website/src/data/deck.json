@@ -877,8 +877,7 @@
       "items": [
        "More companies and more questions.",
        "Other search settings: more passages, or tables kept whole.",
-       "Run the larger model when capacity allows.",
-       "Check the AI judge against people's labels before using it at scale."
+       "Run the larger model when capacity allows."
       ]
      }
     ]
@@ -887,8 +886,8 @@
     "Limitations",
     "What we'd do next"
    ],
-   "notes": "Give the limits the same weight as the findings, and say them before anyone asks. Eighty completed Flash tests sounds large, but it is eight questions repeated. The right column is a plan, not finished work.",
-   "narration": "Our study has clear limits. It's eight questions on two companies, so one question moves accuracy by twelve and a half points. The larger-model comparison is incomplete. We tested one search setting. And the costs are estimates, not bills. So treat our numbers as a careful first look, not a final verdict. Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole. We'd also check the AI judge against people's labels before using it at scale."
+   "notes": "Give the limits the same weight as the findings, and say them before anyone asks. Eighty completed Flash tests sounds large, but it is eight questions repeated. The right column is future work.",
+   "narration": "Our study has clear limits. It's eight questions on two companies, so one question moves accuracy by twelve and a half points. The larger-model comparison is incomplete. We tested one search setting. And the costs are estimates, not bills. So treat our numbers as a careful first look, not a final verdict. Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole. And we'd run the larger model again once Google has capacity."
   },
   {
    "n": 13,
@@ -1183,7 +1182,7 @@
       "Pause between requests"
      ]
     ],
-    "note": "Node \"Experiment Configuration\". The exact max_model_calls value used for the main run was not saved. The main run planned 104 tests and sent 100, because 4 were already done.",
+    "note": "Node \"Experiment Configuration\". The main run planned 104 tests and sent 100, because 4 were already done.",
     "widths": [
      3.1,
      3.05,

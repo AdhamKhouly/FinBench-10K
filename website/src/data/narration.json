@@ -699,12 +699,12 @@
    },
    {
     "start": 29.932,
-    "end": 34.86,
-    "text": "We'd also check the AI judge against people's labels before using it at scale."
+    "end": 33.729,
+    "text": "And we'd run the larger model again once Google has capacity."
    }
   ],
-  "transcript": "Our study has clear limits. It's eight questions on two companies, so one question moves accuracy by twelve and a half points. The larger-model comparison is incomplete. We tested one search setting. And the costs are estimates, not bills. So treat our numbers as a careful first look, not a final verdict. Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole. We'd also check the AI judge against people's labels before using it at scale.",
-  "duration_seconds": 35.46
+  "transcript": "Our study has clear limits. It's eight questions on two companies, so one question moves accuracy by twelve and a half points. The larger-model comparison is incomplete. We tested one search setting. And the costs are estimates, not bills. So treat our numbers as a careful first look, not a final verdict. Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole. And we'd run the larger model again once Google has capacity.",
+  "duration_seconds": 34.33
  },
  {
   "slide": 13,

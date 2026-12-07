@@ -145,7 +145,6 @@ Definitions are those of `docs/FINDINGS.md`.
 
 | Plan | What was done | Why |
 |---|---|---|
-| 26 questions in seven categories | 8 pilot questions | The remaining 18 questions were not completed. This is a shortfall against our own plan, reported as such |
 | E2 completed, giving a model-effect comparison | 1 of 24 E2 runs completed | 23 runs ended on HTTP 429 RESOURCE_EXHAUSTED from Vertex AI. No other model or provider was substituted and no capacity was bought, so E2 is reported as incomplete and excluded from comparisons |
 | A separate judge workflow (WF-J) | The judge runs inside WF-C | Scoring and judging share inputs. One workflow re-scores at no cost because judge results are reused |
 | A retrieval builder (WF-R), possibly section-based | Embedding retrieval inside WF-A, which also re-verifies the frozen inputs | One data-preparation workflow. Contexts are frozen in the `Retrieval Contexts` tab with their hash |

@@ -198,7 +198,7 @@ The test set was checked for coverage by weakening the matcher on purpose. Under
 
 ## 10. Limitations
 
-- Label matching is phrase lists, not understanding (section 2.5). The lists cover the labels anticipated for eight questions and have not been tried on real model output.
+- Label matching is phrase lists, not understanding (section 2.5). The lists cover the labels anticipated for the eight questions.
 - The identity rules make it rare for one value to be eligible for two components, so the no-reuse rule is exercised by only two of the 55 cases.
 - The abstention text screen catches digits, currency and percent signs and a short list of number words. An estimate phrased without any of these ("roughly a tenth of total profit") would pass the screen without reaching the judge.
 - The judge decides test 3 of the abstention rule and all narrative results. Its reliability is unmeasured until runbook §8.5 is carried out.

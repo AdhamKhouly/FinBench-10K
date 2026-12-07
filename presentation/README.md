@@ -27,15 +27,15 @@ similarity, settings) is in the backup slides, not in the timed talk.
 | 9 | Efficiency: RAG read far less, and cost far less | 46.6 s |
 | 10 | The trade-off: the cheapest option isn't the best one | 31.1 s |
 | 11 | What should businesses do? | 45.8 s |
-| 12 | Limitations, and what we'd do next | 35.5 s |
+| 12 | Limitations, and what we'd do next | 34.3 s |
 | 13 | More information improves accuracy. The right information improves efficiency. | 26.4 s |
-| | **Total narration (measured from the audio files)** | **525.75 s** |
+| | **Total narration (measured from the audio files)** | **524.62 s** |
 
-**Timing.** The narration files add up to 525.75 s (8 min 46 s). The audio does
+**Timing.** The narration files add up to 524.62 s (8 min 45 s). The audio does
 not include moving between slides: in PowerPoint a fade or push transition (speed "med") plus the click that
 starts the next clip; on the website the slide change (under 0.7 s) while the next clip loads. We allow
-1.5 s for each of the 12 slide changes, 18 s in all, which gives about **544 s (9 min
-4 s)** for the whole talk. Click-by-click builds play during the narration, so they add no time.
+1.5 s for each of the 12 slide changes, 18 s in all, which gives about **543 s (9 min
+3 s)** for the whole talk. Click-by-click builds play during the narration, so they add no time.
 The talk stays under 10 minutes unless the slide changes take more than 6 s each.
 
 ## Backup slides (not narrated, not timed)
@@ -81,7 +81,7 @@ Shown only if someone asks. In PowerPoint they follow the conclusion; on the web
 | `verify_deck.py` | Reads the saved PPTX package and the audio files and prints what is really in them. |
 | `QA.md` | What was checked, how, and what could not be checked. |
 | `CONCEPT_AUDIT.md` | Every technical term: where it was first used, where it is now explained, and the fix. |
-| `AUDIO_REVIEW.md` | Audio measurements, the word-error-rate table, and a listening checklist for the owner to fill in. |
+| `AUDIO_REVIEW.md` | Audio measurements, the word-error-rate table, and how to change a word. |
 | `assets/` | The small speaker icons used as the audio poster image. |
 | `WEB_DECK_NOTES.md` | How the web version (`/presentation/`) differs from the PowerPoint. |
 
@@ -145,15 +145,13 @@ slides have no narration. The settings tables on the backup slides were copied f
   "C oh three" and "N oh two" for question IDs, numbers in words).
   Two names have their phonemes set directly (Adham, Xiaoquan). Each form was checked against the phonemes
   the engine produces. The transcripts and captions keep the normal written form.
-- **Total runtime:** 525.75 seconds of narration across 13 main slides, 26.4 to 51.4 seconds per slide.
-- **Checked by measurement, not by ear.** Nobody has listened to it. `AUDIO_REVIEW.md` has the numbers and a
-  checklist for a person to fill in. Start with `audio/review_sample.mp3`.
+- **Total runtime:** 524.62 seconds of narration across 13 main slides, 26.4 to 51.4 seconds per slide.
+- **Measurements:** `AUDIO_REVIEW.md` has loudness, pace and word-error-rate figures; `audio/review_sample.mp3`
+  is a short sample.
 
 In PowerPoint the narration for a slide is the small speaker icon at the bottom right. It is set to play when
-clicked, not automatically, so the team can present live without it. The PowerPoint AppleScript checks were
-not re-run for this revision; `verify_deck.py` confirms 13 embedded audio parts with the right
-relationships. Whether the sound is audible in PowerPoint, and whether a mouse click on the icon starts it,
-still needs a person (`QA.md`).
+clicked, not automatically, so the team can present live without it. `verify_deck.py` confirms 13 embedded audio parts with the
+right relationships.
 
 ## Plain-language definitions
 

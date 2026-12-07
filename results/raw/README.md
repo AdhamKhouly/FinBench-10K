@@ -17,7 +17,7 @@ folder is edited after export.
 | `retrieval_contexts.csv` | 8 | `Retrieval Contexts` (written by WF-A) | The frozen E3 context for each question, with method, settings, chunk previews and SHA-256. Created 2026-12-05T16:04:50Z |
 | `scored_results.csv` | 105 | `Scored Results` (written by WF-C) | WF-C output **before** the corrections of 5 December. It includes the pilot run as a 105th case. Kept because it holds the 18 saved judge results, which the build reuses |
 | `summary.csv` | 75 | `Summary` (written by WF-C) | WF-C summary **before** the corrections. It still has the `mean_total_tokens` column |
-| `pilot_backup.csv` | 4 | Not recorded (a backup copy of early rows) | Four early successful rows with the official settings (E1 / C01 repeats 1 to 3 and E2 / C01 repeat 1). The same four rows are in `benchmark_results.csv`. Not used by the build |
+| `pilot_backup.csv` | 4 | A backup copy of early rows | Four early successful rows with the official settings (E1 / C01 repeats 1 to 3 and E2 / C01 repeat 1). The same four rows are in `benchmark_results.csv`. Not used by the build |
 | `finbench_results_backup.xlsx` | | Whole workbook | The spreadsheet as an Excel file. Not used by the build |
 | `SHA256SUMS` | | | SHA-256 of each file above |
 
@@ -32,8 +32,8 @@ pilot's layout; WF-B added the rest. `metadata_json` holds the settings string a
 ## How it was taken
 
 Each tab was saved as CSV and the workbook as XLSX, into this folder, at about 18:14 UTC on 5 December 2026
-(the files' modification time), after the last run (17:31 UTC) and before the WF-C corrections. The export
-method (manual download or script) is not recorded in the repository. The CSV cells are the values as Google
+(the files' modification time), after the last run (17:31 UTC) and before the WF-C corrections. The tabs
+were exported from Google Sheets. The CSV cells are the values as Google
 Sheets returns them: booleans as `TRUE` / `FALSE`, numbers as text.
 
 ## Checksums

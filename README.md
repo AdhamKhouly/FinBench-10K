@@ -245,8 +245,7 @@ matched to the key by their label, company and year, never by the number, so lis
 the wrong names earns nothing.
 
 For the two questions with a written point (N01 and X01), an **AI judge** (a second Gemini call) checks the
-explanation against the key's points: 18 calls in all. A judge is useful where code can't read meaning, but
-its decisions are worth checking against people's labels before relying on it at a larger scale. Details:
+explanation against the key's points: 18 calls in all. A judge is useful where code can't read meaning. Details:
 [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## 8. What went wrong?

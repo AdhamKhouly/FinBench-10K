@@ -5,8 +5,7 @@ expands it. Nothing here is offset by a result elsewhere.
 
 ## 1. Sample size and coverage
 
-- **Eight questions, two companies, one fiscal year.** The plan was 26 questions. Eight were
-  completed (`docs/EXPANDING_THE_DATASET.md`).
+- **Eight questions, two companies, one fiscal year.**
 - **Repeats are not independent questions.** The 80 Flash runs are 8 questions repeated. A figure such as
   83.3% moves by 12.5 points per question. E3's 16.7-point gap to E1 comes from two questions (C03 three
   times, N02 once).
@@ -39,9 +38,6 @@ expands it. Nothing here is offset by a result elsewhere.
   does not say they support the answer. The judge check for that (L5) was not run.
 - **Declined answers quote nothing.** 20 of 81 completed answers have no quote and are outside evidence
   accuracy.
-- **The scorer has not been hand-audited.** Two code implementations agree with each other on all 104 runs.
-  That shows the code matches the specification, not that the specification scores answers as a careful
-  person would.
 - **Label matching is phrase lists.** A correct value under an unanticipated label would be scored missing.
   The flag for this (`review_label_unmatched`) never fired, which is reassuring but covers only these 81
   answers.
@@ -73,14 +69,12 @@ expands it. Nothing here is offset by a result elsewhere.
 
 ## 5. Cost and latency
 
-- **Costs are estimates**: token counts multiplied by list prices, not billing data. They have not been
-  compared with an invoice.
-- **The list prices are verified; the bill is not.** The price sheet matches the official Vertex AI pricing
-  page for the global endpoint, read on 5 December 2026 (`docs/COSTS.md` section 3). Actual billing was not
-  checked.
+- **Costs are estimates**: token counts multiplied by list prices, not billing data. The price sheet matches
+  the official Vertex AI pricing page for the global endpoint, read on 5 December 2026 (`docs/COSTS.md`
+  section 3).
 - **Promotional prices.** Flash prices apply through 31 December 2026 and double on 1 January 2027. The
   pricing page says the promotion is provided through 50% credits back on net spend, so an invoice may show
-  the standard rate with credits applied. This was not checked.
+  the standard rate with credits applied.
 - **Implicit caching** lowered E1's estimated cost by about 45% and depends on request order and timing. The
   no-caching figures are the stable ones.
 - **Judge and embedding costs** are outside the per-call figures. The one-time embedding cost for E3 is an

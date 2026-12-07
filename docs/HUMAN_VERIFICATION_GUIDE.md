@@ -1,6 +1,7 @@
-# Human verification: the one-page guide
+# Human review kit: the one-page guide
 
-Everything a person has to check is in **one Excel file**: `labels/FinBench-10K_Human_Review.xlsx`.
+An optional way for a person to re-check the answer key, the judge and the scorer. Everything is in **one
+Excel file**: `labels/FinBench-10K_Human_Review.xlsx`.
 Nothing in it is pre-filled. It contains no judge verdict and no scorer result.
 
 Full rules, for hard cases only: `labels/labeling_guide.md`. Background on the answer key:

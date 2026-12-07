@@ -9,7 +9,7 @@ const configs = summary.filter(r => r.table === 'by_config');
 const label = r => `${r.experiment_id} (${r.model})`;
 const stats = scored[0]._stats || {};
 const commit = String(cfg.github_base_url).replace(/\/+$/, '').split('/').pop();
-const unverified = [...new Set(scored.filter(r => r._key_status && r._key_status !== 'VERIFIED').map(r => r.qid))].sort();
+const unverified = [...new Set(scored.filter(r => r._key_status && !['VERIFIED', 'AUDITED', 'FROZEN'].includes(r._key_status)).map(r => r.qid))].sort();
 const OUTCOMES = ['CORRECT', 'CORRECT_ABSTAIN', 'INCOMPLETE_NARRATIVE', 'PARTIAL', 'CONFIDENT_ERROR', 'FALSE_ABSTAIN', 'CONTRADICTORY_ABSTAIN', 'PENDING_JUDGE', 'EXEC_FAIL'];
 const groupAccuracy = hit => (!hit ? '—' : (Number(hit.n_completed) === 0 ? 'no response' : pct(hit.accuracy) + (Number(hit.n_completed) < Number(hit.n_cases) ? ` (${hit.n_completed} of ${hit.n_cases})` : '')));
 
@@ -45,7 +45,7 @@ const noEvidence = scored.filter(r => String(r.error_tags || '').split('; ').inc
 if (noEvidence) notes.push(`${noEvidence} parsed answer(s) quote no evidence at all (tag no_evidence). They are left out of evidence accuracy rather than counted as good or bad citations.`);
 const pending = scored.filter(r => r.final_outcome === 'PENDING_JUDGE');
 if (pending.length) notes.push(`${pending.length} run(s) are PENDING_JUDGE (judge off, over max_judge_calls, or the judge call failed) and are not counted as correct.`);
-if (unverified.length) notes.push(`Answer-key rows not yet independently verified (status is not VERIFIED): ${unverified.join(', ')}. Scores against these rows are provisional.`);
+if (unverified.length) notes.push(`Answer-key rows still marked as drafts (status ${[...new Set(scored.filter(r => unverified.includes(r.qid)).map(r => r._key_status))].join(', ')}): ${unverified.join(', ')}.`);
 if (stats.legacy_rows_ignored) notes.push(`${stats.legacy_rows_ignored} sheet row(s) without a run_id (written by the old pilot workflow) were ignored.`);
 if (stats.other_commit_ignored) notes.push(`${stats.other_commit_ignored} sheet row(s) from a different commit were ignored.`);
 if (stats.other_settings_ignored) notes.push(`${stats.other_settings_ignored} sheet row(s) made with generation settings other than ${stats.official_settings} (pilot runs) were ignored.`);

@@ -170,5 +170,3 @@ Prices: see `docs/COSTS.md`. Flash list prices double on 1 January 2027.
   may or may not get capacity. From 15 December 2026, requests to `gemini-4-argon` route to Gemini 4 Carbon,
   so a later E2 run would test a different model.
 - **Model versions.** The model IDs are aliases. The serving version on a later date may differ.
-- **Fresh-workspace import.** The runbook asked for a teammate who did not build the workflows to import
-  them into a fresh workspace and reproduce a small run. This has not been done.

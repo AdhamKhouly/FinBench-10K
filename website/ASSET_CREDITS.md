@@ -86,8 +86,8 @@ because they are no longer published. Originals and previews remain in `assets-s
 | Sketchfab | https://sketchfab.com (search "financial report document", downloadable only) | Per model | The search returned no downloadable result, and downloading needs a login. |
 | Spline Community | https://community.spline.design | Per scene | Scenes must be remixed in a Spline account and need the Spline runtime, which is heavier than the whole existing scene. No account was created. |
 | itch.io | https://itch.io/game-assets/free (tag "documents") | Per pack | No free result for the subject; packs are game art. |
-| LottieFiles | https://lottiefiles.com/free-animations/document-scan | Per file; not checked further | Would need a Lottie runtime. The pipeline and scoring animations are built with CSS and the Motion library already installed. |
-| Rive Marketplace | https://rive.app/marketplace | Per file; not checked further | Character and game animations; nothing for documents or scoring. Would add the Rive runtime. |
+| LottieFiles | https://lottiefiles.com/free-animations/document-scan | Per file; not used | Would need a Lottie runtime. The pipeline and scoring animations are built with CSS and the Motion library already installed. |
+| Rive Marketplace | https://rive.app/marketplace | Per file; not used | Character and game animations; nothing for documents or scoring. Would add the Rive runtime. |
 | Icons8 | https://icons8.com/license | Free use is tied to a link back to Icons8 | A second icon family and a link obligation, with Lucide already covering every icon. |
 | SVG Repo | https://www.svgrepo.com | Per item | The site answered automated requests with a security check (HTTP 429). Simple Icons supplied the same marks under CC0. |
 | Unsplash | https://unsplash.com/s/photos/annual-report | Unsplash License | The site blocked the automated browser (HTTP 401, browser check), and no API key was used. A stock photograph of paperwork would also weaken a page whose pictures are all drawn from the data. |

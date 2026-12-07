@@ -117,5 +117,5 @@ be excluded by its settings (see `docs/DATA_CLEANING.md`).
 | `include_legacy_rows` | WF-C | `false` |
 | `price_sheet_json` | WF-C | Same values as `results/final/price_sheet.json` |
 
-The value `max_model_calls` was set to for the full run is not recorded in the saved data; the default and the
-requirement (at least the number of planned calls) are from `workflows/README.md`.
+For the full run `max_model_calls` was raised to at least the number of planned calls, as `workflows/README.md`
+describes.

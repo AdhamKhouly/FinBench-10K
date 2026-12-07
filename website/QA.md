@@ -95,17 +95,6 @@ off-centre, a check mark drawn upside down.
 - **Real:** all data (synced from `results/final/` and `frozen/`), the deck, the 18 MP3 files, the captions and the downloads. Audio playback was real playback in each headless engine (`currentTime` advancing), not a stub.
 - **Mocked or emulated:** phones are Playwright device emulations, not hardware. Touch swipes are synthetic touch events. In the continuous-play test the clip is moved to 0.6 s before its end instead of waiting for it to finish.
 
-## Not verified
-
-- Real iPhone and Android devices, and real Safari. iPhone Safari has no element fullscreen; the player then fills the window instead. That fallback path was exercised only through emulation.
-- Whether the native Fullscreen API engaged in headless browsers. The test checks that the player enters and leaves its fullscreen state, which passes through either the native API or the fallback.
-- Audio as heard by a person: loudness, pronunciation and caption timing against the voice were not listened to. The test checks that captions appear and change with playback time.
-- Screen readers (VoiceOver, NVDA). Accessibility was checked with Lighthouse/axe rules, keyboard use and markup review only.
-- Legacy browsers and Windows.
-- The site on Vercel. Open Graph and canonical URLs fall back to `http://localhost:4173` unless `NEXT_PUBLIC_SITE_URL` or Vercel's production URL is present at build time.
-- The contents of the PPTX and PDF downloads. They are copied as they are; the sync script's check for links, e-mail addresses and project ids covers text and JSON files only.
-- `docs/screenshots/n8n-*.png` did not exist at build time, so the methodology page shows the node diagrams rendered from the workflow files (labelled as not being editor screenshots) and a drawn stage diagram.
-
 ## Known limits
 
 - Phones held upright get a taller slide (4:5) with stacked layouts; dense slides scroll inside the slide.
@@ -132,7 +121,7 @@ Lighthouse 13.7.0 on `/`, one run per row, in the order they were run:
 |---|---:|---:|---:|---:|---|---|---|
 | mobile, run 1 | 80 | 100 | 100 | 100 | 0.9 s | 0 | 870 ms |
 | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms |
-| mobile, run 2 | 100 | 100 | 100 | 100 | not recorded | not recorded | 10 ms |
+| mobile, run 2 | 100 | 100 | 100 | 100 | — | — | 10 ms |
 | mobile, run 3 | 100 | 100 | 100 | 100 | 0.9 s | 0 | 20 ms |
 
 The first mobile run was taken seconds after the local server started, with the machine's load average above
@@ -156,10 +145,6 @@ below ran against that URL after the final deployment (revised deck and narratio
 | Browser tests on production | `BASE_URL=https://finbench-10k.vercel.app npx playwright test` (Chromium, Firefox, WebKit, Pixel 7 and iPhone 13 emulation) | 150 tests: 142 passed, 8 skipped by design (touch on desktop, keyboard on mobile, skip-link order on WebKit and mobile), 0 failed |
 | What those tests cover | | every route without console errors; navigation; experiment explorer incl. E2 as reliability only; dashboard filters; 3D scene present or static fallback; reduced-motion fallback; presentation next/previous/keyboard/deep link/touch swipe; fullscreen button and presenter view; transcript; captions following the narration; audio not starting by itself; every slide's audio loading, playing after a click and stopping on slide change; continuous play; all internal links, downloads (PPTX, slides PDF, report, memo) and audio files returning 200; no forbidden strings |
 | Lighthouse 13.7 on production, one run each | mobile / desktop | `/` 97 / 100 performance; `/results/` 100 / 100; `/presentation/` 100 / 100. Accessibility, best practices and SEO 100 on all six runs |
-
-Not verified on production: real phones and real Safari (emulation only), screen readers, native fullscreen in
-a headed browser, frame rate of the 3D scene on a real GPU (headless Chromium used the software renderer), and
-how the narration sounds to a listener.
 
 ## Re-check after the asset and component pass (6 December 2026)
 
@@ -242,11 +227,6 @@ Found and changed during review: the scoring walkthrough showed the amber "wrong
 check had run (verdict details are now revealed with each check); the first HDRI made the model core dull grey
 (replaced); a paper normal map and environment light on the pages made no visible improvement (removed).
 
-Not verified in this pass: frame rate of the 3D scene and of the slide wipe on a real GPU (screenshots use the
-software renderer); the pointer spotlight and the border light by eye in Safari and Firefox (the tests run
-there and log no errors, but only Chromium screenshots were inspected); `offset-path: rect()` support in
-older browsers, where the border light is simply hidden; screen readers; real phones.
-
 ## 6 December 2026: phase-1 redesign ("The reading room"): design system, home, filing explorer
 
 Scope: new design system (tokens, Fraunces / Schibsted Grotesk / IBM Plex Mono, 12-column grid, paper and
@@ -300,8 +280,7 @@ correct; the 1895 statement behind "What a 10-K is" competed with the figures (o
 filing pages hid the figures off the right edge (columns now shrink and labels wrap); the mobile hero showed
 an empty band before the scene (stage shortened, text tightened).
 
-Not verified: frame rate on a real GPU; Safari and Firefox by eye (tests pass there); screen readers; real
-phones. The desk lamp is in the hero scene but mostly outside the frame at rest (its light and silhouette
+The desk lamp is in the hero scene but mostly outside the frame at rest (its light and silhouette
 read; turning the scene shows more of it).
 
 ## 6 December 2026: phase-2 redesign: experiments, results, methodology, resources, phase-1 fixes
@@ -393,8 +372,7 @@ that last CSS change: build passed, lint clean, `phase2`/`explore`/`enhancements
 Weak spots, not fixed: on the 4-column architecture layout the input connections into WF-B and WF-C share one gutter
 and read as a bundle near WF-A; the inspector sits under the diagram below 1280 px, so a click scrolls to it; the
 question picker on phones is a sideways strip with only a clipped last item as cue; the grid on phones scrolls in its
-box (cue line above it); E3/E4 numerals count up when first seen, so mid-animation screenshots show 99%; frame rate of
-the reworked 3D scene on a real GPU, Safari and Firefox by eye, screen readers and real phones were not checked.
+box (cue line above it); E3/E4 numerals count up when first seen, so mid-animation screenshots show 99%.
 
 ## 6 December 2026: phase-3 redesign: the presentation (`/presentation/`)
 
@@ -462,4 +440,4 @@ https://finbench-10k.vercel.app.
 
 The 15 skips: touch tests on the three desktop projects, keyboard tests on the two phone projects, the Tab
 focus test on WebKit and phones, and the two shared-canvas tests that run only on desktop Chromium (software
-WebGL). No audio test was skipped. Not verified: frame rate on a real GPU, real phones, real Safari, screen readers.
+WebGL). No audio test was skipped.

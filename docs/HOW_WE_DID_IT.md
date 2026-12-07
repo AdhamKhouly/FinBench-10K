@@ -45,8 +45,7 @@ option cost in money and time?**
 - the metrics: accuracy, cost, response time, plus knowing when not to answer, evidence quotes, and
   variation between attempts;
 - repeats: every question three times per experiment (once for E0), because AI answers vary;
-- a target of 26 questions in seven categories, from simple look-ups to a question with no answer in the
-  report.
+- questions in seven categories, from simple look-ups to a question with no answer in the report.
 
 ## Step 2. Test that the idea works (feasibility pilot, around 16 November 2026)
 
@@ -201,7 +200,7 @@ One workflow runs every experiment; the experiment is a setting, not a copy of t
 
 Before the main run we tested with one question: a single E1 call on C01 at 16:08 UTC, then E1 on C01 three
 times at 16:28. The dry-run preview checks that the full plan is exactly 104 tests; it writes nothing to the
-sheet, so there is no saved record of it. The exact settings and the order we ran things in are in
+sheet. The exact settings and the order we ran things in are in
 [EXPERIMENT_GUIDE.md](EXPERIMENT_GUIDE.md).
 
 ## Step 11. Run the experiments (5 December 2026, 16:28 to 17:31 UTC)
@@ -288,8 +287,6 @@ tokens, response time, the question-by-question grid). Full analysis: `docs/FIND
   cost), including that the answer key never reaches a prompt and the n8n scorer matches the reference
   scorer on 55 cases and 600 randomly changed answers.
 - Website: unit and browser tests (Playwright) on desktop and mobile, run against the live site.
-- Review sheets for labelling judge and scorer decisions are in `labels/`, with instructions in
-  `docs/HUMAN_VERIFICATION_GUIDE.md`.
 
 ---
 

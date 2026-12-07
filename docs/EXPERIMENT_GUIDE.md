@@ -186,13 +186,13 @@ node. It never loads the answer key.
 |---|---|---|---|---|
 | `experiments` | text | `E1` | `ALL` | `E0`…`E4`, a comma list such as `E0,E1,E3,E4`, or `ALL` |
 | `question_filter` | text | `C01` | `ALL` | Question IDs, a comma list, or `ALL` |
-| `pilot_mode` | true/false | `true` | not recorded (no effect) | Use only questions marked `pilot = Y` in `questions.csv`. All 8 are marked Y, so it removes none either way |
+| `pilot_mode` | true/false | `true` | no effect (all 8 are pilot questions) | Use only questions marked `pilot = Y` in `questions.csv`. All 8 are marked Y, so it removes none either way |
 | `runs` | number | `3` | `3` | Repeats of each question in E1–E4 |
 | `e0_runs` | number | `1` | `1` | Repeats in E0 (no report, so one is enough) |
 | `first_run_number` | number | `1` | `1` | Number of the first repeat; use 4 to add repeats 4, 5, 6 later |
 | `dry_run` | true/false | `false` | `true` for the preview, then `false` | `true` builds and shows the plan but **sends nothing to the model** |
 | `skip_completed` | true/false | `true` | `true` | Skip any run that already has a row with status `OK` |
-| `max_model_calls` | number | `10` | Raised to cover the plan (exact value not saved) | Cost limit: if the plan needs more calls, WF-B stops before the first one |
+| `max_model_calls` | number | `10` | Raised to at least the number of planned calls | Cost limit: if the plan needs more calls, WF-B stops before the first one |
 | `model_id` | text | `gemini-3.8-flash` | same | Model for E0, E1, E3, E4 |
 | `large_model_id` | text | `gemini-4-argon` | same | Model for E2 |
 | `location` | text | `global` | same | Vertex AI location for the models |
@@ -314,8 +314,8 @@ max_model_calls  = 80    (8 + 24 + 24 + 24)
    `E3|gemini-3.8-flash|C03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4`, so WF-B can tell which runs
    are finished and sends only the others.
 
-A dry run only previews requests. It never calls the model, so it costs nothing and writes no rows. That
-also means we have **no saved record of our own preview**; only the live runs are in the sheet.
+A dry run only previews requests. It never calls the model, so it costs nothing and writes no rows; only live
+runs appear in the sheet.
 
 ### What actually happened on 5 December 2026
 
@@ -535,8 +535,7 @@ company**, not 8 in total. Only X01 uses both reports, so it gets 16 passages: C
 ### The real scores for C01
 
 These are the measured similarity scores saved by WF-A (`chunk_previews`; also in
-`results/final/metrics.json`). Only the 8 kept chunks have saved scores; the scores of the other 273 chunks
-were not stored.
+`results/final/metrics.json`). WF-A saves the scores of the 8 kept chunks.
 
 | Rank | Chunk | Lines of the report | Similarity | Starts with |
 |---:|---|---|---:|---|

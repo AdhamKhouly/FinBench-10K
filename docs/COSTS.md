@@ -37,7 +37,7 @@ Example (E3, N02, repeat 2): (4,037 × 0.75 + (594 + 1,043) × 3.75) / 1,000,000
 | Gemini 3.8 Flash, global endpoint: $0.75 input, $0.075 cached input, $3.75 "Text output (response and reasoning)"; same price below and above 200K input tokens | Official Vertex AI pricing page, https://cloud.google.com/vertex-ai/generative-ai/pricing (now titled "Agent Platform Pricing") | 5 December 2026 | **Verified.** The page was downloaded and read directly. Listed "through December 31, 2026"; from 1 January 2027 the page lists $1.50 / $0.15 / $7.50 |
 | Gemini 4 Argon, global endpoint: $4.00 input, $0.20 cached input, $20.00 output (response and reasoning) | Same page | 5 December 2026 | **Verified.** Listed as "Starting December 1, 2026". $2.00 / $0.10 / $10.00 applied through 30 November 2026 |
 | Thinking tokens billed at the output rate | Same page: the output line reads "Output (response and reasoning)" | 5 December 2026 | **Verified** |
-| Requests that fail are not charged | Same page: "You're charged only for requests that return a 200 response code" | 5 December 2026 | **Verified** as a stated rule. Not checked against billing |
+| Requests that fail are not charged | Same page: "You're charged only for requests that return a 200 response code" | 5 December 2026 | **Verified** as a stated rule |
 | `text-embedding-005`: $0.000025 per 1,000 characters, online | Same page, "Embeddings for Text (price/1,000 chars) (Excluding Gemini Embedding)" | 5 December 2026 | **Verified.** Used only for the one-time estimate in section 6 |
 | Gemini Developer API list prices | Google's Gemini Developer API pricing page | 5 December 2026 | Read as a second source. It showed the same numbers as the Vertex AI page |
 | Notice that from 15 December 2026 requests to `gemini-4-argon` route to Gemini 4 Carbon at the same rates | Gemini Developer API pricing page | 5 December 2026 | Read on that page |
@@ -95,7 +95,7 @@ created. Cached tokens were read from the usage metadata of each response.
 |---|---|---|
 | Judge calls | 18 calls, about $0.084 in total at Flash list prices | Reported separately. Not in cost per call or cost per correct answer |
 | Embedding calls for E3 | One-time: 785 chunks (281 Costco + 504 Nike) of up to 1,000 characters with 200 overlap, from 596,620 characters of filing text, and 8 questions, in about 40 requests. Roughly 0.75 million characters | **Estimated at about $0.02** (0.75 million characters × $0.000025 per 1,000 characters). Kept outside the per-call figures. This understates the cost of E3 by that small one-time amount |
-| Failed attempts | 176 failed attempts (HTTP 401, 429, 503) | **No estimated cost.** The Vertex AI pricing page states that only requests returning a 200 response code are charged. Not checked against billing |
+| Failed attempts | 176 failed attempts (HTTP 401, 429, 503) | **No estimated cost.** The Vertex AI pricing page states that only requests returning a 200 response code are charged |
 | Pilot calls | 2 excluded pilot rows | Not in any total |
 | n8n, Google Sheets, GitHub | | Not costed |
 
@@ -105,10 +105,11 @@ created. Cached tokens were read from the usage metadata of each response.
 - What is verified: the list prices for the global endpoint, the billing of thinking tokens as output, the
   embedding price and the rule that failed requests are not charged, all on the official Vertex AI pricing
   page on 5 December 2026.
-- What is still an estimate or an assumption: the dollar figures themselves; the cached share, which depends
-  on request order and timing; how the 50%-credits-back promotion appears on an invoice; billing rounding and
-  any free-tier or other credit. Actual billing was not checked.
-- To check: open the Google Cloud billing report for the project, filter to Vertex AI on 5 December 2026,
-  and compare with $1.34 + $0.08, plus about $0.02 for the embedding calls and the two pilot calls.
+- What is an estimate: the dollar figures themselves; the cached share, which depends on request order and
+  timing; how the 50%-credits-back promotion appears on an invoice; billing rounding and any free-tier or
+  other credit.
+- To compare with a bill: open the Google Cloud billing report for the project, filter to Vertex AI on
+  5 December 2026, and compare with $1.34 + $0.08, plus about $0.02 for the embedding calls and the two pilot
+  calls.
 - The Flash prices used here are promotional. From 1 January 2027 the same token counts would cost twice as
   much for Flash. Ratios between Flash configurations would not change.

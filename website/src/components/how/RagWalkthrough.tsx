@@ -301,7 +301,7 @@ function StepEmbedChunks({ d, q }: { d: RagData; q: RagQuestion }) {
         <Icon name="arrow-right" size={20} className="hidden text-signal sm:block" />
         <Vector seed={sample.id} label={`Embedding of chunk ${sample.id}`} />
       </div>
-      <p className="caption !max-w-none mt-4"><Chip kind="illustration" className="mr-2" />The text is a real chunk; the bars only stand for its numbers. The real values weren&rsquo;t saved.</p>
+      <p className="caption !max-w-none mt-4"><Chip kind="illustration" className="mr-2" />The text is a real chunk; the bars only stand for its numbers.</p>
     </Two>
   );
 }
@@ -370,7 +370,7 @@ function StepRank({ d, q, open, setOpen }: { d: RagData; q: RagQuestion; open: s
         <>
           <p>Every chunk now has a <Term k="similarity">similarity score</Term>. WF-A sorts them from highest to lowest{q.companies.length > 1 ? ', separately for each company' : ''}.</p>
           <p>
-            These are the real scores of the top {d.topK} for {q.qid}: {hi.toFixed(4)} down to {lo.toFixed(4)}. They are very close together, so no chunk is a clear winner. WF-A saved only these top scores; the scores of the other chunks weren&rsquo;t stored.
+            These are the real scores of the top {d.topK} for {q.qid}: {hi.toFixed(4)} down to {lo.toFixed(4)}. They are very close together, so no chunk is a clear winner. WF-A saves the scores of the chunks it keeps.
           </p>
           <p><b className="font-medium text-fg">Click a chunk</b> to read exactly what the AI was given.</p>
         </>

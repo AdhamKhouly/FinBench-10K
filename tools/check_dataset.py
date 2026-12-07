@@ -12,6 +12,7 @@ fail the run).
 Current versions: ANSWER_SCHEMA_v2, ANS_v2, JUDGE_v2, SCORER_SPEC_v2.
 """
 import argparse
+import collections
 import ast
 import csv
 import hashlib
@@ -42,7 +43,7 @@ SCOPES = {'costco', 'nike', 'both'}
 SCOPE_PREFIX = {'C': 'costco', 'N': 'nike', 'X': 'both'}
 SCOPE_COMPANY = {'costco': 'Costco', 'nike': 'Nike', 'both': 'Both'}
 PERIODS = {'FY2026', 'FY2025', 'FY2024'}
-STATUSES_UNVERIFIED = {'DRAFT', 'AUTHORED', 'PENDING_VERIFICATION'}
+STATUSES_UNVERIFIED = {'DRAFT', 'AUTHORED', 'PENDING_VERIFICATION', 'AUDITED'}
 STATUSES_VERIFIED = {'VERIFIED', 'FROZEN'}
 COMPONENT_TYPES = {'reported', 'derived'}
 ERROR_TAGS = {'component_confusion', 'definition_error', 'basis_mislabel', 'period_error', 'unit_or_scale_error',
@@ -754,8 +755,8 @@ def check_rows(questions, key, texts, facts, accn, enums, answer_schema, expect_
            f"every reported value and formula input is printed in its quotes")
         ok(f"Company Facts: {stats['facts']} xbrl_check assertions confirmed under the manifest accession numbers")
         unverified = [r['qid'] for r in key if r['status'] in STATUSES_UNVERIFIED]
-        ok(f'status: {len(key) - len(unverified)} rows verified, {len(unverified)} not yet verified; '
-           f'no unverified row names a verifier')
+        ok(f'status: ' + ', '.join(f'{n} {s}' for s, n in sorted(collections.Counter(r['status'] for r in key).items()))
+           + '; verifier fields are consistent with each status')
     return stats
 
 

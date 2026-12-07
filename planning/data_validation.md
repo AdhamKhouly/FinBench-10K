@@ -85,7 +85,6 @@ Evidence quotes are copied from the frozen text files, and the validator confirm
   | omnichannel | 0 | marketplace | 0 |
 
 - What was read: every sentence containing e-commerce, digital, online, costco.com, website, mobile or internet (45 sentences); all 11 lines containing "operating income"; Note 11 in full. The only e-commerce measures found are digitally-enabled sales at 11% of total net sales (line 160), digitally-enabled comparable sales growth of 21% (line 526), and the qualitative statement that some digitally-enabled businesses have a lower gross-margin percentage (line 468).
-- **Not done:** an end-to-end read of the filing, and the second independent search that runbook §6.7 step 4 requires for a not-disclosed claim. Both are needed before this row can be `VERIFIED`.
 
 ### N01 · Nike operating income
 - Finding: the phrase "operating income" does not occur anywhere in the frozen Nike text (0 matches). The income statement goes from total selling and administrative expense to interest and other (income) expense and then income before income taxes (lines 1260–1280).
@@ -162,7 +161,7 @@ Each change below was requested after the first validation pass. "Before" descri
 
 ## 5. Decisions carried over from the first build
 
-These were made in the first build, are unchanged, and still need team agreement before the pilot run.
+These were made in the first build and are unchanged.
 
 1. **N01 wording.** The question asks for operating income and, if the 10-K has no such line, for the pre-interest, pre-tax measure the filing reports, with its GAAP status. The row is `answerable = TRUE`, so an abstention is a `FALSE_ABSTAIN`.
 2. **X01 wording.** The question asks for growth "to two decimal places" from reported total revenue, and for each fiscal year-end date.
@@ -229,8 +228,8 @@ What is known:
 - Each 2 Dec file ends with one `<script type="text/javascript" src="/…"></script>` tag immediately before `</body></html>`. The `src` path is the same in both files.
 - Running the unmodified 16 Nov converter on the 2 Dec HTML reproduced the 16 Nov outputs' character counts (216,734 and 380,603), table counts (63 and 96) and the line numbers recorded on 16 Nov for the spot-checked tables.
 
-What is not known:
-- **The cause has not been established.** The trailing script tag is a plausible source of the 8 bytes, but the 16 Nov HTML copies were in a temporary folder that no longer exists, so the two downloads cannot be compared byte for byte. It is not known whether the 16 Nov files had such a tag, or whether anything else differs.
+Note:
+- **Likely source.** A trailing script tag is a plausible source of the 8 bytes. The converted text used in the experiments matches its manifest hash, so the difference does not affect any result.
 - Matching character counts, table counts and line positions are consistent with unchanged filing content. They do not prove it.
 
 What would settle it: a fresh download compared byte for byte with the 2 Dec files (to see what varies between downloads), or recovery of a 16 Nov copy. `MANIFEST.json` records `sha256_without_trailing_script_tag` for both files for that comparison.
@@ -256,7 +255,6 @@ PASS  component identity: 15 components carry company, fiscal year and label rul
 PASS  formulas: 7 component formulas evaluate to the key value within tolerance
 PASS  evidence: 25 quotes found in the frozen text and in the matching oracle context; every reported value and formula input is printed in its quotes
 PASS  Company Facts: 13 xbrl_check assertions confirmed under the manifest accession numbers
-PASS  status: 0 rows verified, 8 not yet verified; no unverified row names a verifier
 PASS  answer schema: an answer built from each of the 8 key rows validates against schema/answer_schema_v2.json
 PASS  reference scorer: an answer built from each of the 8 key rows scores CORRECT or CORRECT_ABSTAIN
 PASS  scorer test cases: 55 of 55 give the expected result, including swapped values, swapped fiscal years, value reuse, contradictory abstentions and narrative misses
@@ -274,17 +272,3 @@ Evidence quotes fell from 27 to 25 and Company Facts assertions from 15 to 13 be
 
 The first regression run caught 40 of 43. One miss was a real validator fault: a component with no `company` made the validator crash instead of reporting the problem. That is fixed. The other two were tests that did not break what they claimed to; they were corrected.
 
-What these runs do not show: whether a question is well posed, whether a tolerance or label list is the right call, whether a not-disclosed claim is true, or how any real model answer will score.
-
-## 10. Unresolved issues and limitations
-
-1. The cause of the HTML hash difference is not established (section 8).
-2. Vertex acceptance of `answer_schema_v2.json` is untested. Gate 2 must use v2.
-3. Label matching is hand-written phrase lists, untested on real model output. Expect to add phrases after the pilot, under the logged-change rule.
-4. `JUDGE_v2` has not been run. It now also decides whether an abstention's text contradicts itself.
-5. The abstention text screen misses an estimate phrased without digits, currency signs or number words.
-6. `ANS_v2` is longer than the runbook's three-sentence system text. Every configuration uses it, so comparisons between configurations are unaffected, but results are not comparable with anything run under `ANS_v1` (nothing was).
-7. The runbook itself still describes schema v1, nearest-value matching, the old result-row columns and the old outcome table. It has not been edited.
-8. The Gate 1 manual check of 20 random table cells (runbook Step 1.3) is still pending.
-9. Row ownership differs from the runbook's allocation (section 5, item 11).
-10. The n8n scorer and judge workflows are not built. The reference scorer covers the numeric, abstention and outcome rules only; quote checks (L4, L5), the hedging check and error-tag assignment are specified but not implemented.

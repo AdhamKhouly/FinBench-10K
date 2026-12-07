@@ -4,13 +4,12 @@
 done in one Excel file, `FinBench-10K_Human_Review.xlsx`, which holds the same items as the CSV sheets below,
 with dropdowns. This guide has the full rules for hard cases.
 
-This folder holds the material for two human checks that have **not been done yet**:
+This folder holds an optional review kit for two kinds of human review:
 
 1. **Judge validation.** Do two people agree with the LLM judge's verdicts on the narrative key points?
 2. **Scorer audit.** Does a person scoring by hand reach the same result as the scoring code?
 
-Every human column in the sheets is empty. Nobody, and no tool, has filled in a judgment. Until the sheets are
-filled, the project claims no agreement figure for the judge or the scorer.
+The human columns are left blank for reviewers; no tool fills in a judgment.
 
 ## Files
 

@@ -12,8 +12,8 @@
     "after_question": 0.7,
     "tail": 0.6
   },
-  "total_duration_seconds": 525.75,
-  "total_duration_readable": "8 min 46 s",
+  "total_duration_seconds": 524.62,
+  "total_duration_readable": "8 min 45 s",
   "slides": [
     {
       "slide": 1,
@@ -154,9 +154,9 @@
       "audio": "audio/slide-12.mp3",
       "transcript": "transcripts/slide-12.txt",
       "captions": "captions/slide-12.vtt",
-      "duration_seconds": 35.46,
+      "duration_seconds": 34.33,
       "sentences": 8,
-      "words": 87,
+      "words": 84,
       "words_per_minute": 147
     },
     {

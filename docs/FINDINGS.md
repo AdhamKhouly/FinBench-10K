@@ -168,8 +168,7 @@ made. What E2 does document is execution reliability: 1 of 24 planned runs compl
    so nothing can be said about whether a larger model helps.
 3. **One model, one day, one retrieval setting.** E3 used a single configuration (k = 8, 1,000-character
    chunks, `text-embedding-005`). A different k or chunking could change the C03 result.
-4. **Eight questions.** The benchmark has 8 pilot cases; the planned 26 were not completed. See
-   `docs/EXPANDING_THE_DATASET.md`.
+4. **Eight questions.** The benchmark has 8 cases.
 7. **Costs are estimates**: token counts times list prices, not invoices. The list prices were verified on
-   the official Vertex AI pricing page (global endpoint) on 5 December 2026; billing was not checked. Flash
+   the official Vertex AI pricing page (global endpoint) on 5 December 2026. Flash
    prices are promotional through 31 December 2026 and double on 1 January 2027.

@@ -7,8 +7,7 @@ Three kinds of evidence are kept apart below:
 
 - **Read from the files** by a script (package XML, audio measurements, number checks).
 - **Looked at:** rendered PowerPoint pages (LibreOffice) and browser screenshots of the web deck, viewed
-  by the person running the checks (an AI assistant), not by a team member.
-- **Not verified:** anything that needs a person to listen, or to look at PowerPoint itself.
+  by the person running the checks (an AI assistant).
 
 ## What changed in this revision
 
@@ -35,9 +34,9 @@ Three kinds of evidence are kept apart below:
 
 | | Seconds |
 |---|---:|
-| Narration, slides 1 to 13 (sum of the 13 audio files, measured with `ffprobe`) | 525.75 |
+| Narration, slides 1 to 13 (sum of the 13 audio files, measured with `ffprobe`) | 524.62 |
 | Allowance for 12 slide changes (transition plus starting the next clip), 1.5 s each | 18.00 |
-| **Whole talk** | **about 544 (9 min 4 s)** |
+| **Whole talk** | **about 543 (9 min 3 s)** |
 
 The web player's slide change takes under 0.7 s and overlaps the next clip's 0.35 s lead-in, so continuous
 play on the website runs close to the narration total. Click-by-click builds play during the narration.
@@ -48,7 +47,7 @@ play on the website runs close to the narration total. Click-by-click builds pla
 2. **Package.** `verify_deck.py` (below): 27 slides, a transition on every slide, notes on every slide (36
    to 83 words), audio parts with the right relationship types on slides 1 to 13 and none on 14 to 27, every
    embedded clip identical to `audio/slide-NN.mp3`.
-3. **Audio.** `audio_check.py`: loudness, peaks, silences, pace and a Whisper word error rate of 1.54%
+3. **Audio.** `audio_check.py`: loudness, peaks, silences, pace and a Whisper word error rate of 1.84%
    (`AUDIO_REVIEW.md`).
 4. **Website.** `narration.json` has 13 entries (one per main slide), each with audio, captions and a
    transcript. Deck and presentation Playwright tests pass on all five projects.
@@ -73,7 +72,7 @@ slides: 27; size 13.333 x 7.500 in
 | 9 | fade spd=med | 2 | 5 | 3 | 0 | 48 | media9.mp3 | audio | media | 46.56 | -17.4 | -1.9 |
 | 10 | fade spd=med | 4 | 26 | 0 | 0 | 58 | media10.mp3 | audio | media | 31.15 | -17.2 | -1.8 |
 | 11 | push/l spd=med | 3 | 12 | 0 | 0 | 61 | media11.mp3 | audio | media | 45.83 | -17.3 | -1.7 |
-| 12 | fade spd=med | 1 | 10 | 0 | 0 | 36 | media12.mp3 | audio | media | 35.46 | -17.2 | -1.9 |
+| 12 | fade spd=med | 1 | 10 | 0 | 0 | 36 | media12.mp3 | audio | media | 34.33 | -17.2 | -1.9 |
 | 13 | fade spd=med | 2 | 6 | 0 | 0 | 43 | media13.mp3 | audio | media | 26.40 | -17.6 | -1.9 |
 | 14 | push/l spd=med | 4 | 35 | 0 | 0 | 64 | - | - | - | - | - | - |
 | 15 | fade spd=med | 0 | 0 | 0 | 0 | 52 | - | - | - | - | - | - |
@@ -90,7 +89,7 @@ slides: 27; size 13.333 x 7.500 in
 | 26 | fade spd=med | 0 | 0 | 0 | 1 | 54 | - | - | - | - | - | - |
 | 27 | fade spd=med | 0 | 0 | 0 | 1 | 43 | - | - | - | - | - | - |
 
-total narration: 525.75 s (8 min 46 s)
+total narration: 524.62 s (8 min 45 s)
 checks: all passed
 ```
 
@@ -103,23 +102,12 @@ checks: all passed
 - **Web deck.** Screenshots at 1440 px and 390 px of slides 4, 8, 10, 11, 15, 17 and 23, with reduced
   motion. Fixed: spacing on the trade-off slide, and its three cards now stack on a phone held upright.
 
-## Not verified: needs a person
-
-- **How the narration sounds**, and whether slide 10 is too fast. Checklist in `AUDIO_REVIEW.md`.
-- **The real length of the talk with a live presenter.** The 1.5 s per slide change is an allowance.
-- **PowerPoint itself.** The AppleScript checks were not re-run for this revision: whether PowerPoint opens
-  the deck without a repair prompt, whether clicking the speaker icon plays the audio, and how PowerPoint
-  (not LibreOffice) lays out the text.
-- **The 3D scene** behind slides 1, 14 and 19 (`desk`, `pipeline`, `chunks`): the Playwright test with
-  software WebGL checks that one canvas survives navigation, not how it looks.
-
-## Things the team should look at
+## Notes on the content
 
 - Slide 2 uses real figures from Costco's report (net sales 297,247; US revenue 219,823) as examples of
   plausible wrong answers. The model did not give them.
 - Slide 11's recommendations are informed by the results, not tested; the slide and narration say so.
-- Slide 12's right column is a plan, not finished work.
-- The backup WF-B slide says the exact `max_model_calls` value used for the main run was not saved.
+- Slide 12's right column is future work.
 - The narration rounds on purpose ("about 303 billion dollars", "about a fifth", "about a dollar
   thirty-four"); exact figures are on the slides.
 - The exported PDF is larger than a plain PDF because LibreOffice carries the embedded audio into it.

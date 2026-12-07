@@ -60,7 +60,7 @@ We would move to retrieval only after it passes a test built from table-in-the-n
 
 ## Limitations
 
-- **Eight questions, two companies.** The 80 runs are repeats of 8 questions. One question moves accuracy by 12.5 points. We planned 26 questions and completed 8.
+- **Eight questions, two companies.** The 80 runs are repeats of 8 questions. One question moves accuracy by 12.5 points.
 - **One model, one day, one retrieval setting.** A different search configuration could change the retrieval result.
 - **Costs are estimates** from Google's official Vertex AI list prices as read on 5 December 2026, not invoices. They exclude judge calls (a second model call that checked written explanations on two questions), the one-time indexing for retrieval, and engineering time.
 

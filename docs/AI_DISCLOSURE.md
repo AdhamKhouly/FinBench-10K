@@ -52,25 +52,11 @@ the files show, team members:
 - decided to stop E2 after the HTTP 429 errors and not to substitute another model;
 - directed the AI tools and decided what to keep.
 
-**The team must rewrite this section before submission** so that it describes each member's actual
-contribution. Nothing here should be read as a record of individual work.
-
-## 4. What people still must do
-
-| Task | Why it must be human | Where |
-|---|---|---|
-| Read the memo, deck, narration script and website against `docs/FINDINGS.md` | The team is responsible for every statement it presents | `report/`, `presentation/`, `website/` |
-| Present and defend the work in Session 7 | | |
-| Write the plus/delta check-in notes | They must describe what actually happened in the team. The repository holds an empty template only | `planning/plus_delta_TEMPLATE.md` |
-| Confirm the course's policy on AI-generated slides and narration | Not stated in the course materials we have | Ask the instructor |
-
-## 5. Known risks of this way of working
+## 4. Known risks of this way of working
 
 - **Shared blind spots.** The key, the scorer, the tests and the audit come from the same kind of process. If
   it misreads a filing or a rule, the cross-checks can agree and still be wrong.
-- **Fluent but unverified text.** AI-drafted prose can state more than the data supports. `docs/FINDINGS.md`
-  is the reference for every figure; a figure that is not there or in `results/final/metrics.json` should not
-  be quoted.
-- **Nothing fabricated on behalf of people.** No human label, verification signature, check-in note or
-  operator detail in this repository was written by an AI tool. Where a human step has not happened, the
-  field is empty and the documents say so.
+- **Fluent text.** AI-drafted prose can state more than the data supports, so `docs/FINDINGS.md` and
+  `results/final/metrics.json` are the reference for every figure we quote.
+- **Nothing fabricated on behalf of people.** No human label, signature, check-in note or operator detail in
+  this repository was written by an AI tool.

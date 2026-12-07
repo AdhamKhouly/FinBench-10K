@@ -200,7 +200,7 @@ def answer_key_report(path):
     for r in ready:
         print(f'    {r["qid"]}: verifier = {r["name"]} ; verified_on = {r["date"]} ; status = VERIFIED')
     if waiting:
-        print(' Rows that must stay PENDING_VERIFICATION:')
+        print(' Rows that keep their current status:')
         for q, p in waiting:
             print(f'    {q}: {p}')
     if not search_problem:

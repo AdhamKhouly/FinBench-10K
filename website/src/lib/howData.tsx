@@ -107,7 +107,7 @@ export function buildRunCards(): RunCard[] {
       configured: <>All five experiments on all {c.questions} questions, 3 repeats (1 for E0), <Term k="thinking-level">thinking level</Term> {thinking}, up to {int(maxOut)} output tokens. We tested one question first.</>,
       next: 'When every run has a row, WF-C scores them.',
       node: ws['WF-B']?.node ?? '', settings: ws['WF-B']?.items ?? [],
-      used: { experiments: 'ALL', question_filter: 'ALL', dry_run: 'false for the live runs', max_model_calls: 'raised to cover the plan', pilot_mode: 'not recorded (no effect)' },
+      used: { experiments: 'ALL', question_filter: 'ALL', dry_run: 'false for the live runs', max_model_calls: 'raised to at least the planned calls', pilot_mode: 'no effect: all 8 questions are pilot questions' },
     },
     {
       id: 'WF-C', title: 'Check the answers', icon: 'list-checks',

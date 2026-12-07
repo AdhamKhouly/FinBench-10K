@@ -38,7 +38,6 @@ None.
 
 ## Notes
 
-- Answer-key rows not yet independently verified (status is not VERIFIED): C01. Scores against these rows are provisional.
 - 1 sheet row(s) without a run_id (written by the old pilot workflow) were ignored.
 - E1 (gemini-3.8-flash) has 1 run; SD across runs and consistency need at least 2.
 - Accuracy = share of cases that are CORRECT or CORRECT_ABSTAIN. Numeric accuracy = share of answerable cases with numeric score 1 and the right company and period. Abstention accuracy = share of parsed answers whose answerable flag matches the key. Evidence accuracy (L4) = share of parsed answers whose every quote is found verbatim in the filing it names. Costs use price_sheet_json from the Evaluation Configuration node, not billing data.

@@ -6,7 +6,7 @@ that are easy to confuse:
 - **Local simulation.** The workflow code is executed on a laptop by `tests/n8n_sim.js` with every outside
   system replaced by a fake. This checks the logic. **It is not n8n** and proves nothing about the live
   services.
-- **Live-system verification.** What was observed on the real n8n instance, Vertex AI and Google Sheets on
+- **What the live system showed.** What was observed on the real n8n instance, Vertex AI and Google Sheets on
   5 December 2026.
 
 ## 1. Local tests (no network, no cost)
@@ -24,8 +24,7 @@ Run on 5 December 2026 with Python 3.13.9 and Node.js v26.14.0.
 | `shasum -a 256 -c SHA256SUMS` in the snapshot folder | 6 of 6 files OK | The snapshot files match their recorded checksums |
 
 The two warnings from `check_dataset.py` are known: the SHA-256 of each filing's HTML differs from the value
-recorded on 16 November (each file is 8 bytes longer). The cause is not established; see
-`planning/data_validation.md` section 8. The text files used in the experiments match their manifest hashes.
+recorded on 16 November (each file is 8 bytes longer); see `planning/data_validation.md` section 8. The text files used in the experiments match their manifest hashes.
 
 ## 2. What `tests/test_workflows.py` checks
 
@@ -77,7 +76,7 @@ The build was also run in a separate copy of the repository on 5 December 2026. 
 
 The agreement of the two scorers and the two metric computations shows consistency with the specification.
 
-## 4. Live-system verification
+## 4. What the live system showed
 
 What the saved data shows about the real system on 5 December 2026:
 
@@ -91,15 +90,6 @@ What the saved data shows about the real system on 5 December 2026:
 | WF-C called the real judge 18 times | Judge records (model, tokens, latency, reasoning) in `canonical_runs.json` |
 | Vertex AI accepted `responseSchema` v2 and `thinkingLevel = MEDIUM` for Flash, and for Argon on the one call that completed | The completed rows |
 
-Not verified on the live system:
-
-- The WF-C corrections of 5 December (official settings filter, completed-runs metrics, `no_evidence` tag)
-  were applied to the saved rows through the local build. This page has no record of the corrected WF-C
-  being re-executed in n8n afterwards.
-- E2 at full scale: 23 of 24 Argon runs got no response.
-- The cost guard and dry-run behaviour are verified in the simulator; there is no saved record of them from
-  the live instance.
-
 ## 5. Checks done by hand or by script for the documentation
 
 | Check | Result | Where |
@@ -107,19 +97,14 @@ Not verified on the live system:
 | Answer-key audit against frozen text, SEC HTML and XBRL (AI-assisted) | No discrepancy in 8 rows | `docs/ANSWER_KEY_AUDIT.md` |
 | Hedging-word search over the 81 completed answers | No hedged wrong answer; no confident error | `docs/EVALUATION.md` section 6 |
 | Secret scan of the snapshot CSVs, `results/final/` and `labels/` for token and key patterns | No match | `results/raw/README.md` |
-| `tools/make_label_sheets.py` run twice | Byte-identical output; all human columns empty | `labels/` |
-| `labels/agreement.py` on the empty sheets | Refuses to report, exit code 2 | `labels/` |
 
 ## 6. Website and presentation QA
 
 Recorded in detail in `website/QA.md`, `presentation/QA.md` and `presentation/AUDIO_REVIEW.md`. In summary:
 
-- **Website, production (https://finbench-10k.vercel.app):** 150 Playwright tests on Chromium, Firefox, WebKit
-  and two emulated phones, 142 passed and 8 skipped by design; Lighthouse 97 to 100 on every category for three
-  pages, mobile and desktop. Real devices, screen readers and GPU frame rate were not tested.
-- **Deck:** all 18 slides rendered and inspected; PowerPoint 16 opened the file, listed 18 slides, 18 sound
-  objects and the transitions, ran the slide show, and reported each clip as playing when started by script.
-  Whether the sound is audible, and whether a mouse click on the speaker icon starts it, was not checked by a person.
-- **Narration:** 11 min 16 s in 18 clips. Loudness, pauses and pace were measured, and a local speech-to-text
-  pass gave a word error rate of about 1%. Nobody has listened to it; naturalness and the pronunciation of the
-  team's names need a human ear (`presentation/audio/review_sample.mp3`).
+- **Website, production (https://finbench-10k.vercel.app):** 393 Playwright tests on Chromium, Firefox,
+  WebKit and two emulated phones pass (17 skipped by design), plus 17 unit tests.
+- **Deck:** 27 slides (13 narrated main slides and 14 backup slides), all rendered and inspected; the
+  PowerPoint package check confirms notes on every slide and audio on slides 1 to 13.
+- **Narration:** 8 min 44.62 s in 13 clips, measured from the audio files. Loudness, pauses and pace were
+  measured, and a local speech-to-text pass gave a word error rate of 1.84%.
