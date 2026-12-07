@@ -1,5 +1,5 @@
 // An expandable panel for secondary detail (advanced metrics, implementation details, definitions), so a
-// first-time visitor sees the main point and the professor can still open everything. Native <details>:
+// first-time visitor sees the main point and a curious reader can still open everything. Native <details>:
 // keyboard and screen-reader support come for free, and it works without JavaScript.
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/icons';
