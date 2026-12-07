@@ -1,58 +1,58 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.694
-So how does RAG work?
+00:00:00.350 --> 00:00:01.822
+So, what did we find?
 
 2
-00:00:02.394 --> 00:00:05.253
-RAG stands for retrieval-augmented generation.
+00:00:02.522 --> 00:00:05.871
+Without the report, the model got one question in eight right.
 
 3
-00:00:05.703 --> 00:00:08.305
-In plain words: search first, then answer.
+00:00:06.321 --> 00:00:10.417
+And that one was the question with no answer, where saying no was correct.
 
 4
-00:00:08.755 --> 00:00:14.643
-First, we cut each report into small pieces, called chunks, about a thousand characters each.
+00:00:10.867 --> 00:00:12.915
+For the rest, it simply declined.
 
 5
-00:00:15.093 --> 00:00:20.043
-Next, a model turns every chunk into a list of numbers that captures its meaning.
+00:00:13.365 --> 00:00:15.285
+The answers weren't in its memory.
 
 6
-00:00:20.493 --> 00:00:21.901
-That's called an embedding.
+00:00:15.735 --> 00:00:17.271
+They came from the report.
 
 7
-00:00:22.351 --> 00:00:23.972
-The question gets one too.
+00:00:17.721 --> 00:00:19.129
+It didn't make numbers up.
 
 8
-00:00:24.422 --> 00:00:31.313
-Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company.
+00:00:20.029 --> 00:00:22.845
+With the whole report, it got all 24 right.
 
 9
-00:00:31.763 --> 00:00:33.576
-The search doesn't know the answer.
+00:00:23.295 --> 00:00:25.215
+With RAG, 20 of 24.
 
 10
-00:00:34.026 --> 00:00:41.109
-It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value.
+00:00:25.665 --> 00:00:28.588
+And with the hand-picked section, all 24 again.
 
 11
-00:00:41.559 --> 00:00:43.777
-We send only those chunks to the AI.
+00:00:29.488 --> 00:00:31.472
+That last result tells us something.
 
 12
-00:00:44.227 --> 00:00:46.126
-That's about a twentieth of the text.
+00:00:31.922 --> 00:00:36.658
+The model can answer well from a short passage, as long as it's the right passage.
 
 13
-00:00:47.026 --> 00:00:48.327
-The risk is simple.
+00:00:37.108 --> 00:00:42.591
+And across all 80 completed tests, no answer stated a wrong figure with confidence.
 
 14
-00:00:48.777 --> 00:00:53.001
-If the search misses the right section, the AI never sees the answer.
+00:00:43.041 --> 00:00:46.262
+The misses were refusals, and one mislabelled answer.
 

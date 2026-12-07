@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:01.822
+So, what did we find?
+
+2
+00:00:02.522 --> 00:00:05.871
+Without the report, the model got one question in eight right.
+
+3
+00:00:06.321 --> 00:00:10.417
+And that one was the question with no answer, where saying no was correct.
+
+4
+00:00:10.867 --> 00:00:12.915
+For the rest, it simply declined.
+
+5
+00:00:13.365 --> 00:00:15.285
+The answers weren't in its memory.
+
+6
+00:00:15.735 --> 00:00:17.271
+They came from the report.
+
+7
+00:00:17.721 --> 00:00:19.129
+It didn't make numbers up.
+
+8
+00:00:20.029 --> 00:00:22.845
+With the whole report, it got all 24 right.
+
+9
+00:00:23.295 --> 00:00:25.215
+With RAG, 20 of 24.
+
+10
+00:00:25.665 --> 00:00:28.588
+And with the hand-picked section, all 24 again.
+
+11
+00:00:29.488 --> 00:00:31.472
+That last result tells us something.
+
+12
+00:00:31.922 --> 00:00:36.658
+The model can answer well from a short passage, as long as it's the right passage.
+
+13
+00:00:37.108 --> 00:00:42.591
+And across all 80 completed tests, no answer stated a wrong figure with confidence.
+
+14
+00:00:43.041 --> 00:00:46.262
+The misses were refusals, and one mislabelled answer.
+

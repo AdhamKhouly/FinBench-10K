@@ -18,7 +18,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-N = len(json.load(open(os.path.join(HERE, "deck.json"), encoding="utf-8"))["slides"])
+N = len([s for s in json.load(open(os.path.join(HERE, "deck.json"), encoding="utf-8"))["slides"] if not s.get("appendix")])  # narrated slides come first
 MODEL = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "base.en"
 ASR = "--no-asr" not in sys.argv
 

@@ -7,6 +7,7 @@ import { SData, SHard, SQuestions, STitle } from './slides/Intro';
 import { SChecks, SExperiments, SPipeline, SRag, SSteps } from './slides/Method';
 import { SAccuracy, SCost, SGrid, SProblems } from './slides/Results';
 import { SConclusion, SLearned, SLimits } from './slides/Takeaways';
+import { SScreenshots, STable, STradeoff } from './slides/Extra';
 
 export { surfaceFor } from './parts';
 
@@ -26,6 +27,9 @@ const COMPOSITIONS: Record<string, ComponentType<SlideProps>> = {
   'question-grid': SGrid,
   'big-number': SProblems,
   conclusion: SConclusion,
+  tradeoff: STradeoff,
+  table: STable,
+  screenshots: SScreenshots,
 };
 
 /** Slides that put the shared 3D scene behind them, and the state of the scene for each. */
@@ -36,9 +40,7 @@ export const SCENES: Record<string, SceneKey> = {
 };
 
 /** The photograph each slide shows first, so the player can preload the next one. */
-export const SLIDE_PHOTO: Record<string, { name: string; sizes: string }> = {
-  'our-data': { name: 'warehouse-racking', sizes: '(max-width: 640px) 45vw, 400px' },
-};
+export const SLIDE_PHOTO: Record<string, { name: string; sizes: string }> = {};
 
 function Generic(p: SlideProps) {
   return (

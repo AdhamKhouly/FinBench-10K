@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.633
+We set it up like an open-book exam.
+
+2
+00:00:03.083 --> 00:00:04.683
+The questions never change.
+
+3
+00:00:05.133 --> 00:00:06.733
+What changes is the book.
+
+4
+00:00:07.183 --> 00:00:10.297
+In E0, there's no book at all, just the question.
+
+5
+00:00:10.747 --> 00:00:13.862
+In E1, the AI gets the whole annual report.
+
+6
+00:00:14.312 --> 00:00:18.493
+E2 is the same, but with a larger model, Gemini 4 Argon.
+
+7
+00:00:18.943 --> 00:00:24.853
+In E3, someone searches the book for you, and hands you the eight passages that look most relevant.
+
+8
+00:00:25.303 --> 00:00:28.951
+That's called RAG, short for retrieval-augmented generation.
+
+9
+00:00:29.401 --> 00:00:34.542
+And in E4, someone who already knows where the answer is hands you exactly that page.
+
+10
+00:00:35.442 --> 00:00:37.298
+That isn't another AI model.
+
+11
+00:00:37.748 --> 00:00:41.545
+It's us, picking the right section by hand, to show the best case.
+
+12
+00:00:41.995 --> 00:00:50.294
+Because the questions, the instructions and the answer format stayed the same, any difference in the results comes from the book, not from the test.
+

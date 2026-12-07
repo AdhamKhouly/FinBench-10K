@@ -38,7 +38,7 @@ SERIF, SANS, MONO = "Avenir Next", "Avenir Next", "Menlo"   # SERIF kept as a na
 FLASH = ["E0", "E1", "E3", "E4"]
 EXP_COLOR = {"E0": MUTE, "E1": INK, "E3": ACCENT, "E4": MID}
 SLIDE = {sd["id"]: sd for sd in DECK["slides"]}
-DATA_SLIDES = {"accuracy-results", "cost-and-time", "where-rag-missed", "running-problems"}
+DATA_SLIDES = {"accuracy-results", "cost-and-time", "where-rag-missed", "running-problems", "the-trade-off"}
 DARK_SLIDES = {"can-ai-answer", "conclusion"}
 # first slide of each chapter gets a push transition
 PUSH_SLIDES = {sd["id"] for i, sd in enumerate(DECK["slides"]) if i and sd["chapter"] != DECK["slides"][i - 1]["chapter"]}
@@ -103,15 +103,21 @@ def check_numbers():
     nk = SLIDE["why-reports-are-hard"]["visual"]["nike"]
     ebit = M["questions"]["N01"]["expected"][0]
     assert ebit["label"] == "EBIT" and nk["stat"] == f'${ebit["value"]:,} M' and ebit["basis"] == "non_GAAP"
-    man = json.load(open(os.path.join(ROOT, "frozen", "MANIFEST.json"), encoding="utf-8"))["filings"]
-    for f, src in zip(SLIDE["our-data"]["visual"]["filings"], man):
-        assert f["company"].split()[0].upper().rstrip(",") in src["company"].upper(), (f["company"], src["company"])
-        assert f'~{round(src["text"]["approx_tokens_chars_div_4"], -3):,} tokens' == f["tokens"], ("tokens", f["company"])
-        assert f'~{round(src["text"]["chars"], -3):,} characters' == f["characters"], ("chars", f["company"])
-        assert src["period_end"] == {"30 August 2026": "2026-08-30", "31 May 2026": "2026-05-31"}[f["fiscal_year_end"]]
-    st = SLIDE["how-we-did-it"]["visual"]["steps"]
-    assert st[6]["detail"].startswith(f'{cn["planned_runs"]} planned tests'), "steps: planned tests"
-    assert st[3]["detail"].startswith(f'{cn["questions"]} questions'), "steps: questions"
+    for card in SLIDE["the-trade-off"]["visual"]["cards"]:
+        b = be[card["id"]]
+        assert card["accuracy"] == f'{b["n_correct"]} of {b["n_completed"]}', ("trade-off", card["id"])
+        assert card["tokens"] == f'{b["mean_input_tokens"]:,}', ("trade-off tokens", card["id"])
+        assert card["cost"] == f'${b["est_cost_per_call_usd"]:.4f}', ("trade-off cost", card["id"])
+        cpc = b["est_cost_per_call_usd"] * b["n_completed"] / b["n_correct"]
+        assert card["cost_per_correct"] == f"${cpc:.4f}", ("trade-off cost per correct", card["id"])
+    cn2 = M["counts"]
+    assert (cn2["sheet_rows"], cn2["superseded_failed_attempts"], cn2["unresolved_api_failures"]) == (259, 153, 23)
+    assert cn2["excluded_legacy_no_run_id"] + cn2["excluded_pilot_settings"] == 2
+    assert sum(r["attempts_by_result"].get("HTTP 429", 0) for r in rel.values()) == 24
+    assert sum(r["attempts_by_result"].get("HTTP 503", 0) for r in rel.values()) == 1
+    main = [sd for sd in DECK["slides"] if not sd.get("appendix")]
+    assert all(sd.get("narration") for sd in main) and not any(sd.get("narration") for sd in DECK["slides"] if sd.get("appendix"))
+    assert [sd["n"] for sd in main] == list(range(1, len(main) + 1)), "narrated slides come first"
 
 
 # ---------------------------------------------------------------- drawing helpers
@@ -744,12 +750,13 @@ def s_problems(c, sd):
     sts = v["stats"]
     a = stat(c, rx, 2.3, rw, sts[0]["value"], sts[0]["label"], vsize=36, vcolor=BAD, lsize=12.5)
     a2 = text(c, rx, 3.55, rw, 1.0, sd["body"][0], size=12, color=INK2, spacing=1.08)
-    line(c, rx, 4.55, rx + rw, 4.55, color=RULE)
-    b = stat(c, rx, 4.7, rw, sts[1]["value"], sts[1]["label"], vsize=36, vcolor=INK, lsize=12.5)
-    b2 = text(c, rx, 5.95, rw, 0.8, sd["body"][1], size=12, color=INK2, spacing=1.08)
     c.reveal(*gs[g["completed"]:], gl)
     c.reveal(*a, a2, cav)
-    c.reveal(*b, b2)
+    if len(sts) > 1:
+        line(c, rx, 4.55, rx + rw, 4.55, color=RULE)
+        b = stat(c, rx, 4.7, rw, sts[1]["value"], sts[1]["label"], vsize=36, vcolor=INK, lsize=12.5)
+        b2 = text(c, rx, 5.95, rw, 0.8, sd["body"][1], size=12, color=INK2, spacing=1.08)
+        c.reveal(*b, b2)
 
 
 def s_takeaways(c, sd):
@@ -794,7 +801,61 @@ def s_final(c, sd):
     text(c, 0.7, 6.4, 11.9, 0.3, "  ·  ".join(v["team"]), size=11.5, color=c.fg2)
 
 
-BUILDERS = {"title": s_title, "hard-cases": s_hard, "document": s_document, "questions": s_questions,
+def s_tradeoff(c, sd):
+    """Three experiments side by side: accuracy, tokens, cost. The lesson underneath."""
+    header(c, sd)
+    v = sd["visual"]
+    w, g, y, h = 3.84, 0.2, 2.25, 3.35
+    tone = {"ink": INK, "accent": ACCENT, "mid": MID}
+    for i, cd in enumerate(v["cards"]):
+        x = 0.7 + i * (w + g)
+        col = tone.get(cd["tone"], INK)
+        sh = [box(c, x, y, w, h, fill=CARD, line=col, lw=1.25),
+              text(c, x + 0.25, y + 0.18, 1.2, 0.4, cd["id"], font=MONO, bold=True, size=18, color=col),
+              text(c, x + 0.25, y + 0.58, w - 0.5, 0.35, cd["title"], size=15, bold=True),
+              text(c, x + 0.25, y + 1.0, w - 0.5, 0.7, cd["accuracy"], font=SANS, bold=True, size=34, color=col),
+              text(c, x + 0.25, y + 1.62, w - 0.5, 0.3, "correct", size=11, color=INK2),
+              text(c, x + 0.25, y + 2.0, w - 0.5, 0.3, [[(cd["tokens"], {"bold": True}), ("  input tokens per test", {"color": INK2})]], size=12.5),
+              text(c, x + 0.25, y + 2.32, w - 0.5, 0.3, [[(cd["cost"], {"bold": True}), ("  estimated cost per test", {"color": INK2})]], size=12.5),
+              text(c, x + 0.25, y + 2.7, w - 0.5, 0.6, cd["verdict"], size=12, color=INK, spacing=1.05)]
+        c.reveal(*sh)
+    lesson = text(c, 0.7, 5.8, 11.9, 0.45, sd["body"][0], size=17, bold=True, color=INK)
+    note = text(c, 0.7, 6.3, 11.9, 0.45, v["note"], size=9.5, color=INK2, spacing=1.05)
+    c.reveal(lesson, note)
+
+
+def s_table(c, sd):
+    """Backup slides: a plain table with a note underneath."""
+    header(c, sd)
+    v = sd["visual"]
+    rows = v["rows"]
+    widths = v.get("widths") or [11.93 / len(v["columns"])] * len(v["columns"])
+    rh = 0.42 if len(rows) <= 9 else max(0.3, 3.9 / (len(rows) + 1))
+    size = 12 if len(rows) <= 9 else 10.5
+    table(c, 0.7, 2.05, sum(widths), widths, rows, v["columns"], row_h=rh, size=size)
+    if v.get("note"):
+        text(c, 0.7, 6.25, 11.9, 0.5, v["note"], size=10, color=INK2, spacing=1.05)
+
+
+def s_screenshots(c, sd):
+    """Backup: the three n8n workflows as screenshots, stacked."""
+    from PIL import Image
+    header(c, sd)
+    v = sd["visual"]
+    y = 1.95
+    sizes = [Image.open(os.path.join(ROOT, im["src"])).size for im in v["images"]]
+    # fit all screenshots between the title and the footer (4.75 in), at most the full content width
+    w = min(11.93, (4.75 - 0.5 * len(sizes)) / sum(hp / wp for wp, hp in sizes))
+    for im in v["images"]:
+        p = os.path.join(ROOT, im["src"])
+        wpx, hpx = Image.open(p).size
+        h = w * hpx / wpx
+        text(c, 0.7, y, 11.9, 0.28, im["label"], size=11, bold=True, color=INK2)
+        c.s.shapes.add_picture(p, Inches(0.7), Inches(y + 0.3), Inches(w), Inches(h))
+        y += 0.3 + h + 0.2
+
+
+BUILDERS = {"tradeoff": s_tradeoff, "table": s_table, "screenshots": s_screenshots, "title": s_title, "hard-cases": s_hard, "document": s_document, "questions": s_questions,
             "experiment-grid": s_experiments, "chunks": s_chunks, "pipeline": s_pipeline, "steps": s_steps, "checks": s_checks,
             "accuracy-chart": s_accuracy, "efficiency-panels": s_efficiency, "question-grid": s_grid,
             "big-number": s_problems, "takeaways": s_takeaways, "conclusion": s_final}

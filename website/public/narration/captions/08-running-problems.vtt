@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:03.529
+We also wanted to know if a bigger model would do better.
+
+2
+00:00:03.979 --> 00:00:06.752
+That was E2, with Gemini 4 Argon.
+
+3
+00:00:07.202 --> 00:00:10.743
+Out of 24 tests, only one came back with an answer.
+
+4
+00:00:11.193 --> 00:00:15.865
+The other 23 hit Google's capacity limit: the service was simply full.
+
+5
+00:00:16.765 --> 00:00:19.283
+That says nothing about how good the model is.
+
+6
+00:00:19.733 --> 00:00:23.829
+A failed request isn't a wrong answer, so we never scored it as one.
+
+7
+00:00:24.279 --> 00:00:28.673
+And one answer isn't a sample, so we left E2 out of every comparison.
+
+8
+00:00:29.123 --> 00:00:32.942
+We didn't swap in another model, or pay for extra capacity.
+

@@ -162,6 +162,8 @@ export interface DeckVisual { type: string; [k: string]: unknown }
 export interface DeckSlide {
   n: number; id: string; chapter?: string; title: string; kicker?: string; body?: string[];
   visual?: DeckVisual; reveal?: unknown[]; notes?: string; narration?: string; glossary?: { term: string; plain: string }[];
+  /** Backup slide for questions: shown after the narrated deck, never narrated or auto-played. */
+  appendix?: boolean;
 }
 export interface Deck { slides: DeckSlide[]; [k: string]: unknown }
 export interface NarrationEntry {

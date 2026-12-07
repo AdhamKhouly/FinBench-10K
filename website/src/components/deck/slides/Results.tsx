@@ -235,11 +235,13 @@ export function SProblems(p: SlideProps) {
           <p className={s.small} style={{ color: 'var(--fg)' }}>{str(stats[0]?.label)}</p>
           <p className={s.small}>{p.slide.body?.[0]}</p>
         </R>
-        <R on={shown(p, 3)} className={s.s16Item}>
-          <p className={cx(s.numeral, s.statV)}>{fmtInt(p.facts.expired)}</p>
-          <p className={s.small} style={{ color: 'var(--fg)' }}>{str(stats[1]?.label)}</p>
-          <p className={s.small}>{p.slide.body?.[1]}</p>
-        </R>
+        {stats[1] ? (
+          <R on={shown(p, 3)} className={s.s16Item}>
+            <p className={cx(s.numeral, s.statV)}>{fmtInt(p.facts.expired)}</p>
+            <p className={s.small} style={{ color: 'var(--fg)' }}>{str(stats[1]?.label)}</p>
+            <p className={s.small}>{p.slide.body?.[1]}</p>
+          </R>
+        ) : null}
         <R on={shown(p, 2)} className={s.s16Note}>
           <p className={s.small} style={{ color: 'var(--fg)' }}>{str(v.caveat)}</p>
         </R>

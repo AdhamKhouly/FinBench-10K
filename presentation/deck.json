@@ -15,29 +15,20 @@
     {
       "n": 1,
       "id": "can-ai-answer",
-      "chapter": "The question",
-      "title": "Can AI reliably answer financial questions?",
-      "kicker": "FinBench-10K · BA808 project",
+      "chapter": "The problem",
+      "title": "One simple question",
+      "kicker": "FinBench-10K · Fall 2026",
       "body": [
-        "We asked an AI model questions whose answers are printed in two companies' annual reports.",
-        "Then we checked every answer against the report."
+        "A question an analyst might ask an AI, with one right answer in the company's annual report."
       ],
       "glossary": [
         {
-          "term": "Annual report (Form 10-K)",
-          "plain": "The yearly report a US public company must file with the SEC, the US markets regulator. It holds the financial statements and a lot of text."
+          "term": "Form 10-K",
+          "plain": "The annual report every US public company files with the SEC, the US markets regulator."
         },
         {
-          "term": "Total revenue",
-          "plain": "All the money the company took in during the year."
-        },
-        {
-          "term": "Fiscal 2026",
-          "plain": "The company's own financial year. Costco's ended on 30 August 2026."
-        },
-        {
-          "term": "AI model",
-          "plain": "The software behind chatbots: you type a question, it writes an answer. We used Google's Gemini."
+          "term": "Net sales",
+          "plain": "Sales of goods only. Costco's total revenue also includes membership fees."
         }
       ],
       "visual": {
@@ -59,31 +50,31 @@
         "The question",
         "The answer in Costco's annual report: $303,154 million"
       ],
-      "notes": "Introduce the four of us first. Read the Costco question and pause before the answer appears. The point to land: the answer is sitting in a public document, so this is a fair test. We want to know how often the AI gets it right, what it costs, and how it fails when it does.",
-      "narration": "Hi, we're Adham, Ashwin, Sanjay and Xiaoquan. Our project asks a simple question. Can AI reliably answer financial questions? Here's a typical one. What was Costco's total revenue in fiscal 2026? The answer is printed in Costco's annual report: about 303 billion dollars. A person with the report can find that in a couple of minutes. We wanted to know if an AI model can do the same, how often it gets it right, and what it costs. This is FinBench-10K."
+      "notes": "Open with the question, not the technology. Let it sit for a second. The point to land: the right answer is printed in the report, but so is a very similar wrong one (net sales, $297,247 million, which leaves out $5,907 million of membership fees).",
+      "narration": "Hi, we're Adham, Ashwin, Sanjay and Xiaoquan. Let's start with one question. What was Costco's total revenue in fiscal 2026? The answer is in Costco's annual report: about 303 billion dollars. But the same page also shows net sales, about 297 billion, which leaves out membership fees. Both numbers are real. Only one answers the question."
     },
     {
       "n": 2,
       "id": "why-reports-are-hard",
-      "chapter": "The question",
-      "title": "Why financial reports are hard for AI",
+      "chapter": "The problem",
+      "title": "The business problem: the right number, at a sensible cost",
       "kicker": "The problem",
       "body": [
-        "Costco's report has several numbers that look like revenue. Only one is total revenue.",
-        "Nike's report has no line called “operating income”. It reports EBIT instead, a measure Nike defines itself."
+        "An AI answer is only useful if it's right, and only worth it if it's affordable.",
+        "Annual reports are long, and AI models charge for every piece of text they read."
       ],
       "glossary": [
         {
-          "term": "Net sales",
-          "plain": "Money from goods sold. At Costco it leaves out membership fees, so it is smaller than total revenue."
+          "term": "GAAP",
+          "plain": "The official US accounting rules."
         },
         {
-          "term": "GAAP / non-GAAP",
-          "plain": "GAAP are the official US accounting rules. A non-GAAP figure is one the company calculates its own way, outside those rules."
+          "term": "Non-GAAP",
+          "plain": "A figure a company calculates its own way, outside GAAP, such as Nike's EBIT."
         },
         {
           "term": "EBIT",
-          "plain": "Earnings before interest and taxes. Nike reports it as a non-GAAP measure."
+          "plain": "Earnings before interest and taxes."
         }
       ],
       "visual": {
@@ -138,90 +129,27 @@
         "United States revenue",
         "Nike: no operating income line"
       ],
-      "notes": "Nobody needs accounting background for this slide. The Costco numbers are all real and all on nearby lines, so a careless reader picks the wrong one. The Nike case is different: the term in the question doesn't exist in the report. Introduce GAAP and non-GAAP here in one sentence; it comes back in the results.",
-      "narration": "So why is this hard? Annual reports are long, and they're full of numbers that look alike. Costco's report shows total revenue. But it also shows net sales, which leaves out membership fees. And it shows revenue for the United States alone. All three look like revenue. Only one answers the question. Nike has a different problem. Ask for its operating income, and you won't find a line with that name. Nike reports EBIT instead, a profit figure it calculates its own way. That's called a non-GAAP measure, because it sits outside the official accounting rules, GAAP. A wrong pick looks just as convincing as the right one."
+      "notes": "Two requirements: accuracy and cost. The cards show how a wrong answer can look just as convincing as the right one. Nike's EBIT is a non-GAAP measure: Nike calculates it its own way, outside the official GAAP accounting rules. End on the research question: how much of the report does the AI need?",
+      "narration": "That's the problem we looked at. Analysts are starting to ask AI models questions like this about company reports. For that to be useful, two things have to be true. First, the answer has to be right. Pick net sales instead of total revenue, or US revenue instead of the whole company, and the number looks convincing, but it's wrong. Nike adds a twist: it has no line called operating income at all. Second, it has to be affordable. An annual report runs to tens of thousands of words, and AI models charge for every piece of text they read. A slow, expensive answer doesn't scale. So our question was simple. How much of the report does the AI actually need?"
     },
     {
       "n": 3,
-      "id": "our-data",
-      "chapter": "Our study",
-      "title": "What data we used: two annual reports",
-      "kicker": "The data",
-      "body": [
-        "A retailer and a consumer-brand company, with different year-ends and different reporting habits.",
-        "Both reports came out in 2026, so the model was unlikely to have seen them in training. Our first experiment tests that."
-      ],
-      "glossary": [
-        {
-          "term": "SEC",
-          "plain": "The Securities and Exchange Commission, the US markets regulator that annual reports are filed with."
-        },
-        {
-          "term": "Token",
-          "plain": "A small piece of text an AI model reads or writes, roughly three quarters of a word. More tokens means more cost and usually more time."
-        },
-        {
-          "term": "Training",
-          "plain": "A model learns from a large collection of text gathered up to a certain date. It hasn't seen anything published later."
-        }
-      ],
-      "visual": {
-        "type": "document",
-        "document": "Form 10-K",
-        "what": "Annual report filed with the US Securities and Exchange Commission (SEC)",
-        "filings": [
-          {
-            "company": "Costco Wholesale",
-            "kind": "Warehouse retailer",
-            "fiscal_year_end": "30 August 2026",
-            "filed": "7 October 2026",
-            "tokens": "~54,000 tokens",
-            "characters": "~216,000 characters"
-          },
-          {
-            "company": "NIKE, Inc.",
-            "kind": "Consumer brand (sportswear)",
-            "fiscal_year_end": "31 May 2026",
-            "filed": "15 July 2026",
-            "tokens": "~95,000 tokens",
-            "characters": "~380,000 characters"
-          }
-        ],
-        "token_note": "Token: a small piece of text, roughly ¾ of a word. AI models read, and charge, by the token.",
-        "needle": "| Total revenue | 303,154 | 275,235 | 254,453 |",
-        "needle_label": "The one line that answers our Costco question"
-      },
-      "reveal": [
-        "Why these two",
-        "Costco",
-        "Nike",
-        "The one line we need"
-      ],
-      "notes": "Only give the reason we documented for choosing these two: a retailer and a consumer brand, different year-ends and reporting habits, and recent enough that the model probably hadn't seen them. Explain tokens here, because cost depends on them later. Both reports are saved copies from SEC EDGAR that never changed during the tests.",
-      "narration": "Our data is two annual reports. In the US, every public company files one each year with the SEC, the markets regulator. It's called a Form 10-K. We chose Costco, a warehouse retailer, and Nike, a consumer brand. They end their financial years in different months, and they report in different ways. Both reports were also published recently, so the model had most likely never seen them. These reports are long. AI models measure text in tokens, roughly three quarters of a word each. Costco's report is about 54 thousand tokens. Nike's is close to twice that."
-    },
-    {
-      "n": 4,
       "id": "what-we-measured",
       "chapter": "Our study",
-      "title": "What we wanted to measure: 8 questions, asked many times",
-      "kicker": "The questions",
+      "title": "Our research design: two reports, eight questions",
+      "kicker": "The design",
       "body": [
-        "7 questions have an answer in the report. One, C04, doesn't: the right answer is to say so.",
+        "Costco's and Nike's fiscal 2026 annual reports (Form 10-K), from the SEC's public website. For every question we wrote down the correct answer, its unit and its accounting label.",
         "The 104 planned tests are repeats of these 8 questions, not 104 different questions."
       ],
       "glossary": [
         {
-          "term": "Answer key",
-          "plain": "Our list of the right answers, with the line in the report each one comes from."
+          "term": "Reference answer",
+          "plain": "Our written-down correct answer for a question: the value, its unit and its accounting label."
         },
         {
-          "term": "Test",
-          "plain": "One question asked once in one experiment. We planned 104."
-        },
-        {
-          "term": "Repeat",
-          "plain": "Asking the same question again. AI answers can vary, so repeats show whether they hold steady."
+          "term": "Planned test",
+          "plain": "One question asked once in one experiment. 8 questions, repeated, make 104 planned tests."
         }
       ],
       "visual": {
@@ -299,31 +227,31 @@
         "The one with no answer",
         "8 questions, 104 tests"
       ],
-      "notes": "Walk down the table quickly; nobody needs the accounting detail, only that the questions get harder. Spend a moment on C04: Costco doesn't publish that figure, so a good system says so. Then make the 104 point clearly, because it is easy to misread: it is eight questions repeated, not 104 different ones.",
-      "narration": "What did we want to measure? Mainly, how often the answers are right. We wrote eight questions. Four are about Costco, three about Nike, and one needs both reports. Some are straight lookups. Others need the company's own definitions, or a small calculation. One question asks for a figure Costco doesn't publish. There, the right answer is to say so. You'll hear the number 104 later. That's 104 planned tests, not 104 questions. We asked the same eight questions several times, because an AI model can answer differently each time."
+      "notes": "Keep the dataset short. Two companies with different year-ends and reporting habits. Eight questions, each testing a different way an AI could go wrong; C04 has no answer in the report on purpose. Each question has a reference answer. 104 = 8 for E0 (asked once) + 4 experiments x 8 questions x 3 repeats.",
+      "narration": "To test this, we used the 2026 annual reports of Costco and Nike, from the SEC's public website. We wrote eight questions about them. Some are simple lookups. Some need the company's own definitions, or a small calculation. One asks for a figure Costco never publishes, so the right answer is to say it isn't there. For every question, we wrote down the correct answer, with its unit and its accounting label. Then we asked each question several times, because an AI can answer differently from one try to the next. That gives 104 planned tests, from just eight questions. So when you see 104, think repeats, not new questions."
     },
     {
-      "n": 5,
+      "n": 4,
       "id": "five-experiments",
       "chapter": "Our study",
-      "title": "Our five experiments: same questions, different context",
+      "title": "Five ways to test an AI: an open-book exam",
       "kicker": "The experiments",
       "body": [
-        "Context is the text we give the AI along with the question. It's the only thing we changed.",
+        "The questions never change. Only the book changes: how much of the report the AI gets with each question.",
         "Same model (Gemini 3.8 Flash), same instructions, same answer format. E2 swaps in a larger model."
       ],
       "glossary": [
         {
           "term": "Context",
-          "plain": "The text we give the AI along with the question."
+          "plain": "The text we give the AI along with the question: the \"book\" in the open-book exam."
         },
         {
-          "term": "Gemini",
-          "plain": "Google's family of AI models. Flash is the faster one we used; Argon is a larger one."
+          "term": "RAG",
+          "plain": "Retrieval-augmented generation: search the report first, then give the AI only the passages that look relevant."
         },
         {
-          "term": "Ideal case",
-          "plain": "A comparison that couldn't run for real: here, a person who knew the answer picked the passage."
+          "term": "Hand-picked section (oracle)",
+          "plain": "A section we chose ourselves, knowing where the answer was. Not an AI model: it shows the best case."
         }
       ],
       "visual": {
@@ -331,7 +259,7 @@
         "cards": [
           {
             "id": "E0",
-            "title": "Without the annual report",
+            "title": "No book",
             "lines": [
               "Just the question"
             ],
@@ -340,18 +268,18 @@
           },
           {
             "id": "E1",
-            "title": "Entire annual report",
+            "title": "The whole book",
             "lines": [
-              "The whole report, about 77,000 tokens"
+              "The entire annual report, about 77,000 tokens"
             ],
             "model": "Gemini 3.8 Flash",
             "stat": "24 tests"
           },
           {
             "id": "E2",
-            "title": "A larger AI model",
+            "title": "Whole book, bigger model",
             "lines": [
-              "Same as E1 on a bigger model",
+              "Same as E1 on a larger model",
               "Not completed: capacity limit"
             ],
             "model": "Gemini 4 Argon",
@@ -359,24 +287,24 @@
           },
           {
             "id": "E3",
-            "title": "Only relevant sections (RAG)",
+            "title": "Someone searches for you",
             "lines": [
-              "8 sections picked by an automatic search"
+              "8 passages picked by an automatic search (RAG)"
             ],
             "model": "Gemini 3.8 Flash",
             "stat": "24 tests"
           },
           {
             "id": "E4",
-            "title": "Manually selected section",
+            "title": "Someone hands you the page",
             "lines": [
-              "A person picked the right passage: ideal case"
+              "The section with the answer, picked by us: the best case"
             ],
             "model": "Gemini 3.8 Flash",
             "stat": "24 tests"
           }
         ],
-        "note": "E0 asked each question once. E1 to E4 asked each question 3 times."
+        "note": "Same questions, instructions and answer format in every experiment. E0 asked each question once; E1 to E4 three times. E4 is not another AI model: we picked the section by hand."
       },
       "reveal": [
         "E0",
@@ -385,283 +313,27 @@
         "E3",
         "E4"
       ],
-      "notes": "Say the descriptive name first and the label second; the charts use the labels. The design idea is that only the context changes, so differences come from the context. E4 is not something you could deploy: we picked the passage knowing where the answer was. Mention E2 briefly; we come back to why it didn't complete.",
-      "narration": "We ran five experiments. In each one, we changed only the context, meaning the text we give the AI along with the question. E0 gives it no report at all, just the question. E1 gives it the entire annual report. E2 was meant to repeat that with a larger model. E3 gives it only the sections that a search picks as relevant. That's called RAG, and we'll explain it next. E4 gives it one section that a person picked by hand. That's an ideal case, because we already knew where the answer was. Everything else stayed the same."
+      "notes": "The open-book exam analogy carries the whole design. Context = the text we give the AI with the question; it is the only thing that changes (except E2, which changes the model). RAG = retrieval-augmented generation: search first, then answer. E4 (the 'oracle' context) is not a model: it is a section we chose by hand, knowing where the answer was. It shows the best case for any search.",
+      "narration": "We set it up like an open-book exam. The questions never change. What changes is the book. In E0, there's no book at all, just the question. In E1, the AI gets the whole annual report. E2 is the same, but with a larger model, Gemini 4 Argon. In E3, someone searches the book for you, and hands you the eight passages that look most relevant. That's called RAG, short for retrieval-augmented generation. And in E4, someone who already knows where the answer is hands you exactly that page. That isn't another AI model. It's us, picking the right section by hand, to show the best case. Because the questions, the instructions and the answer format stayed the same, any difference in the results comes from the book, not from the test."
     },
     {
-      "n": 6,
-      "id": "how-rag-works",
-      "chapter": "Our study",
-      "title": "How RAG works: search first, then answer",
-      "kicker": "Experiment E3 · Only relevant sections",
-      "body": [
-        "RAG (retrieval-augmented generation): search the report for the parts that look relevant, then give only those to the AI.",
-        "If the search picks the wrong sections, the AI never sees the answer."
-      ],
-      "glossary": [
-        {
-          "term": "RAG",
-          "plain": "Retrieval-augmented generation: first search the document for the parts that look relevant, then give only those parts to the AI."
-        },
-        {
-          "term": "Chunk",
-          "plain": "One small piece of the report: here 1,000 characters, overlapping the next by 200."
-        },
-        {
-          "term": "Embedding",
-          "plain": "A list of numbers that represents the meaning of a piece of text, so a computer can measure which passages are close to a question."
-        },
-        {
-          "term": "Similarity score",
-          "plain": "How close a chunk is in meaning to the question, from comparing their embeddings (cosine similarity: 1 = same meaning, 0 = unrelated)."
-        }
-      ],
-      "visual": {
-        "type": "chunks",
-        "steps": [
-          {
-            "label": "1. Cut",
-            "detail": "Split the report into chunks of about 1,000 characters. Costco's makes 281, Nike's 504"
-          },
-          {
-            "label": "2. Embed",
-            "detail": "Turn each chunk, and the question, into an embedding: numbers that stand for meaning"
-          },
-          {
-            "label": "3. Find the closest",
-            "detail": "Score each chunk by closeness in meaning to the question; keep the 8 best per company"
-          },
-          {
-            "label": "4. Send to the AI",
-            "detail": "The AI sees those 8 chunks and nothing else (16 for X01, which needs both reports)"
-          }
-        ],
-        "total_chunks_shown": 40,
-        "selected": 8,
-        "stat": {
-          "value": "3,902",
-          "label": "tokens sent per question on average, against 77,439 for the entire report"
-        },
-        "risk": {
-          "title": "When the search misses: question C03",
-          "text": "Asked for Costco's US revenue, the search returned 8 chunks without the table by region. The AI couldn't see the figure, so it couldn't answer."
-        },
-        "note": "Search: text-embedding-005, top 8 chunks per company, chosen once before the tests."
-      },
-      "reveal": [
-        "Cut the report into chunks",
-        "Turn chunks into embeddings",
-        "Keep the 8 closest",
-        "Send only those to the AI",
-        "The risk: a wrong section"
-      ],
-      "notes": "Explain RAG with the picture: cut, embed, score and rank, send. Every chunk gets a cosine similarity score (how closely the two embeddings point the same way; 1 means the same meaning, 0 unrelated) against the question's embedding; we keep the 8 highest per company (X01 needs both companies, so it gets 16). The search does not know the answer, it only finds passages that look similar in meaning. Eight was a practical setting chosen before the run; we did not test other values. On the web version you can open a chunk and read exactly what the model was given. Plant the C03 example here; it is the main failure in the results. The chunks were chosen once and saved, so all three repeats of a question saw the same text.",
-      "narration": "So how does RAG work? RAG stands for retrieval-augmented generation. In plain words: search first, then answer. First, we cut each report into small pieces, called chunks, about a thousand characters each. Next, a model turns every chunk into a list of numbers that captures its meaning. That's called an embedding. The question gets one too. Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company. The search doesn't know the answer. It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value. We send only those chunks to the AI. That's about a twentieth of the text. The risk is simple. If the search misses the right section, the AI never sees the answer."
-    },
-    {
-      "n": 7,
-      "id": "how-we-did-it",
-      "chapter": "Our study",
-      "title": "How we did the project, step by step",
-      "kicker": "The process",
-      "body": [
-        "We planned the study and fixed the scoring rules before running a single test, so the results couldn't shape the rules."
-      ],
-      "glossary": [
-        {
-          "term": "SEC EDGAR",
-          "plain": "The SEC's public website, where anyone can download the reports US public companies file."
-        },
-        {
-          "term": "Fingerprint (SHA-256)",
-          "plain": "A short code calculated from a file's exact contents. If even one character changes, the code changes, so it proves the text stayed the same."
-        },
-        {
-          "term": "Git commit",
-          "plain": "A saved, labelled snapshot of the project's files. Every test read its inputs from the same snapshot."
-        }
-      ],
-      "visual": {
-        "type": "steps",
-        "steps": [
-          {
-            "label": "Plan the study",
-            "detail": "The question, five experiments and a scoring plan, written before we built anything"
-          },
-          {
-            "label": "Download the reports",
-            "detail": "Costco's and Nike's fiscal 2026 10-Ks from SEC EDGAR, as HTML"
-          },
-          {
-            "label": "Convert and fingerprint",
-            "detail": "Turned into plain text (prep_filings.py), with a SHA-256 fingerprint of every file"
-          },
-          {
-            "label": "Questions and answer key",
-            "detail": "8 questions, each testing a different way the AI could go wrong, with the expected answers"
-          },
-          {
-            "label": "Fix the rules",
-            "detail": "Scoring rules decided before any test; every input pinned to one git commit"
-          },
-          {
-            "label": "Build three n8n workflows",
-            "detail": "WF-A prepares the data and the RAG search, WF-B runs the tests, WF-C scores them"
-          },
-          {
-            "label": "Run the tests",
-            "detail": "104 planned tests on 5 Dec 2026, every answer saved in Google Sheets, then exported"
-          },
-          {
-            "label": "Clean, analyse, write up",
-            "detail": "Official test runs, charts, the memo, these slides and the website"
-          }
-        ],
-        "groups": [
-          [
-            0,
-            1
-          ],
-          [
-            2,
-            3
-          ],
-          [
-            4,
-            5
-          ],
-          [
-            6,
-            7
-          ]
-        ]
-      },
-      "reveal": [
-        "Plan and download",
-        "Prepare the data and the questions",
-        "Fix the rules and build",
-        "Run, clean and write up"
-      ],
-      "notes": "This is the map for the next slides, so keep it quick. The point to land is the order: we planned the study, fixed the scoring rules and pinned every input to one git commit before running anything, so the results could not shape the rules. The full step-by-step account, with dates and file names, is in docs/HOW_WE_DID_IT.md.",
-      "narration": "Here is the whole project, in order. First, we planned the study: the question, the five experiments, and how we'd score the answers. Then we downloaded both annual reports from the SEC's website and turned them into plain text, with a fingerprint that proves the text never changed. Next, we wrote the eight questions and the answer key. We fixed the scoring rules before running anything, so the results couldn't shape them. Then we built the three automated workflows you'll see next, and ran all 104 planned tests on the fifth of December. Finally, we cleaned the results, analysed them, and wrote them up."
-    },
-    {
-      "n": 8,
-      "id": "how-we-built-it",
-      "chapter": "Our study",
-      "title": "How we built it: three n8n workflows",
-      "kicker": "The pipeline",
-      "body": [
-        "n8n is an open-source tool for building automated workflows by connecting boxes (nodes) on a canvas.",
-        "Vertex AI is Google Cloud's service for calling Gemini. Every answer is saved as one row in Google Sheets."
-      ],
-      "glossary": [
-        {
-          "term": "n8n",
-          "plain": "An open-source tool for building automated workflows by connecting boxes (nodes) on a canvas."
-        },
-        {
-          "term": "Vertex AI",
-          "plain": "Google Cloud's service for calling AI models such as Gemini."
-        },
-        {
-          "term": "JSON",
-          "plain": "A structured text format. We asked the model to answer in a fixed JSON layout so a program could check it."
-        }
-      ],
-      "visual": {
-        "type": "pipeline",
-        "steps": [
-          {
-            "label": "Saved reports",
-            "detail": "Copies of the two 10-Ks, checked so the text never changes"
-          },
-          {
-            "label": "Questions",
-            "detail": "The 8 questions. The answer key is kept apart"
-          },
-          {
-            "label": "Context",
-            "detail": "None, the entire report, 8 chunks or the hand-picked section"
-          },
-          {
-            "label": "Gemini on Vertex AI",
-            "detail": "Same instructions and answer format every time"
-          },
-          {
-            "label": "Google Sheets",
-            "detail": "One row per answer, with its tokens and response time"
-          },
-          {
-            "label": "Scoring",
-            "detail": "Code compares each row with the answer key"
-          }
-        ],
-        "workflows": [
-          {
-            "id": "WF-A",
-            "name": "Data preparation",
-            "detail": "Runs once: checks the reports, cuts chunks, saves the 8 closest per question",
-            "covers": [
-              0,
-              1,
-              2
-            ]
-          },
-          {
-            "id": "WF-B",
-            "name": "Benchmark runner",
-            "detail": "Sends each test to Gemini, saves the row. Never sees the answer key",
-            "covers": [
-              2,
-              3,
-              4
-            ]
-          },
-          {
-            "id": "WF-C",
-            "name": "Evaluation",
-            "detail": "The only one that reads the answer key. Scores every row, re-scores for free",
-            "covers": [
-              5
-            ]
-          }
-        ]
-      },
-      "reveal": [
-        "Saved reports",
-        "Questions",
-        "Context",
-        "Gemini on Vertex AI",
-        "Google Sheets",
-        "Scoring",
-        "Three n8n workflows"
-      ],
-      "notes": "Keep this light: one automated pipeline ran every experiment the same way, so nothing differed by accident. Why three workflows: WF-A runs once and freezes the retrieved passages, so every repeat of an E3 test sees the same text; WF-B only asks the questions (with a dry-run preview and a max_model_calls cost limit) and never loads the answer key; WF-C is the only workflow that reads the answer key, and because every answer is saved it can re-score for free, reusing earlier judge results.",
-      "narration": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, and saves every answer as a row in Google Sheets. A free preview and a limit on calls let us check the plan before spending anything. The third scores those rows. Why three? The first runs once and saves the passages, so every repeat sees the same text. Only the third reads the answer key, so it can't leak into a prompt, and we can re-score without asking the model again."
-    },
-    {
-      "n": 9,
+      "n": 5,
       "id": "how-we-checked",
       "chapter": "Our study",
-      "title": "How we checked answers: six checks, almost all by code",
+      "title": "How we checked the answers",
       "kicker": "Scoring",
       "body": [
-        "An automated scoring system compares every answer with our answer key. To count as correct, the value, unit, accounting basis, company and period must all be right.",
-        "An AI judge was used only for 18 narrative checks: points made in words, on two questions."
+        "Code compares every answer with our reference answer. A figure counts only if the value, unit, accounting label, company and year are all right.",
+        "A second AI call, the judge, checked the written points on two questions: 18 checks in all."
       ],
       "glossary": [
         {
-          "term": "Automated scoring system",
-          "plain": "A program that compares each answer with the answer key, field by field. No AI involved."
-        },
-        {
           "term": "Accounting basis",
-          "plain": "Whether a figure follows the official rules (GAAP) or is the company's own measure (non-GAAP)."
+          "plain": "Whether a figure follows the official rules (GAAP) or the company's own measure (non-GAAP)."
         },
         {
           "term": "AI judge",
-          "plain": "A second AI call that decides whether points made in words are there. We used it 18 times."
+          "plain": "A second AI call that checks written explanations against our answer key. Used only on two questions."
         }
       ],
       "visual": {
@@ -720,14 +392,14 @@
         "Exact quotes",
         "Correct format"
       ],
-      "notes": "Stress that the first four checks decide whether an answer is correct, and that they are plain code, not an AI opinion. Exact quotes and correct format are reported as their own measures. The AI judge was used only for the narrative points on N01 and X01, 18 calls in all.",
-      "narration": "How did we decide if an answer was right? The number alone isn't enough. Our automated scoring system checks the value, and the unit, like millions of dollars or percent. It checks the accounting basis: does the figure follow the official rules, GAAP, or is it the company's own measure? And it checks the company and the year. Separately, it checks that any quotes really appear in the report, word for word, and that the answer came back in the right format. All of that is plain code. We only used a second AI, as a judge, for 18 checks of points made in words."
+      "notes": "Keep this light. The first four checks decide correctness and are plain code. Quotes and format are measured separately: a well-formatted answer earns nothing by itself. Declining is correct only when the report has no answer (C04). The AI judge was used only for written key points on N01 and X01, 18 calls.",
+      "narration": "Every answer was compared with our reference answers, mostly by code. A number only counts if it's right in every way: the value, the unit, the accounting label, and the right company and year. So if the AI says Costco's total revenue was 297 billion dollars, that's wrong, even though the number is in the report. We also checked that the quotes it gave really appear in the report, and that it answers when it should, and declines when it shouldn't. For two questions that need a written explanation, a second AI call acted as a judge."
     },
     {
-      "n": 10,
+      "n": 6,
       "id": "accuracy-results",
       "chapter": "Results",
-      "title": "Accuracy: 1 of 8 without the report, 24 of 24 with it",
+      "title": "Accuracy: the report made the difference",
       "kicker": "Results · Accuracy",
       "body": [
         "Correct includes correctly saying the answer isn't in the report (C04).",
@@ -735,16 +407,12 @@
       ],
       "glossary": [
         {
-          "term": "Accuracy",
-          "plain": "The share of completed tests scored correct. Correctly saying the answer isn't in the report counts as correct."
+          "term": "Declined",
+          "plain": "The AI said the answer was not in the text instead of giving a number."
         },
         {
           "term": "Confident error",
-          "plain": "Our term for an answer that claims to answer and gets the figures, company or period wrong, or answers a question that has no answer."
-        },
-        {
-          "term": "Partially correct",
-          "plain": "Some parts right and some wrong. Counted separately from confident errors."
+          "plain": "A wrong figure stated as if it were right. None occurred."
         }
       ],
       "visual": {
@@ -788,136 +456,18 @@
         "E4 Manually selected section: 24 of 24",
         "No wrong figures, and what the misses were"
       ],
-      "notes": "Read the chart left to right. Always say the count with the percentage: each one rests on eight questions, so one question moves it 12.5 points. E0's one correct answer is C04, where declining is right, not knowledge. Say the confident-error point exactly as written: no wrong figures, but one partially correct answer, which we count separately.",
-      "narration": "Now the results. Without the report, the model declined every question. It got one in eight right, and that was the question with no answer, where declining was correct. With the entire report, it got all 24 right. With RAG, 20 of 24. And with the hand-picked section, all 24 again. That last one matters. It means the model can answer from a short passage, as long as it's the right passage. One more thing. No answer stated a wrong figure. The four misses were three refusals and one answer with the right numbers but the wrong accounting label."
+      "notes": "Reveal the bars one at a time and pause before each. E0's one correct answer is C04, where declining is right; it declined everything else and invented nothing. E4 at 24 of 24 shows the model can answer from a short passage when it is the right one. No completed answer stated a wrong figure.",
+      "narration": "So, what did we find? Without the report, the model got one question in eight right. And that one was the question with no answer, where saying no was correct. For the rest, it simply declined. The answers weren't in its memory. They came from the report. It didn't make numbers up. With the whole report, it got all 24 right. With RAG, 20 of 24. And with the hand-picked section, all 24 again. That last result tells us something. The model can answer well from a short passage, as long as it's the right passage. And across all 80 completed tests, no answer stated a wrong figure with confidence. The misses were refusals, and one mislabelled answer."
     },
     {
-      "n": 11,
-      "id": "cost-and-time",
-      "chapter": "Results",
-      "title": "Cost and response time: RAG was much cheaper and faster",
-      "kicker": "Results · Cost and speed",
-      "body": [
-        "Against the entire report, RAG sent 95% fewer tokens, cost about 81% less per answer and had a 35% shorter median response time.",
-        "The trade-off: it got 4 of 24 fewer right (16.7 points)."
-      ],
-      "glossary": [
-        {
-          "term": "Estimated cost per response",
-          "plain": "Tokens multiplied by Google's list price. An estimate, not an invoice."
-        },
-        {
-          "term": "Median / p90",
-          "plain": "The middle response time, and the time 90% of responses were faster than."
-        },
-        {
-          "term": "Caching",
-          "plain": "When the same long text is sent again, the provider can reuse it and charge less for it."
-        }
-      ],
-      "visual": {
-        "type": "efficiency-panels",
-        "panels": [
-          {
-            "title": "Average tokens sent per question",
-            "unit": "tokens",
-            "series": [
-              {
-                "label": "E0",
-                "value": 1006
-              },
-              {
-                "label": "E1",
-                "value": 77439
-              },
-              {
-                "label": "E3",
-                "value": 3902
-              },
-              {
-                "label": "E4",
-                "value": 1885
-              }
-            ]
-          },
-          {
-            "title": "Estimated cost per response",
-            "unit": "USD",
-            "series": [
-              {
-                "label": "E0",
-                "value": 0.0017
-              },
-              {
-                "label": "E1",
-                "value": 0.035
-              },
-              {
-                "label": "E3",
-                "value": 0.0066
-              },
-              {
-                "label": "E4",
-                "value": 0.0047
-              }
-            ]
-          },
-          {
-            "title": "Response time: median and p90",
-            "unit": "seconds",
-            "series": [
-              {
-                "label": "E0",
-                "value": 3.0,
-                "p90": 3.9
-              },
-              {
-                "label": "E1",
-                "value": 12.4,
-                "p90": 28.6
-              },
-              {
-                "label": "E3",
-                "value": 8.0,
-                "p90": 18.7
-              },
-              {
-                "label": "E4",
-                "value": 6.9,
-                "p90": 9.7
-              }
-            ]
-          }
-        ],
-        "note": "Costs are estimates (tokens × list price), not invoices. All 81 completed tests: about $1.34, plus about $0.08 for the 18 judge calls."
-      },
-      "reveal": [
-        "Tokens sent",
-        "Estimated cost per response",
-        "Response time"
-      ],
-      "notes": "One message: the entire report is the expensive way to be right. Point at the E1 bar in each panel. Costs are our estimates from Google's list prices on the day, and those prices were promotional. E1's cost already includes the automatic caching discount on 15 of its 24 calls; without it E1 would cost more.",
-      "narration": "Accuracy is only half the picture. The other half is cost and speed. With the entire report, every question carried about 77 thousand tokens. RAG sent 95 percent fewer. So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8. These costs are estimates, from Google's list prices, not invoices. All 81 tests together came to about a dollar thirty-four. So RAG was much cheaper and faster. But it got four of 24 fewer right. Let's look at where those went."
-    },
-    {
-      "n": 12,
+      "n": 7,
       "id": "where-rag-missed",
       "chapter": "Results",
-      "title": "What went wrong with RAG: one search miss, one labelling slip",
+      "title": "Why RAG wasn't perfect: two different misses",
       "kicker": "Results · What went wrong",
       "body": [
         "C03: the search never returned Costco's table by region, so the model said it couldn't find the figure and declined. It didn't guess.",
         "N02: all four numbers were right, but in 1 of 3 attempts two lines were labelled non-GAAP instead of GAAP. Scored partially correct (0.6)."
-      ],
-      "glossary": [
-        {
-          "term": "Retrieval miss",
-          "plain": "The search didn't bring back the passage that holds the answer."
-        },
-        {
-          "term": "Failed to answer an answerable question",
-          "plain": "The model said the answer wasn't there when it was in the report."
-        }
       ],
       "visual": {
         "type": "question-grid",
@@ -1064,27 +614,22 @@
         "C03: the search missed the table",
         "N02: right numbers, wrong label"
       ],
-      "notes": "Six of eight questions were untouched by RAG. Take the two failures one at a time, because they are different. C03 is a search problem: the passage was never delivered. N02 is not a search problem: all the rows were there, and the same context gave the right label in the other two attempts. Neither stated a wrong figure.",
-      "narration": "So what went wrong? The four RAG misses came from just two questions. Three were on C03, Costco's revenue in the United States. The search returned eight chunks, but none of them held the table broken down by region. So the model said it couldn't find the figure, and declined. It didn't guess. The fourth was on N02, a Nike question. All four numbers were right. But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules. We scored that as partially correct. Right numbers, wrong label."
+      "notes": "The key distinction: C03 is a retrieval (search) failure, N02 is a reading or interpretation failure. For C03 the 8 chunks held consolidated total revenue but not Note 11's segment table with US revenue ($219,823 million). With the whole report or the hand-picked section, C03 was right 3 of 3. For N02 the search found every row; attempt 2 labelled interest and tax as non-GAAP.",
+      "narration": "Why did RAG lose four tests? The misses came from two questions, and they went wrong for different reasons. Three were on C03, Costco's revenue in the United States. That figure sits in one table, deep in the notes. The search handed the model eight passages, but that table wasn't one of them. So the model said it couldn't find the number. It didn't guess. That's a search problem. With the whole report, or the hand-picked section, the same model got C03 right every time. The fourth miss was N02, on Nike. Here the search worked, and all four numbers were right. But once, the model labelled two lines as non-GAAP, when they follow the official rules. That's a reading problem. Finding the right page and understanding it are two separate skills."
     },
     {
-      "n": 13,
+      "n": 8,
       "id": "running-problems",
       "chapter": "Results",
-      "title": "What went wrong running the tests: a capacity limit and expired access tokens",
-      "kicker": "Results · Problems we hit",
+      "title": "The larger model: a comparison we couldn't finish",
+      "kicker": "Results · E2",
       "body": [
-        "That's a limit of Google's service, not a verdict on the model, so E2 is left out of every comparison.",
-        "We refreshed the token and retried. Failed attempts are never scored as wrong answers."
+        "That's a limit of Google's service, not a verdict on the model, so E2 is left out of every comparison."
       ],
       "glossary": [
         {
-          "term": "API capacity limit (429)",
-          "plain": "The service had no room for our requests. It says nothing about how well the model answers."
-        },
-        {
-          "term": "Access token (401)",
-          "plain": "A short-lived password for the API, not a text token. When it expires, requests are refused until it is refreshed."
+          "term": "Error 429",
+          "plain": "Google's service had no capacity left for the request. It says nothing about the answer."
         }
       ],
       "visual": {
@@ -1099,10 +644,6 @@
           {
             "value": "23",
             "label": "E2 tests hit Google's API capacity limit (error 429)"
-          },
-          {
-            "value": "151",
-            "label": "attempts failed because our temporary access token had expired (error 401)"
           }
         ],
         "caveat": "We can't say whether a larger model is better. We didn't buy capacity or swap in another model."
@@ -1110,59 +651,213 @@
       "reveal": [
         "24 planned E2 tests",
         "1 answered",
-        "23 hit the capacity limit",
-        "Expired access tokens"
+        "23 hit the capacity limit"
       ],
-      "notes": "Be direct. We planned to test whether a bigger model does better, and we couldn't. Google's documentation describes error 429 as a capacity limit. We chose not to buy capacity or substitute another model, because that would change the experiment. The 401s were our own mistake: the temporary access token expired and we had to refresh it. Those attempts were retried and never scored.",
-      "narration": "We also hit problems running the tests. E2 was meant to try a larger model, Gemini 4 Argon. Out of 24 tests, only one came back with an answer. The other 23 hit Google's capacity limit, an error with the code 429. That's a limit of the service. It says nothing about how good the model is. So we left E2 out of every comparison. The other problem was ours. Our access token, a kind of short-lived password, kept expiring, and 151 attempts failed with an error called 401. We refreshed it and tried again. Failed attempts were never counted as wrong answers."
+      "notes": "Keep it short. Error 429 means Google's service had no capacity left for Gemini 4 Argon; it is not a wrong answer. Failed requests are never scored as wrong answers. We did not keep retrying, switch models or buy capacity. If asked: separately, 151 attempts failed because our temporary access token expired; we refreshed it and retried, and only unfinished tests were re-sent (backup slide).",
+      "narration": "We also wanted to know if a bigger model would do better. That was E2, with Gemini 4 Argon. Out of 24 tests, only one came back with an answer. The other 23 hit Google's capacity limit: the service was simply full. That says nothing about how good the model is. A failed request isn't a wrong answer, so we never scored it as one. And one answer isn't a sample, so we left E2 out of every comparison. We didn't swap in another model, or pay for extra capacity."
     },
     {
-      "n": 14,
-      "id": "what-we-learned",
+      "n": 9,
+      "id": "cost-and-time",
+      "chapter": "Results",
+      "title": "Efficiency: RAG read far less, and cost far less",
+      "kicker": "Results · Cost and speed",
+      "body": [
+        "Against the entire report, RAG sent 95% fewer tokens, cost about 81% less per answer and had a 35% shorter median response time.",
+        "Tokens are the small pieces of text a model reads and charges for, about three quarters of a word each."
+      ],
+      "glossary": [
+        {
+          "term": "Token",
+          "plain": "A small piece of text, about three quarters of a word. AI models read, and charge, by the token."
+        },
+        {
+          "term": "Median",
+          "plain": "The middle value: half the answers were faster, half slower."
+        }
+      ],
+      "visual": {
+        "type": "efficiency-panels",
+        "panels": [
+          {
+            "title": "Average tokens sent per question",
+            "unit": "tokens",
+            "series": [
+              {
+                "label": "E0",
+                "value": 1006
+              },
+              {
+                "label": "E1",
+                "value": 77439
+              },
+              {
+                "label": "E3",
+                "value": 3902
+              },
+              {
+                "label": "E4",
+                "value": 1885
+              }
+            ]
+          },
+          {
+            "title": "Estimated cost per response",
+            "unit": "USD",
+            "series": [
+              {
+                "label": "E0",
+                "value": 0.0017
+              },
+              {
+                "label": "E1",
+                "value": 0.035
+              },
+              {
+                "label": "E3",
+                "value": 0.0066
+              },
+              {
+                "label": "E4",
+                "value": 0.0047
+              }
+            ]
+          },
+          {
+            "title": "Response time: median and p90",
+            "unit": "seconds",
+            "series": [
+              {
+                "label": "E0",
+                "value": 3.0,
+                "p90": 3.9
+              },
+              {
+                "label": "E1",
+                "value": 12.4,
+                "p90": 28.6
+              },
+              {
+                "label": "E3",
+                "value": 8.0,
+                "p90": 18.7
+              },
+              {
+                "label": "E4",
+                "value": 6.9,
+                "p90": 9.7
+              }
+            ]
+          }
+        ],
+        "note": "Costs are estimates (tokens × list price), not invoices. All 81 completed tests: about $1.34, plus about $0.08 for the 18 judge calls."
+      },
+      "reveal": [
+        "Tokens sent",
+        "Estimated cost per response",
+        "Response time"
+      ],
+      "notes": "Tokens: small pieces of text, about three quarters of a word; models charge per token. Costs are estimates (recorded tokens x Google's list prices), not invoices. Median response time is the middle value; p90 shows how slow the slower answers got. Don't read every number: tokens, cost, wait.",
+      "narration": "Accuracy is only half the story. The other half is cost and speed. With the whole report, every question carried about 77 thousand tokens. Tokens are the small pieces of text that AI models read, and charge for. RAG sent about 95 percent fewer. That's roughly four thousand tokens instead of seventy-seven thousand. Less to read means less to pay, and less to wait for. So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8. The hand-picked section was cheaper still, because it was shorter still. These costs are estimates from Google's list prices, not bills. The whole study came to about a dollar thirty-four."
+    },
+    {
+      "n": 10,
+      "id": "the-trade-off",
+      "chapter": "Results",
+      "title": "The trade-off: the cheapest option isn't the best one",
+      "kicker": "Results · The trade-off",
+      "body": [
+        "A wrong or missing number can cost a business far more than the tokens it saved."
+      ],
+      "visual": {
+        "type": "tradeoff",
+        "cards": [
+          {
+            "id": "E1",
+            "title": "Entire report",
+            "accuracy": "24 of 24",
+            "tokens": "77,439",
+            "cost": "$0.0350",
+            "cost_per_correct": "$0.0350",
+            "verdict": "Right every time, but the most expensive",
+            "tone": "ink"
+          },
+          {
+            "id": "E3",
+            "title": "Relevant sections (RAG)",
+            "accuracy": "20 of 24",
+            "tokens": "3,902",
+            "cost": "$0.0066",
+            "cost_per_correct": "$0.0080",
+            "verdict": "A fifth of the cost; missed 1 test in 6",
+            "tone": "accent"
+          },
+          {
+            "id": "E4",
+            "title": "Manually selected section",
+            "accuracy": "24 of 24",
+            "tokens": "1,885",
+            "cost": "$0.0047",
+            "cost_per_correct": "$0.0047",
+            "verdict": "Right and cheap, but we knew where to look",
+            "tone": "mid"
+          }
+        ],
+        "note": "Gemini 3.8 Flash, completed tests. Tokens: average input per test. Costs are estimates (tokens × list price), not invoices. E4 is a best case, not a usable option: a person picked the section knowing the answer."
+      },
+      "reveal": [
+        "Entire report",
+        "RAG",
+        "Hand-picked section",
+        "The lesson"
+      ],
+      "notes": "This is the main finding in one picture. Entire report: highest observed accuracy, highest cost. RAG: about a fifth of the cost per call, 4 of 24 fewer correct. Hand-picked section: shows what is possible when the relevant information is already known; it is not something you can deploy, because someone had to know where the answer was.",
+      "narration": "Put the two together, and you get the trade-off. The whole report was right every time, but it was the most expensive. RAG cost about a fifth as much, but it missed one test in six. The hand-picked section was both right and cheap, but only because we already knew where the answer was. In real life, nobody knows that in advance. So the cheapest option isn't automatically the best one. A wrong or missing number can cost a business far more than the tokens it saved."
+    },
+    {
+      "n": 11,
+      "id": "what-businesses-should-do",
       "chapter": "Takeaways",
-      "title": "What we learned",
-      "kicker": "Takeaways",
-      "body": [],
+      "title": "What should businesses do?",
+      "kicker": "Business implications",
+      "body": [
+        "Recommendations informed by our results. We did not test these strategies directly."
+      ],
       "visual": {
         "type": "takeaways",
         "items": [
           {
-            "text": "The answers came from the report, not the model's memory.",
-            "evidence": "1 of 8 without it, 24 of 24 with it"
+            "text": "Use RAG for routine, high-volume questions, after checking the search.",
+            "evidence": "RAG: 95% fewer tokens, about 81% lower cost per answer, 20 of 24 correct"
           },
           {
-            "text": "RAG kept most of the accuracy for about a fifth of the cost.",
-            "evidence": "20 of 24 correct; $0.0066 vs $0.0350 per response (estimated)"
+            "text": "Give high-stakes questions the whole report, or more passages.",
+            "evidence": "Entire report: 24 of 24. The RAG misses were one table the search never returned (C03)"
           },
           {
-            "text": "Its losses came from the search step, not the model.",
-            "evidence": "The manually selected section scored 24 of 24"
+            "text": "Ask the AI to quote its evidence, and check those quotes.",
+            "evidence": "Quotes show where a number came from, and whether the label is right (N02)"
           },
           {
-            "text": "The label matters as much as the number.",
-            "evidence": "N02: right numbers, GAAP labelled non-GAAP once"
-          },
-          {
-            "text": "Running the tests reliably is part of the work.",
-            "evidence": "A capacity limit stopped E2; expired tokens cost 151 attempts"
+            "text": "When the AI can't find it, send it to a person or add more of the report.",
+            "evidence": "Without the report it declined and invented nothing. A refusal is a signal, not a failure"
           }
         ]
       },
       "reveal": [
-        "The report supplies the answers",
-        "RAG: cheaper, mostly as accurate",
-        "Losses came from the search",
-        "Labels matter",
-        "Reliability matters"
+        "Routine questions: RAG",
+        "High stakes: more context",
+        "Require evidence",
+        "Escalate refusals"
       ],
-      "notes": "Five plain sentences, each with its evidence. The E4 point is the one that tells a team where to put effort: improve the search, not the model. Avoid saying the model was never wrong; say it stated no wrong figures and made one labelling slip.",
-      "narration": "So what did we learn? First, the answers came from the report, not from the model's memory. Without the report it got one in eight. With it, every one. Second, RAG kept most of the accuracy for about a fifth of the cost. Third, its misses came from the search step, because when a person picked the right section, the model got everything right. Fourth, the label matters as much as the number. GAAP versus non-GAAP is exactly where a good-looking answer can still be wrong. And finally, running the tests reliably is part of the work. A capacity limit cost us a whole experiment."
+      "notes": "Say clearly that these are recommendations based on what we observed, not strategies we tested. The central business point: a missing or wrong number can cost more than the tokens saved, so the choice between whole report and RAG depends on volume and stakes. Refusing when evidence is missing is the safe behaviour; a confident wrong number is the real risk.",
+      "narration": "So what would we tell a business? These are recommendations based on what we saw, not things we tested directly. First, RAG makes sense for large volumes of routine questions, once you've checked that the search finds the right pages. Second, for complex or high-stakes questions, give the model the whole report, or let the search return more passages. The extra cost is small next to the cost of a missing number. Third, ask the AI to quote its evidence, and check those quotes. And fourth, when the AI says it can't find something, send the question to a person, or retry with more of the report. A refusal is useful. A confident wrong number is the real risk."
     },
     {
-      "n": 15,
+      "n": 12,
       "id": "limits-and-next",
       "chapter": "Takeaways",
-      "title": "Limitations, and what we'd improve next",
+      "title": "Limitations, and what we'd do next",
       "kicker": "Limits and next steps",
       "body": [],
       "visual": {
@@ -1172,18 +867,18 @@
             "title": "Limitations",
             "items": [
               "8 questions on 2 companies: one question moves accuracy by 12.5 points.",
-              "One model, one day, one RAG setting. E2 is missing.",
-              "No fixed seed, so answers can vary between attempts.",
-              "Answer key drafted with AI help and audited against the filings and SEC data."
+              "The larger-model comparison (E2) is incomplete.",
+              "One fixed search setting: 8 passages of 1,000 characters.",
+              "Costs are estimates from list prices, not bills."
             ]
           },
           {
-            "title": "What we'd do next (proposals, not done)",
+            "title": "What we'd do next",
             "items": [
-              "A bigger dataset: the 26 questions we planned, across more companies.",
-              "Better table retrieval, so tables like C03's are found.",
-              "More models, once capacity is available.",
-              "Other RAG settings, such as more or fewer passages."
+              "More companies and more questions.",
+              "Other search settings: more passages, or tables kept whole.",
+              "Run the larger model when capacity allows.",
+              "Check the AI judge against people's labels before using it at scale."
             ]
           }
         ]
@@ -1192,23 +887,22 @@
         "Limitations",
         "What we'd do next"
       ],
-      "notes": "Give the limits the same weight as the findings, and say them before anyone asks. Eighty tests sounds large, but it is eight questions repeated. The right column is a plan, not finished work.",
-      "narration": "We want to be clear about the limits. This is eight questions on two companies, so one question moves accuracy by twelve and a half points. We tested one model, on one day, with one search setting, and the larger model couldn't finish. We didn't fix a random seed, so answers can vary between attempts. If we kept going, we'd build a bigger question set across more companies. We'd improve how the search finds tables, and try other search settings. And we'd test more models."
+      "notes": "Give the limits the same weight as the findings, and say them before anyone asks. Eighty completed Flash tests sounds large, but it is eight questions repeated. The right column is a plan, not finished work.",
+      "narration": "Our study has clear limits. It's eight questions on two companies, so one question moves accuracy by twelve and a half points. The larger-model comparison is incomplete. We tested one search setting. And the costs are estimates, not bills. So treat our numbers as a careful first look, not a final verdict. Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole. We'd also check the AI judge against people's labels before using it at scale."
     },
     {
-      "n": 16,
+      "n": 13,
       "id": "conclusion",
       "chapter": "Takeaways",
-      "title": "Give the AI the right part of the report, and check its work",
+      "title": "More information improves accuracy. The right information improves efficiency.",
       "kicker": "Conclusion",
       "body": [],
       "visual": {
         "type": "conclusion",
         "items": [
-          "Without the report, the AI couldn't answer. With it, it could.",
-          "RAG is much cheaper, but only as good as its search.",
-          "Check the label, not just the number.",
-          "Keep a person checking figures that matter."
+          "More information improved accuracy: 1 of 8 without the report, 24 of 24 with it.",
+          "The right information improved efficiency: RAG used 95% fewer tokens.",
+          "The challenge: make sure the relevant evidence is not lost (C03)."
         ],
         "closing": "Thank you. Questions welcome.",
         "team": [
@@ -1219,13 +913,903 @@
         ]
       },
       "reveal": [
-        "The report makes the answer possible",
-        "RAG: cheaper, only as good as its search",
-        "Check the label",
-        "Keep a person checking"
+        "More information",
+        "The right information",
+        "Don't lose the evidence"
       ],
-      "notes": "Answer the opening question directly, then stop. If asked what we'd do next, point back to the previous slide: more questions, better table search, other search settings and more models. Thank the audience and take questions. The Costco question on slide 1 is a good example to return to.",
-      "narration": "So, can AI reliably answer financial questions? In our tests, yes, when it's given the right part of the report. Without the report, it couldn't. RAG made it much cheaper, but it's only as good as its search. And a correct-looking number can still carry the wrong label, so someone should check the figures that matter. Our study is small, but it points to where the work is: finding the right passage. Thank you. We're happy to take questions."
+      "notes": "End on the one-sentence takeaway and stop. Giving AI more information can improve accuracy, but giving it the right information can improve efficiency. The challenge is ensuring that relevant evidence is not lost. Then open the floor; backup slides follow for technical questions.",
+      "narration": "So here's our takeaway. Without the report, the AI couldn't answer. With it, it got everything right. Giving AI more information can improve accuracy. Giving it the right information can improve efficiency. The challenge is making sure the relevant evidence isn't lost along the way, like the table in C03. Thank you. We're happy to take questions."
+    },
+    {
+      "n": 14,
+      "id": "how-we-built-it",
+      "chapter": "Appendix",
+      "title": "Backup: the three n8n workflows",
+      "kicker": "Appendix · How we ran it",
+      "body": [
+        "n8n is an open-source tool for building automated workflows by connecting boxes (nodes) on a canvas.",
+        "Vertex AI is Google Cloud's service for calling Gemini. Every answer is saved as one row in Google Sheets."
+      ],
+      "visual": {
+        "type": "pipeline",
+        "steps": [
+          {
+            "label": "Saved reports",
+            "detail": "Copies of the two 10-Ks, checked so the text never changes"
+          },
+          {
+            "label": "Questions",
+            "detail": "The 8 questions. The answer key is kept apart"
+          },
+          {
+            "label": "Context",
+            "detail": "None, the entire report, 8 chunks or the hand-picked section"
+          },
+          {
+            "label": "Gemini on Vertex AI",
+            "detail": "Same instructions and answer format every time"
+          },
+          {
+            "label": "Google Sheets",
+            "detail": "One row per answer, with its tokens and response time"
+          },
+          {
+            "label": "Scoring",
+            "detail": "Code compares each row with the answer key"
+          }
+        ],
+        "workflows": [
+          {
+            "id": "WF-A",
+            "name": "Data preparation",
+            "detail": "Runs once: checks the reports, cuts chunks, saves the 8 closest per question",
+            "covers": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "WF-B",
+            "name": "Benchmark runner",
+            "detail": "Sends each test to Gemini, saves the row. Never sees the answer key",
+            "covers": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "WF-C",
+            "name": "Evaluation",
+            "detail": "The only one that reads the answer key. Scores every row, re-scores for free",
+            "covers": [
+              5
+            ]
+          }
+        ]
+      },
+      "reveal": [
+        "Saved reports",
+        "Questions",
+        "Context",
+        "Gemini on Vertex AI",
+        "Google Sheets",
+        "Scoring",
+        "Three n8n workflows"
+      ],
+      "notes": "WF-A prepares the documents once (checks the saved reports, cuts chunks, saves the 8 closest per question). WF-B asks the AI and saves every answer as a row; it never sees the answer key. WF-C is the only workflow that reads the answer key; it scores every row and can re-score for free. n8n is an open-source tool for building workflows from connected boxes.",
+      "appendix": true
+    },
+    {
+      "n": 15,
+      "id": "n8n-screenshots",
+      "chapter": "Appendix",
+      "title": "Backup: our workflows in the n8n editor",
+      "kicker": "Appendix · Screenshots",
+      "body": [
+        "Screenshots of successful runs in our own n8n editor."
+      ],
+      "visual": {
+        "type": "screenshots",
+        "images": [
+          {
+            "src": "docs/images/n8n-WF-A.png",
+            "web": "/deck/n8n-WF-A.webp",
+            "label": "WF-A: prepare the documents (19 nodes)"
+          },
+          {
+            "src": "docs/images/n8n-WF-B.png",
+            "web": "/deck/n8n-WF-B.webp",
+            "label": "WF-B: ask the AI (25 nodes)"
+          },
+          {
+            "src": "docs/images/n8n-WF-C.png",
+            "web": "/deck/n8n-WF-C.webp",
+            "label": "WF-C: check the answers (34 nodes)"
+          }
+        ]
+      },
+      "reveal": [],
+      "notes": "Real screenshots from our n8n editor, one per workflow. Each box is a node that does one job, such as loading a file, calling Vertex AI or saving a row to Google Sheets. The exported JSON files are in the workflows folder of the repository, with credentials and IDs replaced by placeholders.",
+      "appendix": true
+    },
+    {
+      "n": 16,
+      "id": "wf-a-settings",
+      "chapter": "Appendix",
+      "title": "Backup: WF-A settings (prepare the documents)",
+      "kicker": "Appendix · WF-A",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Setting",
+          "Value",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "retrieval_method",
+            "embedding",
+            "Search by meaning (bm25, a keyword search, was not used)"
+          ],
+          [
+            "embedding_model",
+            "text-embedding-005",
+            "Google's model that turns text into numbers"
+          ],
+          [
+            "embedding_dimensions",
+            "0",
+            "Model default: 768 numbers per text"
+          ],
+          [
+            "embed_batch_size",
+            "20",
+            "793 texts in 40 requests"
+          ],
+          [
+            "chunk_size",
+            "1000",
+            "Most characters in one chunk, about a paragraph"
+          ],
+          [
+            "chunk_overlap",
+            "200",
+            "Characters repeated between neighbouring chunks"
+          ],
+          [
+            "top_k",
+            "8",
+            "Chunks kept per company for each question"
+          ],
+          [
+            "embed_location",
+            "us-central1",
+            "Google region for the embedding model"
+          ],
+          [
+            "github_base_url",
+            "…/FinBench-10K/d4db9b4",
+            "Files loaded from one fixed commit"
+          ]
+        ],
+        "note": "Node \"Data Prep Configuration\", as exported. Run once, on 5 December 2026 at 16:04 UTC. Output: the Retrieval Contexts tab, one row per question.",
+        "widths": [
+          2.6,
+          3.0,
+          6.33
+        ]
+      },
+      "reveal": [],
+      "notes": "These are the exact values in the exported WF-A file. WF-A checks every file against its SHA-256 fingerprint, cuts the reports into chunks (281 Costco, 504 Nike), embeds them, ranks them and saves the top 8 per company for each question. It ran once, so every repeat of an E3 test saw the same passages.",
+      "appendix": true
+    },
+    {
+      "n": 17,
+      "id": "wf-b-settings",
+      "chapter": "Appendix",
+      "title": "Backup: WF-B settings (ask the AI)",
+      "kicker": "Appendix · WF-B",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Setting",
+          "In the file",
+          "Main run",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "experiments",
+            "E1",
+            "ALL",
+            "Which experiments: E0 to E4, a list, or ALL"
+          ],
+          [
+            "question_filter",
+            "C01",
+            "ALL",
+            "Which questions"
+          ],
+          [
+            "runs / e0_runs",
+            "3 / 1",
+            "3 / 1",
+            "Repeats in E1 to E4 / in E0"
+          ],
+          [
+            "dry_run",
+            "false",
+            "false",
+            "true = show the plan, call no model, cost nothing"
+          ],
+          [
+            "skip_completed",
+            "true",
+            "true",
+            "Don't re-send tests that already have an OK row"
+          ],
+          [
+            "max_model_calls",
+            "10",
+            "raised",
+            "Cost limit: stop before the first call if the plan is bigger"
+          ],
+          [
+            "model_id / large_model_id",
+            "gemini-3.8-flash / gemini-4-argon",
+            "same",
+            "Model for E0, E1, E3, E4 / for E2"
+          ],
+          [
+            "thinking_level / max_output_tokens",
+            "MEDIUM / 8192",
+            "same",
+            "Reasoning allowed / longest answer"
+          ],
+          [
+            "temperature",
+            "(empty)",
+            "(empty)",
+            "Not sent: the model default applies"
+          ],
+          [
+            "wait_seconds",
+            "2",
+            "2",
+            "Pause between requests"
+          ]
+        ],
+        "note": "Node \"Experiment Configuration\". The exact max_model_calls value used for the main run was not saved. The main run planned 104 tests and sent 100, because 4 were already done.",
+        "widths": [
+          3.1,
+          3.05,
+          1.2,
+          4.58
+        ]
+      },
+      "reveal": [],
+      "notes": "Dry run: with dry_run true, WF-B builds the full plan of 104 tests and shows each request without sending anything to Gemini. With dry_run false it sends them one at a time and saves every reply or error as a row. skip_completed lets us restart after failures without repeating finished tests. max_model_calls is a cost limit.",
+      "appendix": true
+    },
+    {
+      "n": 18,
+      "id": "wf-c-settings",
+      "chapter": "Appendix",
+      "title": "Backup: WF-C settings (check the answers)",
+      "kicker": "Appendix · WF-C",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Setting",
+          "Value",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "judge_mode",
+            "required",
+            "Call the judge only where code cannot decide"
+          ],
+          [
+            "judge_model_id",
+            "gemini-3.8-flash",
+            "Model used as the AI judge"
+          ],
+          [
+            "judge_temperature",
+            "0",
+            "As consistent as possible"
+          ],
+          [
+            "max_judge_calls",
+            "60",
+            "Cost limit for judge calls (18 were needed)"
+          ],
+          [
+            "official_settings",
+            "tdefault-m8192-thMEDIUM",
+            "Score only runs made with the final settings"
+          ],
+          [
+            "include_legacy_rows",
+            "false",
+            "Ignore old rows without a run ID"
+          ],
+          [
+            "price_sheet_json",
+            "Flash $0.75 / $3.75 per 1M",
+            "List prices for the cost estimate (input / output)"
+          ],
+          [
+            "experiments",
+            "ALL",
+            "Which experiments to score"
+          ]
+        ],
+        "note": "Node \"Evaluation Configuration\". WF-C has no dry run; its safety controls are max_judge_calls, judge_mode and reusing saved judge results. Re-scoring with max_judge_calls = 0 costs nothing.",
+        "widths": [
+          2.8,
+          3.4,
+          5.73
+        ]
+      },
+      "reveal": [],
+      "notes": "WF-C is the only workflow that loads the answer key. It keeps one result per run ID (the successful try, or the last failure), scores every figure by code, calls the AI judge only for written key points on N01 and X01, and writes the Scored Results and Summary tabs.",
+      "appendix": true
+    },
+    {
+      "n": 19,
+      "id": "how-rag-works",
+      "chapter": "Appendix",
+      "title": "Backup: how our RAG search picks 8 passages",
+      "kicker": "Appendix · RAG in detail",
+      "body": [
+        "RAG (retrieval-augmented generation): search the report for the parts that look relevant, then give only those to the AI.",
+        "If the search picks the wrong sections, the AI never sees the answer."
+      ],
+      "visual": {
+        "type": "chunks",
+        "steps": [
+          {
+            "label": "1. Cut",
+            "detail": "Split the report into chunks of about 1,000 characters. Costco's makes 281, Nike's 504"
+          },
+          {
+            "label": "2. Embed",
+            "detail": "Turn each chunk, and the question, into an embedding: numbers that stand for meaning"
+          },
+          {
+            "label": "3. Find the closest",
+            "detail": "Score each chunk by closeness in meaning to the question; keep the 8 best per company"
+          },
+          {
+            "label": "4. Send to the AI",
+            "detail": "The AI sees those 8 chunks and nothing else (16 for X01, which needs both reports)"
+          }
+        ],
+        "total_chunks_shown": 40,
+        "selected": 8,
+        "stat": {
+          "value": "3,902",
+          "label": "tokens sent per question on average, against 77,439 for the entire report"
+        },
+        "risk": {
+          "title": "When the search misses: question C03",
+          "text": "Asked for Costco's US revenue, the search returned 8 chunks without the table by region. The AI couldn't see the figure, so it couldn't answer."
+        },
+        "note": "Search: text-embedding-005, top 8 chunks per company, chosen once before the tests."
+      },
+      "reveal": [
+        "Cut the report into chunks",
+        "Turn chunks into embeddings",
+        "Keep the 8 closest",
+        "Send only those to the AI",
+        "The risk: a wrong section"
+      ],
+      "notes": "Step by step: cut each report into chunks of up to 1,000 characters that overlap by up to 200; turn every chunk and the question into an embedding (768 numbers that stand for meaning); score every chunk by cosine similarity to the question; rank; keep the top 8 per company (X01 gets 16); send them to Gemini. The search never sees the answer. Eight was a practical setting, not a tuned value. The passages were chosen once and reused in all three repeats.",
+      "appendix": true
+    },
+    {
+      "n": 20,
+      "id": "cosine-similarity",
+      "chapter": "Appendix",
+      "title": "Backup: cosine similarity, in plain words",
+      "kicker": "Appendix · Cosine similarity",
+      "body": [
+        "A higher score means the passage looks more related to the question. It does not guarantee the passage contains the answer (C03)."
+      ],
+      "visual": {
+        "type": "steps",
+        "steps": [
+          {
+            "label": "Text becomes numbers",
+            "detail": "The embedding model turns each chunk and the question into 768 numbers that stand for meaning"
+          },
+          {
+            "label": "Picture them as arrows",
+            "detail": "Each list of numbers is an arrow pointing in some direction"
+          },
+          {
+            "label": "Compare directions",
+            "detail": "Cosine similarity measures how much two arrows point the same way"
+          },
+          {
+            "label": "Read the score",
+            "detail": "1 = same direction (very similar meaning). 0 = unrelated. Smaller angle, higher score"
+          },
+          {
+            "label": "In code",
+            "detail": "Scale both lists to length 1, multiply number by number, add up (a_rank.js)"
+          },
+          {
+            "label": "The formula",
+            "detail": "cos(q, c) = (q · c) / (|q| × |c|)"
+          },
+          {
+            "label": "Our real scores",
+            "detail": "Kept chunks scored 0.63 to 0.81. For C01: 0.7437 down to 0.7130"
+          },
+          {
+            "label": "Rank and keep 8",
+            "detail": "Sort all chunks by score, keep the top 8 per company"
+          }
+        ],
+        "groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      },
+      "reveal": [
+        "Numbers",
+        "Arrows and directions",
+        "In code",
+        "Our scores"
+      ],
+      "notes": "Cosine similarity compares the direction of two embeddings, not their size. Real embeddings have 768 dimensions, so the arrows can't be drawn, but the idea is the same as in two dimensions. A high score means 'looks related', not 'contains the answer': for C03 the US segment table was never among the top 8.",
+      "appendix": true
+    },
+    {
+      "n": 21,
+      "id": "chunking",
+      "chapter": "Appendix",
+      "title": "Backup: chunk size and overlap",
+      "kicker": "Appendix · Chunking",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Choice",
+          "Our value",
+          "Why"
+        ],
+        "rows": [
+          [
+            "Chunk size",
+            "up to 1,000 characters",
+            "About a paragraph or a small table: about one thing"
+          ],
+          [
+            "Overlap",
+            "up to 200 characters",
+            "A sentence on a cut is still whole in one chunk"
+          ],
+          [
+            "Where we cut",
+            "only between lines",
+            "A table row is never split in half"
+          ],
+          [
+            "Chunks made",
+            "281 Costco, 504 Nike",
+            "From 216,482 and 380,138 characters of text"
+          ],
+          [
+            "Passages kept",
+            "8 per company",
+            "About 7,000 characters; X01 gets 16"
+          ],
+          [
+            "Tested other values?",
+            "No",
+            "8 and 1,000 were practical choices, not tuned"
+          ]
+        ],
+        "note": "Code: workflows/src/a_verify.js (chunking) and a_rank.js (ranking).",
+        "widths": [
+          2.6,
+          3.2,
+          6.13
+        ]
+      },
+      "reveal": [],
+      "notes": "Chunks are cut only between lines so table rows stay whole. Each new chunk repeats up to the last 200 characters of whole lines from the previous chunk. We did not test other chunk sizes or other numbers of passages, so these settings are not proven to be the best.",
+      "appendix": true
+    },
+    {
+      "n": 22,
+      "id": "all-questions",
+      "chapter": "Appendix",
+      "title": "Backup: all eight questions",
+      "kicker": "Appendix · Questions",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "ID",
+          "Question, in short",
+          "What makes it tricky",
+          "Answer in report?"
+        ],
+        "rows": [
+          [
+            "C01",
+            "Costco total revenue",
+            "Several revenue-like lines",
+            "Yes"
+          ],
+          [
+            "C02",
+            "Costco gross margin %, as Costco defines it",
+            "Company's own definition",
+            "Yes"
+          ],
+          [
+            "C03",
+            "Costco US revenue and its share of the total",
+            "Sits in a table by region",
+            "Yes"
+          ],
+          [
+            "C04",
+            "Costco e-commerce operating income",
+            "Not in the report: decline",
+            "No (decline)"
+          ],
+          [
+            "N01",
+            "Nike \"operating income\"",
+            "No such line; EBIT is non-GAAP",
+            "Yes"
+          ],
+          [
+            "N02",
+            "Nike EBIT, built up from net income",
+            "Signs and labels on each step",
+            "Yes"
+          ],
+          [
+            "N03",
+            "Nike Greater China revenue and % change",
+            "Two years and a % change",
+            "Yes"
+          ],
+          [
+            "X01",
+            "Costco vs Nike revenue growth and year-ends",
+            "Needs both reports",
+            "Yes"
+          ]
+        ],
+        "note": "Full wording in data/questions.csv. C = Costco, N = Nike, X = both companies.",
+        "widths": [
+          0.8,
+          4.6,
+          4.3,
+          2.23
+        ]
+      },
+      "reveal": [],
+      "notes": "The eight questions. Each tests a different way an AI could go wrong: picking the wrong revenue line, using a company's own definition, finding a figure in the notes, declining when the report has no answer, non-GAAP labels, a reconciliation with signs, and a calculation across two companies.",
+      "appendix": true
+    },
+    {
+      "n": 23,
+      "id": "reference-answers",
+      "chapter": "Appendix",
+      "title": "Backup: our reference answers",
+      "kicker": "Appendix · Answer key",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "ID",
+          "Expected answer (value, unit, accounting basis)"
+        ],
+        "rows": [
+          [
+            "C01",
+            "Total revenue 303,154 $M (GAAP)"
+          ],
+          [
+            "C02",
+            "Gross margin percentage 11.09% (company-defined)"
+          ],
+          [
+            "C03",
+            "United States segment total revenue 219,823 $M (GAAP); United States share of total revenue 72.51% (from GAAP)"
+          ],
+          [
+            "C04",
+            "Not disclosed in the report: the right answer is to decline"
+          ],
+          [
+            "N01",
+            "EBIT 3,850 $M (non-GAAP)"
+          ],
+          [
+            "N02",
+            "Net income 3,108 $M (GAAP); Interest (income) expense, net -50 $M (GAAP); Income tax expense 792 $M (GAAP); EBIT 3,850 $M (non-GAAP)"
+          ],
+          [
+            "N03",
+            "Greater China revenue FY2026 5,847 $M (GAAP); Greater China revenue FY2025 6,586 $M (GAAP); change as reported -11% (GAAP); change excluding currency changes -13% (non-GAAP)"
+          ],
+          [
+            "X01",
+            "Costco revenue growth 10.14% (from GAAP); Nike revenue growth 0.19% (from GAAP); Costco grew faster"
+          ]
+        ],
+        "note": "From data/answer_key.csv. $M = millions of US dollars. N01 and X01 also have a written key point (no \"operating income\" line; Costco grew faster). Each figure has a tolerance and the exact report lines that prove it.",
+        "widths": [
+          0.8,
+          11.13
+        ]
+      },
+      "reveal": [],
+      "notes": "The reference answers come from the reports and were audited against the report text, the SEC's original HTML and its XBRL data. Every expected figure has a value, a unit, an accounting basis and a tolerance. Values are in millions of US dollars unless shown as a percentage.",
+      "appendix": true
+    },
+    {
+      "n": 24,
+      "id": "json-schema",
+      "chapter": "Appendix",
+      "title": "Backup: the answer format (JSON)",
+      "kicker": "Appendix · Answer format",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Field",
+          "What it holds"
+        ],
+        "rows": [
+          [
+            "answerable",
+            "true, or false if the text does not contain the answer"
+          ],
+          [
+            "company",
+            "Costco, Nike, Both or Unknown"
+          ],
+          [
+            "fiscal_period",
+            "The main fiscal period of the answer"
+          ],
+          [
+            "values[]",
+            "One entry per figure: label, company, period, value, unit, basis"
+          ],
+          [
+            "values[].unit",
+            "USD_millions, percent, … (fixed list)"
+          ],
+          [
+            "values[].basis",
+            "GAAP_reported, derived_from_GAAP, non_GAAP, company_defined_KPI, not_applicable"
+          ],
+          [
+            "answer_text",
+            "The answer in words"
+          ],
+          [
+            "evidence[]",
+            "Passages copied word for word from the text given"
+          ]
+        ],
+        "note": "schema/answer_schema_v2.json (ANSWER_SCHEMA_v2). JSON is a structured text format a program can read. A correctly formatted answer can still be wrong.",
+        "widths": [
+          2.8,
+          9.13
+        ]
+      },
+      "reveal": [],
+      "notes": "Every request asked Gemini to reply in this fixed JSON layout, so our code could read each figure. The format is checked, but it earns nothing by itself: the scoring looks at the value, unit, basis, company and period of each figure.",
+      "appendix": true
+    },
+    {
+      "n": 25,
+      "id": "scoring-metrics",
+      "chapter": "Appendix",
+      "title": "Backup: how each metric is calculated",
+      "kicker": "Appendix · Metrics",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Metric",
+          "How we calculated it"
+        ],
+        "rows": [
+          [
+            "Accuracy",
+            "Correct answers ÷ completed tests, per experiment"
+          ],
+          [
+            "Correct",
+            "Every expected figure right: value within tolerance, unit, basis, company, period"
+          ],
+          [
+            "Partially correct",
+            "Some figures right (N02 attempt 2: 0.6)"
+          ],
+          [
+            "Declined when it should answer",
+            "FALSE_ABSTAIN: the report has the answer, the AI said it does not"
+          ],
+          [
+            "Confident error",
+            "A wrong figure stated as right: none occurred"
+          ],
+          [
+            "Tokens",
+            "Input, output and thinking tokens, as reported by Vertex AI"
+          ],
+          [
+            "Response time",
+            "Request sent to reply received; median and 90th percentile"
+          ],
+          [
+            "Estimated cost",
+            "(input × input price + (output + thinking) × output price) ÷ 1,000,000"
+          ],
+          [
+            "Cost per correct answer",
+            "Total estimated cost ÷ correct answers"
+          ]
+        ],
+        "note": "Scoring rules: planning/scoring_spec.md (SCORER_SPEC_v2). Failed requests (HTTP errors) are never counted as wrong answers.",
+        "widths": [
+          3.4,
+          8.53
+        ]
+      },
+      "reveal": [],
+      "notes": "Figures are matched by their label, company and year, never by the number, so a model cannot get credit by listing the right numbers under the wrong names. Quotes are checked word for word but reported separately. The AI judge decides only the written key points on N01 and X01.",
+      "appendix": true
+    },
+    {
+      "n": 26,
+      "id": "retry-history",
+      "chapter": "Appendix",
+      "title": "Backup: retries and data cleanup",
+      "kicker": "Appendix · Data cleaning",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Rows",
+          "What they are",
+          "What we did"
+        ],
+        "rows": [
+          [
+            "259",
+            "Every attempt saved in the sheet",
+            "Exported first, with checksums; nothing deleted"
+          ],
+          [
+            "81",
+            "Successful answers to planned tests",
+            "Kept and scored"
+          ],
+          [
+            "23",
+            "Argon tests that never got an answer (HTTP 429)",
+            "Kept as failed requests, not wrong answers"
+          ],
+          [
+            "153",
+            "Earlier failed tries of tests that later worked",
+            "Kept as history, not scored"
+          ],
+          [
+            "2",
+            "Pilot rows (no run ID; other settings)",
+            "Left out by rule"
+          ],
+          [
+            "104",
+            "Final records: one per planned test",
+            "81 + 23"
+          ],
+          [
+            "151 / 24 / 1",
+            "Attempts failed with HTTP 401 / 429 / 503",
+            "401: expired token, refreshed and retried"
+          ]
+        ],
+        "note": "Rebuilt offline by tools/build_final_results.py from the exported sheet, with no API calls. Rules: docs/DATA_CLEANING.md.",
+        "widths": [
+          1.7,
+          5.1,
+          5.13
+        ]
+      },
+      "reveal": [],
+      "notes": "WF-B saves every attempt as a row, so one planned test can have several rows. The temporary access token expired during the run (HTTP 401); we refreshed it and re-ran WF-B with skip_completed on, so only unfinished tests were sent again. Each planned test keeps one record: the successful attempt, or the last failure.",
+      "appendix": true
+    },
+    {
+      "n": 27,
+      "id": "pricing",
+      "chapter": "Appendix",
+      "title": "Backup: pricing assumptions",
+      "kicker": "Appendix · Costs",
+      "body": [],
+      "visual": {
+        "type": "table",
+        "columns": [
+          "Model",
+          "Input",
+          "Cached input",
+          "Output and thinking"
+        ],
+        "rows": [
+          [
+            "Gemini 3.8 Flash",
+            "$0.75",
+            "$0.075",
+            "$3.75"
+          ],
+          [
+            "Gemini 4 Argon",
+            "$4.00",
+            "$0.20",
+            "$20.00"
+          ],
+          [
+            "Whole study (81 answers)",
+            "",
+            "",
+            "≈ $1.34"
+          ],
+          [
+            "AI judge (18 calls)",
+            "",
+            "",
+            "≈ $0.08"
+          ]
+        ],
+        "note": "US dollars per million tokens, from Google's Vertex AI list prices read on 5 December 2026. Estimates from recorded token counts, not invoices. Embedding calls are not included.",
+        "widths": [
+          3.6,
+          2.6,
+          2.6,
+          3.13
+        ]
+      },
+      "reveal": [],
+      "notes": "Cost per call = (uncached input × input price + cached input × cached price + (output + thinking) × output price) ÷ 1,000,000. These are estimates from list prices and recorded token counts; we did not compare them with a billing report.",
+      "appendix": true
     }
   ]
 }

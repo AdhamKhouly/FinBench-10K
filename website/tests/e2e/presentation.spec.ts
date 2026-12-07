@@ -4,8 +4,10 @@ import { ready, watchErrors } from './helpers';
 
 interface Entry { slide: number; audio: string | null; cues: { text: string }[] }
 const narration = JSON.parse(readFileSync(new URL('../../src/data/narration.json', import.meta.url), 'utf8')) as Entry[];
-const deck = JSON.parse(readFileSync(new URL('../../src/data/deck.json', import.meta.url), 'utf8')) as { slides: { n: number; title: string; chapter: string }[] };
+const deck = JSON.parse(readFileSync(new URL('../../src/data/deck.json', import.meta.url), 'utf8')) as { slides: { n: number; title: string; chapter: string; appendix?: boolean }[] };
 const N = deck.slides.length;
+/** Narrated slides come first; backup slides for questions follow, without narration. */
+const MAIN = deck.slides.filter((s) => !s.appendix).length;
 const hasAudio = narration.length > 0 && narration.every((e) => e.audio);
 
 const stage = (page: Page) => page.getByTestId('stage');
@@ -21,15 +23,19 @@ async function open(page: Page, query = '') {
 }
 
 test.describe('presentation', () => {
-  test('there are slides to show, and every slide has narration, captions and a transcript', () => {
+  test('there are slides to show; every main slide has narration, captions and a transcript, and backup slides have none', () => {
     expect(N).toBeGreaterThan(0);
-    for (const sl of deck.slides) {
+    expect(MAIN).toBeGreaterThan(0);
+    expect(deck.slides.slice(0, MAIN).every((s) => !s.appendix)).toBe(true);
+    expect(deck.slides.slice(MAIN).every((s) => s.appendix)).toBe(true);
+    for (const sl of deck.slides.slice(MAIN)) expect(narration.find((x) => x.slide === sl.n), `backup slide ${sl.n}`).toBeUndefined();
+    for (const sl of deck.slides.slice(0, MAIN)) {
       const e = narration.find((x) => x.slide === sl.n) as (Entry & { transcript?: string }) | undefined;
       expect(e, `slide ${sl.n} narration entry`).toBeTruthy();
       expect(e!.cues.length, `slide ${sl.n} captions`).toBeGreaterThan(0);
       expect((e!.transcript ?? '').length, `slide ${sl.n} transcript`).toBeGreaterThan(0);
     }
-    expect(narration.length).toBe(N);
+    expect(narration.length).toBe(MAIN);
   });
 
   test('next, previous, counter, progress and thumbnails', async ({ page }) => {
@@ -155,7 +161,7 @@ test.describe('presentation', () => {
     const errors = watchErrors(page);
     await open(page);
     await expect(page.locator('audio')).toHaveCount(1);
-    for (let i = 1; i <= N; i++) {
+    for (let i = 1; i <= MAIN; i++) {
       await expect(stage(page)).toHaveAttribute('data-slide', String(i));
       const expected = narration.find((e) => e.slide === i)!.audio!;
       await expect.poll(async () => (await audioState(page)).src, { message: `slide ${i} src` }).toContain(expected);
@@ -165,16 +171,17 @@ test.describe('presentation', () => {
       await expect.poll(async () => (await audioState(page)).t, { message: `slide ${i} currentTime advances`, timeout: 15_000 }).toBeGreaterThan(0.25);
       expect((await audioState(page)).paused).toBe(false);
       await expect(page.getByTestId('play')).toHaveText('Pause');
-      if (i < N) {
-        await page.getByTestId('next').click();
-        await expect(stage(page)).toHaveAttribute('data-slide', String(i + 1));
-        const after = await audioState(page);
-        expect(after.paused, `slide ${i} narration stopped on slide change`).toBe(true);
-        await expect(page.getByTestId('play')).toHaveText('Play');
-      } else {
-        await page.getByTestId('play').click();
-        await expect.poll(async () => (await audioState(page)).paused).toBe(true);
-      }
+      await page.getByTestId('next').click();
+      await expect(stage(page)).toHaveAttribute('data-slide', String(i + 1));
+      const after = await audioState(page);
+      expect(after.paused, `slide ${i} narration stopped on slide change`).toBe(true);
+      if (i < MAIN) await expect(page.getByTestId('play')).toHaveText('Play');
+    }
+    // The first backup slide: no narration, and it says so.
+    if (MAIN < N) {
+      await expect(stage(page)).toHaveAttribute('data-appendix', 'true');
+      await expect(page.getByTestId('no-audio')).toContainText('Backup slide');
+      await expect(page.getByTestId('play')).toHaveCount(0);
     }
     expect(errors, errors.join('\n')).toEqual([]);
   });
@@ -197,6 +204,20 @@ test.describe('presentation', () => {
     await expect.poll(async () => (await audioState(page)).t).toBeLessThan(0.5);
     await page.getByTestId('captions-toggle').click();
     await expect(page.getByTestId('caption')).toHaveCount(0);
+  });
+
+  test('continuous play stops at the last narrated slide and never enters the backup slides', async ({ page }) => {
+    test.skip(!hasAudio || MAIN >= N, 'needs narration and backup slides');
+    await open(page, `?slide=${MAIN}`);
+    await page.getByTestId('continuous').click();
+    await page.getByTestId('play').click();
+    await expect.poll(async () => (await audioState(page)).t, { timeout: 15_000 }).toBeGreaterThan(0.2);
+    await page.getByTestId('audio').evaluate((a: HTMLAudioElement) => {
+      a.currentTime = Math.max(0, a.duration - 0.6);
+    });
+    await expect.poll(async () => (await audioState(page)).paused, { timeout: 20_000 }).toBe(true);
+    await page.waitForTimeout(1200);
+    await expect(stage(page)).toHaveAttribute('data-slide', String(MAIN));
   });
 
   test('continuous play advances to the next slide and keeps a single clip playing', async ({ page }) => {

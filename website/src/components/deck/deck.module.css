@@ -374,6 +374,32 @@
 .s18Recs li { display: grid; grid-template-columns: calc(var(--u) * 2.8) minmax(0, 1fr); padding: calc(var(--u) * 1) 0; border-top: 1px solid var(--line); font-size: calc(var(--u) * 1.55); line-height: 1.28; }
 .s18Recs li span:first-child { font-family: var(--font-mono); color: var(--signal-text); font-size: calc(var(--u) * 1); padding-top: 0.3em; }
 
+
+/* ---------------------------------------------------------------- the trade-off (three experiments side by side) */
+.trade { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--u) * 11.5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 1.6); }
+.tradeCard { border: 1.5px solid var(--line-strong); background: var(--surface-2, transparent); padding: calc(var(--u) * 1.4) calc(var(--u) * 1.6); display: flex; flex-direction: column; gap: calc(var(--u) * 0.5); }
+.tradeCard[data-tone='accent'] { border-color: var(--accent); }
+.tradeCard[data-tone='mid'] { border-color: var(--good); }
+.tradeCard > .mono { color: var(--signal-text); font-size: calc(var(--u) * 1.2); }
+.tradeCard b { font-weight: 600; font-size: calc(var(--u) * 1.45); }
+.tradeBig { font-size: calc(var(--u) * 4.6); margin-top: calc(var(--u) * 0.6); }
+.tradeCard[data-tone='accent'] .tradeBig { color: var(--signal-text); }
+.tradeCard dl { display: grid; gap: calc(var(--u) * 0.2); font-size: calc(var(--u) * 1.05); border-top: 1px solid var(--line); padding-top: calc(var(--u) * 0.6); }
+.tradeCard dl div { display: flex; justify-content: space-between; gap: calc(var(--u) * 1); }
+.tradeCard dt { color: var(--fg-muted); }
+.tradeLesson { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--u) * 37); }
+.tradeLesson > p:first-child { font-weight: 600; font-size: calc(var(--u) * 1.9); line-height: 1.2; margin-bottom: calc(var(--u) * 0.6); }
+
+/* ---------------------------------------------------------------- backup slides: tables and screenshots */
+.apxBody { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--u) * 10); bottom: calc(var(--u) * 4.6); overflow: auto; }
+.apxTable { border-collapse: collapse; width: 100%; font-size: calc(var(--u) * 1.08); line-height: 1.3; }
+.apxTable[data-rows='9'], .apxTable[data-rows='10'] { font-size: calc(var(--u) * 1.0); }
+.apxTable th, .apxTable td { text-align: left; vertical-align: top; padding: calc(var(--u) * 0.45) calc(var(--u) * 0.8) calc(var(--u) * 0.45) 0; border-top: 1px solid var(--line); }
+.apxTable thead th { font-family: var(--font-mono); font-size: calc(var(--u) * 0.8); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); font-weight: 400; border-top: 0; border-bottom: 1.5px solid var(--fg); }
+.apxTable tbody th { font-family: var(--font-mono); font-weight: 500; color: var(--fg); white-space: nowrap; }
+.shot { margin-bottom: calc(var(--u) * 1.1); }
+.shot img { display: block; width: 100%; height: auto; max-height: calc(var(--u) * 11); object-fit: contain; object-position: left; border: 1px solid var(--line); background: #171717; }
+
 /* ================================================================ portrait (phone held upright)
    The main stage becomes 3:4 and every slide's parts flow top to bottom in one column, scrolling inside the
    stage if they need to. Pictures that only repeat what the words say are hidden. Thumbnails keep the
@@ -387,6 +413,9 @@
   .main .foot .src { display: none; }
   .main .scrim, .main .s1Sheet, .main .s6Grid, .main .s10Fig, .main .ruler, .main .s6Hint, .main .dataPhoto { display: none; }
   .main .title { font-size: calc(var(--u) * 2.5); }
+  .main .trade { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 1); }
+  .main .tradeBig { font-size: calc(var(--u) * 3.4); }
+  .main .apxBody { overflow: visible; }
   .main .titleXL { font-size: calc(var(--u) * 3.2); }
   .main .titleS { font-size: calc(var(--u) * 2.3); }
   .main .lede { font-size: calc(var(--u) * 1.25); max-width: none; }

@@ -1,42 +1,38 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.441
-Our data is two annual reports.
+00:00:00.350 --> 00:00:07.838
+To test this, we used the 2026 annual reports of Costco and Nike, from the SEC's public website.
 
 2
-00:00:02.891 --> 00:00:09.141
-In the US, every public company files one each year with the SEC, the markets regulator.
+00:00:08.288 --> 00:00:10.208
+We wrote eight questions about them.
 
 3
-00:00:09.591 --> 00:00:11.170
-It's called a Form 10-K.
+00:00:10.658 --> 00:00:12.087
+Some are simple lookups.
 
 4
-00:00:11.620 --> 00:00:16.185
-We chose Costco, a warehouse retailer, and Nike, a consumer brand.
+00:00:12.537 --> 00:00:16.591
+Some need the company's own definitions, or a small calculation.
 
 5
-00:00:16.635 --> 00:00:21.307
-They end their financial years in different months, and they report in different ways.
+00:00:17.041 --> 00:00:22.673
+One asks for a figure Costco never publishes, so the right answer is to say it isn't there.
 
 6
-00:00:22.207 --> 00:00:27.455
-Both reports were also published recently, so the model had most likely never seen them.
+00:00:23.123 --> 00:00:28.392
+For every question, we wrote down the correct answer, with its unit and its accounting label.
 
 7
-00:00:27.905 --> 00:00:29.335
-These reports are long.
+00:00:28.842 --> 00:00:35.221
+Then we asked each question several times, because an AI can answer differently from one try to the next.
 
 8
-00:00:29.785 --> 00:00:34.478
-AI models measure text in tokens, roughly three quarters of a word each.
+00:00:36.121 --> 00:00:40.238
+That gives 104 planned tests, from just eight questions.
 
 9
-00:00:34.928 --> 00:00:38.427
-Costco's report is about 54 thousand tokens.
-
-10
-00:00:38.877 --> 00:00:40.775
-Nike's is close to twice that.
+00:00:40.688 --> 00:00:44.763
+So when you see 104, think repeats, not new questions.
 

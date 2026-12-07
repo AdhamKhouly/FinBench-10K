@@ -1,50 +1,46 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.801
-So why is this hard?
+00:00:00.350 --> 00:00:01.971
+That's the problem we looked at.
 
 2
-00:00:02.501 --> 00:00:06.362
-Annual reports are long, and they're full of numbers that look alike.
+00:00:02.421 --> 00:00:07.605
+Analysts are starting to ask AI models questions like this about company reports.
 
 3
-00:00:06.812 --> 00:00:09.095
-Costco's report shows total revenue.
+00:00:08.055 --> 00:00:10.850
+For that to be useful, two things have to be true.
 
 4
-00:00:09.545 --> 00:00:13.086
-But it also shows net sales, which leaves out membership fees.
+00:00:11.300 --> 00:00:13.305
+First, the answer has to be right.
 
 5
-00:00:13.536 --> 00:00:16.395
-And it shows revenue for the United States alone.
+00:00:13.755 --> 00:00:21.862
+Pick net sales instead of total revenue, or US revenue instead of the whole company, and the number looks convincing, but it's wrong.
 
 6
-00:00:16.845 --> 00:00:18.637
-All three look like revenue.
+00:00:22.312 --> 00:00:26.771
+Nike adds a twist: it has no line called operating income at all.
 
 7
-00:00:19.537 --> 00:00:21.414
-Only one answers the question.
+00:00:27.221 --> 00:00:29.205
+Second, it has to be affordable.
 
 8
-00:00:21.864 --> 00:00:23.784
-Nike has a different problem.
+00:00:29.655 --> 00:00:37.015
+An annual report runs to tens of thousands of words, and AI models charge for every piece of text they read.
 
 9
-00:00:24.234 --> 00:00:28.223
-Ask for its operating income, and you won't find a line with that name.
+00:00:37.465 --> 00:00:39.918
+A slow, expensive answer doesn't scale.
 
 10
-00:00:28.673 --> 00:00:33.409
-Nike reports EBIT instead, a profit figure it calculates its own way.
+00:00:40.818 --> 00:00:42.418
+So our question was simple.
 
 11
-00:00:33.859 --> 00:00:39.171
-That's called a non-GAAP measure, because it sits outside the official accounting rules, GAAP.
-
-12
-00:00:40.071 --> 00:00:43.186
-A wrong pick looks just as convincing as the right one.
+00:00:42.868 --> 00:00:45.876
+How much of the report does the AI actually need?
 

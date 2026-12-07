@@ -1,34 +1,46 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.761
-How did we decide if an answer was right?
+00:00:00.350 --> 00:00:02.483
+Accuracy is only half the story.
 
 2
-00:00:03.661 --> 00:00:05.367
-The number alone isn't enough.
+00:00:02.933 --> 00:00:04.896
+The other half is cost and speed.
 
 3
-00:00:05.817 --> 00:00:11.876
-Our automated scoring system checks the value, and the unit, like millions of dollars or percent.
+00:00:05.346 --> 00:00:10.231
+With the whole report, every question carried about 77 thousand tokens.
 
 4
-00:00:12.326 --> 00:00:19.195
-It checks the accounting basis: does the figure follow the official rules, GAAP, or is it the company's own measure?
+00:00:10.681 --> 00:00:15.353
+Tokens are the small pieces of text that AI models read, and charge for.
 
 5
-00:00:19.895 --> 00:00:21.879
-And it checks the company and the year.
+00:00:16.253 --> 00:00:18.707
+RAG sent about 95 percent fewer.
 
 6
-00:00:22.329 --> 00:00:29.903
-Separately, it checks that any quotes really appear in the report, word for word, and that the answer came back in the right format.
+00:00:19.157 --> 00:00:23.466
+That's roughly four thousand tokens instead of seventy-seven thousand.
 
 7
-00:00:30.353 --> 00:00:31.953
-All of that is plain code.
+00:00:23.916 --> 00:00:27.031
+Less to read means less to pay, and less to wait for.
 
 8
-00:00:32.403 --> 00:00:37.757
-We only used a second AI, as a judge, for 18 checks of points made in words.
+00:00:27.481 --> 00:00:34.009
+So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8.
+
+9
+00:00:34.459 --> 00:00:38.192
+The hand-picked section was cheaper still, because it was shorter still.
+
+10
+00:00:38.642 --> 00:00:42.567
+These costs are estimates from Google's list prices, not bills.
+
+11
+00:00:43.017 --> 00:00:45.961
+The whole study came to about a dollar thirty-four.
 

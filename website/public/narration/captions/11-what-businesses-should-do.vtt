@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.078
+So what would we tell a business?
+
+2
+00:00:02.778 --> 00:00:07.450
+These are recommendations based on what we saw, not things we tested directly.
+
+3
+00:00:07.900 --> 00:00:15.537
+First, RAG makes sense for large volumes of routine questions, once you've checked that the search finds the right pages.
+
+4
+00:00:15.987 --> 00:00:23.475
+Second, for complex or high-stakes questions, give the model the whole report, or let the search return more passages.
+
+5
+00:00:23.925 --> 00:00:27.488
+The extra cost is small next to the cost of a missing number.
+
+6
+00:00:27.938 --> 00:00:31.885
+Third, ask the AI to quote its evidence, and check those quotes.
+
+7
+00:00:32.335 --> 00:00:39.716
+And fourth, when the AI says it can't find something, send the question to a person, or retry with more of the report.
+
+8
+00:00:40.166 --> 00:00:41.702
+A refusal is useful.
+
+9
+00:00:42.602 --> 00:00:45.226
+A confident wrong number is the real risk.
+

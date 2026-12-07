@@ -1,46 +1,30 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.502
-Now the results.
+00:00:00.350 --> 00:00:02.761
+Put the two together, and you get the trade-off.
 
 2
-00:00:01.952 --> 00:00:05.067
-Without the report, the model declined every question.
+00:00:03.211 --> 00:00:07.413
+The whole report was right every time, but it was the most expensive.
 
 3
-00:00:05.517 --> 00:00:10.935
-It got one in eight right, and that was the question with no answer, where declining was correct.
+00:00:07.863 --> 00:00:11.767
+RAG cost about a fifth as much, but it missed one test in six.
 
 4
-00:00:11.385 --> 00:00:14.457
-With the entire report, it got all 24 right.
+00:00:12.217 --> 00:00:17.956
+The hand-picked section was both right and cheap, but only because we already knew where the answer was.
 
 5
-00:00:14.907 --> 00:00:16.827
-With RAG, 20 of 24.
+00:00:18.406 --> 00:00:21.158
+In real life, nobody knows that in advance.
 
 6
-00:00:17.277 --> 00:00:20.200
-And with the hand-picked section, all 24 again.
+00:00:22.058 --> 00:00:25.322
+So the cheapest option isn't automatically the best one.
 
 7
-00:00:20.650 --> 00:00:22.015
-That last one matters.
-
-8
-00:00:22.465 --> 00:00:27.393
-It means the model can answer from a short passage, as long as it's the right passage.
-
-9
-00:00:27.843 --> 00:00:28.867
-One more thing.
-
-10
-00:00:29.767 --> 00:00:31.709
-No answer stated a wrong figure.
-
-11
-00:00:32.159 --> 00:00:38.495
-The four misses were three refusals and one answer with the right numbers but the wrong accounting label.
+00:00:25.772 --> 00:00:30.551
+A wrong or missing number can cost a business far more than the tokens it saved.
 

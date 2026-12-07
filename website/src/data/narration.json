@@ -2,7 +2,7 @@
  {
   "slide": 1,
   "id": "can-ai-answer",
-  "title": "Can AI reliably answer financial questions?",
+  "title": "One simple question",
   "audio": "/narration/audio/01-can-ai-answer.mp3",
   "captions": "/narration/captions/01-can-ai-answer.vtt",
   "cues": [
@@ -13,966 +13,748 @@
    },
    {
     "start": 4.128,
-    "end": 6.325,
-    "text": "Our project asks a simple question."
+    "end": 5.856,
+    "text": "Let's start with one question."
    },
    {
-    "start": 6.775,
-    "end": 9.847,
-    "text": "Can AI reliably answer financial questions?"
-   },
-   {
-    "start": 10.547,
-    "end": 11.913,
-    "text": "Here's a typical one."
-   },
-   {
-    "start": 12.363,
-    "end": 16.203,
+    "start": 6.306,
+    "end": 10.146,
     "text": "What was Costco's total revenue in fiscal 2026?"
    },
    {
-    "start": 17.103,
-    "end": 22.948,
-    "text": "The answer is printed in Costco's annual report: about 303 billion dollars."
+    "start": 10.846,
+    "end": 16.286,
+    "text": "The answer is in Costco's annual report: about 303 billion dollars."
    },
    {
-    "start": 23.398,
-    "end": 26.747,
-    "text": "A person with the report can find that in a couple of minutes."
+    "start": 16.736,
+    "end": 23.797,
+    "text": "But the same page also shows net sales, about 297 billion, which leaves out membership fees."
    },
    {
-    "start": 27.197,
-    "end": 32.957,
-    "text": "We wanted to know if an AI model can do the same, how often it gets it right, and what it costs."
+    "start": 24.247,
+    "end": 25.741,
+    "text": "Both numbers are real."
    },
    {
-    "start": 33.407,
-    "end": 35.05,
-    "text": "This is FinBench-10K."
+    "start": 26.641,
+    "end": 28.518,
+    "text": "Only one answers the question."
    }
   ],
-  "transcript": "Hi, we're Adham, Ashwin, Sanjay and Xiaoquan. Our project asks a simple question. Can AI reliably answer financial questions? Here's a typical one. What was Costco's total revenue in fiscal 2026? The answer is printed in Costco's annual report: about 303 billion dollars. A person with the report can find that in a couple of minutes. We wanted to know if an AI model can do the same, how often it gets it right, and what it costs. This is FinBench-10K.",
-  "duration_seconds": 35.65
+  "transcript": "Hi, we're Adham, Ashwin, Sanjay and Xiaoquan. Let's start with one question. What was Costco's total revenue in fiscal 2026? The answer is in Costco's annual report: about 303 billion dollars. But the same page also shows net sales, about 297 billion, which leaves out membership fees. Both numbers are real. Only one answers the question.",
+  "duration_seconds": 29.12
  },
  {
   "slide": 2,
   "id": "why-reports-are-hard",
-  "title": "Why financial reports are hard for AI",
+  "title": "The business problem: the right number, at a sensible cost",
   "audio": "/narration/audio/02-why-reports-are-hard.mp3",
   "captions": "/narration/captions/02-why-reports-are-hard.vtt",
   "cues": [
    {
     "start": 0.35,
-    "end": 1.801,
-    "text": "So why is this hard?"
+    "end": 1.971,
+    "text": "That's the problem we looked at."
    },
    {
-    "start": 2.501,
-    "end": 6.362,
-    "text": "Annual reports are long, and they're full of numbers that look alike."
+    "start": 2.421,
+    "end": 7.605,
+    "text": "Analysts are starting to ask AI models questions like this about company reports."
    },
    {
-    "start": 6.812,
-    "end": 9.095,
-    "text": "Costco's report shows total revenue."
+    "start": 8.055,
+    "end": 10.85,
+    "text": "For that to be useful, two things have to be true."
    },
    {
-    "start": 9.545,
-    "end": 13.086,
-    "text": "But it also shows net sales, which leaves out membership fees."
+    "start": 11.3,
+    "end": 13.305,
+    "text": "First, the answer has to be right."
    },
    {
-    "start": 13.536,
-    "end": 16.395,
-    "text": "And it shows revenue for the United States alone."
+    "start": 13.755,
+    "end": 21.862,
+    "text": "Pick net sales instead of total revenue, or US revenue instead of the whole company, and the number looks convincing, but it's wrong."
    },
    {
-    "start": 16.845,
-    "end": 18.637,
-    "text": "All three look like revenue."
+    "start": 22.312,
+    "end": 26.771,
+    "text": "Nike adds a twist: it has no line called operating income at all."
    },
    {
-    "start": 19.537,
-    "end": 21.414,
-    "text": "Only one answers the question."
+    "start": 27.221,
+    "end": 29.205,
+    "text": "Second, it has to be affordable."
    },
    {
-    "start": 21.864,
-    "end": 23.784,
-    "text": "Nike has a different problem."
+    "start": 29.655,
+    "end": 37.015,
+    "text": "An annual report runs to tens of thousands of words, and AI models charge for every piece of text they read."
    },
    {
-    "start": 24.234,
-    "end": 28.223,
-    "text": "Ask for its operating income, and you won't find a line with that name."
+    "start": 37.465,
+    "end": 39.918,
+    "text": "A slow, expensive answer doesn't scale."
    },
    {
-    "start": 28.673,
-    "end": 33.409,
-    "text": "Nike reports EBIT instead, a profit figure it calculates its own way."
+    "start": 40.818,
+    "end": 42.418,
+    "text": "So our question was simple."
    },
    {
-    "start": 33.859,
-    "end": 39.171,
-    "text": "That's called a non-GAAP measure, because it sits outside the official accounting rules, GAAP."
-   },
-   {
-    "start": 40.071,
-    "end": 43.186,
-    "text": "A wrong pick looks just as convincing as the right one."
+    "start": 42.868,
+    "end": 45.876,
+    "text": "How much of the report does the AI actually need?"
    }
   ],
-  "transcript": "So why is this hard? Annual reports are long, and they're full of numbers that look alike. Costco's report shows total revenue. But it also shows net sales, which leaves out membership fees. And it shows revenue for the United States alone. All three look like revenue. Only one answers the question. Nike has a different problem. Ask for its operating income, and you won't find a line with that name. Nike reports EBIT instead, a profit figure it calculates its own way. That's called a non-GAAP measure, because it sits outside the official accounting rules, GAAP. A wrong pick looks just as convincing as the right one.",
-  "duration_seconds": 43.79
+  "transcript": "That's the problem we looked at. Analysts are starting to ask AI models questions like this about company reports. For that to be useful, two things have to be true. First, the answer has to be right. Pick net sales instead of total revenue, or US revenue instead of the whole company, and the number looks convincing, but it's wrong. Nike adds a twist: it has no line called operating income at all. Second, it has to be affordable. An annual report runs to tens of thousands of words, and AI models charge for every piece of text they read. A slow, expensive answer doesn't scale. So our question was simple. How much of the report does the AI actually need?",
+  "duration_seconds": 46.48
  },
  {
   "slide": 3,
-  "id": "our-data",
-  "title": "What data we used: two annual reports",
-  "audio": "/narration/audio/03-our-data.mp3",
-  "captions": "/narration/captions/03-our-data.vtt",
+  "id": "what-we-measured",
+  "title": "Our research design: two reports, eight questions",
+  "audio": "/narration/audio/03-what-we-measured.mp3",
+  "captions": "/narration/captions/03-what-we-measured.vtt",
   "cues": [
    {
     "start": 0.35,
-    "end": 2.441,
-    "text": "Our data is two annual reports."
+    "end": 7.838,
+    "text": "To test this, we used the 2026 annual reports of Costco and Nike, from the SEC's public website."
    },
    {
-    "start": 2.891,
-    "end": 9.141,
-    "text": "In the US, every public company files one each year with the SEC, the markets regulator."
+    "start": 8.288,
+    "end": 10.208,
+    "text": "We wrote eight questions about them."
    },
    {
-    "start": 9.591,
-    "end": 11.17,
-    "text": "It's called a Form 10-K."
+    "start": 10.658,
+    "end": 12.087,
+    "text": "Some are simple lookups."
    },
    {
-    "start": 11.62,
-    "end": 16.185,
-    "text": "We chose Costco, a warehouse retailer, and Nike, a consumer brand."
+    "start": 12.537,
+    "end": 16.591,
+    "text": "Some need the company's own definitions, or a small calculation."
    },
    {
-    "start": 16.635,
-    "end": 21.307,
-    "text": "They end their financial years in different months, and they report in different ways."
+    "start": 17.041,
+    "end": 22.673,
+    "text": "One asks for a figure Costco never publishes, so the right answer is to say it isn't there."
    },
    {
-    "start": 22.207,
-    "end": 27.455,
-    "text": "Both reports were also published recently, so the model had most likely never seen them."
+    "start": 23.123,
+    "end": 28.392,
+    "text": "For every question, we wrote down the correct answer, with its unit and its accounting label."
    },
    {
-    "start": 27.905,
-    "end": 29.335,
-    "text": "These reports are long."
+    "start": 28.842,
+    "end": 35.221,
+    "text": "Then we asked each question several times, because an AI can answer differently from one try to the next."
    },
    {
-    "start": 29.785,
-    "end": 34.478,
-    "text": "AI models measure text in tokens, roughly three quarters of a word each."
+    "start": 36.121,
+    "end": 40.238,
+    "text": "That gives 104 planned tests, from just eight questions."
    },
    {
-    "start": 34.928,
-    "end": 38.427,
-    "text": "Costco's report is about 54 thousand tokens."
-   },
-   {
-    "start": 38.877,
-    "end": 40.775,
-    "text": "Nike's is close to twice that."
+    "start": 40.688,
+    "end": 44.763,
+    "text": "So when you see 104, think repeats, not new questions."
    }
   ],
-  "transcript": "Our data is two annual reports. In the US, every public company files one each year with the SEC, the markets regulator. It's called a Form 10-K. We chose Costco, a warehouse retailer, and Nike, a consumer brand. They end their financial years in different months, and they report in different ways. Both reports were also published recently, so the model had most likely never seen them. These reports are long. AI models measure text in tokens, roughly three quarters of a word each. Costco's report is about 54 thousand tokens. Nike's is close to twice that.",
-  "duration_seconds": 41.38
+  "transcript": "To test this, we used the 2026 annual reports of Costco and Nike, from the SEC's public website. We wrote eight questions about them. Some are simple lookups. Some need the company's own definitions, or a small calculation. One asks for a figure Costco never publishes, so the right answer is to say it isn't there. For every question, we wrote down the correct answer, with its unit and its accounting label. Then we asked each question several times, because an AI can answer differently from one try to the next. That gives 104 planned tests, from just eight questions. So when you see 104, think repeats, not new questions.",
+  "duration_seconds": 45.36
  },
  {
   "slide": 4,
-  "id": "what-we-measured",
-  "title": "What we wanted to measure: 8 questions, asked many times",
-  "audio": "/narration/audio/04-what-we-measured.mp3",
-  "captions": "/narration/captions/04-what-we-measured.vtt",
+  "id": "five-experiments",
+  "title": "Five ways to test an AI: an open-book exam",
+  "audio": "/narration/audio/04-five-experiments.mp3",
+  "captions": "/narration/captions/04-five-experiments.vtt",
   "cues": [
    {
     "start": 0.35,
-    "end": 1.694,
-    "text": "What did we want to measure?"
+    "end": 2.633,
+    "text": "We set it up like an open-book exam."
    },
    {
-    "start": 2.394,
-    "end": 4.783,
-    "text": "Mainly, how often the answers are right."
+    "start": 3.083,
+    "end": 4.683,
+    "text": "The questions never change."
    },
    {
-    "start": 5.233,
-    "end": 6.748,
-    "text": "We wrote eight questions."
+    "start": 5.133,
+    "end": 6.733,
+    "text": "What changes is the book."
    },
    {
-    "start": 7.198,
-    "end": 11.742,
-    "text": "Four are about Costco, three about Nike, and one needs both reports."
+    "start": 7.183,
+    "end": 10.297,
+    "text": "In E0, there's no book at all, just the question."
    },
    {
-    "start": 12.192,
-    "end": 13.557,
-    "text": "Some are straight lookups."
+    "start": 10.747,
+    "end": 13.862,
+    "text": "In E1, the AI gets the whole annual report."
    },
    {
-    "start": 14.007,
-    "end": 18.146,
-    "text": "Others need the company's own definitions, or a small calculation."
+    "start": 14.312,
+    "end": 18.493,
+    "text": "E2 is the same, but with a larger model, Gemini 4 Argon."
    },
    {
-    "start": 18.596,
-    "end": 21.839,
-    "text": "One question asks for a figure Costco doesn't publish."
+    "start": 18.943,
+    "end": 24.853,
+    "text": "In E3, someone searches the book for you, and hands you the eight passages that look most relevant."
    },
    {
-    "start": 22.289,
-    "end": 24.465,
-    "text": "There, the right answer is to say so."
+    "start": 25.303,
+    "end": 28.951,
+    "text": "That's called RAG, short for retrieval-augmented generation."
    },
    {
-    "start": 24.915,
-    "end": 27.475,
-    "text": "You'll hear the number 104 later."
+    "start": 29.401,
+    "end": 34.542,
+    "text": "And in E4, someone who already knows where the answer is hands you exactly that page."
    },
    {
-    "start": 28.375,
-    "end": 32.641,
-    "text": "That's 104 planned tests, not 104 questions."
+    "start": 35.442,
+    "end": 37.298,
+    "text": "That isn't another AI model."
    },
    {
-    "start": 33.091,
-    "end": 39.427,
-    "text": "We asked the same eight questions several times, because an AI model can answer differently each time."
+    "start": 37.748,
+    "end": 41.545,
+    "text": "It's us, picking the right section by hand, to show the best case."
+   },
+   {
+    "start": 41.995,
+    "end": 50.294,
+    "text": "Because the questions, the instructions and the answer format stayed the same, any difference in the results comes from the book, not from the test."
    }
   ],
-  "transcript": "What did we want to measure? Mainly, how often the answers are right. We wrote eight questions. Four are about Costco, three about Nike, and one needs both reports. Some are straight lookups. Others need the company's own definitions, or a small calculation. One question asks for a figure Costco doesn't publish. There, the right answer is to say so. You'll hear the number 104 later. That's 104 planned tests, not 104 questions. We asked the same eight questions several times, because an AI model can answer differently each time.",
-  "duration_seconds": 40.03
+  "transcript": "We set it up like an open-book exam. The questions never change. What changes is the book. In E0, there's no book at all, just the question. In E1, the AI gets the whole annual report. E2 is the same, but with a larger model, Gemini 4 Argon. In E3, someone searches the book for you, and hands you the eight passages that look most relevant. That's called RAG, short for retrieval-augmented generation. And in E4, someone who already knows where the answer is hands you exactly that page. That isn't another AI model. It's us, picking the right section by hand, to show the best case. Because the questions, the instructions and the answer format stayed the same, any difference in the results comes from the book, not from the test.",
+  "duration_seconds": 50.89
  },
  {
   "slide": 5,
-  "id": "five-experiments",
-  "title": "Our five experiments: same questions, different context",
-  "audio": "/narration/audio/05-five-experiments.mp3",
-  "captions": "/narration/captions/05-five-experiments.vtt",
+  "id": "how-we-checked",
+  "title": "How we checked the answers",
+  "audio": "/narration/audio/05-how-we-checked.mp3",
+  "captions": "/narration/captions/05-how-we-checked.vtt",
   "cues": [
    {
     "start": 0.35,
-    "end": 1.993,
-    "text": "We ran five experiments."
+    "end": 4.425,
+    "text": "Every answer was compared with our reference answers, mostly by code."
    },
    {
-    "start": 2.893,
-    "end": 9.25,
-    "text": "In each one, we changed only the context, meaning the text we give the AI along with the question."
+    "start": 5.325,
+    "end": 12.791,
+    "text": "A number only counts if it's right in every way: the value, the unit, the accounting label, and the right company and year."
    },
    {
-    "start": 9.7,
-    "end": 12.921,
-    "text": "E0 gives it no report at all, just the question."
+    "start": 13.241,
+    "end": 22.18,
+    "text": "So if the AI says Costco's total revenue was 297 billion dollars, that's wrong, even though the number is in the report."
    },
    {
-    "start": 13.371,
-    "end": 16.059,
-    "text": "E1 gives it the entire annual report."
+    "start": 22.63,
+    "end": 29.926,
+    "text": "We also checked that the quotes it gave really appear in the report, and that it answers when it should, and declines when it shouldn't."
    },
    {
-    "start": 16.509,
-    "end": 19.752,
-    "text": "E2 was meant to repeat that with a larger model."
-   },
-   {
-    "start": 20.202,
-    "end": 24.319,
-    "text": "E3 gives it only the sections that a search picks as relevant."
-   },
-   {
-    "start": 24.769,
-    "end": 27.351,
-    "text": "That's called RAG, and we'll explain it next."
-   },
-   {
-    "start": 27.801,
-    "end": 31.257,
-    "text": "E4 gives it one section that a person picked by hand."
-   },
-   {
-    "start": 31.707,
-    "end": 35.291,
-    "text": "That's an ideal case, because we already knew where the answer was."
-   },
-   {
-    "start": 35.741,
-    "end": 37.362,
-    "text": "Everything else stayed the same."
+    "start": 30.376,
+    "end": 36.072,
+    "text": "For two questions that need a written explanation, a second AI call acted as a judge."
    }
   ],
-  "transcript": "We ran five experiments. In each one, we changed only the context, meaning the text we give the AI along with the question. E0 gives it no report at all, just the question. E1 gives it the entire annual report. E2 was meant to repeat that with a larger model. E3 gives it only the sections that a search picks as relevant. That's called RAG, and we'll explain it next. E4 gives it one section that a person picked by hand. That's an ideal case, because we already knew where the answer was. Everything else stayed the same.",
-  "duration_seconds": 37.96
+  "transcript": "Every answer was compared with our reference answers, mostly by code. A number only counts if it's right in every way: the value, the unit, the accounting label, and the right company and year. So if the AI says Costco's total revenue was 297 billion dollars, that's wrong, even though the number is in the report. We also checked that the quotes it gave really appear in the report, and that it answers when it should, and declines when it shouldn't. For two questions that need a written explanation, a second AI call acted as a judge.",
+  "duration_seconds": 36.67
  },
  {
   "slide": 6,
-  "id": "how-rag-works",
-  "title": "How RAG works: search first, then answer",
-  "audio": "/narration/audio/06-how-rag-works.mp3",
-  "captions": "/narration/captions/06-how-rag-works.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 1.694,
-    "text": "So how does RAG work?"
-   },
-   {
-    "start": 2.394,
-    "end": 5.253,
-    "text": "RAG stands for retrieval-augmented generation."
-   },
-   {
-    "start": 5.703,
-    "end": 8.305,
-    "text": "In plain words: search first, then answer."
-   },
-   {
-    "start": 8.755,
-    "end": 14.643,
-    "text": "First, we cut each report into small pieces, called chunks, about a thousand characters each."
-   },
-   {
-    "start": 15.093,
-    "end": 20.043,
-    "text": "Next, a model turns every chunk into a list of numbers that captures its meaning."
-   },
-   {
-    "start": 20.493,
-    "end": 21.901,
-    "text": "That's called an embedding."
-   },
-   {
-    "start": 22.351,
-    "end": 23.972,
-    "text": "The question gets one too."
-   },
-   {
-    "start": 24.422,
-    "end": 31.313,
-    "text": "Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company."
-   },
-   {
-    "start": 31.763,
-    "end": 33.576,
-    "text": "The search doesn't know the answer."
-   },
-   {
-    "start": 34.026,
-    "end": 41.109,
-    "text": "It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value."
-   },
-   {
-    "start": 41.559,
-    "end": 43.777,
-    "text": "We send only those chunks to the AI."
-   },
-   {
-    "start": 44.227,
-    "end": 46.126,
-    "text": "That's about a twentieth of the text."
-   },
-   {
-    "start": 47.026,
-    "end": 48.327,
-    "text": "The risk is simple."
-   },
-   {
-    "start": 48.777,
-    "end": 53.001,
-    "text": "If the search misses the right section, the AI never sees the answer."
-   }
-  ],
-  "transcript": "So how does RAG work? RAG stands for retrieval-augmented generation. In plain words: search first, then answer. First, we cut each report into small pieces, called chunks, about a thousand characters each. Next, a model turns every chunk into a list of numbers that captures its meaning. That's called an embedding. The question gets one too. Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company. The search doesn't know the answer. It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value. We send only those chunks to the AI. That's about a twentieth of the text. The risk is simple. If the search misses the right section, the AI never sees the answer.",
-  "duration_seconds": 53.6
- },
- {
-  "slide": 7,
-  "id": "how-we-did-it",
-  "title": "How we did the project, step by step",
-  "audio": "/narration/audio/07-how-we-did-it.mp3",
-  "captions": "/narration/captions/07-how-we-did-it.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 2.313,
-    "text": "Here is the whole project, in order."
-   },
-   {
-    "start": 2.763,
-    "end": 8.48,
-    "text": "First, we planned the study: the question, the five experiments, and how we'd score the answers."
-   },
-   {
-    "start": 8.93,
-    "end": 18.381,
-    "text": "Then we downloaded both annual reports from the SEC's website and turned them into plain text, with a fingerprint that proves the text never changed."
-   },
-   {
-    "start": 18.831,
-    "end": 21.903,
-    "text": "Next, we wrote the eight questions and the answer key."
-   },
-   {
-    "start": 22.803,
-    "end": 27.197,
-    "text": "We fixed the scoring rules before running anything, so the results couldn't shape them."
-   },
-   {
-    "start": 27.647,
-    "end": 35.093,
-    "text": "Then we built the three automated workflows you'll see next, and ran all 104 planned tests on the fifth of December."
-   },
-   {
-    "start": 35.543,
-    "end": 39.361,
-    "text": "Finally, we cleaned the results, analysed them, and wrote them up."
-   }
-  ],
-  "transcript": "Here is the whole project, in order. First, we planned the study: the question, the five experiments, and how we'd score the answers. Then we downloaded both annual reports from the SEC's website and turned them into plain text, with a fingerprint that proves the text never changed. Next, we wrote the eight questions and the answer key. We fixed the scoring rules before running anything, so the results couldn't shape them. Then we built the three automated workflows you'll see next, and ran all 104 planned tests on the fifth of December. Finally, we cleaned the results, analysed them, and wrote them up.",
-  "duration_seconds": 39.96
- },
- {
-  "slide": 8,
-  "id": "how-we-built-it",
-  "title": "How we built it: three n8n workflows",
-  "audio": "/narration/audio/08-how-we-built-it.mp3",
-  "captions": "/narration/captions/08-how-we-built-it.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 2.675,
-    "text": "Now a closer look at those three workflows."
-   },
-   {
-    "start": 3.125,
-    "end": 10.059,
-    "text": "We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas."
-   },
-   {
-    "start": 10.509,
-    "end": 12.173,
-    "text": "The first prepares the data."
-   },
-   {
-    "start": 12.623,
-    "end": 18.425,
-    "text": "It checks our saved reports, cuts them into chunks, and finds the closest ones for each question."
-   },
-   {
-    "start": 18.875,
-    "end": 20.497,
-    "text": "The second runs the tests."
-   },
-   {
-    "start": 20.947,
-    "end": 27.923,
-    "text": "It sends each question to Gemini through Vertex AI, and saves every answer as a row in Google Sheets."
-   },
-   {
-    "start": 28.373,
-    "end": 33.365,
-    "text": "A free preview and a limit on calls let us check the plan before spending anything."
-   },
-   {
-    "start": 33.815,
-    "end": 35.543,
-    "text": "The third scores those rows."
-   },
-   {
-    "start": 35.993,
-    "end": 36.846,
-    "text": "Why three?"
-   },
-   {
-    "start": 37.546,
-    "end": 42.645,
-    "text": "The first runs once and saves the passages, so every repeat sees the same text."
-   },
-   {
-    "start": 43.095,
-    "end": 50.049,
-    "text": "Only the third reads the answer key, so it can't leak into a prompt, and we can re-score without asking the model again."
-   }
-  ],
-  "transcript": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, and saves every answer as a row in Google Sheets. A free preview and a limit on calls let us check the plan before spending anything. The third scores those rows. Why three? The first runs once and saves the passages, so every repeat sees the same text. Only the third reads the answer key, so it can't leak into a prompt, and we can re-score without asking the model again.",
-  "duration_seconds": 50.65
- },
- {
-  "slide": 9,
-  "id": "how-we-checked",
-  "title": "How we checked answers: six checks, almost all by code",
-  "audio": "/narration/audio/09-how-we-checked.mp3",
-  "captions": "/narration/captions/09-how-we-checked.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 2.761,
-    "text": "How did we decide if an answer was right?"
-   },
-   {
-    "start": 3.661,
-    "end": 5.367,
-    "text": "The number alone isn't enough."
-   },
-   {
-    "start": 5.817,
-    "end": 11.876,
-    "text": "Our automated scoring system checks the value, and the unit, like millions of dollars or percent."
-   },
-   {
-    "start": 12.326,
-    "end": 19.195,
-    "text": "It checks the accounting basis: does the figure follow the official rules, GAAP, or is it the company's own measure?"
-   },
-   {
-    "start": 19.895,
-    "end": 21.879,
-    "text": "And it checks the company and the year."
-   },
-   {
-    "start": 22.329,
-    "end": 29.903,
-    "text": "Separately, it checks that any quotes really appear in the report, word for word, and that the answer came back in the right format."
-   },
-   {
-    "start": 30.353,
-    "end": 31.953,
-    "text": "All of that is plain code."
-   },
-   {
-    "start": 32.403,
-    "end": 37.757,
-    "text": "We only used a second AI, as a judge, for 18 checks of points made in words."
-   }
-  ],
-  "transcript": "How did we decide if an answer was right? The number alone isn't enough. Our automated scoring system checks the value, and the unit, like millions of dollars or percent. It checks the accounting basis: does the figure follow the official rules, GAAP, or is it the company's own measure? And it checks the company and the year. Separately, it checks that any quotes really appear in the report, word for word, and that the answer came back in the right format. All of that is plain code. We only used a second AI, as a judge, for 18 checks of points made in words.",
-  "duration_seconds": 38.36
- },
- {
-  "slide": 10,
   "id": "accuracy-results",
-  "title": "Accuracy: 1 of 8 without the report, 24 of 24 with it",
-  "audio": "/narration/audio/10-accuracy-results.mp3",
-  "captions": "/narration/captions/10-accuracy-results.vtt",
+  "title": "Accuracy: the report made the difference",
+  "audio": "/narration/audio/06-accuracy-results.mp3",
+  "captions": "/narration/captions/06-accuracy-results.vtt",
   "cues": [
    {
     "start": 0.35,
-    "end": 1.502,
-    "text": "Now the results."
+    "end": 1.822,
+    "text": "So, what did we find?"
    },
    {
-    "start": 1.952,
-    "end": 5.067,
-    "text": "Without the report, the model declined every question."
+    "start": 2.522,
+    "end": 5.871,
+    "text": "Without the report, the model got one question in eight right."
    },
    {
-    "start": 5.517,
-    "end": 10.935,
-    "text": "It got one in eight right, and that was the question with no answer, where declining was correct."
+    "start": 6.321,
+    "end": 10.417,
+    "text": "And that one was the question with no answer, where saying no was correct."
    },
    {
-    "start": 11.385,
-    "end": 14.457,
-    "text": "With the entire report, it got all 24 right."
+    "start": 10.867,
+    "end": 12.915,
+    "text": "For the rest, it simply declined."
    },
    {
-    "start": 14.907,
-    "end": 16.827,
+    "start": 13.365,
+    "end": 15.285,
+    "text": "The answers weren't in its memory."
+   },
+   {
+    "start": 15.735,
+    "end": 17.271,
+    "text": "They came from the report."
+   },
+   {
+    "start": 17.721,
+    "end": 19.129,
+    "text": "It didn't make numbers up."
+   },
+   {
+    "start": 20.029,
+    "end": 22.845,
+    "text": "With the whole report, it got all 24 right."
+   },
+   {
+    "start": 23.295,
+    "end": 25.215,
     "text": "With RAG, 20 of 24."
    },
    {
-    "start": 17.277,
-    "end": 20.2,
+    "start": 25.665,
+    "end": 28.588,
     "text": "And with the hand-picked section, all 24 again."
    },
    {
-    "start": 20.65,
-    "end": 22.015,
-    "text": "That last one matters."
+    "start": 29.488,
+    "end": 31.472,
+    "text": "That last result tells us something."
    },
    {
-    "start": 22.465,
-    "end": 27.393,
-    "text": "It means the model can answer from a short passage, as long as it's the right passage."
+    "start": 31.922,
+    "end": 36.658,
+    "text": "The model can answer well from a short passage, as long as it's the right passage."
    },
    {
-    "start": 27.843,
-    "end": 28.867,
-    "text": "One more thing."
+    "start": 37.108,
+    "end": 42.591,
+    "text": "And across all 80 completed tests, no answer stated a wrong figure with confidence."
    },
    {
-    "start": 29.767,
-    "end": 31.709,
-    "text": "No answer stated a wrong figure."
-   },
-   {
-    "start": 32.159,
-    "end": 38.495,
-    "text": "The four misses were three refusals and one answer with the right numbers but the wrong accounting label."
+    "start": 43.041,
+    "end": 46.262,
+    "text": "The misses were refusals, and one mislabelled answer."
    }
   ],
-  "transcript": "Now the results. Without the report, the model declined every question. It got one in eight right, and that was the question with no answer, where declining was correct. With the entire report, it got all 24 right. With RAG, 20 of 24. And with the hand-picked section, all 24 again. That last one matters. It means the model can answer from a short passage, as long as it's the right passage. One more thing. No answer stated a wrong figure. The four misses were three refusals and one answer with the right numbers but the wrong accounting label.",
-  "duration_seconds": 39.09
+  "transcript": "So, what did we find? Without the report, the model got one question in eight right. And that one was the question with no answer, where saying no was correct. For the rest, it simply declined. The answers weren't in its memory. They came from the report. It didn't make numbers up. With the whole report, it got all 24 right. With RAG, 20 of 24. And with the hand-picked section, all 24 again. That last result tells us something. The model can answer well from a short passage, as long as it's the right passage. And across all 80 completed tests, no answer stated a wrong figure with confidence. The misses were refusals, and one mislabelled answer.",
+  "duration_seconds": 46.86
  },
  {
-  "slide": 11,
-  "id": "cost-and-time",
-  "title": "Cost and response time: RAG was much cheaper and faster",
-  "audio": "/narration/audio/11-cost-and-time.mp3",
-  "captions": "/narration/captions/11-cost-and-time.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 2.505,
-    "text": "Accuracy is only half the picture."
-   },
-   {
-    "start": 2.955,
-    "end": 4.917,
-    "text": "The other half is cost and speed."
-   },
-   {
-    "start": 5.367,
-    "end": 10.445,
-    "text": "With the entire report, every question carried about 77 thousand tokens."
-   },
-   {
-    "start": 10.895,
-    "end": 13.049,
-    "text": "RAG sent 95 percent fewer."
-   },
-   {
-    "start": 13.499,
-    "end": 20.027,
-    "text": "So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8."
-   },
-   {
-    "start": 20.477,
-    "end": 24.829,
-    "text": "These costs are estimates, from Google's list prices, not invoices."
-   },
-   {
-    "start": 25.279,
-    "end": 29.226,
-    "text": "All 81 tests together came to about a dollar thirty-four."
-   },
-   {
-    "start": 29.676,
-    "end": 31.724,
-    "text": "So RAG was much cheaper and faster."
-   },
-   {
-    "start": 32.624,
-    "end": 34.928,
-    "text": "But it got four of 24 fewer right."
-   },
-   {
-    "start": 35.378,
-    "end": 36.957,
-    "text": "Let's look at where those went."
-   }
-  ],
-  "transcript": "Accuracy is only half the picture. The other half is cost and speed. With the entire report, every question carried about 77 thousand tokens. RAG sent 95 percent fewer. So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8. These costs are estimates, from Google's list prices, not invoices. All 81 tests together came to about a dollar thirty-four. So RAG was much cheaper and faster. But it got four of 24 fewer right. Let's look at where those went.",
-  "duration_seconds": 37.56
- },
- {
-  "slide": 12,
+  "slide": 7,
   "id": "where-rag-missed",
-  "title": "What went wrong with RAG: one search miss, one labelling slip",
-  "audio": "/narration/audio/12-where-rag-missed.mp3",
-  "captions": "/narration/captions/12-where-rag-missed.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 1.523,
-    "text": "So what went wrong?"
-   },
-   {
-    "start": 2.223,
-    "end": 4.933,
-    "text": "The four RAG misses came from just two questions."
-   },
-   {
-    "start": 5.383,
-    "end": 9.201,
-    "text": "Three were on C03, Costco's revenue in the United States."
-   },
-   {
-    "start": 9.651,
-    "end": 14.707,
-    "text": "The search returned eight chunks, but none of them held the table broken down by region."
-   },
-   {
-    "start": 15.157,
-    "end": 18.357,
-    "text": "So the model said it couldn't find the figure, and declined."
-   },
-   {
-    "start": 19.257,
-    "end": 20.281,
-    "text": "It didn't guess."
-   },
-   {
-    "start": 20.731,
-    "end": 23.547,
-    "text": "The fourth was on N02, a Nike question."
-   },
-   {
-    "start": 23.997,
-    "end": 25.597,
-    "text": "All four numbers were right."
-   },
-   {
-    "start": 26.047,
-    "end": 32.511,
-    "text": "But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules."
-   },
-   {
-    "start": 32.961,
-    "end": 34.903,
-    "text": "We scored that as partially correct."
-   },
-   {
-    "start": 35.803,
-    "end": 37.616,
-    "text": "Right numbers, wrong label."
-   }
-  ],
-  "transcript": "So what went wrong? The four RAG misses came from just two questions. Three were on C03, Costco's revenue in the United States. The search returned eight chunks, but none of them held the table broken down by region. So the model said it couldn't find the figure, and declined. It didn't guess. The fourth was on N02, a Nike question. All four numbers were right. But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules. We scored that as partially correct. Right numbers, wrong label.",
-  "duration_seconds": 38.22
- },
- {
-  "slide": 13,
-  "id": "running-problems",
-  "title": "What went wrong running the tests: a capacity limit and expired access tokens",
-  "audio": "/narration/audio/13-running-problems.mp3",
-  "captions": "/narration/captions/13-running-problems.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 2.569,
-    "text": "We also hit problems running the tests."
-   },
-   {
-    "start": 3.019,
-    "end": 7.093,
-    "text": "E2 was meant to try a larger model, Gemini 4 Argon."
-   },
-   {
-    "start": 7.543,
-    "end": 11.085,
-    "text": "Out of 24 tests, only one came back with an answer."
-   },
-   {
-    "start": 11.535,
-    "end": 16.719,
-    "text": "The other 23 hit Google's capacity limit, an error with the code 429."
-   },
-   {
-    "start": 17.169,
-    "end": 18.79,
-    "text": "That's a limit of the service."
-   },
-   {
-    "start": 19.69,
-    "end": 22.058,
-    "text": "It says nothing about how good the model is."
-   },
-   {
-    "start": 22.508,
-    "end": 25.068,
-    "text": "So we left E2 out of every comparison."
-   },
-   {
-    "start": 25.518,
-    "end": 27.225,
-    "text": "The other problem was ours."
-   },
-   {
-    "start": 27.675,
-    "end": 36.613,
-    "text": "Our access token, a kind of short-lived password, kept expiring, and 151 attempts failed with an error called 401."
-   },
-   {
-    "start": 37.063,
-    "end": 39.005,
-    "text": "We refreshed it and tried again."
-   },
-   {
-    "start": 39.905,
-    "end": 42.913,
-    "text": "Failed attempts were never counted as wrong answers."
-   }
-  ],
-  "transcript": "We also hit problems running the tests. E2 was meant to try a larger model, Gemini 4 Argon. Out of 24 tests, only one came back with an answer. The other 23 hit Google's capacity limit, an error with the code 429. That's a limit of the service. It says nothing about how good the model is. So we left E2 out of every comparison. The other problem was ours. Our access token, a kind of short-lived password, kept expiring, and 151 attempts failed with an error called 401. We refreshed it and tried again. Failed attempts were never counted as wrong answers.",
-  "duration_seconds": 43.51
- },
- {
-  "slide": 14,
-  "id": "what-we-learned",
-  "title": "What we learned",
-  "audio": "/narration/audio/14-what-we-learned.mp3",
-  "captions": "/narration/captions/14-what-we-learned.vtt",
-  "cues": [
-   {
-    "start": 0.35,
-    "end": 1.609,
-    "text": "So what did we learn?"
-   },
-   {
-    "start": 2.309,
-    "end": 6.383,
-    "text": "First, the answers came from the report, not from the model's memory."
-   },
-   {
-    "start": 6.833,
-    "end": 8.817,
-    "text": "Without the report it got one in eight."
-   },
-   {
-    "start": 9.267,
-    "end": 10.483,
-    "text": "With it, every one."
-   },
-   {
-    "start": 10.933,
-    "end": 15.051,
-    "text": "Second, RAG kept most of the accuracy for about a fifth of the cost."
-   },
-   {
-    "start": 15.951,
-    "end": 22.969,
-    "text": "Third, its misses came from the search step, because when a person picked the right section, the model got everything right."
-   },
-   {
-    "start": 23.419,
-    "end": 26.193,
-    "text": "Fourth, the label matters as much as the number."
-   },
-   {
-    "start": 26.643,
-    "end": 31.379,
-    "text": "GAAP versus non-GAAP is exactly where a good-looking answer can still be wrong."
-   },
-   {
-    "start": 31.829,
-    "end": 35.498,
-    "text": "And finally, running the tests reliably is part of the work."
-   },
-   {
-    "start": 35.948,
-    "end": 38.743,
-    "text": "A capacity limit cost us a whole experiment."
-   }
-  ],
-  "transcript": "So what did we learn? First, the answers came from the report, not from the model's memory. Without the report it got one in eight. With it, every one. Second, RAG kept most of the accuracy for about a fifth of the cost. Third, its misses came from the search step, because when a person picked the right section, the model got everything right. Fourth, the label matters as much as the number. GAAP versus non-GAAP is exactly where a good-looking answer can still be wrong. And finally, running the tests reliably is part of the work. A capacity limit cost us a whole experiment.",
-  "duration_seconds": 39.34
- },
- {
-  "slide": 15,
-  "id": "limits-and-next",
-  "title": "Limitations, and what we'd improve next",
-  "audio": "/narration/audio/15-limits-and-next.mp3",
-  "captions": "/narration/captions/15-limits-and-next.vtt",
+  "title": "Why RAG wasn't perfect: two different misses",
+  "audio": "/narration/audio/07-where-rag-missed.mp3",
+  "captions": "/narration/captions/07-where-rag-missed.vtt",
   "cues": [
    {
     "start": 0.35,
     "end": 2.163,
-    "text": "We want to be clear about the limits."
+    "text": "Why did RAG lose four tests?"
    },
    {
-    "start": 2.613,
-    "end": 8.885,
-    "text": "This is eight questions on two companies, so one question moves accuracy by twelve and a half points."
+    "start": 2.863,
+    "end": 6.917,
+    "text": "The misses came from two questions, and they went wrong for different reasons."
    },
    {
-    "start": 9.335,
-    "end": 14.733,
-    "text": "We tested one model, on one day, with one search setting, and the larger model couldn't finish."
+    "start": 7.367,
+    "end": 11.185,
+    "text": "Three were on C03, Costco's revenue in the United States."
    },
    {
-    "start": 15.183,
-    "end": 19.087,
-    "text": "We didn't fix a random seed, so answers can vary between attempts."
+    "start": 11.635,
+    "end": 14.537,
+    "text": "That figure sits in one table, deep in the notes."
    },
    {
-    "start": 19.537,
-    "end": 23.654,
-    "text": "If we kept going, we'd build a bigger question set across more companies."
+    "start": 14.987,
+    "end": 19.445,
+    "text": "The search handed the model eight passages, but that table wasn't one of them."
    },
    {
-    "start": 24.104,
-    "end": 28.371,
-    "text": "We'd improve how the search finds tables, and try other search settings."
+    "start": 19.895,
+    "end": 22.007,
+    "text": "So the model said it couldn't find the number."
    },
    {
-    "start": 28.821,
-    "end": 30.421,
-    "text": "And we'd test more models."
+    "start": 22.457,
+    "end": 23.481,
+    "text": "It didn't guess."
+   },
+   {
+    "start": 24.381,
+    "end": 25.789,
+    "text": "That's a search problem."
+   },
+   {
+    "start": 26.239,
+    "end": 32.319,
+    "text": "With the whole report, or the hand-picked section, the same model got C03 right every time."
+   },
+   {
+    "start": 32.769,
+    "end": 35.137,
+    "text": "The fourth miss was N02, on Nike."
+   },
+   {
+    "start": 35.587,
+    "end": 38.531,
+    "text": "Here the search worked, and all four numbers were right."
+   },
+   {
+    "start": 38.981,
+    "end": 44.165,
+    "text": "But once, the model labelled two lines as non-GAAP, when they follow the official rules."
+   },
+   {
+    "start": 45.065,
+    "end": 46.516,
+    "text": "That's a reading problem."
+   },
+   {
+    "start": 46.966,
+    "end": 50.827,
+    "text": "Finding the right page and understanding it are two separate skills."
    }
   ],
-  "transcript": "We want to be clear about the limits. This is eight questions on two companies, so one question moves accuracy by twelve and a half points. We tested one model, on one day, with one search setting, and the larger model couldn't finish. We didn't fix a random seed, so answers can vary between attempts. If we kept going, we'd build a bigger question set across more companies. We'd improve how the search finds tables, and try other search settings. And we'd test more models.",
-  "duration_seconds": 31.02
+  "transcript": "Why did RAG lose four tests? The misses came from two questions, and they went wrong for different reasons. Three were on C03, Costco's revenue in the United States. That figure sits in one table, deep in the notes. The search handed the model eight passages, but that table wasn't one of them. So the model said it couldn't find the number. It didn't guess. That's a search problem. With the whole report, or the hand-picked section, the same model got C03 right every time. The fourth miss was N02, on Nike. Here the search worked, and all four numbers were right. But once, the model labelled two lines as non-GAAP, when they follow the official rules. That's a reading problem. Finding the right page and understanding it are two separate skills.",
+  "duration_seconds": 51.43
  },
  {
-  "slide": 16,
-  "id": "conclusion",
-  "title": "Give the AI the right part of the report, and check its work",
-  "audio": "/narration/audio/16-conclusion.mp3",
-  "captions": "/narration/captions/16-conclusion.vtt",
+  "slide": 8,
+  "id": "running-problems",
+  "title": "The larger model: a comparison we couldn't finish",
+  "audio": "/narration/audio/08-running-problems.mp3",
+  "captions": "/narration/captions/08-running-problems.vtt",
   "cues": [
    {
     "start": 0.35,
-    "end": 3.699,
-    "text": "So, can AI reliably answer financial questions?"
+    "end": 3.529,
+    "text": "We also wanted to know if a bigger model would do better."
    },
    {
-    "start": 4.599,
-    "end": 8.098,
-    "text": "In our tests, yes, when it's given the right part of the report."
+    "start": 3.979,
+    "end": 6.752,
+    "text": "That was E2, with Gemini 4 Argon."
    },
    {
-    "start": 8.548,
-    "end": 10.276,
-    "text": "Without the report, it couldn't."
+    "start": 7.202,
+    "end": 10.743,
+    "text": "Out of 24 tests, only one came back with an answer."
    },
    {
-    "start": 10.726,
-    "end": 14.118,
-    "text": "RAG made it much cheaper, but it's only as good as its search."
+    "start": 11.193,
+    "end": 15.865,
+    "text": "The other 23 hit Google's capacity limit: the service was simply full."
    },
    {
-    "start": 14.568,
-    "end": 20.2,
-    "text": "And a correct-looking number can still carry the wrong label, so someone should check the figures that matter."
+    "start": 16.765,
+    "end": 19.283,
+    "text": "That says nothing about how good the model is."
    },
    {
-    "start": 20.65,
-    "end": 25.301,
-    "text": "Our study is small, but it points to where the work is: finding the right passage."
+    "start": 19.733,
+    "end": 23.829,
+    "text": "A failed request isn't a wrong answer, so we never scored it as one."
    },
    {
-    "start": 25.751,
-    "end": 26.604,
+    "start": 24.279,
+    "end": 28.673,
+    "text": "And one answer isn't a sample, so we left E2 out of every comparison."
+   },
+   {
+    "start": 29.123,
+    "end": 32.942,
+    "text": "We didn't swap in another model, or pay for extra capacity."
+   }
+  ],
+  "transcript": "We also wanted to know if a bigger model would do better. That was E2, with Gemini 4 Argon. Out of 24 tests, only one came back with an answer. The other 23 hit Google's capacity limit: the service was simply full. That says nothing about how good the model is. A failed request isn't a wrong answer, so we never scored it as one. And one answer isn't a sample, so we left E2 out of every comparison. We didn't swap in another model, or pay for extra capacity.",
+  "duration_seconds": 33.54
+ },
+ {
+  "slide": 9,
+  "id": "cost-and-time",
+  "title": "Efficiency: RAG read far less, and cost far less",
+  "audio": "/narration/audio/09-cost-and-time.mp3",
+  "captions": "/narration/captions/09-cost-and-time.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.483,
+    "text": "Accuracy is only half the story."
+   },
+   {
+    "start": 2.933,
+    "end": 4.896,
+    "text": "The other half is cost and speed."
+   },
+   {
+    "start": 5.346,
+    "end": 10.231,
+    "text": "With the whole report, every question carried about 77 thousand tokens."
+   },
+   {
+    "start": 10.681,
+    "end": 15.353,
+    "text": "Tokens are the small pieces of text that AI models read, and charge for."
+   },
+   {
+    "start": 16.253,
+    "end": 18.707,
+    "text": "RAG sent about 95 percent fewer."
+   },
+   {
+    "start": 19.157,
+    "end": 23.466,
+    "text": "That's roughly four thousand tokens instead of seventy-seven thousand."
+   },
+   {
+    "start": 23.916,
+    "end": 27.031,
+    "text": "Less to read means less to pay, and less to wait for."
+   },
+   {
+    "start": 27.481,
+    "end": 34.009,
+    "text": "So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8."
+   },
+   {
+    "start": 34.459,
+    "end": 38.192,
+    "text": "The hand-picked section was cheaper still, because it was shorter still."
+   },
+   {
+    "start": 38.642,
+    "end": 42.567,
+    "text": "These costs are estimates from Google's list prices, not bills."
+   },
+   {
+    "start": 43.017,
+    "end": 45.961,
+    "text": "The whole study came to about a dollar thirty-four."
+   }
+  ],
+  "transcript": "Accuracy is only half the story. The other half is cost and speed. With the whole report, every question carried about 77 thousand tokens. Tokens are the small pieces of text that AI models read, and charge for. RAG sent about 95 percent fewer. That's roughly four thousand tokens instead of seventy-seven thousand. Less to read means less to pay, and less to wait for. So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8. The hand-picked section was cheaper still, because it was shorter still. These costs are estimates from Google's list prices, not bills. The whole study came to about a dollar thirty-four.",
+  "duration_seconds": 46.56
+ },
+ {
+  "slide": 10,
+  "id": "the-trade-off",
+  "title": "The trade-off: the cheapest option isn't the best one",
+  "audio": "/narration/audio/10-the-trade-off.mp3",
+  "captions": "/narration/captions/10-the-trade-off.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.761,
+    "text": "Put the two together, and you get the trade-off."
+   },
+   {
+    "start": 3.211,
+    "end": 7.413,
+    "text": "The whole report was right every time, but it was the most expensive."
+   },
+   {
+    "start": 7.863,
+    "end": 11.767,
+    "text": "RAG cost about a fifth as much, but it missed one test in six."
+   },
+   {
+    "start": 12.217,
+    "end": 17.956,
+    "text": "The hand-picked section was both right and cheap, but only because we already knew where the answer was."
+   },
+   {
+    "start": 18.406,
+    "end": 21.158,
+    "text": "In real life, nobody knows that in advance."
+   },
+   {
+    "start": 22.058,
+    "end": 25.322,
+    "text": "So the cheapest option isn't automatically the best one."
+   },
+   {
+    "start": 25.772,
+    "end": 30.551,
+    "text": "A wrong or missing number can cost a business far more than the tokens it saved."
+   }
+  ],
+  "transcript": "Put the two together, and you get the trade-off. The whole report was right every time, but it was the most expensive. RAG cost about a fifth as much, but it missed one test in six. The hand-picked section was both right and cheap, but only because we already knew where the answer was. In real life, nobody knows that in advance. So the cheapest option isn't automatically the best one. A wrong or missing number can cost a business far more than the tokens it saved.",
+  "duration_seconds": 31.15
+ },
+ {
+  "slide": 11,
+  "id": "what-businesses-should-do",
+  "title": "What should businesses do?",
+  "audio": "/narration/audio/11-what-businesses-should-do.mp3",
+  "captions": "/narration/captions/11-what-businesses-should-do.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.078,
+    "text": "So what would we tell a business?"
+   },
+   {
+    "start": 2.778,
+    "end": 7.45,
+    "text": "These are recommendations based on what we saw, not things we tested directly."
+   },
+   {
+    "start": 7.9,
+    "end": 15.537,
+    "text": "First, RAG makes sense for large volumes of routine questions, once you've checked that the search finds the right pages."
+   },
+   {
+    "start": 15.987,
+    "end": 23.475,
+    "text": "Second, for complex or high-stakes questions, give the model the whole report, or let the search return more passages."
+   },
+   {
+    "start": 23.925,
+    "end": 27.488,
+    "text": "The extra cost is small next to the cost of a missing number."
+   },
+   {
+    "start": 27.938,
+    "end": 31.885,
+    "text": "Third, ask the AI to quote its evidence, and check those quotes."
+   },
+   {
+    "start": 32.335,
+    "end": 39.716,
+    "text": "And fourth, when the AI says it can't find something, send the question to a person, or retry with more of the report."
+   },
+   {
+    "start": 40.166,
+    "end": 41.702,
+    "text": "A refusal is useful."
+   },
+   {
+    "start": 42.602,
+    "end": 45.226,
+    "text": "A confident wrong number is the real risk."
+   }
+  ],
+  "transcript": "So what would we tell a business? These are recommendations based on what we saw, not things we tested directly. First, RAG makes sense for large volumes of routine questions, once you've checked that the search finds the right pages. Second, for complex or high-stakes questions, give the model the whole report, or let the search return more passages. The extra cost is small next to the cost of a missing number. Third, ask the AI to quote its evidence, and check those quotes. And fourth, when the AI says it can't find something, send the question to a person, or retry with more of the report. A refusal is useful. A confident wrong number is the real risk.",
+  "duration_seconds": 45.83
+ },
+ {
+  "slide": 12,
+  "id": "limits-and-next",
+  "title": "Limitations, and what we'd do next",
+  "audio": "/narration/audio/12-limits-and-next.mp3",
+  "captions": "/narration/captions/12-limits-and-next.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.993,
+    "text": "Our study has clear limits."
+   },
+   {
+    "start": 2.443,
+    "end": 8.373,
+    "text": "It's eight questions on two companies, so one question moves accuracy by twelve and a half points."
+   },
+   {
+    "start": 8.823,
+    "end": 11.618,
+    "text": "The larger-model comparison is incomplete."
+   },
+   {
+    "start": 12.068,
+    "end": 13.796,
+    "text": "We tested one search setting."
+   },
+   {
+    "start": 14.246,
+    "end": 16.507,
+    "text": "And the costs are estimates, not bills."
+   },
+   {
+    "start": 16.957,
+    "end": 21.053,
+    "text": "So treat our numbers as a careful first look, not a final verdict."
+   },
+   {
+    "start": 21.503,
+    "end": 29.482,
+    "text": "Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole."
+   },
+   {
+    "start": 29.932,
+    "end": 34.86,
+    "text": "We'd also check the AI judge against people's labels before using it at scale."
+   }
+  ],
+  "transcript": "Our study has clear limits. It's eight questions on two companies, so one question moves accuracy by twelve and a half points. The larger-model comparison is incomplete. We tested one search setting. And the costs are estimates, not bills. So treat our numbers as a careful first look, not a final verdict. Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole. We'd also check the AI judge against people's labels before using it at scale.",
+  "duration_seconds": 35.46
+ },
+ {
+  "slide": 13,
+  "id": "conclusion",
+  "title": "More information improves accuracy. The right information improves efficiency.",
+  "audio": "/narration/audio/13-conclusion.mp3",
+  "captions": "/narration/captions/13-conclusion.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 1.801,
+    "text": "So here's our takeaway."
+   },
+   {
+    "start": 2.251,
+    "end": 4.725,
+    "text": "Without the report, the AI couldn't answer."
+   },
+   {
+    "start": 5.175,
+    "end": 7.117,
+    "text": "With it, it got everything right."
+   },
+   {
+    "start": 7.567,
+    "end": 10.809,
+    "text": "Giving AI more information can improve accuracy."
+   },
+   {
+    "start": 11.709,
+    "end": 14.973,
+    "text": "Giving it the right information can improve efficiency."
+   },
+   {
+    "start": 15.873,
+    "end": 22.337,
+    "text": "The challenge is making sure the relevant evidence isn't lost along the way, like the table in C03."
+   },
+   {
+    "start": 22.787,
+    "end": 23.641,
     "text": "Thank you."
    },
    {
-    "start": 27.054,
-    "end": 28.761,
+    "start": 24.091,
+    "end": 25.797,
     "text": "We're happy to take questions."
    }
   ],
-  "transcript": "So, can AI reliably answer financial questions? In our tests, yes, when it's given the right part of the report. Without the report, it couldn't. RAG made it much cheaper, but it's only as good as its search. And a correct-looking number can still carry the wrong label, so someone should check the figures that matter. Our study is small, but it points to where the work is: finding the right passage. Thank you. We're happy to take questions.",
-  "duration_seconds": 29.36
+  "transcript": "So here's our takeaway. Without the report, the AI couldn't answer. With it, it got everything right. Giving AI more information can improve accuracy. Giving it the right information can improve efficiency. The challenge is making sure the relevant evidence isn't lost along the way, like the table in C03. Thank you. We're happy to take questions.",
+  "duration_seconds": 26.4
  }
 ]

@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.163
+Why did RAG lose four tests?
+
+2
+00:00:02.863 --> 00:00:06.917
+The misses came from two questions, and they went wrong for different reasons.
+
+3
+00:00:07.367 --> 00:00:11.185
+Three were on C03, Costco's revenue in the United States.
+
+4
+00:00:11.635 --> 00:00:14.537
+That figure sits in one table, deep in the notes.
+
+5
+00:00:14.987 --> 00:00:19.445
+The search handed the model eight passages, but that table wasn't one of them.
+
+6
+00:00:19.895 --> 00:00:22.007
+So the model said it couldn't find the number.
+
+7
+00:00:22.457 --> 00:00:23.481
+It didn't guess.
+
+8
+00:00:24.381 --> 00:00:25.789
+That's a search problem.
+
+9
+00:00:26.239 --> 00:00:32.319
+With the whole report, or the hand-picked section, the same model got C03 right every time.
+
+10
+00:00:32.769 --> 00:00:35.137
+The fourth miss was N02, on Nike.
+
+11
+00:00:35.587 --> 00:00:38.531
+Here the search worked, and all four numbers were right.
+
+12
+00:00:38.981 --> 00:00:44.165
+But once, the model labelled two lines as non-GAAP, when they follow the official rules.
+
+13
+00:00:45.065 --> 00:00:46.516
+That's a reading problem.
+
+14
+00:00:46.966 --> 00:00:50.827
+Finding the right page and understanding it are two separate skills.
+

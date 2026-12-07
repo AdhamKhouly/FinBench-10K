@@ -1,12 +1,12 @@
 # Narration audio review
 
-Measured on 6 December 2026, after the 15-slide rewrite; re-measured after slide 7 ("How we did the
-project, step by step") was added and the next slide's opening reworded. **Nobody has listened to these
-files.** Everything below is a measurement made by a program. None of it shows that the voice sounds
-natural, warm or well paced to a person. The listening checklist at the end is for the owner to fill in.
+Measured on 7 December 2026, after the talk was rewritten as 13 narrated main slides (backup slides 14 to
+27 have no narration). **Nobody has listened to these files.** Everything below is a measurement made by a
+program. None of it shows that the voice sounds natural, warm or well paced to a person. The listening
+checklist at the end is for the owner to fill in.
 
-Short sample for that listening pass: `audio/review_sample.mp3` (slides 1, 6, 10 and 13, one second of
-silence between them, 2 min 41 s).
+Short sample for that listening pass: `audio/review_sample.mp3` (slides 1, 6, 7 and 10, one second of
+silence between them).
 
 ## How the audio was made
 
@@ -21,74 +21,58 @@ Reproduce with `.venv-tts/bin/python audio_check.py` (raw results in `audio/_wor
 
 | Check | Tool | Pass rule | Result |
 |---|---|---|---|
-| Duration | `ffprobe` | every file over 5 s | 29.36 to 53.60 s; total 639.48 s (10 min 39 s) |
-| Loudness | `ffmpeg ebur128` | within 1 LU of each other | -16.9 to -16.5 LUFS integrated |
+| Duration | `ffprobe` | every file over 5 s | 26.40 to 51.43 s; total 525.75 s (8 min 46 s) |
+| Talk length | narration total + 1.5 s for each of 12 slide changes | 9:00 to 9:30, never over 10:00 | about 544 s (9 min 4 s) |
+| Loudness | `ffmpeg ebur128` | within 1 LU of each other | -16.8 to -16.6 LUFS integrated |
 | Peaks | `ffmpeg ebur128` true peak | below -1 dBFS (no clipping) | -1.9 to -1.6 dBFS |
-| Start not clipped | `ffmpeg silencedetect` (-45 dB) | silence before the first word | 0.37 to 0.42 s on every file |
-| End not clipped | same | silence after the last word | 0.65 to 0.74 s on every file |
-| No dead air | same | no gap inside the speech over 1.5 s | longest gap 1.12 s (slide 2); 0 gaps over 1.5 s |
-| Pace | words in the transcript / file duration | 135 to 165 words per minute | 135 to 164; mean 151 |
-| Intelligibility | Whisper speech recognition (base.en), word error rate against the transcript | no misheard key term | 2.18% (36 of 1,655 words) |
+| Start not clipped | `ffmpeg silencedetect` (-45 dB) | silence before the first word | 0.37 to 0.43 s on every file |
+| End not clipped | same | silence after the last word | 0.65 to 0.72 s on every file |
+| No dead air | same | no gap inside the speech over 1.5 s | longest gap 1.11 s; 0 gaps over 1.5 s |
+| Pace | words in the transcript / file duration | about 135 to 165 words per minute | 115 to 168; mean 151. Slide 1 is slower (names and a long pause); slide 10 is the fastest (168, or 173 without lead and tail) |
+| Intelligibility | Whisper speech recognition (base.en), word error rate against the transcript | no misheard key figure | 1.54% (21 of 1,363 words) |
 
 Per slide:
 
 | Slide | Duration s | Words | WPM | WPM without lead/tail | Loudness LUFS | True peak dBFS | Lead s | Tail s | Longest gap s | WER | Errors / words |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 35.65 | 81 | 136 | 141 | -16.7 | -1.7 | 0.38 | 0.72 | 1.00 | 4.8% | 4 / 83 |
-| 2 | 43.79 | 108 | 148 | 152 | -16.8 | -1.6 | 0.39 | 0.68 | 1.12 | 1.8% | 2 / 112 |
-| 3 | 41.38 | 97 | 141 | 145 | -16.9 | -1.8 | 0.42 | 0.69 | 0.99 | 3.1% | 3 / 98 |
-| 4 | 40.03 | 90 | 135 | 139 | -16.9 | -1.7 | 0.42 | 0.65 | 1.04 | 6.5% | 6 / 93 |
-| 5 | 37.96 | 98 | 155 | 160 | -16.7 | -1.8 | 0.41 | 0.74 | 1.04 | 0.0% | 0 / 106 |
-| 6 | 53.60 | 136 | 152 | 155 | -16.7 | -1.8 | 0.38 | 0.67 | 1.07 | 0.7% | 1 / 140 |
-| 7 | 39.96 | 104 | 156 | 160 | -16.9 | -1.8 | 0.39 | 0.68 | 1.01 | 0.9% | 1 / 107 |
-| 8 | 50.65 | 133 | 158 | 161 | -16.8 | -1.8 | 0.40 | 0.67 | 0.86 | 0.0% | 0 / 137 |
-| 9 | 38.36 | 105 | 164 | 169 | -16.6 | -1.8 | 0.38 | 0.66 | 1.08 | 1.9% | 2 / 106 |
-| 10 | 39.09 | 99 | 152 | 156 | -16.7 | -1.6 | 0.40 | 0.67 | 1.07 | 0.0% | 0 / 101 |
-| 11 | 37.56 | 89 | 142 | 147 | -16.8 | -1.9 | 0.41 | 0.72 | 1.10 | 4.6% | 4 / 87 |
-| 12 | 38.22 | 96 | 151 | 155 | -16.7 | -1.8 | 0.38 | 0.74 | 1.06 | 5.9% | 6 / 101 |
-| 13 | 43.51 | 103 | 142 | 146 | -16.7 | -1.6 | 0.41 | 0.66 | 1.06 | 0.0% | 0 / 107 |
-| 14 | 39.34 | 105 | 160 | 165 | -16.8 | -1.8 | 0.39 | 0.66 | 1.01 | 3.8% | 4 / 106 |
-| 15 | 31.02 | 85 | 164 | 171 | -16.7 | -1.8 | 0.41 | 0.71 | 0.61 | 1.1% | 1 / 87 |
-| 16 | 29.36 | 79 | 161 | 168 | -16.5 | -1.9 | 0.37 | 0.70 | 1.02 | 2.4% | 2 / 84 |
+| 1 | 29.12 | 56 | 115 | 120 | -16.8 | -1.6 | 0.38 | 0.72 | 1.07 | 5.5% | 3 / 55 |
+| 2 | 46.48 | 121 | 156 | 160 | -16.8 | -1.6 | 0.41 | 0.68 | 1.03 | 0.0% | 0 / 124 |
+| 3 | 45.36 | 110 | 146 | 149 | -16.8 | -1.9 | 0.37 | 0.68 | 0.99 | 0.0% | 0 / 111 |
+| 4 | 50.89 | 132 | 156 | 159 | -16.8 | -1.7 | 0.41 | 0.66 | 1.04 | 0.0% | 0 / 143 |
+| 5 | 36.67 | 97 | 159 | 163 | -16.7 | -1.7 | 0.38 | 0.67 | 1.02 | 3.1% | 3 / 98 |
+| 6 | 46.86 | 118 | 151 | 155 | -16.7 | -1.7 | 0.39 | 0.68 | 1.08 | 0.8% | 1 / 122 |
+| 7 | 51.43 | 132 | 154 | 157 | -16.7 | -1.7 | 0.40 | 0.66 | 1.11 | 2.8% | 4 / 142 |
+| 8 | 33.54 | 90 | 161 | 166 | -16.8 | -1.8 | 0.41 | 0.69 | 1.04 | 0.0% | 0 / 95 |
+| 9 | 46.56 | 114 | 147 | 151 | -16.8 | -1.8 | 0.43 | 0.69 | 1.02 | 5.4% | 6 / 111 |
+| 10 | 31.15 | 87 | 168 | 173 | -16.7 | -1.8 | 0.38 | 0.65 | 1.00 | 1.1% | 1 / 90 |
+| 11 | 45.83 | 119 | 156 | 159 | -16.8 | -1.7 | 0.39 | 0.66 | 1.07 | 0.0% | 0 / 122 |
+| 12 | 35.46 | 87 | 147 | 152 | -16.8 | -1.9 | 0.43 | 0.67 | 0.64 | 2.3% | 2 / 88 |
+| 13 | 26.40 | 57 | 130 | 135 | -16.8 | -1.9 | 0.38 | 0.70 | 1.02 | 1.6% | 1 / 62 |
 
-What Whisper heard differently. Most are the intended spoken forms ("gap" for GAAP), numbers it writes as
-digits, or the team names; none changes a figure or a finding:
+What Whisper heard differently. Most are intended spoken forms ("gap" for GAAP, "C oh three"), numbers it
+writes as digits, or the team names. On slide 5 it heard "Costco's" as "goes"; worth a listen:
 
 | Slide | Change | Written | Heard by Whisper |
 |---|---|---|---|
 | 1 | insert | - | chiao |
 | 1 | substitute | xiaoquan | chuan |
-| 1 | insert | - | finn |
-| 1 | substitute | finbench | bench |
-| 2 | substitute | gaap | gap |
-| 2 | substitute | gaap | gap |
-| 3 | insert | - | u |
-| 3 | substitute | us | s |
-| 3 | substitute | in | and |
-| 4 | insert | - | look |
-| 4 | substitute | lookups | ups |
-| 4 | insert | - | 100 and |
-| 4 | substitute | 104 | 4 |
-| 4 | substitute | asked | ask |
-| 6 | insert | - | the |
-| 7 | substitute | planned | plan |
-| 9 | substitute | did | do |
-| 9 | substitute | gaap | gap |
-| 11 | substitute | wait | weight |
-| 11 | substitute | a | $1.34 |
-| 11 | delete | dollar 34 | - |
-| 12 | substitute | c | co |
-| 12 | substitute | n | no |
-| 12 | substitute | gaap | gap |
-| 12 | substitute | gaap | gap |
-| 12 | substitute | as | is |
-| 12 | substitute | right | write |
-| 14 | substitute | every 12nd | everyone 2nd |
-| 14 | delete | gaap | - |
-| 14 | substitute | gaap | gap |
-| 15 | delete | would | - |
-| 16 | insert | - | it |
-| 16 | substitute | its | is |
+| 1 | substitute | 297000000000 | $297000000000 |
+| 5 | substitute | and | in |
+| 5 | insert | - | cost |
+| 5 | substitute | costcos | goes |
+| 6 | substitute | mislabelled | mislabeled |
+| 7 | substitute | c | co |
+| 7 | substitute | c | co |
+| 7 | substitute | n | no |
+| 7 | substitute | gaap | gap |
+| 9 | substitute | rag sent | rags send |
+| 9 | substitute | wait | weight |
+| 9 | substitute | a | $1.34 |
+| 9 | delete | dollar 34 | - |
+| 10 | delete | a | - |
+| 12 | substitute | costs | cost |
+| 12 | insert | - | whole |
+| 13 | substitute | c | co |
 
 Pronunciation inputs were also checked by printing the phonemes the synthesizer's front end (espeak-ng)
 produces, before any audio was made. That check caught four errors in the previous narration set-up:
@@ -115,20 +99,22 @@ written out in words ("three hundred and three billion dollars", "a dollar thirt
   as roughly "shyow-chwen" are guesses. "Ashwin" and "Sanjay" use the synthesizer's defaults.
 - Whether emphasis lands on the right word in the key-finding sentences.
 - How it sounds through PowerPoint on a projector or a laptop speaker.
+- How long a live presenter really takes to move between slides. The 1.5 s per change is an allowance.
 
 ## Listening checklist for the owner
 
-Listen to `audio/review_sample.mp3` first (2 min 41 s), then slide 1 and slide 12 in full. Write the slide
-number and the words next to anything that fails.
+Listen to `audio/review_sample.mp3` first, then slides 5 and 10 in full. Write the slide number and the
+words next to anything that fails.
 
 | # | Check | Pass / Fail | Notes (slide, words) |
 |---|---|---|---|
 | 1 | **Naturalness:** does it sound like a person explaining, not a machine reading? Any robotic or garbled word? | | |
-| 2 | **Pacing:** speed comfortable for a first-time listener? Pauses after questions and before key findings feel right, not too long? | | |
+| 2 | **Pacing:** speed comfortable for a first-time listener? Is slide 10 too fast? Pauses after questions and before key findings feel right? | | |
 | 3 | **Team names (slide 1):** Adham, Ashwin, Sanjay, Xiaoquan each said the way that person says it? | | |
-| 4 | **Terms and names:** Costco, Nike, "ten K", GAAP as "gap", EBIT as "ee-bit", RAG, "n eight n", Vertex AI, "E zero" to "E four", "C oh three", "four twenty-nine", "four oh one", dollar and percent figures? | | |
-| 5 | **Emphasis:** in "No answer stated a wrong figure", "It didn't guess" and "Right numbers, wrong label", does the stress fall where you would put it? | | |
+| 4 | **Terms and names:** Costco (slide 5), Nike, GAAP as "gap", RAG, Gemini 4 Argon, "E zero" to "E four", "C oh three", "N oh two", dollar and percent figures? | | |
+| 5 | **Emphasis:** in "That's a search problem", "That's a reading problem" and "A confident wrong number is the real risk", does the stress fall where you would put it? | | |
 | 6 | **Volume:** even from slide to slide, loud enough in PowerPoint on the presentation machine, no distortion? | | |
+| 7 | **Timing:** run the talk once with a stopwatch, clicking through as you would live. Under 10 minutes? | | |
 
 To fix a word: edit the narration text in `deck.json`, or its spoken form in `SPOKEN` / `PHONEME_FIX` in
 `make_narration.py`, then run `.venv-tts/bin/python make_narration.py --only <slide numbers>`,

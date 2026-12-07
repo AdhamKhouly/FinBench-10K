@@ -26,11 +26,10 @@ LEAD, GAP, KEY_GAP, Q_GAP, TAIL = 0.35, 0.45, 0.90, 0.70, 0.60
 
 # A longer pause is placed before sentences that carry a key finding.
 KEY_CUES = [
-    "The answer is printed", "Only one answers the question", "A wrong pick looks", "Both reports were also published",
-    "That's 104 planned tests", "We fixed the scoring rules before", "In each one, we changed only", "The risk is simple", "Because everything is saved",
-    "The number alone isn't enough", "No answer stated a wrong figure", "But it got four of 24 fewer",
-    "It didn't guess", "Right numbers, wrong label", "It says nothing about how good", "Failed attempts were never",
-    "Third, its misses", "So treat these results", "In our tests, yes",
+    "Only one answers the question", "So our question was simple", "That gives 104 planned tests", "That isn't another AI model",
+    "A number only counts", "With the whole report, it got all 24 right", "That last result tells us", "That's a search problem",
+    "That's a reading problem", "That says nothing about how good", "RAG sent about 95 percent fewer", "So the cheapest option",
+    "A confident wrong number", "Giving it the right information", "The challenge is making sure",
 ]
 
 # Spoken forms used only for the TTS input. Transcripts and captions keep the written form.
@@ -39,6 +38,7 @@ SPOKEN = [
     ("FinBench-10K", "Fin Bench ten K"),
     ("10-K", "ten K"),
     ("fiscal 2026", "fiscal twenty twenty-six"),
+    ("2026", "twenty twenty-six"),
     ("non-GAAP", "non gap"),       # "GAAP" alone is read "gahp"
     ("GAAP", "gap"),
     ("RAG", "rag"),
@@ -55,7 +55,7 @@ SPOKEN = [
     ("Xiaoquan", "Shao chuwen"),   # placeholder spelling; the phonemes are replaced below
 ]
 # Slides whose narration is joined into audio/review_sample.mp3 for a quick listening check.
-REVIEW_SAMPLE = [1, 6, 10, 13]
+REVIEW_SAMPLE = [1, 6, 7, 10]
 # Names espeak-ng gets wrong whatever the spelling: replace the phonemes it produced.
 PHONEME_FIX = [
     ("ʃˈaʊ tʃˈuːwən", "ʃjˈaʊ tʃwˈɛn"),   # Xiaoquan, roughly "shyow-chwen"
@@ -100,7 +100,8 @@ def main():
     only = None  # optional:  make_narration.py --only 3,8   re-synthesizes just those slides
     if "--only" in sys.argv:
         only = {int(x) for x in sys.argv[sys.argv.index("--only") + 1].split(",")}
-    for sd in DECK["slides"]:
+    # Backup (appendix) slides are shown on request during questions: they have no narration.
+    for sd in [x for x in DECK["slides"] if not x.get("appendix")]:
         n = sd["n"]
         tag = f"slide-{n:02d}"
         mp3 = os.path.join(HERE, "audio", tag + ".mp3")
@@ -172,11 +173,11 @@ def main():
     json.dump(out, open(os.path.join(HERE, "narration_manifest.json"), "w"), indent=2, ensure_ascii=False)
     print("total", total, "s")
     # Files left over from slides that no longer exist.
-    count = len(DECK["slides"])
+    keep = {x["n"] for x in DECK["slides"] if not x.get("appendix")}
     for d, ext in (("audio", ".mp3"), ("transcripts", ".txt"), ("captions", ".vtt"), ("audio/_work", ".wav"), ("audio/_work", ".tts.txt")):
         for f in os.listdir(os.path.join(HERE, d)):
             m = re.fullmatch(r"slide-(\d+)" + re.escape(ext), f)
-            if m and int(m.group(1)) > count:
+            if m and int(m.group(1)) not in keep:
                 os.remove(os.path.join(HERE, d, f))
                 print("removed stale", d + "/" + f)
     # A short sample for a listening check: a few slides joined with one second of silence.

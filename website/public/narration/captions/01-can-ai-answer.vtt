@@ -5,34 +5,26 @@ WEBVTT
 Hi, we're Adham, Ashwin, Sanjay and Xiaoquan.
 
 2
-00:00:04.128 --> 00:00:06.325
-Our project asks a simple question.
+00:00:04.128 --> 00:00:05.856
+Let's start with one question.
 
 3
-00:00:06.775 --> 00:00:09.847
-Can AI reliably answer financial questions?
-
-4
-00:00:10.547 --> 00:00:11.913
-Here's a typical one.
-
-5
-00:00:12.363 --> 00:00:16.203
+00:00:06.306 --> 00:00:10.146
 What was Costco's total revenue in fiscal 2026?
 
+4
+00:00:10.846 --> 00:00:16.286
+The answer is in Costco's annual report: about 303 billion dollars.
+
+5
+00:00:16.736 --> 00:00:23.797
+But the same page also shows net sales, about 297 billion, which leaves out membership fees.
+
 6
-00:00:17.103 --> 00:00:22.948
-The answer is printed in Costco's annual report: about 303 billion dollars.
+00:00:24.247 --> 00:00:25.741
+Both numbers are real.
 
 7
-00:00:23.398 --> 00:00:26.747
-A person with the report can find that in a couple of minutes.
-
-8
-00:00:27.197 --> 00:00:32.957
-We wanted to know if an AI model can do the same, how often it gets it right, and what it costs.
-
-9
-00:00:33.407 --> 00:00:35.050
-This is FinBench-10K.
+00:00:26.641 --> 00:00:28.518
+Only one answers the question.
 

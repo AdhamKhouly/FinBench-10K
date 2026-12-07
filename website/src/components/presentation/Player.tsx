@@ -84,6 +84,9 @@ export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; na
   const slide = slides[index];
   const entry = useMemo(() => narration.find((e) => e.slide === slide?.n) ?? null, [narration, slide]);
   const hasAudio = Boolean(entry?.audio) && !audioError;
+  const appendix = Boolean(slide?.appendix);
+  /** Narrated slides come first; backup slides follow and are never auto-played. */
+  const mainCount = useMemo(() => slides.filter((s) => !s.appendix).length, [slides]);
   const total = slide?.reveal?.length ?? 0;
   const chapters = useMemo(() => {
     const out: { name: string; first: number }[] = [];
@@ -342,6 +345,7 @@ export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; na
               aria-label={`Slide ${index + 1} of ${count}: ${slide.title}`}
               data-testid="stage"
               data-slide={index + 1}
+              data-appendix={appendix ? 'true' : undefined}
               data-gl={glOn ? 'on' : 'off'}
               data-scene={sceneKey ?? 'none'}
               data-3d={mount3d ? 'mounted' : 'off'}
@@ -450,7 +454,7 @@ export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; na
               onError={() => entry?.audio && setAudioError(true)}
               onEnded={() => {
                 setPlaying(false);
-                if (continuous && index < count - 1) goTo(index + 1, { keepPlaying: true });
+                if (continuous && index < mainCount - 1) goTo(index + 1, { keepPlaying: true });
               }}
             />
             {hasAudio ? (
@@ -488,8 +492,10 @@ export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; na
                 <button type="button" className={`btn ${st.tbtn}`} aria-pressed={continuous} onClick={() => setContinuous((v) => !v)} data-testid="continuous" title="Play each slide's narration and advance automatically">Continuous play</button>
               </>
             ) : (
-              <p className="py-1.5 text-sm text-soft" data-testid="no-audio">
-                Narration not available{audioError ? ' (the audio file could not be loaded)' : ' for this slide'}. Captions and the transcript still work.
+              <p className="py-1.5 text-sm text-soft" data-testid="no-audio" data-appendix={appendix ? 'true' : undefined}>
+                {appendix
+                  ? `Backup slide for questions: no narration. The narrated presentation is slides 1 to ${mainCount}.`
+                  : `Narration not available${audioError ? ' (the audio file could not be loaded)' : ' for this slide'}. Captions and the transcript still work.`}
               </p>
             )}
           </div>

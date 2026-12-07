@@ -1,46 +1,34 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.523
-So what went wrong?
+00:00:00.350 --> 00:00:01.993
+Our study has clear limits.
 
 2
-00:00:02.223 --> 00:00:04.933
-The four RAG misses came from just two questions.
+00:00:02.443 --> 00:00:08.373
+It's eight questions on two companies, so one question moves accuracy by twelve and a half points.
 
 3
-00:00:05.383 --> 00:00:09.201
-Three were on C03, Costco's revenue in the United States.
+00:00:08.823 --> 00:00:11.618
+The larger-model comparison is incomplete.
 
 4
-00:00:09.651 --> 00:00:14.707
-The search returned eight chunks, but none of them held the table broken down by region.
+00:00:12.068 --> 00:00:13.796
+We tested one search setting.
 
 5
-00:00:15.157 --> 00:00:18.357
-So the model said it couldn't find the figure, and declined.
+00:00:14.246 --> 00:00:16.507
+And the costs are estimates, not bills.
 
 6
-00:00:19.257 --> 00:00:20.281
-It didn't guess.
+00:00:16.957 --> 00:00:21.053
+So treat our numbers as a careful first look, not a final verdict.
 
 7
-00:00:20.731 --> 00:00:23.547
-The fourth was on N02, a Nike question.
+00:00:21.503 --> 00:00:29.482
+Next, we'd like to test more companies and questions, and try other search settings, like more passages, or keeping tables whole.
 
 8
-00:00:23.997 --> 00:00:25.597
-All four numbers were right.
-
-9
-00:00:26.047 --> 00:00:32.511
-But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules.
-
-10
-00:00:32.961 --> 00:00:34.903
-We scored that as partially correct.
-
-11
-00:00:35.803 --> 00:00:37.616
-Right numbers, wrong label.
+00:00:29.932 --> 00:00:34.860
+We'd also check the AI judge against people's labels before using it at scale.
 
