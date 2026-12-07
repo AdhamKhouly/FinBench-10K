@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 const DOCS: [string, string][] = [
   ['docs/HOW_WE_DID_IT.md', 'How we did the project, step by step: from downloading the reports to publishing the results.'],
+  ['docs/GLOSSARY.md', 'Plain-English explanations of every technical term we use: embedding, cosine similarity, token, JSON, run ID and more.'],
   ['docs/EXPERIMENT_GUIDE.md', 'How we ran the experiment: the real settings of WF-A, WF-B and WF-C, example configurations, the run timeline and how RAG picks its passages.'],
   ['docs/FINDINGS.md', 'Our verified numbers, definitions and limits. Every figure on this site comes from here.'],
   ['docs/METHODOLOGY.md', 'How we designed the benchmark and the experiments.'],

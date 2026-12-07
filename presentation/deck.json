@@ -410,6 +410,10 @@
         {
           "term": "Embedding",
           "plain": "A list of numbers that represents the meaning of a piece of text, so a computer can measure which passages are close to a question."
+        },
+        {
+          "term": "Similarity score",
+          "plain": "How close a chunk is in meaning to the question, from comparing their embeddings (cosine similarity: 1 = same meaning, 0 = unrelated)."
         }
       ],
       "visual": {
@@ -425,7 +429,7 @@
           },
           {
             "label": "3. Find the closest",
-            "detail": "Score each chunk's similarity to the question (cosine), rank, keep the top 8 per company"
+            "detail": "Score each chunk by closeness in meaning to the question; keep the 8 best per company"
           },
           {
             "label": "4. Send to the AI",
@@ -451,7 +455,7 @@
         "Send only those to the AI",
         "The risk: a wrong section"
       ],
-      "notes": "Explain RAG with the picture: cut, embed, score and rank, send. Every chunk gets a cosine similarity score against the question's embedding; we keep the 8 highest per company (X01 needs both companies, so it gets 16). The search does not know the answer, it only finds passages that look similar in meaning. Eight was a practical setting chosen before the run; we did not test other values. On the web version you can open a chunk and read exactly what the model was given. Plant the C03 example here; it is the main failure in the results. The chunks were chosen once and saved, so all three repeats of a question saw the same text.",
+      "notes": "Explain RAG with the picture: cut, embed, score and rank, send. Every chunk gets a cosine similarity score (how closely the two embeddings point the same way; 1 means the same meaning, 0 unrelated) against the question's embedding; we keep the 8 highest per company (X01 needs both companies, so it gets 16). The search does not know the answer, it only finds passages that look similar in meaning. Eight was a practical setting chosen before the run; we did not test other values. On the web version you can open a chunk and read exactly what the model was given. Plant the C03 example here; it is the main failure in the results. The chunks were chosen once and saved, so all three repeats of a question saw the same text.",
       "narration": "So how does RAG work? RAG stands for retrieval-augmented generation. In plain words: search first, then answer. First, we cut each report into small pieces, called chunks, about a thousand characters each. Next, a model turns every chunk into a list of numbers that captures its meaning. That's called an embedding. The question gets one too. Then we give every chunk a similarity score against the question, rank them, and keep the top eight from each company. The search doesn't know the answer. It only finds passages that look close in meaning, and eight was a practical setting we chose, not a tuned value. We send only those chunks to the AI. That's about a twentieth of the text. The risk is simple. If the search misses the right section, the AI never sees the answer."
     },
     {

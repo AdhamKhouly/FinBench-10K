@@ -9,7 +9,7 @@ date: "BA808 Generative AI for Business Analytics, Boston University Questrom Sc
 
 Analysts often need a single figure from a company's annual report, and a language model can find it only if it is shown the right part of the filing. We built a small benchmark, FinBench-10K, to measure what that costs. It has eight questions on the fiscal 2026 Form 10-K filings of Costco and Nike, with an answer key that records each figure's value, unit and accounting basis. One of the eight asks for a figure the filing does not disclose, so the correct response is to decline. We ran the same model (Gemini 3.8 Flash on Google Cloud Vertex AI), the same prompt and the same answer format under four context settings: no filing text, the full filing, passages chosen by an embedding search (retrieval), and a hand-picked excerpt that contains the evidence. Each setting with context was run three times.
 
-In this benchmark the full filing and the hand-picked excerpt were both correct in 24 of 24 runs. Retrieval was correct in 20 of 24. It used 95.0% fewer input tokens than the full filing, cost an estimated 81.0% less per call and had a 35% lower median latency. Its four misses came from two questions. On one, the search did not return the segment table that holds the answer and the model declined all three times. On the other, the figures were right in all three runs but in one run the model mislabelled two lines as non-GAAP. With no context the model declined every question and invented nothing. No configuration produced a confident wrong figure. A fifth configuration with a larger model could not be evaluated: 1 of 24 planned runs returned an answer and the other 23 ended with a capacity error from the API.
+In this benchmark the full filing and the hand-picked excerpt were both correct in 24 of 24 runs. Retrieval was correct in 20 of 24. It used 95.0% fewer input tokens (the small pieces of text a model reads and is billed for, about three quarters of a word each) than the full filing, cost an estimated 81.0% less per call and had a 35% lower median latency. Its four misses came from two questions. On one, the search did not return the segment table that holds the answer and the model declined all three times. On the other, the figures were right in all three runs but in one run the model mislabelled two lines as non-GAAP. With no context the model declined every question and invented nothing. No configuration produced a confident wrong figure. A fifth configuration with a larger model could not be evaluated: 1 of 24 planned runs returned an answer and the other 23 ended with a capacity error from the API.
 
 The benchmark is a pilot. It has eight questions instead of the 26 we planned. The results support a narrow recommendation: read the full filing when accuracy matters and volume is low, and treat retrieval as a cost option that needs its own retrieval tests before use.
 
@@ -55,7 +55,7 @@ Each of these cases depends on what the model can see. To answer the Nike questi
 
 We used two filings from SEC EDGAR: Costco Wholesale Corporation's 10-K for the fiscal year ended 30 August 2026 (filed 7 October 2026) and NIKE, Inc.'s 10-K for the fiscal year ended 31 May 2026 (filed 15 July 2026). We chose a retailer and a consumer-brand company with different fiscal year-ends and different reporting habits, and filings recent enough that the model was unlikely to have seen them in training. The no-context configuration tests that assumption directly.
 
-Each filing was downloaded once on 2 December 2026 and converted to plain text by a script (`tools/prep_filings.py`) that keeps tables as pipe-delimited rows. The HTML and text files are stored in `frozen/` with their SHA-256 hashes, accession numbers and source URLs in `frozen/MANIFEST.json`. Every run reads the same frozen text.
+Each filing was downloaded once on 2 December 2026 and converted to plain text by a script (`tools/prep_filings.py`) that keeps tables as pipe-delimited rows. The HTML and text files are stored in `frozen/` with their SHA-256 hashes (a 64-character fingerprint of a file that changes completely if a single character changes), accession numbers and source URLs in `frozen/MANIFEST.json`. Every run reads the same frozen text.
 
 ### 3.2 Questions
 
@@ -78,9 +78,9 @@ Seven questions are answerable. They need 15 figures in total, each recorded in 
 
 ### 3.3 Answer key and its status
 
-The answer key was drafted by one team member with AI assistance. Each expected figure is tied to a verbatim quote from the frozen text. Where possible, figures were also checked against the SEC's Company Facts data for the same filing. For C04 the key records a search log showing which terms were searched and what the filing discloses in place of the requested figure. A validator script (`tools/check_dataset.py`) confirms that every evidence quote is present in the frozen text and in the oracle excerpt.
+The answer key was drafted by one team member with AI assistance. Each expected figure is tied to a verbatim quote from the frozen text. Where possible, figures were also checked against the SEC's Company Facts data for the same filing. For C04 the key records a search log showing which terms were searched and what the filing discloses in place of the requested figure. A validator script (`tools/check_dataset.py`) confirms that every evidence quote is present in the frozen text and in the oracle excerpt (the hand-picked section containing the answer, used in E4).
 
-An audit of every row against the frozen text, the SEC's original HTML and the XBRL facts found no discrepancy (`docs/ANSWER_KEY_AUDIT.md`).
+An audit of every row against the frozen text, the SEC's original HTML and the XBRL facts (the machine-readable tags that label each number in a filing) found no discrepancy (`docs/ANSWER_KEY_AUDIT.md`).
 
 ### 3.4 Size
 
@@ -106,11 +106,11 @@ Table: Table 2. Configurations, planned runs and completed runs. The plan was 10
 
 **E2, larger model,** was meant to isolate the effect of the model by holding the request fixed.
 
-**E3, retrieval,** tests the cost-saving alternative. Each filing was split into chunks of 1,000 characters with 200 characters of overlap (281 chunks for Costco, 504 for Nike). Each chunk and each question was converted into an embedding, which is a list of numbers that represents the meaning of a piece of text, using Vertex AI's `text-embedding-005` model. The eight chunks closest to the question were kept for each company, so the cross-company question received sixteen. Retrieval was run once and the result was frozen before any answer run, so all three repeats of a question saw identical context.
+**E3, retrieval,** tests the cost-saving alternative. Each filing was split into chunks of 1,000 characters with 200 characters of overlap (281 chunks for Costco, 504 for Nike). Each chunk and each question was converted into an embedding, which is a list of numbers that represents the meaning of a piece of text, using Vertex AI's `text-embedding-005` model. Closeness was measured by cosine similarity, a score of how closely two embeddings point in the same direction, where 1 means the same meaning and 0 means unrelated. The chunks were ranked by this score and the eight highest were kept for each company, so the cross-company question received sixteen. Retrieval was run once and the result was frozen before any answer run, so all three repeats of a question saw identical context.
 
 **E4, oracle excerpt,** gives the model a passage a person chose knowing where the answer was. It is an upper bound for retrieval, not something that could be deployed. Its purpose is diagnostic. If E4 succeeds where E3 fails, the loss is in the search step and not in the model's ability to read a short passage.
 
-Settings were the same across configurations: default temperature, `thinkingLevel = MEDIUM`, a maximum of 8,192 output tokens, and no search tools. We left temperature at its default and set no seed because run-to-run variation is one of the things we wanted to measure. All runs were made on 5 December 2026.
+Settings were the same across configurations: default temperature (the setting for how much answers vary), `thinkingLevel = MEDIUM` (how much step-by-step reasoning the model may do before answering), a maximum of 8,192 output tokens, and no search tools. We left temperature at its default and set no seed because run-to-run variation is one of the things we wanted to measure. All runs were made on 5 December 2026.
 
 ## 5 Technical implementation
 
@@ -122,19 +122,19 @@ The benchmark runs in n8n, a visual workflow automation tool in which each step 
 
 **WF-B, benchmark runner,** takes a list of experiments, questions and repeats, builds the plan, and sends one request per run to Vertex AI. One runner covers every configuration through settings; there is no separate copy per experiment. It has a dry-run mode that lists every planned call without making any, a cost guard that stops a plan larger than a set number of calls, and a skip-completed option that retries only runs without a successful row.
 
-**WF-C, evaluation and analysis,** scores every saved run, calls the judge where the scoring rules require it, and writes the comparison tables. It is the only workflow that loads the answer key. WF-A and WF-B never fetch it, so the key cannot leak into a prompt.
+**WF-C, evaluation and analysis,** scores every saved run, calls the judge (a second model call that checks written explanations against the key) where the scoring rules require it, and writes the comparison tables. It is the only workflow that loads the answer key. WF-A and WF-B never fetch it, so the key cannot leak into a prompt.
 
 ![Figure 1. The benchmark pipeline. The only step that differs between configurations is which context is placed in the prompt.](figures/fig7_pipeline.png){width=6.3in}
 
 ### 5.2 Model calls and structured output
 
-Requests go to Gemini models on Google Cloud Vertex AI (Google Cloud, n.d.-c) through n8n's HTTP Request node. Each request includes a response schema (`ANSWER_SCHEMA_v2`), so the model must return a JSON object with fixed fields: whether the question is answerable, the company and fiscal period, a list of values (each with a label, company, period, value, unit and basis), a text answer, and a list of evidence quotes with the filing each came from. The system prompt tells the model to answer only from the provided context, to use the company's own definitions, to decline without stating a figure when the context lacks the information, and to copy its evidence verbatim.
+Requests go to Gemini models on Google Cloud Vertex AI (Google Cloud, n.d.-c) through n8n's HTTP Request node. Each request includes a response schema (`ANSWER_SCHEMA_v2`), so the model must return a JSON object (structured text a program can read) with fixed fields: whether the question is answerable, the company and fiscal period, a list of values (each with a label, company, period, value, unit and basis), a text answer, and a list of evidence quotes with the filing each came from. The system prompt tells the model to answer only from the provided context, to use the company's own definitions, to decline without stating a figure when the context lacks the information, and to copy its evidence verbatim.
 
 ### 5.3 Run log and versioning
 
 Google Sheets is the run log. WF-B appends one row per call with the raw and parsed answer, status, error text, latency, token counts and the versions of the prompt, schema and code. A failed request is saved as a row with its error and is never dropped. This is what allowed us to separate execution failures from wrong answers afterwards.
 
-Questions, prompt, schema and filings are read from the project's GitHub repository at a pinned commit (`d4db9b4`), and each run ID records that commit along with the experiment, model, question, repeat number and settings. The spreadsheet was exported before any cleaning, and `tools/build_final_results.py` rebuilds every reported number from that export without calling a model.
+Questions, prompt, schema and filings are read from the project's GitHub repository at a pinned commit (`d4db9b4`), and each run ID (the unique name of one planned run) records that commit along with the experiment, model, question, repeat number and settings. The spreadsheet was exported before any cleaning, and `tools/build_final_results.py` rebuilds every reported number from that export without calling a model.
 
 ### 5.4 Testing
 
@@ -427,7 +427,7 @@ Table: Table A1. Commands to reproduce the reported numbers and figures.
 
 We ran step 3 while preparing this report. The reference scorer agreed with WF-C on all 105 scored rows in the raw export, which include the one excluded pilot run.
 
-To repeat the model runs themselves, import the three workflow files in `workflows/` into n8n, connect a Vertex AI bearer token and a Google Sheets credential, and follow `workflows/README.md`: run WF-A once for E3, preview the plan in WF-B with `dry_run = true`, run WF-B, then run WF-C. New runs will not reproduce our outputs exactly, because temperature was left at its default and no seed was set.
+To repeat the model runs themselves, import the three workflow files in `workflows/` into n8n, connect a Vertex AI bearer token (a temporary access pass from `gcloud auth print-access-token`) and a Google Sheets credential, and follow `workflows/README.md`: run WF-A once for E3, preview the plan in WF-B with `dry_run = true`, run WF-B, then run WF-C. New runs will not reproduce our outputs exactly, because temperature was left at its default and no seed was set.
 
 The fixed inputs are: the frozen filings and their hashes (`frozen/`, `frozen/MANIFEST.json`); the questions and answer key (`data/questions.csv`, `data/answer_key.csv`); the prompt and schema (`prompts/answer_v2.txt`, `schema/answer_schema_v2.json`); the scoring specification (`planning/scoring_spec.md`); the raw spreadsheet export (`results/raw/sheet_snapshot_2026-12-05/`); and the pinned commit `d4db9b4` from which the workflows read their inputs.
 

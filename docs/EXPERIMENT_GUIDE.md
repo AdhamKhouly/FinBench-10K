@@ -6,6 +6,8 @@ setting below was copied from the workflow files in [`workflows/`](../workflows/
 from our saved spreadsheet export in
 [`results/raw/sheet_snapshot_2026-12-05/`](../results/raw/sheet_snapshot_2026-12-05/).
 
+Technical terms are explained where they first appear and collected in [GLOSSARY.md](GLOSSARY.md).
+
 If you want the story of the whole project (planning, writing the report, building the website), read
 [HOW_WE_DID_IT.md](HOW_WE_DID_IT.md). This guide covers only running the experiment.
 
@@ -46,7 +48,7 @@ line called "operating income". Both reports came out after the model was traine
 remember the numbers. Experiment E0 (no report at all) checks exactly that.
 
 **Turning HTML into plain text.** [`tools/prep_filings.py`](../tools/prep_filings.py) removes the page code
-and the hidden XBRL data. It writes every table row as one line with `|` between cells, so a table still
+and the hidden XBRL data (machine-readable tags that label each number in the filing). It writes every table row as one line with `|` between cells, so a table still
 reads as a table. The results are `frozen/costco_fy2026.txt` (216,482 characters, 63 tables) and
 `frozen/nike_fy2026.txt` (380,138 characters, 96 tables).
 
@@ -58,15 +60,17 @@ so an answer can never leak into a prompt.
 **The reference answers.** [`data/answer_key.csv`](../data/answer_key.csv) holds, for every expected figure,
 the value, unit, accounting basis (GAAP or non-GAAP) and allowed tolerance. It also holds the exact lines of
 the report that prove the figure. [`tools/check_dataset.py`](../tools/check_dataset.py) checks that every
-quote appears word for word in the saved text and that every value matches the SEC's structured XBRL data.
+quote appears word for word in the saved text and that every value matches the SEC's XBRL data, the same numbers in machine-readable form.
 We drafted the key with help from an AI and then audited it against the report text, the SEC HTML and the
 XBRL data ([ANSWER_KEY_AUDIT.md](ANSWER_KEY_AUDIT.md)).
 
 **Why the documents never change.** If the text changed between experiments, we could not tell whether a
 different answer came from the model or from the document. So we:
 
-- saved a SHA-256 fingerprint of every file in [`frozen/MANIFEST.json`](../frozen/MANIFEST.json), and
-- pushed everything to GitHub and pinned it to commit **`d4db9b4`**.
+- saved a SHA-256 fingerprint of every file (a 64-character code calculated from the file; change one
+  character and the code changes completely) in [`frozen/MANIFEST.json`](../frozen/MANIFEST.json), and
+- pushed everything to GitHub and pinned it to commit **`d4db9b4`** (a commit is a saved version of the
+  repository with a fixed ID, so the files at that ID never change).
 
 All three workflows download their inputs from GitHub *at that commit*. WF-A also re-checks the fingerprints
 and stops if anything differs.
@@ -80,12 +84,12 @@ and stops if anything differs.
 | **Google Sheets** | One spreadsheet holds every answer, so the whole team can see and check each row |
 | **GitHub** | Holds the filings, questions, prompts and answer format; the workflows read them from a fixed commit |
 
-**Connections in n8n.** After you import the three JSON files, create two credentials and select them on the
+**Connections in n8n.** After you import the three workflow files (n8n saves workflows as JSON, a structured text format), create two credentials and select them on the
 nodes that need them:
 
 | Credential (our name) | n8n type | Used by |
 |---|---|---|
-| `FinBench-10K Temporary Token` | Bearer Auth | `Embed Texts (Vertex AI)` in WF-A, `Call Vertex AI` in WF-B, `Call Judge (Vertex AI)` in WF-C |
+| `FinBench-10K Temporary Token` | Bearer Auth (sends an access token with every request) | `Embed Texts (Vertex AI)` in WF-A, `Call Vertex AI` in WF-B, `Call Judge (Vertex AI)` in WF-C |
 | `Google Sheets account` | Google Sheets OAuth2 | every Google Sheets node |
 
 Then, in the first settings node of each workflow, set `project_id` to your own Google Cloud project and
@@ -93,7 +97,8 @@ pick your own spreadsheet in the Google Sheets nodes. The files in this reposito
 (`YOUR_GCP_PROJECT_ID`, `YOUR_GOOGLE_SHEET_ID`, `REPLACE_AFTER_IMPORT`) instead of our project, sheet and
 credential IDs.
 
-**Getting an access token.** Open Google Cloud Shell (or any terminal signed in with `gcloud`) and run:
+**Getting an access token.** An access token is a temporary pass that proves to Google who is making a
+request. Open Google Cloud Shell (a terminal in the browser, inside the Google Cloud console) (or any terminal signed in with `gcloud`) and run:
 
 ```bash
 gcloud auth print-access-token
@@ -103,7 +108,7 @@ Copy the long string it prints. In n8n, open **Credentials → FinBench-10K Temp
 the **Bearer Token** field. Never paste it into a workflow node or commit it to a file.
 
 **Why it expires.** This is a short-lived token that normally lasts about one hour. When it expires, Vertex
-AI rejects requests with **HTTP 401 UNAUTHENTICATED**. To refresh it, run the same command again and paste
+AI rejects requests with **HTTP 401 UNAUTHENTICATED** (an error code meaning "I don't accept your pass"). To refresh it, run the same command again and paste
 the new token over the old one. Do this before every session and before any long run. This happened to us
 during the run (see [Step 4](#what-actually-happened-on-5-december-2026)).
 
@@ -117,9 +122,11 @@ during the run (see [Step 4](#what-actually-happened-on-5-december-2026)).
 1. loads the manifest, the questions and both reports from GitHub at commit `d4db9b4`;
 2. checks the character counts, SHA-256 fingerprints and table counts against `MANIFEST.json`, and stops
    if anything differs;
-3. splits each report into overlapping passages (chunks);
-4. turns every chunk and every question into an embedding with Vertex AI;
-5. ranks the chunks for each question and keeps the 8 most similar per company;
+3. splits each report into overlapping passages called chunks (at most 1,000 characters, about a paragraph);
+4. turns every chunk and every question into an embedding with Vertex AI (a list of 768 numbers that stands
+   for the meaning of the text, so a computer can compare meanings);
+5. gives every chunk a similarity score against each question (cosine similarity, explained
+   [below](#how-our-rag-picks-the-eight-passages)), ranks them and keeps the 8 most similar per company;
 6. saves the result in the **Retrieval Contexts** tab of the spreadsheet.
 
 **Why it runs first.** WF-B's E3 runs read their passages from that tab. If the tab is empty, WF-B stops with
@@ -136,13 +143,13 @@ one of the settings below. Running it again replaces the saved passages. We ran 
 | `project_id` | *(our project, not published)* | Your Google Cloud project |
 | `embed_location` | `us-central1` | The Google region that runs the embedding model |
 | `github_base_url` | `https://raw.githubusercontent.com/AdhamKhouly/FinBench-10K/d4db9b4` | Where the files are loaded from; it must end in a commit ID |
-| `retrieval_method` | `embedding` | Search by meaning. The other option, `bm25`, is a keyword search with no API call. We did not use it |
+| `retrieval_method` | `embedding` | Search by meaning. The other option, `bm25`, is a keyword search (it scores chunks by how often they contain the question's words) with no API call. We did not use it |
 | `embedding_model` | `text-embedding-005` | Google's model that turns text into numbers |
 | `embedding_dimensions` | `0` | 0 means "use the model's default length" (768 numbers for this model) |
-| `embed_batch_size` | `20` | Texts sent per embedding request. 785 chunks + 8 questions = 40 requests |
+| `embed_batch_size` | `20` | Texts sent per embedding request. 785 chunks + 8 questions = 793 texts, ÷ 20 = 40 requests |
 | `chunk_size` | `1000` | Maximum characters per chunk, about a paragraph |
 | `chunk_overlap` | `200` | Up to 200 characters at the end of one chunk are repeated at the start of the next |
-| `top_k` | `8` | Chunks kept **per company** for each question |
+| `top_k` | `8` | How many of the highest-scoring chunks to keep, **per company**, for each question |
 
 **What happens when you click Execute Workflow.** n8n loads the four files, runs the checks, cuts 281 Costco
 and 504 Nike chunks, and sends 40 embedding requests. It then ranks the chunks, clears the Retrieval Contexts
@@ -189,9 +196,9 @@ node. It never loads the answer key.
 | `model_id` | text | `gemini-3.8-flash` | same | Model for E0, E1, E3, E4 |
 | `large_model_id` | text | `gemini-4-argon` | same | Model for E2 |
 | `location` | text | `global` | same | Vertex AI location for the models |
-| `thinking_level` | text | `MEDIUM` | same | How much the model "thinks" before answering |
-| `max_output_tokens` | number | `8192` | same | Longest answer allowed |
-| `temperature` | text | empty | empty | Empty means not sent, so the model's default applies |
+| `thinking_level` | text | `MEDIUM` | same | How much step-by-step reasoning the model may do before answering |
+| `max_output_tokens` | number | `8192` | same | Longest answer allowed, in tokens (a token is a small piece of text, about three quarters of a word) |
+| `temperature` | text | empty | empty | How much answers vary between attempts. Empty means not sent, so the model's default applies |
 | `wait_seconds` | number | `2` | `2` | Pause between two requests |
 | `prompt_version` / `schema_version` | text | `v2` / `v2` | same | Selects `prompts/answer_v2.txt` and `schema/answer_schema_v2.json` |
 | `github_base_url` | text | pinned to `d4db9b4` | same | Where questions, prompt, answer format and filings are loaded from |
@@ -302,7 +309,8 @@ max_model_calls  = 80    (8 + 24 + 24 + 24)
    `EMPTY_RESPONSE` or `PARSE_ERROR`) failed. The `error` column says why, for example `HTTP 401` or
    `HTTP 429`. The `Run Summary` node also counts them. A failed request is saved, never dropped.
 9. **Resume without repeating anything.** Fix the cause (usually a fresh token), then execute again with the
-   same settings (example D). Every run has a unique run ID such as
+   same settings (example D). Every run has a unique run ID (a name that records the experiment, model, question, repeat,
+   versions, settings and commit) such as
    `E3|gemini-3.8-flash|C03|r2|ANS_v2|SCH_v2|tdefault-m8192-thMEDIUM|d4db9b4`, so WF-B can tell which runs
    are finished and sends only the others.
 
@@ -356,7 +364,7 @@ WF-C checks the answers. It is the **only** workflow that loads the answer key.
 | Parameter | Our value | What it means |
 |---|---|---|
 | `experiments` | `ALL` | Which experiments to score |
-| `judge_mode` | `required` | When to call the AI judge: `required` = only where code cannot decide; `all` = also check that quotes support the answer; `off` = never (those cases stay `PENDING_JUDGE`) |
+| `judge_mode` | `required` | When to call the AI judge (a second AI call that checks written explanations against our answer key): `required` = only where code cannot decide; `all` = also check that quotes support the answer; `off` = never (those cases stay `PENDING_JUDGE`) |
 | `judge_model_id` | `gemini-3.8-flash` | Model used as the judge |
 | `judge_version` | `v2` | Selects `prompts/judge_v2.txt` |
 | `judge_temperature` | `0` | Makes the judge as consistent as possible |

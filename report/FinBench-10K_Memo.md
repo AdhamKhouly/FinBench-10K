@@ -38,7 +38,7 @@ Retrieval cost 81% less per call than the full filing and its median response wa
 
 ## Where it works
 
-With the filing text in front of it, the model handled the cases we expected to be hard. It used Costco's own definition of gross margin percentage (11.09%, on net sales) and did not divide by total revenue. It reported that Nike's filing has no "operating income" line and gave EBIT of $3,850 million, labelled as non-GAAP. It declined to give Costco's e-commerce operating income, which the filing does not disclose. No configuration produced a confident wrong number in any of the 80 completed runs.
+With the filing text in front of it, the model handled the cases we expected to be hard. It used Costco's own definition of gross margin percentage (11.09%, on net sales) and did not divide by total revenue. It reported that Nike's filing has no "operating income" line and gave EBIT (earnings before interest and taxes) of $3,850 million, labelled as non-GAAP (calculated the company's own way, outside the official GAAP accounting rules). It declined to give Costco's e-commerce operating income, which the filing does not disclose. No configuration produced a confident wrong number in any of the 80 completed runs.
 
 ## Where it fails
 
@@ -62,7 +62,7 @@ We would move to retrieval only after it passes a test built from table-in-the-n
 
 - **Eight questions, two companies.** The 80 runs are repeats of 8 questions. One question moves accuracy by 12.5 points. We planned 26 questions and completed 8.
 - **One model, one day, one retrieval setting.** A different search configuration could change the retrieval result.
-- **Costs are estimates** from Google's official Vertex AI list prices as read on 5 December 2026, not invoices. They exclude judge calls, the one-time indexing for retrieval, and engineering time.
+- **Costs are estimates** from Google's official Vertex AI list prices as read on 5 December 2026, not invoices. They exclude judge calls (a second model call that checked written explanations on two questions), the one-time indexing for retrieval, and engineering time.
 
 ## Reproducibility
 

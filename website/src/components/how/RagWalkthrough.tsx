@@ -250,7 +250,7 @@ function StepChunks({ d, q, reduced }: { d: RagData; q: RagQuestion; reduced: bo
           <p>
             We cut each report into small pieces called <Term k="chunk">chunks</Term>, each at most {nf.format(d.chunkSize)} characters (about a paragraph). Small enough to be about one thing, big enough to keep a table row with its heading.
           </p>
-          <p>Each chunk repeats up to the last {d.overlap} characters of the one before it, so a sentence that falls on a cut is still whole in one of them. We cut only between lines, so a table row is never split.</p>
+          <p>Each chunk repeats up to the last {d.overlap} characters of the one before it (the <Term k="overlap">overlap</Term>), so a sentence that falls on a cut is still whole in one of them. We cut only between lines, so a table row is never split.</p>
           <p>
             That gave {used.map((c, k) => <span key={c.key}>{k ? ' and ' : ''}<b className="font-medium text-fg">{nf.format(c.n)} {c.company} chunks</b></span>)}. Each square is one chunk.
           </p>
@@ -334,7 +334,7 @@ function StepCompare({ q, reduced }: { q: RagQuestion; reduced: boolean }) {
         <>
           <p>Now WF-A compares the question&rsquo;s numbers with every chunk&rsquo;s numbers, one chunk at a time{q.companies.length > 1 ? ', separately in each report' : ''}.</p>
           <p>
-            The comparison is <Term k="similarity">cosine similarity</Term>: it measures how much two lists point the same way. Our code first scales each list to length 1, then multiplies the two lists number by number and adds up the results. The closer the score is to 1, the closer the meaning.
+            The comparison is <Term k="cosine">cosine similarity</Term>: it measures how much two lists point the same way. Our code first scales each list to length 1, then multiplies the two lists number by number and adds up the results. The closer the score is to 1, the closer the meaning.
           </p>
           <p>Think of a student with a 200-page textbook: instead of reading every page, they use a smart index to find the sections that seem most related to the question.</p>
         </>
@@ -368,7 +368,7 @@ function StepRank({ d, q, open, setOpen }: { d: RagData; q: RagQuestion; open: s
     <Two
       text={
         <>
-          <p>Every chunk now has a score. WF-A sorts them from highest to lowest{q.companies.length > 1 ? ', separately for each company' : ''}.</p>
+          <p>Every chunk now has a <Term k="similarity">similarity score</Term>. WF-A sorts them from highest to lowest{q.companies.length > 1 ? ', separately for each company' : ''}.</p>
           <p>
             These are the real scores of the top {d.topK} for {q.qid}: {hi.toFixed(4)} down to {lo.toFixed(4)}. They are very close together, so no chunk is a clear winner. WF-A saved only these top scores; the scores of the other chunks weren&rsquo;t stored.
           </p>
@@ -420,7 +420,7 @@ function StepKeep({ d, q }: { d: RagData; q: RagQuestion }) {
       text={
         <>
           <p>
-            WF-A keeps the <b className="font-medium text-fg">{d.topK} highest-scoring chunks per company</b>{q.companies.length > 1 ? `. ${q.qid} needs both reports, so it gets ${q.ranked.length}: ${d.topK} from each` : ''}.
+            WF-A keeps the <b className="font-medium text-fg">{d.topK} highest-scoring chunks per company</b> (the <Term k="top-k">top k</Term>){q.companies.length > 1 ? `. ${q.qid} needs both reports, so it gets ${q.ranked.length}: ${d.topK} from each` : ''}.
           </p>
           <p>We picked {d.topK} as a practical setting before the run: about 7,000 characters, room for a few tables, still a small part of the report. We didn&rsquo;t test other numbers, so {d.topK} isn&rsquo;t proven to be the best one.</p>
           <p>For {q.qid} the kept chunks come from lines {nf.format(from)} to {nf.format(to)} of the saved text. The filled squares show where they sit in the report.</p>
@@ -457,7 +457,7 @@ function StepSend({ d, q }: { d: RagData; q: RagQuestion }) {
       text={
         <>
           <p>
-            The kept chunks are joined in rank order with &ldquo;[...]&rdquo; between them ({nf.format(q.contextChars)} characters in all){q.companies.length > 1 ? ', each company under its own heading,' : ''} and placed in the prompt under &ldquo;CONTEXT&rdquo;, after our fixed instructions and before the question. WF-B sends that to {d.model} on <Term k="vertex-ai">Vertex AI</Term>.
+            The kept chunks are joined in rank order with &ldquo;[...]&rdquo; between them ({nf.format(q.contextChars)} characters in all){q.companies.length > 1 ? ', each company under its own heading,' : ''} and placed in the prompt (everything sent to the AI in one request) under &ldquo;CONTEXT&rdquo;, after our fixed instructions and before the question. WF-B sends that to {d.model} on <Term k="vertex-ai">Vertex AI</Term>.
           </p>
           <p>The instructions are the same in every experiment: answer only from the text given, say so if the answer isn&rsquo;t there, and quote the lines you used.</p>
           <p>The chunks were chosen once and saved, so all three attempts at {q.qid} got exactly the same text.</p>
@@ -480,7 +480,7 @@ function StepSend({ d, q }: { d: RagData; q: RagQuestion }) {
         </div>
       </div>
       <figure className="mt-7">
-        <figcaption className="label mb-3">Tokens the AI read for {q.qid}</figcaption>
+        <figcaption className="label mb-3"><Term k="token">Tokens</Term> the AI read for {q.qid}</figcaption>
         <div className="grid gap-2 text-[0.8rem]">
           <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-3"><span className="text-soft">Kept chunks</span><span className="flex items-center gap-2"><span className="h-3 bg-[var(--signal-text)]" style={{ width: `${Math.max(ratio * 100, 1.2)}%` }} /><span className="fig">{nf.format(q.tokens.selected)}</span></span></div>
           <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-3"><span className="text-soft">Entire report</span><span className="flex items-center gap-2"><span className="h-3 flex-1 bg-[var(--line-strong)]" /><span className="fig">{nf.format(q.tokens.entire)}</span></span></div>

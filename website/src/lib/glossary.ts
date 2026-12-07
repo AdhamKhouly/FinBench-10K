@@ -38,7 +38,16 @@ export const GLOSSARY = {
   consistency: 'A question counts as consistent when every attempt got the same outcome and the same figures. Questions asked only once are left out.',
   'cost-per-correct': 'The total estimated cost of a set-up divided by the number of tests it got right. Wrong answers still cost money, so this rises when accuracy falls.',
   'response-time': 'The time from sending the request to receiving the full answer, as recorded by our workflow.',
-  similarity: 'A score for how close two embeddings are, from the angle between the two lists of numbers (cosine similarity). Higher means closer in meaning. We kept the chunks with the highest scores.',
+  similarity: 'A score for how close a chunk is in meaning to the question, worked out by comparing their embeddings. We used cosine similarity: 1 means the same meaning, 0 means unrelated. We kept the chunks with the highest scores.',
+  cosine: 'Cosine similarity: picture each embedding as an arrow and measure how much two arrows point the same way. 1 = same direction (very similar meaning), 0 = unrelated. In code: scale both lists to length 1, multiply number by number, add up.',
+  'top-k': 'How many of the highest-scoring chunks the search keeps. We kept the top 8 from each company’s report.',
+  'run-id': 'The unique name of one planned test. It records the experiment, model, question, attempt number, instruction and format versions, settings and commit, so a retry never counts twice.',
+  'dry-run': 'A preview: the workflow builds and shows its plan but sends nothing to the AI, so it costs nothing and writes nothing.',
+  'cost-limit': 'A setting (max_model_calls) that stops the workflow before the first request if the plan needs more calls than we approved.',
+  fingerprint: 'A SHA-256 checksum: a 64-character code calculated from a file. If one character changes, the code changes completely, so a matching code proves the file is unchanged.',
+  'access-token': 'A temporary pass that proves to Google who is making a request. Ours came from the command gcloud auth print-access-token and lasted about an hour.',
+  xbrl: 'Machine-readable tags inside a filing that label each reported number. We used the SEC’s XBRL data to double-check the answer key.',
+  overlap: 'Each chunk repeats up to the last 200 characters of the chunk before it, so a sentence that falls on a cut is still whole in one of them.',
   'google-sheets': 'Google’s online spreadsheet. Our three workflows wrote every request, response and score to one shared spreadsheet, so the whole team could open it and check any row.',
 } as const;
 

@@ -4,6 +4,9 @@ This page walks through FinBench-10K in the order we did it, from choosing the q
 results. Each step says what we did, which tool we used, what it produced, and how we checked it. Dates come
 from our files (the git history, `frozen/MANIFEST.json` and `results/RUNLOG.md`).
 
+Technical terms (embedding, cosine similarity, token, JSON and so on) are explained in
+[GLOSSARY.md](GLOSSARY.md).
+
 If you only want to re-run or check our numbers, go to [REPRODUCE.md](REPRODUCE.md) (offline, free) or
 [REPRODUCIBILITY.md](REPRODUCIBILITY.md) (live re-run in n8n).
 
@@ -169,8 +172,10 @@ same version of every file, and anyone can re-run with the same inputs.
 2. **Verify inputs**: character counts, SHA-256 fingerprints and table counts must match the manifest, or the
    workflow stops.
 3. **Chunk** each report into pieces of 1,000 characters overlapping by 200.
-4. **Embed** every chunk and every question with Vertex AI `text-embedding-005` (about 40 small requests).
-5. **Rank** chunks by cosine similarity to the question and keep the **top 8 per company**.
+4. **Embed** every chunk and every question with Vertex AI `text-embedding-005`: each text becomes an
+   embedding, a list of 768 numbers that stands for its meaning (40 small requests).
+5. **Rank** chunks by cosine similarity to the question (a score of how close two embeddings are in
+   meaning: 1 means the same direction, 0 unrelated) and keep the **top 8 per company**.
 6. **Freeze** the selected sections, with their own SHA-256, in the `Retrieval Contexts` tab, so all three
    attempts of an E3 test see exactly the same text.
 

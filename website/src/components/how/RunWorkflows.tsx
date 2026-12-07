@@ -6,7 +6,8 @@
  * (dry_run = true) and a real run. Nothing here runs a model or holds a credential: it describes the
  * experiment we already ran. */
 
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
+import { Term } from '@/components/Term';
 import { Icon, type IconName } from '@/components/icons';
 
 export interface Setting { name: string; type: string; value: string | number | boolean }
@@ -14,11 +15,11 @@ export interface RunCard {
   id: string;
   title: string;
   icon: IconName;
-  input: string;
-  inside: string[];
-  output: string;
-  configured: string;
-  next: string;
+  input: ReactNode;
+  inside: ReactNode[];
+  output: ReactNode;
+  configured: ReactNode;
+  next: ReactNode;
   node: string;
   settings: Setting[];
   /** What we set for the main run, where it differs from the file. */
@@ -88,7 +89,7 @@ export function RunWorkflows({ cards, preview }: { cards: RunCard[]; preview: Pr
                 <div><dt className="label">Goes in</dt><dd className="mt-1 text-soft">{c.input}</dd></div>
                 <div>
                   <dt className="label">Happens inside</dt>
-                  <dd className="mt-1"><ol className="grid list-decimal gap-1 pl-5 text-soft">{c.inside.map((x) => <li key={x}>{x}</li>)}</ol></dd>
+                  <dd className="mt-1"><ol className="grid list-decimal gap-1 pl-5 text-soft">{c.inside.map((x, j) => <li key={j}>{x}</li>)}</ol></dd>
                 </div>
                 <div><dt className="label">Comes out</dt><dd className="mt-1 text-soft">{c.output}</dd></div>
                 <div><dt className="label">What we configured</dt><dd className="mt-1 text-soft">{c.configured}</dd></div>
@@ -97,20 +98,20 @@ export function RunWorkflows({ cards, preview }: { cards: RunCard[]; preview: Pr
 
               {c.id === 'WF-B' ? (
                 <div className="mt-5 rounded-md border border-rule p-4" data-testid="run-mode" data-mode={mode}>
-                  <p className="label">Preview or real run?</p>
+                  <p className="label">Preview (<Term k="dry-run">dry run</Term>) or real run?</p>
                   <div className="mt-2 grid grid-cols-2 gap-1" role="group" aria-label="Choose preview or real run">
                     <button type="button" aria-pressed={mode === 'preview'} onClick={() => setMode('preview')} className={`rounded-[4px] border px-2 py-1.5 text-[0.8rem] ${mode === 'preview' ? 'border-[var(--signal-text)] text-fg' : 'border-rule text-muted'}`}><span className="fig">dry_run = true</span></button>
                     <button type="button" aria-pressed={mode === 'real'} onClick={() => setMode('real')} className={`rounded-[4px] border px-2 py-1.5 text-[0.8rem] ${mode === 'real' ? 'border-[var(--signal-text)] text-fg' : 'border-rule text-muted'}`}><span className="fig">dry_run = false</span></button>
                   </div>
                   {mode === 'preview' ? (
                     <ul className="mt-3 grid gap-1.5 text-[0.85rem] text-soft">
-                      <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-good" />Builds the full plan: {preview.fullPlan} runs, each with its run ID</li>
+                      <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-good" /><span>Builds the full plan: {preview.fullPlan} runs, each with its <Term k="run-id">run ID</Term></span></li>
                       <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-good" />Shows every request in the Dry Run Preview node</li>
                       <li className="flex gap-2"><Icon name="x" size={15} className="mt-0.5 shrink-0 text-muted" />Calls no model, costs nothing, writes no row</li>
                     </ul>
                   ) : (
                     <ul className="mt-3 grid gap-1.5 text-[0.85rem] text-soft">
-                      <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-good" />Stops first if the plan is bigger than <span className="fig">max_model_calls</span></li>
+                      <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-good" /><span>Stops first if the plan is bigger than <span className="fig">max_model_calls</span>, the <Term k="cost-limit">cost limit</Term></span></li>
                       <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-good" />Sends one request at a time to Gemini and saves every reply, or error, as a row</li>
                       <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-good" />Skips runs that already worked: our main run sent {preview.mainRunCalls} of {preview.fullPlan}, because {preview.skipped} were done</li>
                     </ul>

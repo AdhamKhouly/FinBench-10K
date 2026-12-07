@@ -161,8 +161,8 @@ export default function MethodologyPage() {
   const runCards: RunCard[] = [
     {
       id: 'WF-A', title: 'Prepare the documents', icon: 'layers',
-      input: `The two saved reports, the ${c.questions} questions and the file fingerprints, loaded from GitHub at commit ${meta.git_commit_of_inputs}.`,
-      inside: ['Check every file against its fingerprint; stop if anything changed', `Cut the reports into ${int(r?.chunk_size)}-character chunks`, `Turn every chunk and question into an embedding (${embed})`, `Keep the ${r?.top_k} closest chunks per company for each question`],
+      input: <>The two saved reports, the {c.questions} questions and the file <Term k="fingerprint">fingerprints</Term>, loaded from GitHub at commit {meta.git_commit_of_inputs} (a fixed, saved version of our files).</>,
+      inside: ['Check every file against its fingerprint; stop if anything changed', <>Cut the reports into {int(r?.chunk_size)}-character <Term key="c" k="chunk">chunks</Term></>, <>Turn every chunk and question into an <Term key="e" k="embedding">embedding</Term> ({embed})</>, <>Give every chunk a <Term key="s" k="cosine">cosine similarity</Term> score and keep the {r?.top_k} highest per company</>],
       output: 'The Retrieval Contexts tab in Google Sheets: one row per question with its chunks, scores and a fingerprint.',
       configured: `Embedding search with ${embed}, chunks of ${int(r?.chunk_size)} characters overlapping by ${r?.chunk_overlap}, top ${r?.top_k}. Run once, on 5 December 2026.`,
       next: 'WF-B reads the saved chunks for every E3 test, so all repeats see the same text.',
@@ -171,9 +171,9 @@ export default function MethodologyPage() {
     {
       id: 'WF-B', title: 'Ask the AI', icon: 'sparkles',
       input: 'The questions, our instructions, the answer format and the context for each experiment. Never the answer key.',
-      inside: ['Build the plan: every experiment × question × repeat gets a run ID', 'Stop if the plan is bigger than the cost limit', `Send one request at a time to ${flash} (or ${argon} for E2)`, 'Check the reply is valid JSON and save it as a row'],
-      output: `The Benchmark Results tab: one row per request, with the answer, status, tokens and response time (${c.sheet_rows} rows by the end).`,
-      configured: `All five experiments on all ${c.questions} questions, 3 repeats (1 for E0), thinking level ${thinking}, up to ${int(maxOut)} output tokens. We tested one question first.`,
+      inside: [<>Build the plan: every experiment × question × repeat gets a <Term key="r" k="run-id">run ID</Term></>, <>Stop if the plan is bigger than the <Term key="l" k="cost-limit">cost limit</Term></>, `Send one request at a time to ${flash} (or ${argon} for E2)`, <>Check the reply is valid <Term key="j" k="json">JSON</Term> and save it as a row</>],
+      output: <>The Benchmark Results tab: one row per request, with the answer, status, <Term k="token">tokens</Term> and response time ({c.sheet_rows} rows by the end).</>,
+      configured: <>All five experiments on all {c.questions} questions, 3 repeats (1 for E0), <Term k="thinking-level">thinking level</Term> {thinking}, up to {int(maxOut)} output tokens. We tested one question first.</>,
       next: 'When every run has a row, WF-C scores them.',
       node: ws['WF-B']?.node ?? '', settings: ws['WF-B']?.items ?? [],
       used: { experiments: 'ALL', question_filter: 'ALL', dry_run: 'false for the live runs', max_model_calls: 'raised to cover the plan', pilot_mode: 'not recorded (no effect)' },
@@ -181,7 +181,7 @@ export default function MethodologyPage() {
     {
       id: 'WF-C', title: 'Check the answers', icon: 'list-checks',
       input: 'Every saved row, the answer key (only this workflow reads it), the reports and the earlier judge results.',
-      inside: ['Keep one result per run ID: the successful try, or the last failure', 'Score every figure by code: value, unit, basis, company and year', `Call the AI judge only for written points (${metrics.pricing.judge_calls} calls)`, 'Work out accuracy, tokens, response time and estimated cost'],
+      inside: ['Keep one result per run ID: the successful try, or the last failure', 'Score every figure by code: value, unit, basis, company and year', <>Call the <Term key="aj" k="ai-judge">AI judge</Term> only for written points ({metrics.pricing.judge_calls} calls)</>, 'Work out accuracy, tokens, response time and estimated cost'],
       output: 'The Scored Results and Summary tabs, plus a Markdown report of the tables.',
       configured: `judge_mode = required, judge ${judgeModel}, at most 60 judge calls. Re-scoring later reuses the saved judge results, so it costs nothing.`,
       next: `We exported the sheet and rebuilt the ${c.canonical_runs} final records offline, with no API calls.`,

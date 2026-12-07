@@ -36,16 +36,22 @@ because the service was out of capacity, so we left it out of the results.
 
 Each question was asked three times (once for E0), which gives 104 runs.
 
+New to some of the terms? Each one is explained where it first appears, and all of them are collected in
+**[docs/GLOSSARY.md](docs/GLOSSARY.md)**.
+
 ## How We Ran the Experiment
 
 1. **Prepared the filings and questions.** We downloaded the Costco and Nike fiscal 2026 10-Ks from SEC EDGAR
-   (sec.gov) as HTML and converted them to plain text. Then we wrote 8 questions with an answer key and
-   pinned every file to git commit `d4db9b4`, so every test read exactly the same text.
-2. **Connected the tools:** n8n for the workflows, Vertex AI for Gemini and embeddings, Google Sheets for the
-   results, GitHub for the files.
+   (sec.gov) as HTML and converted them to plain text. Then we wrote 8 questions with an answer key (our list of correct answers)
+   and pinned every file to git commit `d4db9b4` (a saved version of the repository with a fixed ID), so every
+   test read exactly the same text.
+2. **Connected the tools:** n8n (a tool for building automated workflows from connected boxes) to run the
+   steps, Vertex AI (Google Cloud's service for calling AI models) for Gemini and embeddings, Google Sheets for
+   the results, GitHub for the files.
 3. **Ran WF-A once** to split the reports into passages and save the 8 most relevant per question for RAG.
 4. **Tested WF-B with one question** (C01), then ran the full plan of 104 runs on 5 December 2026. WF-B has
-   a free `dry_run` preview and a cost limit, so the plan can be checked before any paid call. 81 runs returned an answer. The larger model (Argon) was out of capacity for
+   a free `dry_run` preview (it shows the plan without calling the model) and a cost limit, so the plan can be
+   checked before any paid call. 81 runs returned an answer. The larger model (Argon) was out of capacity for
    23 runs.
 5. **Ran WF-C** to score every answer against the answer key and build the summary tables.
 6. **Exported the sheet and cleaned it** into one record per planned test, with no extra API calls.
@@ -61,8 +67,8 @@ We built everything in n8n. There are three workflows:
 | Workflow | What it does |
 |---|---|
 | **WF-A Data preparation** | Loads the two 10-Ks, checks they have not changed, splits them into chunks and picks the 8 most relevant chunks for each question. These are the passages used in E3. |
-| **WF-B Benchmark runner** | Sends each question to Gemini on Vertex AI with the right context for the test, checks the answer is valid JSON, and saves every answer to Google Sheets with its tokens and time. |
-| **WF-C Evaluation and analysis** | Compares every answer with our answer key, uses a second model as a judge for written explanations, and builds the summary tables. |
+| **WF-B Benchmark runner** | Sends each question to Gemini on Vertex AI with the right context for the test, checks the answer is valid JSON (a fixed, structured text format a program can read), and saves every answer to Google Sheets with its tokens (small pieces of text, about three quarters of a word; models charge per token) and time. |
+| **WF-C Evaluation and analysis** | Compares every answer with our answer key, uses a second AI call as a judge for written explanations that code cannot check, and builds the summary tables. |
 
 **WF-A Data preparation**
 
@@ -95,8 +101,10 @@ flowchart LR
    falls on a cut is still whole somewhere. That gave 281 Costco and 504 Nike passages.
 2. Google's `text-embedding-005` turns every passage, and the question, into an **embedding**: a list of
    numbers that stands for the meaning of the text. Texts about similar things get similar numbers.
-3. We score every passage by how close its embedding is to the question's and keep the **8 highest per
-   company**. X01, which needs both companies, gets 16.
+3. We give every passage a **similarity score**: how close its embedding is to the question's embedding,
+   where 1 means the same meaning. We use **cosine similarity** for this: picture each list of numbers as an
+   arrow, and the score says how much the two arrows point the same way. We rank the passages by score and
+   keep the **8 highest per company** (`top_k = 8`). X01, which needs both companies, gets 16.
 4. Those passages go to Gemini with the question. They were chosen once and saved, so all three repeats saw
    the same text.
 
@@ -107,12 +115,13 @@ RAG scored 20 of 24 and not 24 of 24.
 <details>
 <summary>Technical details</summary>
 
-- Similarity: **cosine similarity**. Each embedding is scaled to length 1, then the two lists are multiplied
-  number by number and summed (`workflows/src/a_rank.js`).
-- Chunks are embedded as `RETRIEVAL_DOCUMENT`, questions as `RETRIEVAL_QUERY`; 768 numbers each; 40 batched
-  requests.
+- Similarity: **cosine similarity**, the cosine of the angle between the two embeddings (1 = same direction,
+  0 = unrelated). In code, each embedding is scaled to length 1, then the two lists are multiplied number by
+  number and summed (`workflows/src/a_rank.js`).
+- Chunks are embedded as `RETRIEVAL_DOCUMENT` and questions as `RETRIEVAL_QUERY`, two modes of the same
+  model made for matching questions to passages; 768 numbers each; 40 requests of up to 20 texts each.
 - Chunks are cut only between lines, so table rows stay whole.
-- `top_k = 8` was a practical setting chosen before the run, not tuned.
+- `top_k` (how many top-ranked passages to keep) = 8 was a practical setting chosen before the run, not tuned.
 - Real scores for C01, ranks 1 to 8: 0.7437 down to 0.7130. The chunk with the answer ranked 4th.
 - Walkthrough with C01 and C03: [docs/EXPERIMENT_GUIDE.md](docs/EXPERIMENT_GUIDE.md#how-our-rag-picks-the-eight-passages).
 </details>
@@ -122,7 +131,7 @@ RAG scored 20 of 24 and not 24 of 24.
 | | E0 question only | E1 whole 10-K | E3 search passages | E4 exact excerpt |
 |---|---:|---:|---:|---:|
 | Correct | 1 of 8 | 24 of 24 | 20 of 24 | 24 of 24 |
-| Tokens sent per question | 1,006 | 77,439 | 3,902 | 1,885 |
+| Tokens sent per question (input) | 1,006 | 77,439 | 3,902 | 1,885 |
 | Cost per correct answer | $0.013 | $0.035 | $0.008 | $0.005 |
 
 - **With no report, the model said it did not know.** It did not make numbers up.
@@ -141,7 +150,8 @@ money only after testing that the search finds the right pages.
 1. **Prepare the filings and questions:** they are already in [`frozen/`](frozen/) and [`data/`](data/), pinned
    to commit `d4db9b4`.
 2. **Configure the connections:** import the three files in [`workflows/`](workflows/) into n8n, add a Bearer
-   Auth credential with a token from `gcloud auth print-access-token` and a Google Sheets credential, and set
+   Auth credential with an access token (a temporary pass, valid about an hour, that proves to Google who is
+   calling) from `gcloud auth print-access-token` and a Google Sheets credential, and set
    your own `project_id` and spreadsheet.
 3. **Run WF-A** once to save the RAG passages.
 4. **Preview WF-B** with `dry_run = true` and check that the plan has 104 runs.
