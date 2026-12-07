@@ -161,7 +161,7 @@ export default function HomePage() {
   const n02Answer = n02r2 ? parseAnswer(n02r2) : null;
   const wrongBasis = Object.values(n02Components).filter((v) => v === 'wrong_basis').length;
   const limits: [string, React.ReactNode][] = [
-    [`A small dataset`, <>{counts.questions} questions on {counts.companies} companies. One question moves an accuracy figure by {points(1 / counts.questions).replace(' pts', ' points')}, so treat the percentages as rough. We had planned 26.</>],
+    [`A small dataset`, <>{counts.questions} questions on {counts.companies} companies. One question moves an accuracy figure by {points(1 / counts.questions).replace(' pts', ' points')}, so treat the percentages as rough.</>],
     ['Costs are estimates', <>Recorded token counts times Google&rsquo;s list prices, not invoices. The whole study came to about {usd(metrics.pricing.benchmark_est_cost_total_usd, 2)}.</>],
     ['One model, one day, one search setting', <>All tests ran on one day with {flash}, {r?.top_k} chunks of {int(r?.chunk_size)} characters. Another setting could change the C03 result.</>],
   ];

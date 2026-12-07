@@ -301,7 +301,7 @@ export default function LearnPage() {
             <Chapter n={11} id="evaluating" title="Evaluating the answers" lead="Every answer had to come back in the same JSON format, so a program could check it figure by figure.">
               <P>Our scorer matches each figure to the reference answer by its <B>label, company and year</B> (never by the number, so a model can&rsquo;t get credit for the right number under the wrong name). Then it checks the <B>value</B> (within a small tolerance), the <B>unit</B> and the <B>accounting basis</B>. It also checks the model&rsquo;s decision to answer or not, and whether its quotes appear word for word in the report. Pick an answer:</P>
               <ScoringDemo outcomeLabels={OUTCOME_LABEL} />
-              <P>For two questions (N01, X01) part of the answer is a written point, which code can&rsquo;t check. There, a second AI call, the <Term k="ai-judge">AI judge</Term>, compared the explanation with the points in our answer key: {metrics.pricing.judge_calls} calls in all. It never changed a number&rsquo;s score. A judge like this is useful, but before relying on it at a larger scale you&rsquo;d compare its decisions with people&rsquo;s labels.</P>
+              <P>For two questions (N01, X01) part of the answer is a written point, which code can&rsquo;t check. There, a second AI call, the <Term k="ai-judge">AI judge</Term>, compared the explanation with the points in our answer key: {metrics.pricing.judge_calls} calls in all. It never changed a number&rsquo;s score.</P>
             </Chapter>
 
             <Chapter n={12} id="problems" title="Problems we ran into" lead="Things went wrong during the run. We kept a record of all of it.">
