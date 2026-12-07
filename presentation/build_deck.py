@@ -110,6 +110,9 @@ def check_numbers():
         assert f'~{round(src["text"]["approx_tokens_chars_div_4"], -3):,} tokens' == f["tokens"], ("tokens", f["company"])
         assert f'~{round(src["text"]["chars"], -3):,} characters' == f["characters"], ("chars", f["company"])
         assert src["period_end"] == {"30 August 2026": "2026-08-30", "31 May 2026": "2026-05-31"}[f["fiscal_year_end"]]
+    st = SLIDE["how-we-did-it"]["visual"]["steps"]
+    assert st[6]["detail"].startswith(f'{cn["planned_runs"]} planned tests'), "steps: planned tests"
+    assert st[3]["detail"].startswith(f'{cn["questions"]} questions'), "steps: questions"
 
 
 # ---------------------------------------------------------------- drawing helpers
@@ -593,6 +596,26 @@ def s_pipeline(c, sd):
     c.reveal(*wf, bl)
 
 
+def s_steps(c, sd):
+    """Eight numbered steps in two rows of four, revealed a pair at a time (visual.groups)."""
+    header(c, sd)
+    v = sd["visual"]
+    w, g, h = 2.86, 0.17, 1.62
+    shapes = []
+    for i, st in enumerate(v["steps"]):
+        r_, col = divmod(i, 4)
+        x, y = 0.7 + col * (w + g), 2.15 + r_ * (h + 0.2)
+        b = box(c, x, y, w, h, fill=CARD, line=RULE, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+        t0 = text(c, x + 0.18, y + 0.14, 0.5, 0.3, f"{i + 1:02d}", font=MONO, bold=True, size=12, color=ACCENT)
+        t1 = text(c, x + 0.18, y + 0.42, w - 0.36, 0.5, st["label"], size=13.5, bold=True, spacing=1.0)
+        t2 = text(c, x + 0.18, y + 0.86, w - 0.32, 0.72, st["detail"], size=10.5, color=INK2, spacing=1.06)
+        shapes.append([b, t0, t1, t2])
+    for k, grp in enumerate(v["groups"]):
+        if k:
+            c.reveal(*[sh for i in grp for sh in shapes[i]])
+    text(c, 0.7, 5.9, 11.9, 0.6, sd["body"], size=13, color=INK, after=2)
+
+
 def s_checks(c, sd):
     header(c, sd)
     v = sd["visual"]
@@ -773,7 +796,7 @@ def s_final(c, sd):
 
 
 BUILDERS = {"title": s_title, "hard-cases": s_hard, "document": s_document, "questions": s_questions,
-            "experiment-grid": s_experiments, "chunks": s_chunks, "pipeline": s_pipeline, "checks": s_checks,
+            "experiment-grid": s_experiments, "chunks": s_chunks, "pipeline": s_pipeline, "steps": s_steps, "checks": s_checks,
             "accuracy-chart": s_accuracy, "efficiency-panels": s_efficiency, "question-grid": s_grid,
             "big-number": s_problems, "takeaways": s_takeaways, "conclusion": s_final}
 

@@ -5,8 +5,8 @@ expands it. Nothing here is offset by a result elsewhere.
 
 ## 1. Sample size and coverage
 
-- **Eight questions, two companies, one fiscal year.** The assignment asked for 20 to 30 cases and the plan
-  was 26. Eight were completed.
+- **Eight questions, two companies, one fiscal year.** The plan was 26 questions. Eight were
+  completed (`docs/EXPANDING_THE_DATASET.md`).
 - **Repeats are not independent questions.** The 80 Flash runs are 8 questions repeated. A figure such as
   83.3% moves by 12.5 points per question. E3's 16.7-point gap to E1 comes from two questions (C03 three
   times, N02 once).
@@ -75,7 +75,7 @@ expands it. Nothing here is offset by a result elsewhere.
   computed from three numbers.
 - **Temperature and thinking** were left at one setting. Their effect was not studied.
 - **E1 had ceiling results** (24 of 24). The questions may be too easy for a full-filing prompt to separate
-  good from very good configurations. The assignment warns about exactly this.
+  good from very good configurations. A benchmark on which everything succeeds has not pushed hard enough.
 
 ## 5. Cost and latency
 

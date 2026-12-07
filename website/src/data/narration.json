@@ -382,66 +382,107 @@
  },
  {
   "slide": 7,
-  "id": "how-we-built-it",
-  "title": "How we built it: three n8n workflows",
-  "audio": "/narration/audio/07-how-we-built-it.mp3",
-  "captions": "/narration/captions/07-how-we-built-it.vtt",
+  "id": "how-we-did-it",
+  "title": "How we did the project, step by step",
+  "audio": "/narration/audio/07-how-we-did-it.mp3",
+  "captions": "/narration/captions/07-how-we-did-it.vtt",
   "cues": [
    {
     "start": 0.35,
-    "end": 1.822,
-    "text": "How did we run all of this?"
+    "end": 2.313,
+    "text": "Here is the whole project, in order."
    },
    {
-    "start": 2.522,
-    "end": 9.349,
-    "text": "We built it in n8n, a tool where you build automated workflows by connecting boxes on a canvas."
+    "start": 2.763,
+    "end": 8.48,
+    "text": "First, we planned the study: the question, the five experiments, and how we'd score the answers."
    },
    {
-    "start": 9.799,
-    "end": 11.292,
-    "text": "We used three workflows."
+    "start": 8.93,
+    "end": 18.381,
+    "text": "Then we downloaded both annual reports from the SEC's website and turned them into plain text, with a fingerprint that proves the text never changed."
    },
    {
-    "start": 11.742,
-    "end": 13.406,
-    "text": "The first prepares the data."
+    "start": 18.831,
+    "end": 21.903,
+    "text": "Next, we wrote the eight questions and the answer key."
    },
    {
-    "start": 13.856,
-    "end": 20.704,
-    "text": "It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question."
+    "start": 22.803,
+    "end": 27.197,
+    "text": "We fixed the scoring rules before running anything, so the results couldn't shape them."
    },
    {
-    "start": 21.154,
-    "end": 22.775,
-    "text": "The second runs the tests."
+    "start": 27.647,
+    "end": 35.093,
+    "text": "Then we built the three automated workflows you'll see next, and ran all 104 planned tests on the fifth of December."
    },
    {
-    "start": 23.225,
-    "end": 34.873,
-    "text": "It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time."
-   },
-   {
-    "start": 35.323,
-    "end": 37.051,
-    "text": "The third scores those rows."
-   },
-   {
-    "start": 37.951,
-    "end": 42.325,
-    "text": "Because everything is saved, we can re-score without asking the model again."
+    "start": 35.543,
+    "end": 39.361,
+    "text": "Finally, we cleaned the results, analysed them, and wrote them up."
    }
   ],
-  "transcript": "How did we run all of this? We built it in n8n, a tool where you build automated workflows by connecting boxes on a canvas. We used three workflows. The first prepares the data. It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time. The third scores those rows. Because everything is saved, we can re-score without asking the model again.",
-  "duration_seconds": 42.92
+  "transcript": "Here is the whole project, in order. First, we planned the study: the question, the five experiments, and how we'd score the answers. Then we downloaded both annual reports from the SEC's website and turned them into plain text, with a fingerprint that proves the text never changed. Next, we wrote the eight questions and the answer key. We fixed the scoring rules before running anything, so the results couldn't shape them. Then we built the three automated workflows you'll see next, and ran all 104 planned tests on the fifth of December. Finally, we cleaned the results, analysed them, and wrote them up.",
+  "duration_seconds": 39.96
  },
  {
   "slide": 8,
+  "id": "how-we-built-it",
+  "title": "How we built it: three n8n workflows",
+  "audio": "/narration/audio/08-how-we-built-it.mp3",
+  "captions": "/narration/captions/08-how-we-built-it.vtt",
+  "cues": [
+   {
+    "start": 0.35,
+    "end": 2.675,
+    "text": "Now a closer look at those three workflows."
+   },
+   {
+    "start": 3.125,
+    "end": 10.059,
+    "text": "We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas."
+   },
+   {
+    "start": 10.509,
+    "end": 12.173,
+    "text": "The first prepares the data."
+   },
+   {
+    "start": 12.623,
+    "end": 19.471,
+    "text": "It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question."
+   },
+   {
+    "start": 19.921,
+    "end": 21.542,
+    "text": "The second runs the tests."
+   },
+   {
+    "start": 21.992,
+    "end": 33.64,
+    "text": "It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time."
+   },
+   {
+    "start": 34.09,
+    "end": 35.818,
+    "text": "The third scores those rows."
+   },
+   {
+    "start": 36.718,
+    "end": 41.091,
+    "text": "Because everything is saved, we can re-score without asking the model again."
+   }
+  ],
+  "transcript": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time. The third scores those rows. Because everything is saved, we can re-score without asking the model again.",
+  "duration_seconds": 41.69
+ },
+ {
+  "slide": 9,
   "id": "how-we-checked",
   "title": "How we checked answers: six checks, almost all by code",
-  "audio": "/narration/audio/08-how-we-checked.mp3",
-  "captions": "/narration/captions/08-how-we-checked.vtt",
+  "audio": "/narration/audio/09-how-we-checked.mp3",
+  "captions": "/narration/captions/09-how-we-checked.vtt",
   "cues": [
    {
     "start": 0.35,
@@ -488,11 +529,11 @@
   "duration_seconds": 38.36
  },
  {
-  "slide": 9,
+  "slide": 10,
   "id": "accuracy-results",
   "title": "Accuracy: 1 of 8 without the report, 24 of 24 with it",
-  "audio": "/narration/audio/09-accuracy-results.mp3",
-  "captions": "/narration/captions/09-accuracy-results.vtt",
+  "audio": "/narration/audio/10-accuracy-results.mp3",
+  "captions": "/narration/captions/10-accuracy-results.vtt",
   "cues": [
    {
     "start": 0.35,
@@ -554,11 +595,11 @@
   "duration_seconds": 39.09
  },
  {
-  "slide": 10,
+  "slide": 11,
   "id": "cost-and-time",
   "title": "Cost and response time: RAG was much cheaper and faster",
-  "audio": "/narration/audio/10-cost-and-time.mp3",
-  "captions": "/narration/captions/10-cost-and-time.vtt",
+  "audio": "/narration/audio/11-cost-and-time.mp3",
+  "captions": "/narration/captions/11-cost-and-time.vtt",
   "cues": [
    {
     "start": 0.35,
@@ -615,11 +656,11 @@
   "duration_seconds": 37.56
  },
  {
-  "slide": 11,
+  "slide": 12,
   "id": "where-rag-missed",
   "title": "What went wrong with RAG: one search miss, one labelling slip",
-  "audio": "/narration/audio/11-where-rag-missed.mp3",
-  "captions": "/narration/captions/11-where-rag-missed.vtt",
+  "audio": "/narration/audio/12-where-rag-missed.mp3",
+  "captions": "/narration/captions/12-where-rag-missed.vtt",
   "cues": [
    {
     "start": 0.35,
@@ -681,11 +722,11 @@
   "duration_seconds": 38.22
  },
  {
-  "slide": 12,
+  "slide": 13,
   "id": "running-problems",
   "title": "What went wrong running the tests: a capacity limit and expired access tokens",
-  "audio": "/narration/audio/12-running-problems.mp3",
-  "captions": "/narration/captions/12-running-problems.vtt",
+  "audio": "/narration/audio/13-running-problems.mp3",
+  "captions": "/narration/captions/13-running-problems.vtt",
   "cues": [
    {
     "start": 0.35,
@@ -747,11 +788,11 @@
   "duration_seconds": 43.51
  },
  {
-  "slide": 13,
+  "slide": 14,
   "id": "what-we-learned",
   "title": "What we learned",
-  "audio": "/narration/audio/13-what-we-learned.mp3",
-  "captions": "/narration/captions/13-what-we-learned.vtt",
+  "audio": "/narration/audio/14-what-we-learned.mp3",
+  "captions": "/narration/captions/14-what-we-learned.vtt",
   "cues": [
    {
     "start": 0.35,
@@ -808,11 +849,11 @@
   "duration_seconds": 39.34
  },
  {
-  "slide": 14,
+  "slide": 15,
   "id": "limits-and-next",
   "title": "Limitations, and what we'd improve next",
-  "audio": "/narration/audio/14-limits-and-next.mp3",
-  "captions": "/narration/captions/14-limits-and-next.vtt",
+  "audio": "/narration/audio/15-limits-and-next.mp3",
+  "captions": "/narration/captions/15-limits-and-next.vtt",
   "cues": [
    {
     "start": 0.35,
@@ -864,11 +905,11 @@
   "duration_seconds": 36.51
  },
  {
-  "slide": 15,
+  "slide": 16,
   "id": "conclusion",
   "title": "Give the AI the right part of the report, and check its work",
-  "audio": "/narration/audio/15-conclusion.mp3",
-  "captions": "/narration/captions/15-conclusion.vtt",
+  "audio": "/narration/audio/16-conclusion.mp3",
+  "captions": "/narration/captions/16-conclusion.vtt",
   "cues": [
    {
     "start": 0.35,

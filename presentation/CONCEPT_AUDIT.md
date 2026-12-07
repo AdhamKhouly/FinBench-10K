@@ -4,10 +4,11 @@ Test applied: could someone who has never seen an annual report, an AI evaluatio
 order? For each technical term, this table records the slide where it is first used and where it is first
 explained (in the visible slide text, the narration, or both), using the plain wording from
 `../website/CONTENT_GUIDE.md`. Revision of 6 December 2026: the deck was rewritten from 18 to 15 slides in a
-new order, so this table replaces the earlier one rather than comparing with it.
+new order, so this table replaces the earlier one rather than comparing with it. A 16th slide, "How we did
+the project, step by step", was then added as slide 7; later slide numbers below moved up by one.
 
 Where an explanation lives: one short line on the slide (body, card line or note) and the narration. Slides
-1 to 12 also carry a `glossary` list in `deck.json` with the same definitions; the website shows it under
+1 to 13 also carry a `glossary` list in `deck.json` with the same definitions; the website shows it under
 the slide. The PowerPoint draws the on-slide lines, not the glossary.
 
 | # | Term | First used | First explained | How |
@@ -22,7 +23,7 @@ the slide. The PowerPoint draws the on-slide lines, not the glossary.
 | 8 | SEC | 3 | 3 | "the markets regulator" |
 | 9 | Token | 3 | 3 | "roughly three quarters of a word"; on-slide note and narration |
 | 10 | Training (model memory) | 3 | 3 | "unlikely to have seen them in training"; glossary |
-| 11 | Answer key | 4 | 4 | Glossary; slide 7: "the answer key is kept apart" |
+| 11 | Answer key | 4 | 4 | Glossary; slide 8: "the answer key is kept apart" |
 | 12 | Test / repeat | 4 | 4 | "104 planned tests are repeats of these 8 questions"; unit chart |
 | 13 | Unanswerable question (decline) | 4 | 4 | "C04 doesn't: the right answer is to say so" |
 | 14 | Context | 5 | 5 | "the text we give the AI along with the question" |
@@ -32,25 +33,28 @@ the slide. The PowerPoint draws the on-slide lines, not the glossary.
 | 18 | RAG | 5 | 6 | Slide 5 says "we'll explain it next"; slide 6: "search first, then answer" |
 | 19 | Chunk | 6 | 6 | "small pieces, about a thousand characters each" |
 | 20 | Embedding | 6 | 6 | "a list of numbers that captures its meaning" |
-| 21 | n8n | 7 | 7 | "a tool where you build automated workflows by connecting boxes on a canvas" |
-| 22 | Vertex AI | 7 | 7 | "Google Cloud's AI service" |
-| 23 | JSON / correct format | 7 | 7, 8 | Glossary on 7; slide 8: "valid JSON that code can read" |
-| 24 | Google Sheets row | 7 | 7 | "one row per answer, with its tokens and response time" |
-| 25 | Automated scoring system | 8 | 8 | "plain code" that compares each field with the answer key |
-| 26 | Accounting basis | 8 | 8 | "does the figure follow the official rules, GAAP, or is it the company's own measure?" |
-| 27 | Exact quotes | 8 | 8 | "quotes really appear in the report, word for word" |
-| 28 | AI judge | 8 | 8 | "a second AI, as a judge, for 18 checks of points made in words" |
-| 29 | Accuracy | 9 | 9 | Glossary; "correct includes correctly saying the answer isn't in the report" |
-| 30 | Confident error | 9 | 9 | Shown as "answers stated a wrong figure"; glossary gives our definition |
-| 31 | Partially correct | 9 | 9, 11 | "right numbers, wrong label", counted separately (0.6) |
-| 32 | Estimated cost | 10 | 10 | "estimates, from Google's list prices, not invoices" |
-| 33 | Median / p90 | 10 | 10 | Glossary and panel note: the middle time; the time 90% of responses beat |
-| 34 | Caching | 10 | 10 | Glossary; speaker notes mention E1's cache discount |
-| 35 | Retrieval miss | 11 | 11 | "none of them held the table broken down by region" |
-| 36 | Failed to answer an answerable question | 9 | 11 | Accuracy slide legend; slide 11 explains the C03 refusals |
-| 37 | API capacity limit (429) | 5 | 12 | Slide 5: "capacity limit"; slide 12: "the service had no room for our requests" |
-| 38 | Access token (401) | 12 | 12 | "a kind of short-lived password", not a text token |
-| 39 | Manual verification / provisional | 9 (footer) | 14 | "hasn't had manual verification by a second person yet" |
+| 20a | SEC EDGAR | 7 | 7 | Glossary: the SEC's public website for company reports |
+| 20b | Fingerprint (SHA-256) | 7 | 7 | Narration: "a fingerprint that proves the text never changed"; glossary |
+| 20c | Git commit | 7 | 7 | Glossary: a saved, labelled snapshot of the project's files |
+| 21 | n8n | 7 | 8 | Named in step 6 on slide 7; slide 8: "a tool where you build automated workflows by connecting boxes on a canvas" |
+| 22 | Vertex AI | 8 | 8 | "Google Cloud's AI service" |
+| 23 | JSON / correct format | 8 | 8, 9 | Glossary on 8; slide 9: "valid JSON that code can read" |
+| 24 | Google Sheets row | 8 | 8 | "one row per answer, with its tokens and response time" |
+| 25 | Automated scoring system | 9 | 9 | "plain code" that compares each field with the answer key |
+| 26 | Accounting basis | 9 | 9 | "does the figure follow the official rules, GAAP, or is it the company's own measure?" |
+| 27 | Exact quotes | 9 | 9 | "quotes really appear in the report, word for word" |
+| 28 | AI judge | 9 | 9 | "a second AI, as a judge, for 18 checks of points made in words" |
+| 29 | Accuracy | 10 | 10 | Glossary; "correct includes correctly saying the answer isn't in the report" |
+| 30 | Confident error | 10 | 10 | Shown as "answers stated a wrong figure"; glossary gives our definition |
+| 31 | Partially correct | 10 | 10, 12 | "right numbers, wrong label", counted separately (0.6) |
+| 32 | Estimated cost | 11 | 11 | "estimates, from Google's list prices, not invoices" |
+| 33 | Median / p90 | 11 | 11 | Glossary and panel note: the middle time; the time 90% of responses beat |
+| 34 | Caching | 11 | 11 | Glossary; speaker notes mention E1's cache discount |
+| 35 | Retrieval miss | 12 | 12 | "none of them held the table broken down by region" |
+| 36 | Failed to answer an answerable question | 10 | 12 | Accuracy slide legend; slide 12 explains the C03 refusals |
+| 37 | API capacity limit (429) | 5 | 13 | Slide 5: "capacity limit"; slide 13: "the service had no room for our requests" |
+| 38 | Access token (401) | 13 | 13 | "a kind of short-lived password", not a text token |
+| 39 | Manual verification / provisional | 10 (footer) | 15 | "hasn't had manual verification by a second person yet" |
 
 Terms deliberately not used in visible text: "canonical", "oracle", "frozen filings", "abstention",
 "latency", "schema-valid", "deterministic scorer", "upper bound". The internal IDs (E0 to E4, C01 to X01,

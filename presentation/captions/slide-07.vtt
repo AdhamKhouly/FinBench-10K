@@ -1,38 +1,30 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.822
-How did we run all of this?
+00:00:00.350 --> 00:00:02.313
+Here is the whole project, in order.
 
 2
-00:00:02.522 --> 00:00:09.349
-We built it in n8n, a tool where you build automated workflows by connecting boxes on a canvas.
+00:00:02.763 --> 00:00:08.480
+First, we planned the study: the question, the five experiments, and how we'd score the answers.
 
 3
-00:00:09.799 --> 00:00:11.292
-We used three workflows.
+00:00:08.930 --> 00:00:18.381
+Then we downloaded both annual reports from the SEC's website and turned them into plain text, with a fingerprint that proves the text never changed.
 
 4
-00:00:11.742 --> 00:00:13.406
-The first prepares the data.
+00:00:18.831 --> 00:00:21.903
+Next, we wrote the eight questions and the answer key.
 
 5
-00:00:13.856 --> 00:00:20.704
-It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question.
+00:00:22.803 --> 00:00:27.197
+We fixed the scoring rules before running anything, so the results couldn't shape them.
 
 6
-00:00:21.154 --> 00:00:22.775
-The second runs the tests.
+00:00:27.647 --> 00:00:35.093
+Then we built the three automated workflows you'll see next, and ran all 104 planned tests on the fifth of December.
 
 7
-00:00:23.225 --> 00:00:34.873
-It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time.
-
-8
-00:00:35.323 --> 00:00:37.051
-The third scores those rows.
-
-9
-00:00:37.951 --> 00:00:42.325
-Because everything is saved, we can re-score without asking the model again.
+00:00:35.543 --> 00:00:39.361
+Finally, we cleaned the results, analysed them, and wrote them up.
 

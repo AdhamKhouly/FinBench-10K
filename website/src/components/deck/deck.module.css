@@ -345,6 +345,13 @@
 .s16Item { border-top: 1px solid var(--line-strong); padding-top: calc(var(--u) * 0.8); display: grid; gap: calc(var(--u) * 0.4); }
 .s16Note { margin-top: auto; border-left: 3px solid var(--accent); padding-left: calc(var(--u) * 1); }
 
+/* ---------------------------------------------------------------- the project, step by step */
+.stepsGrid { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--u) * 13); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); }
+.stepsCard { display: flex; flex-direction: column; gap: calc(var(--u) * 0.35); padding: calc(var(--u) * 1) calc(var(--u) * 1.2) calc(var(--u) * 1.1); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: calc(var(--u) * 0.4); background: var(--surface-2); }
+.stepsNum { color: var(--signal-text); font-size: calc(var(--u) * 1); }
+.stepsName { font-weight: 600; font-size: calc(var(--u) * 1.45); line-height: 1.15; }
+.stepsNote { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--u) * 39); max-width: none; border-left: 3px solid var(--accent); padding-left: calc(var(--u) * 1); }
+
 /* ---------------------------------------------------------------- what we learned */
 .learn { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--u) * 11); }
 .learn li { display: grid; grid-template-columns: calc(var(--u) * 4) minmax(0, 1fr); padding: calc(var(--u) * 1.4) 0; border-top: 1px solid var(--line); }
@@ -414,6 +421,10 @@
   .main .s17Cols { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 1.4); }
   .main .s17Col li, .main .s18Recs li { font-size: calc(var(--u) * 1.15); padding: calc(var(--u) * 0.5) 0; }
   .main .learn b { font-size: calc(var(--u) * 1.45); }
+  .main .stepsGrid { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 0.7); }
+  .main .stepsCard { display: grid; grid-template-columns: calc(var(--u) * 3) minmax(0, 1fr); column-gap: calc(var(--u) * 0.6); row-gap: calc(var(--u) * 0.2); padding: calc(var(--u) * 0.7) calc(var(--u) * 0.9); }
+  .main .stepsCard .small { grid-column: 2; }
+  .main .stepsName { font-size: calc(var(--u) * 1.3); }
   .main .hardFig .numeral { font-size: calc(var(--u) * 2.2); }
 }
 

@@ -1,46 +1,42 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.523
-So what went wrong?
+00:00:00.350 --> 00:00:02.505
+Accuracy is only half the picture.
 
 2
-00:00:02.223 --> 00:00:04.933
-The four RAG misses came from just two questions.
+00:00:02.955 --> 00:00:04.917
+The other half is cost and speed.
 
 3
-00:00:05.383 --> 00:00:09.201
-Three were on C03, Costco's revenue in the United States.
+00:00:05.367 --> 00:00:10.445
+With the entire report, every question carried about 77 thousand tokens.
 
 4
-00:00:09.651 --> 00:00:14.707
-The search returned eight chunks, but none of them held the table broken down by region.
+00:00:10.895 --> 00:00:13.049
+RAG sent 95 percent fewer.
 
 5
-00:00:15.157 --> 00:00:18.357
-So the model said it couldn't find the figure, and declined.
+00:00:13.499 --> 00:00:20.027
+So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8.
 
 6
-00:00:19.257 --> 00:00:20.281
-It didn't guess.
+00:00:20.477 --> 00:00:24.829
+These costs are estimates, from Google's list prices, not invoices.
 
 7
-00:00:20.731 --> 00:00:23.547
-The fourth was on N02, a Nike question.
+00:00:25.279 --> 00:00:29.226
+All 81 tests together came to about a dollar thirty-four.
 
 8
-00:00:23.997 --> 00:00:25.597
-All four numbers were right.
+00:00:29.676 --> 00:00:31.724
+So RAG was much cheaper and faster.
 
 9
-00:00:26.047 --> 00:00:32.511
-But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules.
+00:00:32.624 --> 00:00:34.928
+But it got four of 24 fewer right.
 
 10
-00:00:32.961 --> 00:00:34.903
-We scored that as partially correct.
-
-11
-00:00:35.803 --> 00:00:37.616
-Right numbers, wrong label.
+00:00:35.378 --> 00:00:36.957
+Let's look at where those went.
 

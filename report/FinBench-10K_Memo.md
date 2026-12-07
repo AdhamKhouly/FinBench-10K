@@ -60,7 +60,7 @@ We would move to retrieval only after it passes a test built from table-in-the-n
 
 ## Limitations
 
-- **Eight questions, two companies.** The 80 runs are repeats of 8 questions. One question moves accuracy by 12.5 points. The assignment asked for 20 to 30 cases; we completed 8.
+- **Eight questions, two companies.** The 80 runs are repeats of 8 questions. One question moves accuracy by 12.5 points. We planned 26 questions and completed 8.
 - **The answer key has not been verified by a second person**, and the model-based judge used for two questions has not been validated against human labels. Scores are provisional.
 - **One model, one day, one retrieval setting.** A different search configuration could change the retrieval result.
 - **Costs are estimates** from Google's official Vertex AI list prices as read on 5 December 2026, not invoices. They exclude judge calls, the one-time indexing for retrieval, and engineering time.

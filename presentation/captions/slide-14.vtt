@@ -1,38 +1,42 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.163
-We want to be clear about the limits.
+00:00:00.350 --> 00:00:01.609
+So what did we learn?
 
 2
-00:00:02.613 --> 00:00:08.885
-This is eight questions on two companies, so one question moves accuracy by twelve and a half points.
+00:00:02.309 --> 00:00:06.383
+First, the answers came from the report, not from the model's memory.
 
 3
-00:00:09.335 --> 00:00:17.015
-Our answer key was drafted and audited with AI help, but it hasn't had manual verification by a second person yet.
+00:00:06.833 --> 00:00:08.817
+Without the report it got one in eight.
 
 4
-00:00:17.465 --> 00:00:19.193
-Neither has the AI judge.
+00:00:09.267 --> 00:00:10.483
+With it, every one.
 
 5
-00:00:20.093 --> 00:00:22.376
-So treat these results as provisional.
+00:00:10.933 --> 00:00:15.051
+Second, RAG kept most of the accuracy for about a fifth of the cost.
 
 6
-00:00:22.826 --> 00:00:26.943
-If we kept going, we'd build a bigger question set across more companies.
+00:00:15.951 --> 00:00:22.969
+Third, its misses came from the search step, because when a person picked the right section, the model got everything right.
 
 7
-00:00:27.393 --> 00:00:30.999
-We'd improve how the search finds tables, like the one it missed.
+00:00:23.419 --> 00:00:26.193
+Fourth, the label matters as much as the number.
 
 8
-00:00:31.449 --> 00:00:32.921
-We'd test more models.
+00:00:26.643 --> 00:00:31.379
+GAAP versus non-GAAP is exactly where a good-looking answer can still be wrong.
 
 9
-00:00:33.371 --> 00:00:35.909
-And we'd have a person verify the answer key.
+00:00:31.829 --> 00:00:35.498
+And finally, running the tests reliably is part of the work.
+
+10
+00:00:35.948 --> 00:00:38.743
+A capacity limit cost us a whole experiment.
 

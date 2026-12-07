@@ -225,6 +225,30 @@ export function SPipeline(p: SlideProps) {
   );
 }
 
+/** A numbered list of the project's steps, in two rows of four; visual.groups says which steps appear together. */
+export function SSteps(p: SlideProps) {
+  const v = vis(p.slide);
+  const steps = arr(v.steps);
+  const groups = arr<number[]>(v.groups);
+  const groupOf = (i: number) => Math.max(0, groups.findIndex((g) => Array.isArray(g) && g.includes(i)));
+  return (
+    <Frame p={p}>
+      <Head p={p} className={s.head} lede={false} />
+      <ol className={s.stepsGrid} aria-label="The project's steps, in order">
+        {steps.map((st, i) => (
+          <R key={i} as="li" on={shown(p, groupOf(i))} className={s.stepsCard}>
+            <span className={cx(s.mono, s.stepsNum)} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span className="sr-only">Step {i + 1}: </span>
+            <b className={s.stepsName}>{str(st.label)}</b>
+            <span className={s.small}>{str(st.detail)}</span>
+          </R>
+        ))}
+      </ol>
+      {p.slide.body?.length ? <div className={cx(s.lede, s.stepsNote)}>{p.slide.body.map((b) => <p key={b}>{b}</p>)}</div> : null}
+    </Frame>
+  );
+}
+
 const unitText = (u: string) => u.replace('USD_millions', 'USD millions').replace('_', ' ');
 const basisText = (b: string) => (b === 'non_GAAP' ? 'non-GAAP' : b === 'GAAP_reported' ? 'GAAP' : b.replace(/_/g, ' '));
 

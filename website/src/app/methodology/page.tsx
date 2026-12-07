@@ -5,6 +5,7 @@ import retrievalChunks from '@/data/retrieval_chunks.json';
 import { Advanced } from '@/components/Advanced';
 import { ArchitectureExplorer, type ArchEdge, type ArchNode, type ArchStep } from '@/components/ArchitectureExplorer';
 import { Chip, Go, Label } from '@/components/ds';
+import { ProjectSteps, STEPS_DOC_URL, type ProjectStep } from '@/components/how/ProjectSteps';
 import { RagWalkthrough, type RagData } from '@/components/how/RagWalkthrough';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { OutcomeBadge } from '@/components/OutcomeBadge';
@@ -536,6 +537,36 @@ export default function MethodologyPage() {
     ['Rebuild script', artifacts.rebuild?.file ?? 'tools/build_final_results.py'],
   ];
 
+  /* ---------------------------------------------------------------- the whole project, in order */
+  const costco = filings.find((f) => /costco/i.test(f.company));
+  const nike = filings.find((f) => /nike/i.test(f.company));
+  const projectSteps: ProjectStep[] = [
+    { title: 'Plan the study', when: 'November 2026', tool: 'Planning document', output: 'Research question, experiments, scoring plan',
+      body: <>We fixed the question, the five experiments, the metrics and the rules for scoring before building anything, so the results could not shape the rules.</> },
+    { title: 'Test the idea on a small scale', when: '16 November', tool: 'Python, n8n', output: 'workflows/WF-B-pilot-working.json',
+      body: <>A first download and text conversion of both reports, a first JSON response format and a single-question n8n workflow.</> },
+    { title: 'Download the two annual reports', when: '2 December', tool: 'SEC EDGAR (sec.gov)', output: 'frozen/*.htm, frozen/*_facts.json',
+      body: <>The original HTML of the fiscal 2026 <Term k="10-K">Form 10-K</Term> of Costco{costco ? ` (filed ${longDate(costco.filing_date)})` : ''} and Nike{nike ? ` (filed ${longDate(nike.filing_date)})` : ''}, plus the SEC&rsquo;s structured figures for cross-checking.</> },
+    { title: 'Convert them to text and fingerprint them', when: '2 December', tool: 'Python (prep_filings.py)', output: 'frozen/*.txt, frozen/MANIFEST.json',
+      body: <>Tables become one line per row so the AI can read them. A <Term k="sha-256">SHA-256</Term> fingerprint of every file lets each workflow confirm it reads exactly the same text.</> },
+    { title: 'Write the questions and the answer key', when: '2 December', tool: 'The reports, Python checks', output: 'data/questions.csv, data/answer_key.csv',
+      body: <>{c.questions} questions, one of them unanswerable on purpose. For every expected figure: value, unit, accounting basis, tolerance and the exact quote that proves it.</> },
+    { title: 'Fix the scoring rules and pin the inputs', when: '2 December', tool: 'Python, GitHub', output: `planning/scoring_spec.md, commit ${meta.git_commit_of_inputs}`,
+      body: <>Instructions, JSON response format and scoring rules, tested on 55 hand-written answers. Every input is pinned to one git commit that the workflows download from.</> },
+    { title: 'Set up Google Cloud, Sheets and n8n', tool: 'Vertex AI, Google Sheets, n8n', output: 'Two n8n credentials, one results spreadsheet',
+      body: <>Access to Gemini and the embedding model on <Term k="vertex-ai">Vertex AI</Term>, and one shared spreadsheet as the record of every request.</> },
+    { title: 'Build WF-A: data preparation and RAG', tool: `n8n, ${wf('WF-A')?.node_count ?? ''} nodes`, output: 'workflows/WF-A-data-preparation.json',
+      body: <>Checks the reports against their fingerprints, cuts them into <Term k="chunk">chunks</Term>, finds the most similar ones for each question and freezes them for E3.</> },
+    { title: 'Build WF-B: the benchmark runner', tool: `n8n, ${wf('WF-B')?.node_count ?? ''} nodes`, output: 'workflows/WF-B-benchmark-runner.json',
+      body: <>One settings node chooses experiments, questions and repeats. A dry-run preview and a cost limit come first; then one request at a time, each saved as a row.</> },
+    { title: 'Run the tests', when: longDate('2026-12-05'), tool: 'n8n + Gemini on Vertex AI', output: `${c.sheet_rows} spreadsheet rows`,
+      body: <>{c.planned_runs} planned tests, {c.completed_runs} completed. An expired access token was refreshed and the failed requests retried; the larger model hit Google&rsquo;s capacity limit, and we stopped there.</> },
+    { title: 'Build WF-C: scoring and analysis', tool: `n8n, ${wf('WF-C')?.node_count ?? ''} nodes`, output: 'workflows/WF-C-evaluation-analysis.json',
+      body: <>The only workflow that reads the answer key. Code scores every answer; an <Term k="ai-judge">AI judge</Term> checks the written explanations on two questions; summary tables follow.</> },
+    { title: 'Export, clean, analyse and publish', tool: 'Python, Next.js', output: 'results/final/, report/, presentation/, this site',
+      body: <>The spreadsheet export is rebuilt offline into {c.canonical_runs} official test runs, then analysed into the report, the memo, the slides and this website.</> },
+  ];
+
   return (
     <>
       {/* ================================================================ night: intro */}
@@ -560,12 +591,32 @@ export default function MethodologyPage() {
         </div>
       </section>
 
+      {/* ================================================================ night: the project step by step */}
+      <section id="project-steps" className="night border-t border-rule section-pad" aria-labelledby="steps-h">
+        <div className="wrap">
+          <div className="grid-12 gap-y-5">
+            <div className="lg:col-span-7">
+              <Label n="01">The project</Label>
+              <h2 id="steps-h" className="display-m mt-4">How we did the project, step by step</h2>
+            </div>
+            <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">From choosing the question to publishing the results, in the order we did it. Dates come from our files.</p>
+          </div>
+          <div className="mt-12">
+            <ProjectSteps steps={projectSteps} />
+          </div>
+          <p className="small mt-6">
+            The full walkthrough, with what each step produced and how we checked it, is in{' '}
+            <a className="underline underline-offset-4" href={STEPS_DOC_URL}>docs/HOW_WE_DID_IT.md</a> in our repository.
+          </p>
+        </div>
+      </section>
+
       {/* ================================================================ paper: the seven steps */}
       <section id="pipeline" className="paper section-pad" aria-labelledby="pipe-h">
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="01">The pipeline</Label>
+              <Label n="02">The pipeline</Label>
               <h2 id="pipe-h" className="display-m mt-4">Seven steps from annual report to result</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">Every test went through the same seven steps. Pick a step, or let it play, to see what happens and which part of our setup does it.</p>
@@ -581,7 +632,7 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="02">The tools</Label>
+              <Label n="03">The tools</Label>
               <h2 id="tools-h" className="display-m mt-4">What n8n, Vertex AI and Google Sheets each do</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">We kept the setup small: one tool to run the steps, one service for the AI models, one spreadsheet as the shared record.</p>
@@ -615,7 +666,7 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="03">How data moves</Label>
+              <Label n="04">How data moves</Label>
               <h2 id="arch-h" className="display-m mt-4">How the workflows pass data between the systems</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">Choose a step to watch the data travel along each hand-off. Click any box to open the real file or settings behind it.</p>
@@ -636,7 +687,7 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="04">Retrieval</Label>
+              <Label n="05">Retrieval</Label>
               <h2 id="rag-h" className="display-m mt-4">How RAG picks the parts of the report the AI sees</h2>
             </div>
             <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
@@ -728,7 +779,7 @@ export default function MethodologyPage() {
         <div className="wrap">
           <div className="grid-12 gap-y-5">
             <div className="lg:col-span-7">
-              <Label n="05">Checking answers</Label>
+              <Label n="06">Checking answers</Label>
               <h2 id="score-h" className="display-m mt-4">How we checked every answer</h2>
             </div>
             <p className="lede lg:col-span-4 lg:col-start-9 lg:self-end">A program, not a person, scored each response against our answer key, using the same rules for every test.</p>
@@ -818,7 +869,7 @@ export default function MethodologyPage() {
       <section id="details" className="paper section-pad" aria-labelledby="details-h">
         <div className="wrap grid-12 gap-y-10">
           <div className="lg:col-span-4">
-            <Label n="06">Implementation details</Label>
+            <Label n="07">Implementation details</Label>
             <h2 id="details-h" className="display-m mt-4">Settings, versions and files</h2>
             <p className="lede mt-5">For anyone who wants to check our work: the exact versions, settings and file paths, and what happened along the way.</p>
           </div>

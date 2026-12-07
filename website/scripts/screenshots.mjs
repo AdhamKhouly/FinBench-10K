@@ -16,7 +16,7 @@ const pages = [
   ['experiments', '/experiments/?e=E3'],
   ['results', '/results/'],
   ['methodology', '/methodology/'],
-  ['presentation', '/presentation/?slide=12'],
+  ['presentation', '/presentation/?slide=13'],
   ['resources', '/resources/'],
 ].filter(([n]) => !only.length || only.includes(n));
 

@@ -13,6 +13,15 @@ test.describe('how it works', () => {
     await ready(page);
     await expect(page.locator('h1')).toHaveText('How we built the benchmark');
 
+    // The whole project, step by step: 12 steps in order, from planning to publishing.
+    const proj = page.getByTestId('project-steps');
+    await expect(proj.locator('> li')).toHaveCount(12);
+    await expect(proj.locator('> li').first()).toContainText('Plan the study');
+    await expect(proj).toContainText('Download the two annual reports');
+    await expect(proj).toContainText('Build WF-A');
+    await expect(proj).toContainText(`${metrics.counts.planned_runs} planned tests`);
+    await expect(page.getByRole('link', { name: 'docs/HOW_WE_DID_IT.md' })).toHaveAttribute('href', /HOW_WE_DID_IT\.md$/);
+
     // Seven steps, chosen by button or arrow key.
     const pipe = page.getByTestId('pipeline-overview');
     await pipe.scrollIntoViewIfNeeded();

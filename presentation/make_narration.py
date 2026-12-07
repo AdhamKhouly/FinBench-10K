@@ -27,7 +27,7 @@ LEAD, GAP, KEY_GAP, Q_GAP, TAIL = 0.35, 0.45, 0.90, 0.70, 0.60
 # A longer pause is placed before sentences that carry a key finding.
 KEY_CUES = [
     "The answer is printed", "Only one answers the question", "A wrong pick looks", "Both reports were also published",
-    "That's 104 planned tests", "In each one, we changed only", "The risk is simple", "Because everything is saved",
+    "That's 104 planned tests", "We fixed the scoring rules before", "In each one, we changed only", "The risk is simple", "Because everything is saved",
     "The number alone isn't enough", "No answer stated a wrong figure", "But it got four of 24 fewer",
     "It didn't guess", "Right numbers, wrong label", "It says nothing about how good", "Failed attempts were never",
     "Third, its misses", "So treat these results", "In our tests, yes",
@@ -55,7 +55,7 @@ SPOKEN = [
     ("Xiaoquan", "Shao chuwen"),   # placeholder spelling; the phonemes are replaced below
 ]
 # Slides whose narration is joined into audio/review_sample.mp3 for a quick listening check.
-REVIEW_SAMPLE = [1, 6, 9, 12]
+REVIEW_SAMPLE = [1, 6, 10, 13]
 # Names espeak-ng gets wrong whatever the spelling: replace the phonemes it produced.
 PHONEME_FIX = [
     ("ʃˈaʊ tʃˈuːwən", "ʃjˈaʊ tʃwˈɛn"),   # Xiaoquan, roughly "shyow-chwen"

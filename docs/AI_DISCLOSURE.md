@@ -67,7 +67,7 @@ AI assistance does not replace these. Until they are done, the corresponding cla
 | Read the memo, deck, narration script and website against `docs/FINDINGS.md` | The team is responsible for every statement it presents | `report/`, `presentation/`, `website/` |
 | Present and defend the work in Session 7 | | |
 | Write the plus/delta check-in notes | They must describe what actually happened in the team. The repository holds an empty template only | `planning/plus_delta_TEMPLATE.md` |
-| Confirm the course's policy on AI-generated slides and narration | The announcement does not state one; the syllabus points to the Academic Conduct Code | Ask the instructor |
+| Confirm the course's policy on AI-generated slides and narration | Not stated in the course materials we have | Ask the instructor |
 
 The full list with priorities is in `docs/HUMAN_REVIEW_TODO.md`.
 

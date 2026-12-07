@@ -14,13 +14,15 @@ export const metadata: Metadata = {
 };
 
 const DOCS: [string, string][] = [
+  ['docs/HOW_WE_DID_IT.md', 'How we did the project, step by step: from downloading the reports to publishing the results.'],
   ['docs/FINDINGS.md', 'Our verified numbers, definitions and limits. Every figure on this site comes from here.'],
   ['docs/METHODOLOGY.md', 'How we designed the benchmark and the experiments.'],
   ['docs/EVALUATION.md', 'How our automated scoring system works, the outcome types and the AI judge.'],
   ['docs/DATA_CLEANING.md', 'How we turned the rows in our results spreadsheet into the official test runs.'],
   ['docs/COSTS.md', 'Where our price figures come from, and what we could and couldn\'t verify.'],
   ['docs/LIMITATIONS.md', 'What our results can\'t tell you.'],
-  ['docs/REPRODUCE.md', 'Step by step: how to rerun everything.'],
+  ['docs/REPRODUCE.md', 'How to rerun everything and check our numbers.'],
+  ['docs/EXPANDING_THE_DATASET.md', 'What it would take to grow the benchmark beyond the 8 pilot questions.'],
   ['docs/AI_DISCLOSURE.md', 'Where we used AI tools, and what still needs checking by a person.'],
   ['docs/ASSETS_AND_LICENSES.md', 'Every third-party asset and its licence.'],
   ['results/final/', 'metrics.json, canonical_runs.json (the official test runs), the history of every attempt and the scored results.'],

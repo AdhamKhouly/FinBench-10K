@@ -36,6 +36,24 @@ because the service was out of capacity, so we left it out of the results.
 
 Each question was asked three times (once for E0), which gives 104 runs.
 
+## How we did it, step by step
+
+1. **Planned the study**: the question, five experiments, the metrics and the scoring rules, before building anything.
+2. **Downloaded the Costco and Nike fiscal 2026 10-Ks** from SEC EDGAR (sec.gov) as HTML, with their accession numbers.
+3. **Converted them to plain text** with [`tools/prep_filings.py`](tools/prep_filings.py) and recorded a SHA-256 fingerprint of every file in [`frozen/MANIFEST.json`](frozen/MANIFEST.json).
+4. **Wrote 8 questions and the answer key** ([`data/`](data/)): value, unit, accounting basis and exact quotes for every expected figure, checked by [`tools/check_dataset.py`](tools/check_dataset.py).
+5. **Fixed the scoring rules** ([`planning/scoring_spec.md`](planning/scoring_spec.md)), the instructions and the JSON answer format, and pinned every input to git commit `d4db9b4`.
+6. **Set up Vertex AI, a Google Sheet and n8n** credentials.
+7. **Built WF-A** in n8n: checks the saved reports, cuts them into chunks and finds the 8 most relevant per question (RAG).
+8. **Built WF-B**: runs every experiment from one settings node, with a dry-run preview and a cost limit, and saves each answer to Google Sheets.
+9. **Ran the 104 planned tests** on 5 December 2026: 81 completed, 23 large-model requests refused by Google for lack of capacity.
+10. **Built WF-C**: scores every answer against the key by code, with an AI judge only for written explanations.
+11. **Exported the sheet and rebuilt the final results offline** ([`tools/build_final_results.py`](tools/build_final_results.py)), so every number can be reproduced for free.
+12. **Analysed the results**, wrote the report and memo, and built the slides and the website.
+
+The full walkthrough, with what each step produced and how we checked it:
+**[docs/HOW_WE_DID_IT.md](docs/HOW_WE_DID_IT.md)**.
+
 ## How it works
 
 We built everything in n8n. There are three workflows:

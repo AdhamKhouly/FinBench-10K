@@ -456,6 +456,93 @@
     },
     {
       "n": 7,
+      "id": "how-we-did-it",
+      "chapter": "Our study",
+      "title": "How we did the project, step by step",
+      "kicker": "The process",
+      "body": [
+        "We planned the study and fixed the scoring rules before running a single test, so the results couldn't shape the rules."
+      ],
+      "glossary": [
+        {
+          "term": "SEC EDGAR",
+          "plain": "The SEC's public website, where anyone can download the reports US public companies file."
+        },
+        {
+          "term": "Fingerprint (SHA-256)",
+          "plain": "A short code calculated from a file's exact contents. If even one character changes, the code changes, so it proves the text stayed the same."
+        },
+        {
+          "term": "Git commit",
+          "plain": "A saved, labelled snapshot of the project's files. Every test read its inputs from the same snapshot."
+        }
+      ],
+      "visual": {
+        "type": "steps",
+        "steps": [
+          {
+            "label": "Plan the study",
+            "detail": "The question, five experiments and a scoring plan, written before we built anything"
+          },
+          {
+            "label": "Download the reports",
+            "detail": "Costco's and Nike's fiscal 2026 10-Ks from SEC EDGAR, as HTML"
+          },
+          {
+            "label": "Convert and fingerprint",
+            "detail": "Turned into plain text (prep_filings.py), with a SHA-256 fingerprint of every file"
+          },
+          {
+            "label": "Questions and answer key",
+            "detail": "8 questions, each testing a different way the AI could go wrong, with the expected answers"
+          },
+          {
+            "label": "Fix the rules",
+            "detail": "Scoring rules decided before any test; every input pinned to one git commit"
+          },
+          {
+            "label": "Build three n8n workflows",
+            "detail": "WF-A prepares the data and the RAG search, WF-B runs the tests, WF-C scores them"
+          },
+          {
+            "label": "Run the tests",
+            "detail": "104 planned tests on 5 Dec 2026, every answer saved in Google Sheets, then exported"
+          },
+          {
+            "label": "Clean, analyse, write up",
+            "detail": "Official test runs, charts, the memo, these slides and the website"
+          }
+        ],
+        "groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      },
+      "reveal": [
+        "Plan and download",
+        "Prepare the data and the questions",
+        "Fix the rules and build",
+        "Run, clean and write up"
+      ],
+      "notes": "This is the map for the next slides, so keep it quick. The point to land is the order: we planned the study, fixed the scoring rules and pinned every input to one git commit before running anything, so the results could not shape the rules. The full step-by-step account, with dates and file names, is in docs/HOW_WE_DID_IT.md.",
+      "narration": "Here is the whole project, in order. First, we planned the study: the question, the five experiments, and how we'd score the answers. Then we downloaded both annual reports from the SEC's website and turned them into plain text, with a fingerprint that proves the text never changed. Next, we wrote the eight questions and the answer key. We fixed the scoring rules before running anything, so the results couldn't shape them. Then we built the three automated workflows you'll see next, and ran all 104 planned tests on the fifth of December. Finally, we cleaned the results, analysed them, and wrote them up."
+    },
+    {
+      "n": 8,
       "id": "how-we-built-it",
       "chapter": "Our study",
       "title": "How we built it: three n8n workflows",
@@ -547,10 +634,10 @@
         "Three n8n workflows"
       ],
       "notes": "Keep this light: the audience only needs to know that one automated pipeline ran every experiment the same way, so nothing differed by accident. The answer key is loaded only by the scoring workflow, so it can never leak into a prompt. Because every answer is saved, we could re-score without calling the model again.",
-      "narration": "How did we run all of this? We built it in n8n, a tool where you build automated workflows by connecting boxes on a canvas. We used three workflows. The first prepares the data. It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time. The third scores those rows. Because everything is saved, we can re-score without asking the model again."
+      "narration": "Now a closer look at those three workflows. We built them in n8n, a tool where you build automated workflows by connecting boxes on a canvas. The first prepares the data. It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question. The second runs the tests. It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time. The third scores those rows. Because everything is saved, we can re-score without asking the model again."
     },
     {
-      "n": 8,
+      "n": 9,
       "id": "how-we-checked",
       "chapter": "Our study",
       "title": "How we checked answers: six checks, almost all by code",
@@ -633,7 +720,7 @@
       "narration": "How did we decide if an answer was right? The number alone isn't enough. Our automated scoring system checks the value, and the unit, like millions of dollars or percent. It checks the accounting basis: does the figure follow the official rules, GAAP, or is it the company's own measure? And it checks the company and the year. Separately, it checks that any quotes really appear in the report, word for word, and that the answer came back in the right format. All of that is plain code. We only used a second AI, as a judge, for 18 checks of points made in words."
     },
     {
-      "n": 9,
+      "n": 10,
       "id": "accuracy-results",
       "chapter": "Results",
       "title": "Accuracy: 1 of 8 without the report, 24 of 24 with it",
@@ -701,7 +788,7 @@
       "narration": "Now the results. Without the report, the model declined every question. It got one in eight right, and that was the question with no answer, where declining was correct. With the entire report, it got all 24 right. With RAG, 20 of 24. And with the hand-picked section, all 24 again. That last one matters. It means the model can answer from a short passage, as long as it's the right passage. One more thing. No answer stated a wrong figure. The four misses were three refusals and one answer with the right numbers but the wrong accounting label."
     },
     {
-      "n": 10,
+      "n": 11,
       "id": "cost-and-time",
       "chapter": "Results",
       "title": "Cost and response time: RAG was much cheaper and faster",
@@ -809,7 +896,7 @@
       "narration": "Accuracy is only half the picture. The other half is cost and speed. With the entire report, every question carried about 77 thousand tokens. RAG sent 95 percent fewer. So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8. These costs are estimates, from Google's list prices, not invoices. All 81 tests together came to about a dollar thirty-four. So RAG was much cheaper and faster. But it got four of 24 fewer right. Let's look at where those went."
     },
     {
-      "n": 11,
+      "n": 12,
       "id": "where-rag-missed",
       "chapter": "Results",
       "title": "What went wrong with RAG: one search miss, one labelling slip",
@@ -977,7 +1064,7 @@
       "narration": "So what went wrong? The four RAG misses came from just two questions. Three were on C03, Costco's revenue in the United States. The search returned eight chunks, but none of them held the table broken down by region. So the model said it couldn't find the figure, and declined. It didn't guess. The fourth was on N02, a Nike question. All four numbers were right. But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules. We scored that as partially correct. Right numbers, wrong label."
     },
     {
-      "n": 12,
+      "n": 13,
       "id": "running-problems",
       "chapter": "Results",
       "title": "What went wrong running the tests: a capacity limit and expired access tokens",
@@ -1026,7 +1113,7 @@
       "narration": "We also hit problems running the tests. E2 was meant to try a larger model, Gemini 4 Argon. Out of 24 tests, only one came back with an answer. The other 23 hit Google's capacity limit, an error with the code 429. That's a limit of the service. It says nothing about how good the model is. So we left E2 out of every comparison. The other problem was ours. Our access token, a kind of short-lived password, kept expiring, and 151 attempts failed with an error called 401. We refreshed it and tried again. Failed attempts were never counted as wrong answers."
     },
     {
-      "n": 13,
+      "n": 14,
       "id": "what-we-learned",
       "chapter": "Takeaways",
       "title": "What we learned",
@@ -1068,7 +1155,7 @@
       "narration": "So what did we learn? First, the answers came from the report, not from the model's memory. Without the report it got one in eight. With it, every one. Second, RAG kept most of the accuracy for about a fifth of the cost. Third, its misses came from the search step, because when a person picked the right section, the model got everything right. Fourth, the label matters as much as the number. GAAP versus non-GAAP is exactly where a good-looking answer can still be wrong. And finally, running the tests reliably is part of the work. A capacity limit cost us a whole experiment."
     },
     {
-      "n": 14,
+      "n": 15,
       "id": "limits-and-next",
       "chapter": "Takeaways",
       "title": "Limitations, and what we'd improve next",
@@ -1089,7 +1176,7 @@
           {
             "title": "What we'd do next (proposals, not done)",
             "items": [
-              "A bigger dataset: the 20 to 30 questions we planned, across more companies.",
+              "A bigger dataset: the 26 questions we planned, across more companies.",
               "Better table retrieval, so tables like C03's are found.",
               "More models, once capacity is available.",
               "Manual verification of the answer key and the judge."
@@ -1105,7 +1192,7 @@
       "narration": "We want to be clear about the limits. This is eight questions on two companies, so one question moves accuracy by twelve and a half points. Our answer key was drafted and audited with AI help, but it hasn't had manual verification by a second person yet. Neither has the AI judge. So treat these results as provisional. If we kept going, we'd build a bigger question set across more companies. We'd improve how the search finds tables, like the one it missed. We'd test more models. And we'd have a person verify the answer key."
     },
     {
-      "n": 15,
+      "n": 16,
       "id": "conclusion",
       "chapter": "Takeaways",
       "title": "Give the AI the right part of the report, and check its work",

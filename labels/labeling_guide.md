@@ -190,4 +190,4 @@ reported separately from scorer errors.
 
 - Keep the filled sheets in this folder and commit them.
 - Paste the output of `agreement.py` into the write-up without rounding it up.
-- Update `docs/LIMITATIONS.md` (section 3), `docs/RUBRIC_CHECKLIST.md` and limitation 3 of `docs/FINDINGS.md`.
+- Update `docs/LIMITATIONS.md` (section 3) and limitation 3 of `docs/FINDINGS.md`.

@@ -1,6 +1,6 @@
 # FinBench-10K final presentation
 
-A 15-slide deck with speaker notes and one narration audio file per slide.
+A 16-slide deck with speaker notes and one narration audio file per slide.
 
 **The deck text, the speaker notes and the narration are AI-assisted drafts.** The team (Adham Elkhouly,
 Ashwin Pillanda Ravindra, Sanjay Kumar, Xiaoquan Dai) must review every slide against `docs/FINDINGS.md`,
@@ -10,7 +10,8 @@ and for the web version. It is not a recording of any team member and should not
 The deck is written for a viewer who has never seen an annual report, an AI evaluation or RAG, in the voice
 of the four of us presenting our own work (see `../website/CONTENT_GUIDE.md`). It builds the story one idea
 per slide: the question, why reports are hard, our data, what we measured, the five experiments, how RAG
-works, how we built and scored it, the results, what went wrong, what we learned, limits and next steps.
+works, the project step by step, how we built and scored it, the results, what went wrong, what we learned,
+limits and next steps.
 Every term is explained in plain words where it first appears; `CONCEPT_AUDIT.md` lists each one.
 
 | # | Slide | One idea |
@@ -21,15 +22,16 @@ Every term is explained in plain words where it first appears; `CONCEPT_AUDIT.md
 | 4 | What we wanted to measure: 8 questions, asked many times | 8 unique questions; 104 planned tests are repeats |
 | 5 | Our five experiments: same questions, different context | Descriptive names first, E0 to E4 second |
 | 6 | How RAG works: search first, then answer | Cut, embed, find the closest, send; why a missed section causes a miss (C03) |
-| 7 | How we built it: three n8n workflows | WF-A, WF-B, WF-C; Vertex AI; Google Sheets |
-| 8 | How we checked answers: six checks, almost all by code | Automated scoring system; AI judge only for 18 narrative checks |
-| 9 | Accuracy: 1 of 8 without the report, 24 of 24 with it | Accuracy with denominators; E2 excluded; no wrong figures, misses explained |
-| 10 | Cost and response time: RAG was much cheaper and faster | Estimates, not invoices |
-| 11 | What went wrong with RAG: one search miss, one labelling slip | C03 refusals and the N02 partial answer |
-| 12 | What went wrong running the tests | E2 capacity limit (429) and expired access tokens (401) |
-| 13 | What we learned | Five takeaways, each with its evidence |
-| 14 | Limitations, and what we'd improve next | Limits, and proposals (not done work) |
-| 15 | Give the AI the right part of the report, and check its work | Conclusion |
+| 7 | How we did the project, step by step | Eight steps in order: plan, download, convert, questions, rules, build, run, write up |
+| 8 | How we built it: three n8n workflows | WF-A, WF-B, WF-C; Vertex AI; Google Sheets |
+| 9 | How we checked answers: six checks, almost all by code | Automated scoring system; AI judge only for 18 narrative checks |
+| 10 | Accuracy: 1 of 8 without the report, 24 of 24 with it | Accuracy with denominators; E2 excluded; no wrong figures, misses explained |
+| 11 | Cost and response time: RAG was much cheaper and faster | Estimates, not invoices |
+| 12 | What went wrong with RAG: one search miss, one labelling slip | C03 refusals and the N02 partial answer |
+| 13 | What went wrong running the tests | E2 capacity limit (429) and expired access tokens (401) |
+| 14 | What we learned | Five takeaways, each with its evidence |
+| 15 | Limitations, and what we'd improve next | Limits, and proposals (not done work) |
+| 16 | Give the AI the right part of the report, and check its work | Conclusion |
 
 ## What is here
 
@@ -40,7 +42,7 @@ Every term is explained in plain words where it first appears; `CONCEPT_AUDIT.md
 | `FinBench-10K.pdf` | LibreOffice export of the deck, for a quick look. Fonts and spacing can differ slightly from PowerPoint. |
 | `rendered/slide-NN.png` | One image per slide from that PDF (used for visual QA). |
 | `audio/slide-NN.mp3` | Narration, one file per slide (mono, 44.1 kHz, 112 kbps, loudness-normalized). |
-| `audio/review_sample.mp3` | Slides 1, 6, 9 and 12 joined with one-second gaps (2 min 41 s), for a quick listening check. Written by `make_narration.py`. |
+| `audio/review_sample.mp3` | Slides 1, 6, 10 and 13 joined with one-second gaps (2 min 41 s), for a quick listening check. Written by `make_narration.py`. |
 | `transcripts/slide-NN.txt` | The narration text as written. |
 | `captions/slide-NN.vtt` | WebVTT captions, one cue per sentence, timed from the per-sentence audio. |
 | `narration_manifest.json` | Slide-to-file map, durations, words per minute, total runtime, TTS engine, model, voice and licence. |
@@ -93,7 +95,8 @@ all 32 cells of the per-question grid, 104 planned / 81 completed / 80 Flash tes
 experiment, the question list and the unanswerable question, the 95% / 81% / 35% comparisons, zero confident
 errors, 3 false abstentions and 1 partial on E3, E2's 23 HTTP 429 endings, the 151 HTTP 401 attempts, 18
 judge calls, the $1.34 total, the retrieval settings, Nike's EBIT, the filings' token and character counts
-and year-ends, and that the answer key is still pending manual verification.
+and year-ends, the 8 questions and 104 planned tests on the step-by-step slide, and that the answer key is
+still pending manual verification.
 
 The pipeline slide is drawn with native shapes. The rendered n8n workflow diagrams
 (`docs/diagrams/WF-*.png`) are too wide to read on a slide; they are on the website's How It Works page.
@@ -117,13 +120,13 @@ The pipeline slide is drawn with native shapes. The rendered n8n workflow diagra
   "C oh three" and "N oh two" for question IDs, numbers in words).
   Two names have their phonemes set directly (Adham, Xiaoquan). Each form was checked against the phonemes
   the engine produces. The transcripts and captions keep the normal written form.
-- **Total runtime:** 584.86 seconds (9 min 45 s) across 15 slides, 30.7 to 43.8 seconds per slide.
+- **Total runtime:** 623.59 seconds (10 min 24 s) across 16 slides, 30.7 to 43.8 seconds per slide.
 - **Checked by measurement, not by ear.** Nobody has listened to it. `AUDIO_REVIEW.md` has the numbers and a
   checklist for a person to fill in. Start with `audio/review_sample.mp3`.
 
 In PowerPoint the narration for a slide is the small speaker icon at the bottom right. It is set to play when
 clicked, not automatically, so the team can present live without it. The PowerPoint AppleScript checks were
-not re-run for this 15-slide revision; `verify_deck.py` confirms 15 embedded audio parts with the right
+not re-run for the 15- or 16-slide revisions; `verify_deck.py` confirms 16 embedded audio parts with the right
 relationships. Whether the sound is audible in PowerPoint, and whether a mouse click on the icon starts it,
 still needs a person (`QA.md`).
 

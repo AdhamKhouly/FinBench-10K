@@ -4,7 +4,7 @@ import type { ComponentType } from 'react';
 import type { SceneKey } from './DeskScene';
 import { Frame, Head, s, type SlideProps } from './parts';
 import { SData, SHard, SQuestions, STitle } from './slides/Intro';
-import { SChecks, SExperiments, SPipeline, SRag } from './slides/Method';
+import { SChecks, SExperiments, SPipeline, SRag, SSteps } from './slides/Method';
 import { SAccuracy, SCost, SGrid, SProblems } from './slides/Results';
 import { SConclusion, SLearned, SLimits } from './slides/Takeaways';
 
@@ -19,6 +19,7 @@ const COMPOSITIONS: Record<string, ComponentType<SlideProps>> = {
   'experiment-grid': SExperiments,
   chunks: SRag,
   pipeline: SPipeline,
+  steps: SSteps,
   checks: SChecks,
   'accuracy-chart': SAccuracy,
   'efficiency-panels': SCost,

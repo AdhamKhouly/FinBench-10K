@@ -11,7 +11,7 @@ Analysts often need a single figure from a company's annual report, and a langua
 
 In this benchmark the full filing and the hand-picked excerpt were both correct in 24 of 24 runs. Retrieval was correct in 20 of 24. It used 95.0% fewer input tokens than the full filing, cost an estimated 81.0% less per call and had a 35% lower median latency. Its four misses came from two questions. On one, the search did not return the segment table that holds the answer and the model declined all three times. On the other, the figures were right in all three runs but in one run the model mislabelled two lines as non-GAAP. With no context the model declined every question and invented nothing. No configuration produced a confident wrong figure. A fifth configuration with a larger model could not be evaluated: 1 of 24 planned runs returned an answer and the other 23 ended with a capacity error from the API.
 
-The benchmark is a pilot. It has eight questions instead of the 20 to 30 the assignment asked for, the answer key has not been checked by a second person, and the model-based judge has not been validated against human labels. The results support a narrow recommendation: read the full filing when accuracy matters and volume is low, and treat retrieval as a cost option that needs its own retrieval tests before use.
+The benchmark is a pilot. It has eight questions instead of the 26 we planned, the answer key has not been checked by a second person, and the model-based judge has not been validated against human labels. The results support a narrow recommendation: read the full filing when accuracy matters and volume is low, and treat retrieval as a cost option that needs its own retrieval tests before use.
 
 ## 1 Research motivation and question
 
@@ -19,7 +19,7 @@ A finance or strategy team that works with public-company data spends real time 
 
 The cheaper alternative is to send only the relevant passages. The common way to do that is retrieval-augmented generation (RAG): split the document into chunks, find the chunks most similar to the question, and send only those to the model (Lewis et al., 2020). Retrieval saves money and time, but it adds a new way to fail. If the search returns the wrong passages, the model never sees the answer.
 
-The decision a data team faces is therefore a trade-off, and the assignment for this course asks for exactly that: evidence on where an AI approach is worth its cost and where it is not. Our research question is:
+The decision a data team faces is therefore a trade-off, and what it needs is evidence on where an AI approach is worth its cost and where it is not. Our research question is:
 
 > For factual and definitional questions about a company's Form 10-K, how do accuracy, cost and latency change as the model is given no filing text, the full filing, retrieved passages or a hand-picked excerpt?
 
@@ -84,7 +84,7 @@ The key has not been verified by a second person. `docs/FINDINGS.md` records tha
 
 ### 3.4 Size
 
-The assignment asked for 20 to 30 cases and we planned 26. Eight were completed. We refer to the dataset as a pilot throughout, and we report counts next to every percentage, because with eight questions one question moves accuracy by 12.5 points.
+We planned 26 cases. Eight were completed. We refer to the dataset as a pilot throughout, and we report counts next to every percentage, because with eight questions one question moves accuracy by 12.5 points.
 
 ## 4 Experimental configurations
 
@@ -348,7 +348,7 @@ E4 sits above and to the left of both: full accuracy at the lowest cost with con
 
 **Eight questions, two companies.** The 80 Flash runs are repeats of 8 questions, not 80 independent questions. A percentage such as 83.3% moves by 12.5 points per question. We report no significance test because none would be meaningful at this size. The tie between E1 and E4 at 24 of 24 shows that both were sufficient for these eight questions, and nothing more general.
 
-**The benchmark is smaller than the assignment asked for.** The assignment asked for 20 to 30 cases. We planned 26 and completed 8 pilot cases.
+**The benchmark is smaller than we planned.** We planned 26 cases and completed 8 pilot cases.
 
 **The answer key has not been verified by a second person.** It was drafted by one team member with AI assistance. An AI-assisted audit found no discrepancy, but human sign-off is still open and scores are provisional until it is done. For C04 in particular, the claim that a figure is not disclosed rests on a keyword search and a partial read, not on a full independent read of the filing.
 
@@ -364,7 +364,7 @@ E4 sits above and to the left of both: full accuracy at the lowest cost with con
 
 **Costs are estimates.** They multiply token counts reported by the API by list prices verified on the official Vertex AI pricing page on 5 December 2026, including a promotional Flash price that changes on 1 January 2027. They were not reconciled with billing, and the cached share depends on request order. Latency for E3 excludes the retrieval step.
 
-**Easy for the model in one respect.** Apart from retrieval, every configuration with context scored 100%. The assignment warns that a benchmark on which everything succeeds has not pushed hard enough. Our questions were written to contain traps, and the model avoided them when it had the text. A harder set would add multi-step calculations, figures restated between years and more questions with no answer.
+**Easy for the model in one respect.** Apart from retrieval, every configuration with context scored 100%. A benchmark on which everything succeeds has not pushed hard enough. Our questions were written to contain traps, and the model avoided them when it had the text. A harder set would add multi-step calculations, figures restated between years and more questions with no answer.
 
 ## 11 Conclusion and recommendation
 
@@ -380,13 +380,13 @@ Third, treat retrieval as a cost option that has to earn its place. It reduced e
 
 Fourth, keep a person in the loop for the accounting basis of a figure. The one partial answer in the benchmark had every number right and two labels wrong, and the identical request labelled them correctly in the other two repeats.
 
-Before any of this is used for a real decision, three things need to happen: a second person must verify the answer key, the judge must be compared with human labels, and the benchmark must grow to the 20 to 30 cases originally planned. The comparison with a larger model should be run when API capacity allows. The workflows are built so that a new model or a new retrieval setting can be added as a configuration and scored against the same key.
+Before any of this is used for a real decision, three things need to happen: a second person must verify the answer key, the judge must be compared with human labels, and the benchmark must grow to the 26 cases originally planned. The comparison with a larger model should be run when API capacity allows. The workflows are built so that a new model or a new retrieval setting can be added as a configuration and scored against the same key.
 
 ## References
 
-Arize AI. (n.d.). *Cost per Successful Task*. Arize. Course reading, BA808 project announcement.
+Arize AI. (n.d.). *Cost per Successful Task*. Arize. Course reading, BA808.
 
-Braintrust. (n.d.). *How to Deal with Nondeterminism in LLM Evals*. Braintrust. Course reading, BA808 project announcement.
+Braintrust. (n.d.). *How to Deal with Nondeterminism in LLM Evals*. Braintrust. Course reading, BA808.
 
 Costco Wholesale Corporation. (2026). *Form 10-K for the fiscal year ended August 30, 2026* (accession no. 0000909832-26-000093, filed October 7, 2026). U.S. Securities and Exchange Commission, EDGAR. https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm
 
@@ -402,9 +402,9 @@ Google Cloud. (n.d.-d). *Standard pay-as-you-go*. Vertex AI documentation. https
 
 Google Cloud. (n.d.-e). *Error code 429*. Vertex AI documentation. https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 (read on 5 December 2026).
 
-Husain, H. (n.d.-a). *Your AI Product Needs Evals*. hamel.dev. Course reading, BA808 project announcement.
+Husain, H. (n.d.-a). *Your AI Product Needs Evals*. hamel.dev. Course reading, BA808.
 
-Husain, H. (n.d.-b). *Creating an LLM-as-a-Judge That Drives Business Results*. hamel.dev. Course reading, BA808 project announcement.
+Husain, H. (n.d.-b). *Creating an LLM-as-a-Judge That Drives Business Results*. hamel.dev. Course reading, BA808.
 
 Islam, P., Kannappan, A., Kiela, D., Qian, R., Scherrer, N., & Vidgen, B. (2023). *FinanceBench: A new benchmark for financial question answering*. arXiv:2311.11944.
 

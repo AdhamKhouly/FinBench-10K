@@ -1,42 +1,46 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.505
-Accuracy is only half the picture.
+00:00:00.350 --> 00:00:01.502
+Now the results.
 
 2
-00:00:02.955 --> 00:00:04.917
-The other half is cost and speed.
+00:00:01.952 --> 00:00:05.067
+Without the report, the model declined every question.
 
 3
-00:00:05.367 --> 00:00:10.445
-With the entire report, every question carried about 77 thousand tokens.
+00:00:05.517 --> 00:00:10.935
+It got one in eight right, and that was the question with no answer, where declining was correct.
 
 4
-00:00:10.895 --> 00:00:13.049
-RAG sent 95 percent fewer.
+00:00:11.385 --> 00:00:14.457
+With the entire report, it got all 24 right.
 
 5
-00:00:13.499 --> 00:00:20.027
-So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8.
+00:00:14.907 --> 00:00:16.827
+With RAG, 20 of 24.
 
 6
-00:00:20.477 --> 00:00:24.829
-These costs are estimates, from Google's list prices, not invoices.
+00:00:17.277 --> 00:00:20.200
+And with the hand-picked section, all 24 again.
 
 7
-00:00:25.279 --> 00:00:29.226
-All 81 tests together came to about a dollar thirty-four.
+00:00:20.650 --> 00:00:22.015
+That last one matters.
 
 8
-00:00:29.676 --> 00:00:31.724
-So RAG was much cheaper and faster.
+00:00:22.465 --> 00:00:27.393
+It means the model can answer from a short passage, as long as it's the right passage.
 
 9
-00:00:32.624 --> 00:00:34.928
-But it got four of 24 fewer right.
+00:00:27.843 --> 00:00:28.867
+One more thing.
 
 10
-00:00:35.378 --> 00:00:36.957
-Let's look at where those went.
+00:00:29.767 --> 00:00:31.709
+No answer stated a wrong figure.
+
+11
+00:00:32.159 --> 00:00:38.495
+The four misses were three refusals and one answer with the right numbers but the wrong accounting label.
 

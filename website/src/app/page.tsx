@@ -161,7 +161,7 @@ export default function HomePage() {
   const n02Answer = n02r2 ? parseAnswer(n02r2) : null;
   const wrongBasis = Object.values(n02Components).filter((v) => v === 'wrong_basis').length;
   const limits: [string, React.ReactNode][] = [
-    [`A small dataset`, <>{counts.questions} questions on {counts.companies} companies. One question moves an accuracy figure by {points(1 / counts.questions).replace(' pts', ' points')}, so treat the percentages as rough. The assignment asked for 20 to 30 questions.</>],
+    [`A small dataset`, <>{counts.questions} questions on {counts.companies} companies. One question moves an accuracy figure by {points(1 / counts.questions).replace(' pts', ' points')}, so treat the percentages as rough. We had planned 26.</>],
     ['Costs are estimates', <>Recorded token counts times Google&rsquo;s list prices, not invoices. The whole study came to about {usd(metrics.pricing.benchmark_est_cost_total_usd, 2)}.</>],
     ['The answer key is provisional', <>It hasn&rsquo;t had <Term k="provisional">manual verification</Term> by a second person yet, and the <Term k="ai-judge">AI judge</Term> we used for {metrics.pricing.judge_calls} written-explanation checks hasn&rsquo;t been compared with human labels.</>],
     ['One model, one day, one search setting', <>All tests ran on one day with {flash}, {r?.top_k} chunks of {int(r?.chunk_size)} characters. Another setting could change the C03 result.</>],
@@ -625,7 +625,7 @@ export default function HomePage() {
           </div>
           <ol className="mt-14 grid gap-x-10 gap-y-2 md:grid-cols-2">
             {[
-              ['A bigger dataset', `More questions (at least the 20 to 30 the assignment asked for), more companies and more years, so a single question no longer moves accuracy by ${points(1 / counts.questions).replace(' pts', ' points')}.`],
+              ['A bigger dataset', `More questions (the 26 we planned, or more), more companies and more years, so a single question no longer moves accuracy by ${points(1 / counts.questions).replace(' pts', ' points')}.`],
               ['Better search for tables', 'C03 showed the search can miss a table. We would try keeping each table whole as one chunk, mixing keyword search with embeddings, or returning more chunks, and measure the cost of each.'],
               ['More models', 'Run the larger model again when capacity allows, and compare models from other providers on the same questions.'],
               ['Manual answer-key verification', 'Have a second person check every answer in the key, and compare the AI judge with human labels before calling any result final.'],

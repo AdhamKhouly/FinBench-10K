@@ -19,7 +19,7 @@ must also say which runs were re-scored.
 | 5 | 2 Dec 2026 | Report the numeric score and the narrative result separately; a missing key point gives `INCOMPLETE_NARRATIVE`, not a lower numeric score | Keeps deterministic results apart from judge-dependent ones | No run fell in the class | `planning/scoring_spec.md` sections 5 and 6 |
 | 6 | 2 Dec 2026 | Tolerances: 0.005 on X01 growth rates (not 0.1); 0.5 on N03 percentage changes | At 0.1 the scorer would accept Costco's net-sales growth (10.13%) for total-revenue growth (10.14%). N03's changes are printed as whole percentages | Defines the X01 and N03 scores. **Still needs team agreement** | `planning/data_validation.md` section 5 |
 | 7 | 2 Dec 2026 | Keep all key rows at `PENDING_VERIFICATION` until a member other than the author verifies them | The rows were drafted with AI assistance by one author | All scores are provisional | `data/answer_key.csv`; `planning/data_validation.md` |
-| 8 | By 5 Dec 2026 | Run the benchmark on the 8 pilot questions, not the planned 26 | The planned 26 were not completed (`docs/FINDINGS.md`). The reason is not recorded | Sample of 8. Short of the 20 to 30 cases the assignment asks for; reported as a limitation | `data/questions.csv`; `docs/FINDINGS.md` |
+| 8 | By 5 Dec 2026 | Run the benchmark on the 8 pilot questions, not the planned 26 | The planned 26 were not completed (`docs/FINDINGS.md`). The reason is not recorded | Sample of 8. Short of the 26 planned; reported as a limitation | `data/questions.csv`; `docs/FINDINGS.md` |
 | 9 | By 5 Dec 2026 | Three workflows instead of the runbook's WF-B, WF-J and WF-R: the judge runs inside WF-C, and embedding retrieval runs inside WF-A, which also re-verifies the frozen inputs | One runner covers all experiments by configuration; scoring and judging share inputs, and judge results can be reused | None on scores | `workflows/README.md`; `tools/build_workflows.py` |
 | 10 | By 5 Dec 2026 | E3 uses embedding retrieval: `text-embedding-005`, 1,000-character chunks, 200 overlap, top 8 per company, contexts frozen before the runs | A single fixed configuration that can be reproduced | One retrieval setting only; reported as a limitation | `results/raw/sheet_snapshot_2026-12-05/retrieval_contexts.csv` |
 | 11 | 5 Dec 2026 | Run the judge in `required` mode only (narrative key points, and abstentions whose text contains a figure). L5, whether the quotes support the answer, was not run | Limits judge calls to where the scoring specification needs them | 18 judge calls. Evidence accuracy checks that quotes exist, not that they support the answer | `results/final/metrics.json`; `workflows/README.md` |
@@ -46,9 +46,9 @@ These are not settled. They are listed so that they are not mistaken for agreed 
 | Answer key | Independent verification of all 8 rows; second search for C04 | `docs/ANSWER_KEY_AUDIT.md` |
 | N01 and X01 wording, N02 weights, C02 basis labels, tolerances (entry 6) | Team agreement | `planning/data_validation.md` section 10 |
 | Correct abstentions in accuracy (entry 18) | Team confirmation | `planning/scoring_spec.md` section 6 |
-| Case count | Keep 8 cases as a disclosed pilot, or add 12 verified questions to reach the brief's 20 (about 120 Flash calls, an estimated $1.7 to $2.7). No new run has been made; the owner must approve. Ask the instructor whether 20 is mandatory | `docs/ASSIGNMENT_COMPLIANCE.md` |
+| Case count | Keep 8 cases as a disclosed pilot, or add 12 verified questions to reach 20 (about 120 Flash calls, an estimated $1.7 to $2.7). No new run has been made; the owner must approve. Ask the instructor whether 20 is mandatory | `docs/EXPANDING_THE_DATASET.md` |
 | E2 | Leave as documented, or retry before 15 December 2026, when the model ID starts routing to a different model | `docs/REPRODUCIBILITY.md` |
-| Presentation length; AI-generated slides and synthetic narration | Not specified in the announcement. Ask the instructor | `docs/RUBRIC_CHECKLIST.md` |
+| Presentation length; AI-generated slides and synthetic narration | Not settled. Ask the instructor | `docs/AI_DISCLOSURE.md` |
 
 ## Errata
 

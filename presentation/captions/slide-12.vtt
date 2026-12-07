@@ -1,46 +1,46 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.569
-We also hit problems running the tests.
+00:00:00.350 --> 00:00:01.523
+So what went wrong?
 
 2
-00:00:03.019 --> 00:00:07.093
-E2 was meant to try a larger model, Gemini 4 Argon.
+00:00:02.223 --> 00:00:04.933
+The four RAG misses came from just two questions.
 
 3
-00:00:07.543 --> 00:00:11.085
-Out of 24 tests, only one came back with an answer.
+00:00:05.383 --> 00:00:09.201
+Three were on C03, Costco's revenue in the United States.
 
 4
-00:00:11.535 --> 00:00:16.719
-The other 23 hit Google's capacity limit, an error with the code 429.
+00:00:09.651 --> 00:00:14.707
+The search returned eight chunks, but none of them held the table broken down by region.
 
 5
-00:00:17.169 --> 00:00:18.790
-That's a limit of the service.
+00:00:15.157 --> 00:00:18.357
+So the model said it couldn't find the figure, and declined.
 
 6
-00:00:19.690 --> 00:00:22.058
-It says nothing about how good the model is.
+00:00:19.257 --> 00:00:20.281
+It didn't guess.
 
 7
-00:00:22.508 --> 00:00:25.068
-So we left E2 out of every comparison.
+00:00:20.731 --> 00:00:23.547
+The fourth was on N02, a Nike question.
 
 8
-00:00:25.518 --> 00:00:27.225
-The other problem was ours.
+00:00:23.997 --> 00:00:25.597
+All four numbers were right.
 
 9
-00:00:27.675 --> 00:00:36.613
-Our access token, a kind of short-lived password, kept expiring, and 151 attempts failed with an error called 401.
+00:00:26.047 --> 00:00:32.511
+But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules.
 
 10
-00:00:37.063 --> 00:00:39.005
-We refreshed it and tried again.
+00:00:32.961 --> 00:00:34.903
+We scored that as partially correct.
 
 11
-00:00:39.905 --> 00:00:42.913
-Failed attempts were never counted as wrong answers.
+00:00:35.803 --> 00:00:37.616
+Right numbers, wrong label.
 

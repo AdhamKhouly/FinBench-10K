@@ -11,7 +11,7 @@ are placeholders: their content must be copied from the file named in the row, n
 | Python packages: beautifulsoup4, lxml, pandas, jsonschema, openpyxl | `tools/`, `requirements.txt` | PyPI | Each under its own open-source licence. Not redistributed in this repository | Listed; licences not individually checked |
 | n8n | Workflow execution | n8n | n8n's own licence. Not redistributed; only workflow exports are included | Listed; not checked |
 | Google Vertex AI models (Gemini 3.8 Flash, Gemini 4 Argon, `text-embedding-005`) | Experiments | Google Cloud | Google Cloud terms of service. Model outputs are saved in `results/` | Listed; terms not reviewed |
-| Course materials (announcement, workflow templates) | Not included | BA808 | Not redistributed. `workflows/templates/` is git-ignored | Listed |
+| Course materials (handouts, workflow templates) | Not included | BA808 | Not redistributed. `workflows/templates/` is git-ignored | Listed |
 | Fonts | Website, presentation | **To be listed** from `website/ASSETS.md` and `presentation/README.md` | To be listed | Placeholder |
 | 3D models, images, icons | Website, presentation | **To be listed** from `website/ASSETS.md` and `presentation/README.md` | To be listed | Placeholder |
 | Audio: narration and any music or sound | Presentation, website | **To be listed** from `presentation/README.md` and `website/ASSETS.md` | To be listed. The narration is a synthetic text-to-speech voice, not a real person; record the service and its usage terms | Placeholder |

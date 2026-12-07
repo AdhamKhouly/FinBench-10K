@@ -99,11 +99,12 @@ test.describe('shared 3D canvas', () => {
     await expect(s.locator('canvas')).toHaveCount(1);
     await s.locator('canvas').evaluate((c) => { (c as HTMLCanvasElement & { __deck?: number }).__deck = 1; });
 
-    // Through flat slides to the RAG scene and on to the pipeline scene, without waiting for camera moves.
+    // Through flat slides to the RAG scene and on to the pipeline scene (past any flat slides between them),
+    // without waiting for camera moves.
     for (let i = 1; i < RAG; i++) await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('ArrowRight');
+    for (let i = RAG; i < PIPE; i++) await page.keyboard.press('ArrowRight');
     await expect(page.getByTestId('counter')).toHaveText(`${PIPE} / ${N}`);
     await expect(s).toHaveAttribute('data-scene', 'pipeline');
     await page.keyboard.press('ArrowRight');
@@ -111,8 +112,8 @@ test.describe('shared 3D canvas', () => {
     await expect(s).toHaveAttribute('data-scene', 'none');
     await expect(s).toHaveAttribute('data-gl', 'off');
     await expect(s.locator('.slide')).toHaveCount(1, { timeout: 4000 });
-    await page.keyboard.press('ArrowLeft');
-    await page.keyboard.press('ArrowLeft');
+    for (let i = PIPE + 1; i > RAG; i--) await page.keyboard.press('ArrowLeft');
+    await expect(page.getByTestId('counter')).toHaveText(`${RAG} / ${N}`);
     await expect(s).toHaveAttribute('data-scene', 'chunks');
     await expect(s).toHaveAttribute('data-gl', 'on');
     // The same canvas element, not a new one.
