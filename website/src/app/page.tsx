@@ -186,6 +186,7 @@ export default function HomePage() {
               <p className="pointer-events-auto mt-7 flex flex-wrap gap-x-7 gap-y-2 sm:mt-9">
                 <a href="#project" className="go">Read the overview</a>
                 <a href="#findings" className="go text-soft">Jump to what we found</a>
+                <a href="/learn/" className="go text-soft" data-testid="hero-learn">Learn the whole project, step by step</a>
               </p>
               <p className="small mt-8 max-w-[30rem] border-l border-[var(--line-strong)] pl-3 lg:mt-10" data-testid="hero-question">
                 In the picture: one of our {counts.questions} questions, &ldquo;{QUESTION}&rdquo; The answer is a single highlighted row of the report,{' '}

@@ -40,7 +40,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-4 xl:gap-7">
             {ROUTES.map((r) => (
               <li key={r.href}>
                 <Link
