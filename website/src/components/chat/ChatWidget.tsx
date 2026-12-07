@@ -13,8 +13,8 @@ type Source = 'data' | 'ai' | 'refused' | 'unavailable' | 'withheld' | 'limited'
 type Msg = { role: 'user' | 'assistant'; text: string; source?: Source; model?: string };
 
 const SUGGESTIONS = [
-  'How accurate was retrieval?',
-  'Retrieval vs full filing cost',
+  'How accurate was RAG?',
+  'RAG vs entire report cost',
   "What was Costco's total revenue?",
   'Why did the Argon runs fail?',
   'What does WF-B do?',

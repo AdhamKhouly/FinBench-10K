@@ -1,56 +1,64 @@
 # FinBench-10K design system
 
-How the art direction in [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) ("The reading room") is built. Read that
-file first for the why; this file is the what and where. Next agents redo `/experiments`, `/results`,
-`/methodology` and the presentation with these pieces. `/` and `/filings` are the reference implementations.
+How the direction in [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) (a modern university AI and financial-analytics
+project, 6 December 2026) is built. Read that file and [CONTENT_GUIDE.md](CONTENT_GUIDE.md) first; this file is
+the what and where.
 
 ## 1. Tokens (`src/app/globals.css`)
 
 **Surfaces.** Two classes set every surface-aware variable for everything inside them. Wrap each section in
 one of them (or use `<Paper>` / `<Night>` from `ds.tsx`). Alternate them down a page: the change of surface is
-the section break. `<body>` is `.night`.
+the section break. `<body>` is `.night`. No background texture.
 
 | Variable | `.night` | `.paper` | Utility |
 |---|---|---|---|
-| `--surface` / `-2` / `-3` | `#0c0b0a` / `#161412` / `#1f1c19` | `#f3eee3` / `#e9e2d3` / `#ddd4c1` | `bg-surface`, `bg-surface-2`, `bg-surface-3` |
-| `--fg` | `#f3eee3` | `#14110f` | `text-fg` |
-| `--fg-soft` | `#cfc8ba` | `#3f3930` | `text-soft` |
-| `--fg-muted` | `#9c9486` | `#665e52` | `text-muted` |
-| `--line` / `--line-strong` | `#34302a` / `#6b6456` | `#cfc6b4` / `#14110f` | `border-rule`, `border-[var(--line-strong)]` |
-| `--good` (verdict: correct) | `#63c79a` | `#256b4c` | `text-good` |
-| `--bad` (verdict: wrong, missing) | `#ef7d62` | `#b03a22` | `text-bad` |
-| `--signal-text` (amber as text) | `#f2a531` | `#8a5300` | `text-signal` |
-| `--sheet` (a filing page) | `#f3eee3` | `#fbf8f0` | `.sheet` |
+| `--surface` / `-2` / `-3` | `#0b0f14` / `#121821` / `#19212c` | `#f5f7fa` / `#eceff4` / `#e1e6ed` | `bg-surface`, `bg-surface-2`, `bg-surface-3` |
+| `--fg` | `#e8edf3` (16.3:1) | `#0e1621` (16.9:1) | `text-fg` |
+| `--fg-soft` | `#b8c2ce` (10.7:1) | `#34404e` (9.8:1) | `text-soft` |
+| `--fg-muted` | `#8e9aa9` (6.7:1) | `#566270` (5.8:1) | `text-muted` |
+| `--line` / `--line-strong` | `#253041` / `#4f5f74` | `#d3d9e1` / `#0e1621` | `border-rule`, `border-[var(--line-strong)]` |
+| `--good` (verdict: correct) | `#5fd0a0` (10.1:1) | `#126b42` (6.1:1) | `text-good` |
+| `--bad` (verdict: wrong, missing) | `#ff8f80` (8.7:1) | `#b03224` (5.9:1) | `text-bad` |
+| `--signal-text` (the accent as text) | `#8fb0ff` (9.0:1) | `#2a55c9` (6.0:1) | `text-signal` |
+| `--good-fill` / `--bad-fill` (bars, dots) | `#3fb883` / `#e0533f` | `#1f8a57` / `#d0453a` | `bg-[var(--good-fill)]` |
+| `--sheet` (a report page) | `#ffffff` | `#ffffff` | `.sheet` |
 
-All text pairs above pass WCAG AA on their own surface. Amber `#f2a531` is never text on paper: use
-`text-signal` (it becomes `#8a5300` there). Fixed colours (`bg-amber`, `text-paper-ink`, `bg-night`,
-`text-vermilion`…) are in `@theme static` for things that do not change with the surface (the highlighter, a
-paper sheet on a night section). `.paper` (outermost only) carries a soft-light paper grain tile.
+Contrast ratios are against `--surface`; all text pairs also pass 4.5:1 on `--surface-2`.
 
-Rules: one accent (amber) for the evidence row, the model's light and the active state. Green and vermilion
-only where a result is judged. No purple, no gradients except light falloff, no glow behind type, 2px radius
-or none, hairlines instead of boxes.
+**Fixed colours** (`@theme static`, the same on both surfaces):
 
-**Type.** `next/font` in `layout.tsx`: Fraunces (display serif, opsz axis) `--font-display`; Schibsted
-Grotesk (text) `--font-sans`; IBM Plex Mono (figures from filings, JSON) `--font-mono`.
+| Token | Value | Use |
+|---|---|---|
+| `--color-accent` / `--color-accent-deep` | `#6f9bff` / `#2a55c9` | The one accent: interaction and the AI flow. Fill on night / text and fill on paper. |
+| `--color-amber` / `--color-amber-deep` | same values as the accent | **Legacy names.** Many components use `bg-amber`, `border-amber`, `text-amber`; they now render the accent. New code should say `accent`. |
+| `--color-highlight` | `#f5b83d` | The highlighter on report evidence only (`.needle`, `.hl`, `.row-pick[data-state=right]`, the 3D answer row). Ink on it: `--color-paper-ink`. |
+| `--color-green` / `-night`, `--color-vermilion` / `-night` | `#16774a` / `#5fd0a0`, `#c0392b` / `#ff8f80` | Verdicts where the surface is fixed. |
+| `--color-night*`, `--color-paper*`, `--color-sheet`, `--color-paper-ink` | as the surfaces | A white sheet on a night section, and similar. |
+
+Rules: one accent (cobalt). Amber only as a highlighter on report text. Green and red only where a result is
+judged, always with a label or icon. Radii: 6 px on buttons and pictures, 8 px on panels, 4 px on small cells.
+Hairlines instead of boxes where a rule will do.
+
+**Type.** `next/font` in `layout.tsx`: Instrument Sans (`--font-instrument`) for `--font-display` and
+`--font-sans`; IBM Plex Mono (`--font-plex-mono`) for `--font-mono`. The old names `--font-fraunces`,
+`--font-schibsted`, `--font-newsreader`, `--font-plex-sans` are aliases of Instrument Sans.
 
 | Class | Use | Size |
 |---|---|---|
-| `.display-xl` | The one hero line | clamp(2.7rem, 7.1vw, 7rem) |
-| `.display-l` | Section headline (one per screen) | clamp(2.3rem, 5.2vw, 4.9rem) |
-| `.display-m` | Sub-section, page-intro on inner pages | clamp(1.85rem, 3.3vw, 3rem) |
-| `.display-s` | Card / figure titles | clamp(1.4rem, 2vw, 1.75rem) |
-| `.numeral` + `.numeral-xl` / `.numeral-l` | Big figures (tabular lining) | up to 9.5rem |
-| `.lede`, `.body`, `.small` | Intro paragraph, body, captions; capped at about 34rem | |
+| `.display-xl` | The one hero line | clamp(2.5rem, 6.2vw, 5.9rem), weight 560 |
+| `.display-l` | Section headline | clamp(2.05rem, 4.3vw, 3.9rem) |
+| `.display-m` | Sub-section, page intro on inner pages | clamp(1.7rem, 2.9vw, 2.6rem) |
+| `.display-s` | Card and figure titles | clamp(1.3rem, 1.8vw, 1.6rem), weight 550 |
+| `.numeral` + `.numeral-xl` / `.numeral-l` | Big figures (tabular lining, weight 500) | up to 9.5rem |
+| `.lede`, `.body`, `.small` | Intro paragraph, body (17 px), captions | |
 | `.label` | Letterspaced mono section marker. `<Label n="03">What a 10-K is</Label>` | 0.7rem |
-| `.fig` | Mono, tabular: any figure copied from a filing | |
-| `.link`, `.go` | Underlined link; "go and look" link with a rule that lengthens | |
+| `.fig` | Mono, tabular: any figure copied from a report | |
+| `.link`, `.go` | Underlined link (accent underline); "go and look" link with a rule that lengthens | |
 
-Headlines: sentence case, end with a full stop when they are statements, no accented word.
+Headings: sentence case, no accented word.
 
-**Figures.** `font-variant-numeric: tabular-nums` is applied only where figures line up in columns: `.fig`, `td.fig`,
-`.table-set td`, `.numeral`. Never on a whole table or on text in Schibsted Grotesk: in that face tabular figures also
-give the full stop and comma a figure's width, which printed "Gemini 3 . 8" in table cells (fixed in phase 2).
+**Figures.** `font-variant-numeric: tabular-nums` only where figures line up in columns: `.fig`, `td.fig`,
+`.table-set td`, `.numeral`.
 
 **Grid.** `.wrap` (max 84rem, fluid margins) and `.grid-12` (12 columns; children default to full width, place
 them with `lg:col-span-*` / `lg:col-start-*`). Asymmetry is the default: headline in 7 columns, lede in 4
@@ -100,16 +108,22 @@ const Scene = dynamic(() => import('./Scene'), { ssr: false, loading: () => null
 </Stage3D>
 ```
 
-Scene rules: one key light (spot, warm), HDRI at low intensity for reflections only, fog to the night colour
-for falloff, shadows `soft`, props placed in metres with `Prop` in `HeroScene.tsx` (auto-scales a GLB to a
-real size and sets it on y = 0). Load only the props the composition needs. Re-tint saturated materials to
-the palette (the lamp's enamel is darkened in `lampTint`). Provide buttons for anything that can be dragged.
-Label scenes **Illustration** unless every element is data.
+Scene rules: a clean studio. A dark floor drawn in code (the night surface plus a faint grid, Lambert material so a
+bright key light leaves no sheen), one soft neutral key light with soft shadows, the CC0 Studio Small 03 HDRI
+(`public/assets/3d/studio-small-03-256.hdr`) at moderate intensity for reflections, fog to the night colour placed
+just behind the subject. White pages drawn from the report data with `story/sceneTextures.ts` (`drawStatement`,
+`drawCover`, `drawCard`, `drawFloor`). The accent marks the AI flow; amber only the answer row on a page; green
+the verdict. No GLB props are shipped any more (`useGLB` stays available in `StageCanvas.tsx`). Provide buttons
+for anything that can be dragged. Label scenes **Illustration** unless every element is data.
 
-Assets: `public/assets/redesign/{models,hdri,textures,photos}`, index in `assets-src/redesign/MANIFEST.md`,
-credits in `ASSET_CREDITS.md` (and the list on `/resources`). Two photographs need a visible credit wherever
-they are shown: `contract-lamplight` ("Photo: Blogtrepreneur, CC BY 2.0", on `/experiments`) and `account-book-1766`
-("Wellcome Collection, CC BY 4.0", on `/results`). Both credit lines are printed in the figure caption and on `/resources`.
+Pictures: `<Photo name alt />` with names from `src/lib/photos.ts` (generated; see ASSETS.md for the three
+scripts). Add `className="photo-doc"` for a report page preview (white page, hairline, shadow, top-aligned crop)
+and `photo-contain` to letterbox a wide screenshot. `grade` still accepts `"low"` (slightly dimmed) and
+`"duotone"` (greys); the default shows the picture as it is. Current names: `report-costco-income-statement`,
+`report-costco-segment-note`, `report-nike-ebit`, `report-costco-cover`, `report-nike-cover`, `report-covers`,
+`n8n-benchmark-runner`, `n8n-evaluation`, `costco-warehouse`, `running-shoes-wall`, and (presentation only)
+`warehouse-racking`, `running-track`. No picture currently needs a visible licence credit; captions still name
+the source. Credits: `ASSET_CREDITS.md` and the list on `/resources`.
 
 ## 4. Page rules
 
@@ -126,9 +140,9 @@ they are shown: `contract-lamplight` ("Photo: Blogtrepreneur, CC BY 2.0", on `/e
 
 ## 5. Phase 2 pages and pieces (6 December 2026)
 
-Each inner page is its own composition on the same tokens. Night hero with a photograph placed differently on each
-page (hanging figure right on `/experiments`, portrait plate left on `/results`, a bleed on the right half of
-`/methodology`, a framed plate on `/resources`), then sections alternating paper and night.
+Each inner page is its own composition on the same tokens. Night hero with a picture placed differently on each
+page (a report page right on `/experiments`, a report page left on `/results`, an n8n screenshot on the right half of
+`/methodology`, a framed screenshot on `/resources`), then sections alternating paper and night.
 
 | File | What | Notes |
 |---|---|---|
@@ -146,9 +160,8 @@ CSS families added in `globals.css` (all on the existing tokens): `.lab-*` (reco
 columns, tabs, slivers), `.score-*` (scoring sheet), `.chart-*` (rows, tooltips, transitions), `.arch-*` (grid,
 nodes, inspector), `.table-scroll*`.
 
-The home pipeline scene (`story/FilingScene.tsx`) now uses the hero's language: fireplace HDRI at low intensity,
-one warm key light that follows the story with soft shadows on a dark-wood desk, fog to the night colour, Paper 001
-roughness and normal maps on the chunks, the model drawn as brass and ink rings round a dark lens (amber only on
-the light path of the retrieved chunks and, faintly, the lens rim while they arrive), and the answer as a paper
-slip with ledger-green ticks and a stamp. Steps, chunk picking, labels, reduced-motion and no-WebGL fallbacks are
-unchanged.
+The home pipeline scene (`story/FilingScene.tsx`) uses the studio language described in section 3: neutral key
+light that follows the story, a dark grid floor, white chunks (paper normal maps removed), the model as a dark
+glossy core with cobalt rings, the search sweep and chunk paths in cobalt, the missed passage outlined in red, and
+the answer as a white card with green ticks and a green badge. Steps, chunk picking, labels, reduced-motion and
+no-WebGL fallbacks are unchanged.

@@ -23,10 +23,15 @@ export interface SceneFacts {
 
 export interface SceneFonts { mono: string; sans: string; serif: string }
 
-const PAPER = '#f3eee3';
-const PAPER_INK = '#14110f';
-const SIGNAL_DEEP = '#8a5300';
-const MISS = '#ef7d62';
+// Report pages are white with cool grey ink; amber is the highlighter on the answer row; cobalt marks the
+// model's output; green the verdict; red what retrieval missed. Same values as globals.css.
+const PAPER = '#ffffff';
+const PAPER_INK = '#0e1621';
+const ACCENT_DEEP = '#2a55c9';
+const HIGHLIGHT = 'rgba(245,184,61,0.6)';
+const HIGHLIGHT_EDGE = '#c98a0c';
+const GREEN = '#1f8a57';
+const MISS = '#e0533f';
 
 /** Logical size of one page drawing. The four strips a page is cut into are 256 units tall each. */
 const PW = 768;
@@ -46,8 +51,9 @@ export function readFonts(): SceneFonts {
   };
   return {
     mono: v('--font-plex-mono', 'ui-monospace, Menlo, monospace'),
-    sans: v('--font-schibsted', 'system-ui, sans-serif'),
-    serif: v('--font-fraunces', 'Georgia, serif'),
+    sans: v('--font-instrument', 'system-ui, sans-serif'),
+    // Headings on the drawn pages are set in the same sans; the field keeps its old name.
+    serif: v('--font-instrument', 'system-ui, sans-serif'),
   };
 }
 
@@ -69,22 +75,13 @@ function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
 function pageBase(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, PW, PH);
-  // faint ledger rules, the same motif as the sheet in the hero
-  ctx.fillStyle = 'rgba(20,17,15,0.045)';
-  for (let y = 31; y < PH; y += 32) ctx.fillRect(0, y, PW, 1.5);
 }
 
 function pageShade(ctx: CanvasRenderingContext2D): void {
-  const g = ctx.createLinearGradient(0, 0, PW, 0);
-  g.addColorStop(0, 'rgba(12,11,10,0.16)');
-  g.addColorStop(0.05, 'rgba(12,11,10,0.02)');
-  g.addColorStop(0.9, 'rgba(12,11,10,0)');
-  g.addColorStop(1, 'rgba(12,11,10,0.08)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, PW, PH);
+  // A very light falloff, so a page in a lit scene does not read as a flat white card.
   const v = ctx.createLinearGradient(0, 0, 0, PH);
-  v.addColorStop(0, 'rgba(255,255,255,0.10)');
-  v.addColorStop(1, 'rgba(12,11,10,0.07)');
+  v.addColorStop(0, 'rgba(255,255,255,0)');
+  v.addColorStop(1, 'rgba(14,22,33,0.05)');
   ctx.fillStyle = v;
   ctx.fillRect(0, 0, PW, PH);
 }
@@ -96,14 +93,14 @@ function prose(ctx: CanvasRenderingContext2D, r: () => number, y0: number, y1: n
     if (left === 0) {
       left = 4 + Math.floor(r() * 4);
       if (r() < 0.45 && y + 42 <= y1) {
-        ctx.fillStyle = 'rgba(20,17,15,0.62)';
+        ctx.fillStyle = 'rgba(14,22,33,0.62)';
         ctx.fillRect(64, y - 1, 150 + r() * 150, 12);
         continue;
       }
       if (y > y0) continue; // blank line between paragraphs
     }
     left -= 1;
-    ctx.fillStyle = 'rgba(20,17,15,0.24)';
+    ctx.fillStyle = 'rgba(14,22,33,0.2)';
     ctx.fillRect(64, y, (left === 0 ? 0.35 + r() * 0.4 : 0.9 + r() * 0.1) * (PW - 128), 9);
   }
 }
@@ -111,13 +108,13 @@ function prose(ctx: CanvasRenderingContext2D, r: () => number, y0: number, y1: n
 function statementPage(ctx: CanvasRenderingContext2D, f: SceneFacts, fonts: SceneFonts, mark = true): void {
   pageBase(ctx);
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(20,17,15,0.7)';
+  ctx.fillStyle = 'rgba(14,22,33,0.66)';
   ctx.font = `400 21px ${fonts.mono}`;
   ctx.fillText(fit(ctx, f.source, PW - 128), 64, 64);
   ctx.fillStyle = PAPER_INK;
-  ctx.font = `400 44px ${fonts.serif}`;
+  ctx.font = `600 40px ${fonts.serif}`;
   ctx.fillText(fit(ctx, f.heading, PW - 128), 64, 124);
-  ctx.fillStyle = 'rgba(20,17,15,0.3)';
+  ctx.fillStyle = 'rgba(14,22,33,0.3)';
   ctx.fillRect(64, 176, PW - 128, 2);
   // numeric columns, right aligned
   const cols = [PW - 64, PW - 64 - 150];
@@ -126,18 +123,18 @@ function statementPage(ctx: CanvasRenderingContext2D, f: SceneFacts, fonts: Scen
     const label = row[0] ?? '';
     if (row.length === 1) {
       ctx.font = `500 21px ${fonts.sans}`;
-      ctx.fillStyle = 'rgba(20,17,15,0.66)';
+      ctx.fillStyle = 'rgba(14,22,33,0.66)';
       ctx.textAlign = 'left';
       ctx.fillText(label, 64, y + 4);
     } else {
       const hit = label === f.target;
       if (hit && mark) {
-        ctx.fillStyle = 'rgba(242,165,49,0.66)';
+        ctx.fillStyle = HIGHLIGHT;
         ctx.fillRect(40, y - 27, PW - 80, 54);
-        ctx.fillStyle = SIGNAL_DEEP;
-        ctx.fillRect(40, y - 27, 7, 54);
+        ctx.fillStyle = HIGHLIGHT_EDGE;
+        ctx.fillRect(40, y - 27, 6, 54);
       } else if (!hit) {
-        ctx.fillStyle = 'rgba(20,17,15,0.12)';
+        ctx.fillStyle = 'rgba(14,22,33,0.1)';
         ctx.fillRect(64, y - 30, PW - 128, 1.5);
       }
       ctx.fillStyle = PAPER_INK;
@@ -147,7 +144,7 @@ function statementPage(ctx: CanvasRenderingContext2D, f: SceneFacts, fonts: Scen
       ctx.textAlign = 'right';
       ctx.font = `${hit ? 500 : 400} 28px ${fonts.mono}`;
       ctx.fillText(row[1] ?? '', cols[1] ?? 0, y);
-      ctx.fillStyle = hit ? PAPER_INK : 'rgba(20,17,15,0.6)';
+      ctx.fillStyle = hit ? PAPER_INK : 'rgba(14,22,33,0.6)';
       ctx.fillText(row[2] ?? '', cols[0] ?? 0, y);
     }
     y += 62;
@@ -168,13 +165,13 @@ function tablePage(ctx: CanvasRenderingContext2D): void {
   pageBase(ctx);
   const r = rng(29);
   prose(ctx, r, 56, 500);
-  ctx.fillStyle = 'rgba(20,17,15,0.62)';
+  ctx.fillStyle = 'rgba(14,22,33,0.62)';
   ctx.fillRect(64, 536, 250, 12);
   for (let i = 0; i < 5; i++) {
     const y = 586 + i * 36;
-    ctx.fillStyle = 'rgba(20,17,15,0.14)';
+    ctx.fillStyle = 'rgba(14,22,33,0.12)';
     ctx.fillRect(64, y - 13, PW - 128, 1.5);
-    ctx.fillStyle = i === 4 ? 'rgba(20,17,15,0.6)' : 'rgba(20,17,15,0.3)';
+    ctx.fillStyle = i === 4 ? 'rgba(14,22,33,0.6)' : 'rgba(14,22,33,0.28)';
     ctx.fillRect(64, y, 150 + r() * 110, 10);
     for (let c = 0; c < 3; c++) ctx.fillRect(PW - 64 - c * 132 - 84, y, 84, 10);
   }
@@ -217,37 +214,37 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 /** The structured answer: one row per field, with an empty slot where each check will land. */
 export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneFonts): void {
-  // A slip of paper with the JSON fields typed on it, ink on cream, ruled like a ledger.
+  // A white card with the JSON fields, the value in the accent colour.
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const INK_SOFT = '#3f3930';
-  const INK_MUTED = '#665e52';
-  const HAIR = 'rgba(20,17,15,0.16)';
+  const INK_SOFT = '#34404e';
+  const INK_MUTED = '#566270';
+  const HAIR = 'rgba(14,22,33,0.12)';
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
   ctx.scale(canvas.width / CARD_W, canvas.height / CARD_H);
-  roundRect(ctx, 3, 3, CARD_W - 6, CARD_H - 6, 3);
-  ctx.fillStyle = '#f6f1e6';
+  roundRect(ctx, 3, 3, CARD_W - 6, CARD_H - 6, 22);
+  ctx.fillStyle = '#ffffff';
   ctx.fill();
   ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(20,17,15,0.25)';
+  ctx.strokeStyle = 'rgba(14,22,33,0.18)';
   ctx.stroke();
 
   ctx.textBaseline = 'middle';
   ctx.fillStyle = PAPER_INK;
-  ctx.font = `500 26px ${fonts.sans}`;
+  ctx.font = `600 26px ${fonts.sans}`;
   ctx.fillText('Structured answer', 48, 66);
   ctx.textAlign = 'right';
   ctx.fillStyle = INK_MUTED;
   ctx.font = `400 22px ${fonts.mono}`;
   ctx.fillText('JSON', CARD_W - 48, 66);
   ctx.textAlign = 'left';
-  ctx.fillStyle = PAPER_INK;
+  ctx.fillStyle = ACCENT_DEEP;
   ctx.fillRect(48, 108, CARD_W - 96, 2);
 
   const rows: [string, string, string, string][] = [
     ['answerable', 'true', 'abstention', INK_SOFT],
-    ['value', String(f.value), 'value', SIGNAL_DEEP],
+    ['value', String(f.value), 'value', ACCENT_DEEP],
     ['unit', f.unit, 'unit', PAPER_INK],
     ['basis', f.basis, 'basis', PAPER_INK],
     ['evidence', `"${f.evidence}"`, 'evidence', INK_SOFT],
@@ -273,29 +270,28 @@ export function drawCard(canvas: HTMLCanvasElement, f: SceneFacts, fonts: SceneF
     ctx.beginPath();
     ctx.arc(CARD_CHECK_X, y, 19, 0, Math.PI * 2);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(20,17,15,0.3)';
+    ctx.strokeStyle = 'rgba(14,22,33,0.25)';
     ctx.stroke();
   });
 
-  ctx.fillStyle = PAPER_INK;
+  ctx.fillStyle = 'rgba(14,22,33,0.5)';
   ctx.fillRect(48, 596, CARD_W - 96, 2);
   ctx.fillStyle = INK_MUTED;
   ctx.font = `400 24px ${fonts.sans}`;
   ctx.fillText('Scored against the answer key', 48, CARD_STAMP.y + CARD_STAMP.h / 2);
   ctx.setLineDash([8, 7]);
   ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(20,17,15,0.3)';
-  roundRect(ctx, CARD_STAMP.x, CARD_STAMP.y, CARD_STAMP.w, CARD_STAMP.h, 3);
+  ctx.strokeStyle = 'rgba(14,22,33,0.25)';
+  roundRect(ctx, CARD_STAMP.x, CARD_STAMP.y, CARD_STAMP.w, CARD_STAMP.h, 10);
   ctx.stroke();
   ctx.restore();
 }
 
-/** A tick in ledger green, drawn as if by pen: an open circle and a check. */
+/** A tick in the verdict green: an open circle and a check. */
 export function drawCheck(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const s = canvas.width;
-  const GREEN = '#2f7d5b';
   ctx.clearRect(0, 0, s, s);
   ctx.strokeStyle = GREEN;
   ctx.lineWidth = s * 0.07;
@@ -312,15 +308,14 @@ export function drawCheck(canvas: HTMLCanvasElement): void {
   ctx.stroke();
 }
 
-/** The verdict as a rubber stamp: green ink outline and letters, no fill. */
+/** The verdict as a badge: green outline and letters, no fill. */
 export function drawStamp(canvas: HTMLCanvasElement, text: string, fonts: SceneFonts): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const w = canvas.width;
   const h = canvas.height;
-  const GREEN = '#2f7d5b';
   ctx.clearRect(0, 0, w, h);
-  roundRect(ctx, 3, 3, w - 6, h - 6, h * 0.05);
+  roundRect(ctx, 3, 3, w - 6, h - 6, h * 0.2);
   ctx.lineWidth = h * 0.06;
   ctx.strokeStyle = GREEN;
   ctx.stroke();
@@ -371,14 +366,14 @@ export function drawSweep(canvas: HTMLCanvasElement): void {
   ctx.globalCompositeOperation = 'source-over';
 }
 
-/** Dashed amber outline for the passage that was not retrieved. */
+/** Dashed red outline for the passage that was not retrieved. */
 export function drawMissFrame(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const w = canvas.width;
   const h = canvas.height;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(239,125,98,0.12)';
+  ctx.fillStyle = 'rgba(224,83,63,0.12)';
   roundRect(ctx, 5, 5, w - 10, h - 10, 3);
   ctx.fill();
   ctx.setLineDash([14, 9]);
@@ -413,4 +408,53 @@ export function drawProsePage(canvas: HTMLCanvasElement, seed: number): void {
   ctx.scale(canvas.width / PW, canvas.height / PH);
   prosePage(ctx, seed);
   ctx.restore();
+}
+
+/** A report's cover page: the SEC heading, the form, the company and its fiscal year, as printed on the first
+ *  page of the saved report, then the check-box block drawn as soft lines. */
+export function drawCover(canvas: HTMLCanvasElement, c: { company: string; period: string; address: string }, fonts: SceneFonts): void {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.save();
+  ctx.scale(canvas.width / PW, canvas.height / PH);
+  pageBase(ctx);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = PAPER_INK;
+  ctx.font = `600 24px ${fonts.sans}`;
+  ctx.fillText('UNITED STATES', PW / 2, 92);
+  ctx.fillText('SECURITIES AND EXCHANGE COMMISSION', PW / 2, 124);
+  ctx.font = `400 17px ${fonts.sans}`;
+  ctx.fillText('Washington, D.C. 20549', PW / 2, 152);
+  ctx.fillStyle = 'rgba(14,22,33,0.5)';
+  ctx.fillRect(PW / 2 - 110, 186, 220, 1.5);
+  ctx.fillStyle = PAPER_INK;
+  ctx.font = `600 38px ${fonts.sans}`;
+  ctx.fillText('FORM 10-K', PW / 2, 232);
+  ctx.fillStyle = 'rgba(14,22,33,0.5)';
+  ctx.fillRect(PW / 2 - 110, 276, 220, 1.5);
+  ctx.fillStyle = PAPER_INK;
+  ctx.font = `500 18px ${fonts.sans}`;
+  ctx.fillText(fit(ctx, c.period, PW - 140), PW / 2, 320);
+  ctx.font = `600 46px ${fonts.sans}`;
+  ctx.fillText(fit(ctx, c.company, PW - 100), PW / 2, 410);
+  ctx.font = `400 17px ${fonts.sans}`;
+  ctx.fillStyle = 'rgba(14,22,33,0.7)';
+  ctx.fillText(fit(ctx, c.address, PW - 140), PW / 2, 456);
+  ctx.textAlign = 'left';
+  prose(ctx, rng(5), 540, PH - 56);
+  pageShade(ctx);
+  ctx.restore();
+}
+
+/** The studio floor tile: the night surface with one faint grid line on two edges, so tiles join into a grid. */
+export function drawFloor(canvas: HTMLCanvasElement): void {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const s = canvas.width;
+  ctx.fillStyle = '#10161e';
+  ctx.fillRect(0, 0, s, s);
+  ctx.fillStyle = 'rgba(143,176,255,0.055)';
+  ctx.fillRect(0, 0, s, 2);
+  ctx.fillRect(0, 0, 2, s);
 }

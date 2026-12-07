@@ -1,50 +1,46 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.398
-How do we decide an answer is right?
+00:00:00.350 --> 00:00:01.523
+So what went wrong?
 
 2
-00:00:03.298 --> 00:00:05.005
-The number alone isn't enough.
+00:00:02.223 --> 00:00:04.933
+The four RAG misses came from just two questions.
 
 3
-00:00:05.455 --> 00:00:06.820
-We check six things.
+00:00:05.383 --> 00:00:09.201
+Three were on C03, Costco's revenue in the United States.
 
 4
-00:00:07.270 --> 00:00:08.145
-The value.
+00:00:09.651 --> 00:00:14.707
+The search returned eight chunks, but none of them held the table broken down by region.
 
 5
-00:00:08.595 --> 00:00:11.411
-The unit, say millions of dollars, or percent.
+00:00:15.157 --> 00:00:18.357
+So the model said it couldn't find the figure, and declined.
 
 6
-00:00:11.861 --> 00:00:18.325
-The basis, which means whether the figure follows the official GAAP rules, or is the company's own measure.
+00:00:19.257 --> 00:00:20.281
+It didn't guess.
 
 7
-00:00:18.775 --> 00:00:20.247
-The company and the year.
+00:00:20.731 --> 00:00:23.547
+The fourth was on N02, a Nike question.
 
 8
-00:00:20.697 --> 00:00:26.073
-The evidence: does the passage the model quotes really appear in the filing, word for word?
+00:00:23.997 --> 00:00:25.597
+All four numbers were right.
 
 9
-00:00:26.773 --> 00:00:29.034
-And whether the model declined when it should.
+00:00:26.047 --> 00:00:32.511
+But in one of three attempts, the model labelled two lines as non-GAAP when they follow the official GAAP rules.
 
 10
-00:00:29.484 --> 00:00:30.871
-That's called abstaining.
+00:00:32.961 --> 00:00:34.903
+We scored that as partially correct.
 
 11
-00:00:31.321 --> 00:00:34.969
-Most of this is plain code, comparing against our answer key.
-
-12
-00:00:35.419 --> 00:00:39.835
-For a few points made in words, a second AI model acts as a judge.
+00:00:35.803 --> 00:00:37.616
+Right numbers, wrong label.
 

@@ -1,113 +1,60 @@
 # Concept audit
 
-Test applied: could someone who has never seen a company filing, an AI model or a benchmark follow each
-slide in order? For every technical term, this table records where the previous deck first **used** it,
-where it first **explained** it, and what was changed. "Never" means the old deck used the term without
-explaining it anywhere. Slide numbers are the same before and after (18 slides, same order).
+Test applied: could someone who has never seen an annual report, an AI evaluation or RAG follow the deck in
+order? For each technical term, this table records the slide where it is first used and where it is first
+explained (in the visible slide text, the narration, or both), using the plain wording from
+`../website/CONTENT_GUIDE.md`. Revision of 6 December 2026: the deck was rewritten from 18 to 15 slides in a
+new order, so this table replaces the earlier one rather than comparing with it.
 
-Where an explanation lives: one short line on the slide (body, card line or footnote), and the narration.
-Each slide in `deck.json` also carries an optional `glossary` list with the same plain-words definitions,
-for the website or a handout. The PowerPoint does not draw that list; it draws the on-slide lines below.
+Where an explanation lives: one short line on the slide (body, card line or note) and the narration. Slides
+1 to 12 also carry a `glossary` list in `deck.json` with the same definitions; the website shows it under
+the slide. The PowerPoint draws the on-slide lines, not the glossary.
 
-## Terms
+| # | Term | First used | First explained | How |
+|---|---|---|---|---|
+| 1 | Annual report / Form 10-K | 1 | 1 (glossary), 3 (slide and narration) | "The yearly report a US public company must file with the SEC" |
+| 2 | Total revenue | 1 | 1 | Glossary; slide 2 card: "Everything Costco took in" |
+| 3 | Fiscal 2026 | 1 | 1 | Glossary: the company's own financial year; slide 1 gives the end date |
+| 4 | AI model | 1 | 1 | Glossary: the software behind chatbots; Gemini named |
+| 5 | Net sales | 2 | 2 | "Leaves out membership fees", on the card and in the narration |
+| 6 | GAAP / non-GAAP | 2 | 2 | Narration: "outside the official accounting rules, GAAP"; glossary |
+| 7 | EBIT | 2 | 2 | "Earnings before interest and taxes", a figure Nike calculates its own way |
+| 8 | SEC | 3 | 3 | "the markets regulator" |
+| 9 | Token | 3 | 3 | "roughly three quarters of a word"; on-slide note and narration |
+| 10 | Training (model memory) | 3 | 3 | "unlikely to have seen them in training"; glossary |
+| 11 | Answer key | 4 | 4 | Glossary; slide 7: "the answer key is kept apart" |
+| 12 | Test / repeat | 4 | 4 | "104 planned tests are repeats of these 8 questions"; unit chart |
+| 13 | Unanswerable question (decline) | 4 | 4 | "C04 doesn't: the right answer is to say so" |
+| 14 | Context | 5 | 5 | "the text we give the AI along with the question" |
+| 15 | E0 to E4 | 5 | 5 | Descriptive name first, ID second, on every slide |
+| 16 | Gemini Flash / Argon | 5 | 5 | Glossary: the faster model we used; a larger one |
+| 17 | Ideal case (manually selected section) | 5 | 5 | "a person picked the passage knowing where the answer was" |
+| 18 | RAG | 5 | 6 | Slide 5 says "we'll explain it next"; slide 6: "search first, then answer" |
+| 19 | Chunk | 6 | 6 | "small pieces, about a thousand characters each" |
+| 20 | Embedding | 6 | 6 | "a list of numbers that captures its meaning" |
+| 21 | n8n | 7 | 7 | "a tool where you build automated workflows by connecting boxes on a canvas" |
+| 22 | Vertex AI | 7 | 7 | "Google Cloud's AI service" |
+| 23 | JSON / correct format | 7 | 7, 8 | Glossary on 7; slide 8: "valid JSON that code can read" |
+| 24 | Google Sheets row | 7 | 7 | "one row per answer, with its tokens and response time" |
+| 25 | Automated scoring system | 8 | 8 | "plain code" that compares each field with the answer key |
+| 26 | Accounting basis | 8 | 8 | "does the figure follow the official rules, GAAP, or is it the company's own measure?" |
+| 27 | Exact quotes | 8 | 8 | "quotes really appear in the report, word for word" |
+| 28 | AI judge | 8 | 8 | "a second AI, as a judge, for 18 checks of points made in words" |
+| 29 | Accuracy | 9 | 9 | Glossary; "correct includes correctly saying the answer isn't in the report" |
+| 30 | Confident error | 9 | 9 | Shown as "answers stated a wrong figure"; glossary gives our definition |
+| 31 | Partially correct | 9 | 9, 11 | "right numbers, wrong label", counted separately (0.6) |
+| 32 | Estimated cost | 10 | 10 | "estimates, from Google's list prices, not invoices" |
+| 33 | Median / p90 | 10 | 10 | Glossary and panel note: the middle time; the time 90% of responses beat |
+| 34 | Caching | 10 | 10 | Glossary; speaker notes mention E1's cache discount |
+| 35 | Retrieval miss | 11 | 11 | "none of them held the table broken down by region" |
+| 36 | Failed to answer an answerable question | 9 | 11 | Accuracy slide legend; slide 11 explains the C03 refusals |
+| 37 | API capacity limit (429) | 5 | 12 | Slide 5: "capacity limit"; slide 12: "the service had no room for our requests" |
+| 38 | Access token (401) | 12 | 12 | "a kind of short-lived password", not a text token |
+| 39 | Manual verification / provisional | 9 (footer) | 14 | "hasn't had manual verification by a second person yet" |
 
-| # | Term | Old: first used | Old: first explained | Now: used / explained | Fix made |
-|---|---|---|---|---|---|
-| 1 | Total revenue | 1 | Never | 1 / 1 | Narration: "all the money the company took in". Slide 2 card repeats it. |
-| 2 | Fiscal 2026, fiscal year | 1 | Never | 1 / 1 | Narration: "simply Costco's financial year". Source line on slide 1 gives the end date. |
-| 3 | AI model, language model | 1 ("AI model"), 7 ("language model") | Never | 1 / 1 | Narration: "the kind of software behind chatbots". Slide 7 now says "AI language model". |
-| 4 | 10-K | 1 (project name, "Form 10-K") | 3 | 1 / 1 (glossed), 3 (full) | Slide 1 source line now reads "annual report (Form 10-K)". Slides 1 and 2 say "annual report" until slide 3 explains the name. |
-| 5 | Filing | 2 | Never | 3 / 3 | Slide 2 says "annual report". Slide 3: "file with (send to)" and "we call it the filing". |
-| 6 | Net sales (versus revenue) | 2 | 2 (card only) | 2 / 2 | Narration now says it too: "revenue without the membership fees". |
-| 7 | Segment | 2 | Never | Not used | Replaced by "United States only" (2), "US revenue" (8, 14) and "sales-by-region table" (14). |
-| 8 | Confident wrong answer | 2 | Never | 2 / 2 | Narration: "a wrong answer given with confidence". |
-| 9 | SEC | 3 | 3 (name spelled out, role not given) | 3 / 3 | "the SEC, the markets regulator"; narration gives the full name and says "the regulator". |
-| 10 | Public company | 3 | Never | 3 / 3 | "Every company whose shares trade on the US stock market". |
-| 11 | Token | 3 | 3 | 3 / 3 | Kept, shortened: "a piece of a word, about four characters". |
-| 12 | Experiment labels E0 to E4 | 4 (kicker "E0") | 9 | 4 / 4 (self-describing), 9 (all five) | Kickers on 4, 5, 6, 15, 16 now read "Experiment E0 · No document given" and so on. Slide 9 narration: "You'll see these labels on the charts." |
-| 13 | Context | 4 | Never | 4 / 4 | Body line and narration: "the text we hand the model along with the question". |
-| 14 | Trained, training | 4 | Never | 4 / 4 | Narration: "a model learns from a huge pile of text, gathered up to a certain date". |
-| 15 | Decline | 4 | 4 (clear from the quote) | 4 / 4 | Kept. |
-| 16 | Repeat | 5 ("every repeat") | 8 | 5 / 5 | Slide 5: "8 questions, each asked 3 times". Slide 8 label: "times we asked each question". |
-| 17 | Input tokens | 5 | Never | 5 / 5 | Now "tokens sent" everywhere on slides and charts. |
-| 18 | Call ("per call") | 5 | Never | Not used | Now "per question" or "per question asked" on slides 5, 6, 13, 15, 17, 18 and the chart titles. |
-| 19 | Mean | 5 | Never | Not used | Now "on average". |
-| 20 | Median | 5 | Never | 5 / 5, again 13 | "typical wait for an answer (the median)". Slide 13 footnote: "half the answers came back faster". |
-| 21 | Estimated cost | 5 | 13 (footnote) | 5 / 5 | Every cost on slides and in narration is called "estimated". Slide 13 narration: "an estimate, based on published prices". |
-| 22 | Retrieval, RAG | 6 | 6 (only the expansion "retrieval-augmented generation") | 6 / 6 | Index-card picture in narration. Footnote: "look it up, then answer". |
-| 23 | Chunk | 6 | 6 (partly) | 6 / 6 | "short passages of about 1,000 characters"; narration: "we call those cards chunks". |
-| 24 | Embedding | 6 ("Embedding model: text-embedding-005") | Never | 6 / 6 | Narration: "turns every chunk into a list of numbers that captures what it's about. That's called an embedding." Footnote says the same. Model name removed from the slide. |
-| 25 | Similarity | 6 | Never | Not used | Now "closest in meaning" (slides 6, 9, 10). |
-| 26 | Evidence | 7 | 11 | 7 / 7 | Narration: "can the model quote the lines in the filing that back it up?" New caption under each of the four measures. |
-| 27 | Benchmark | 8 | Never | 8 / 8 | Kicker: "our fixed set of test questions". Narration: "every setup sits the same exam". |
-| 28 | GAAP, non-GAAP | 8 (table) | 11 | 8 / 8 | Definition moved to slide 8 (line under the table and narration). Slides 11 and 14 repeat it in plain words. |
-| 29 | EBIT | 8 | Never | 8 / 8 | "Nike's EBIT (profit before interest and tax)" on slide 8 and in the slide 11 footnote. |
-| 30 | Reconciliation | 8 | Never | Not used | Now "rebuilt step by step from net income" (8) and "step by step" (14). |
-| 31 | Run | 9 | Never | 9 / 9 | Body and narration: "A run is one question asked once". |
-| 32 | Prompt | 9 | Never | Not used | Now "instructions". |
-| 33 | Gemini (Flash, Argon) | 9 | Never | 9 / 9 | Body line: "Google's Gemini: the fast Flash version in four experiments, the larger Argon in E2". |
-| 34 | Oracle | 9 | 9 (brief) | 9 / 9, again 15 | Narration on 9 and 15 and the caveat on 15: "an open-book test with the page already bookmarked". |
-| 35 | Pipeline | 10 | Never | 10 / 10 | "an assembly line of automatic steps". |
-| 36 | n8n, workflow | 10 | Only in speaker notes | 10 / 10 | Body and narration: "a tool for chaining automatic steps together". |
-| 37 | Vertex AI | 10 | Only in speaker notes | 10 / 10 | Box text: "Google's cloud service runs the Gemini model". Narration: "a cloud service called Vertex AI". |
-| 38 | Frozen, checksummed | 10 | Never | 10 / 10 | "saved once and never changed". "Checksummed" removed. |
-| 39 | Answer key | 10 | Never | 10 / 10 | "each with a right answer on file (the answer key)". |
-| 40 | Structured answer, JSON | 10 | Never | 10 / 10 | "A fixed form (a format called JSON)"; narration: "so a program can read it". JSON removed from slide 11. |
-| 41 | Basis | 10 | 11 | 11 / 11 | Slide 10 says "type of figure". Slide 11 card: "Basis (type of figure)". |
-| 42 | Deterministic scorer | 10 | Never | Not used | Now "plain code". |
-| 43 | Judge, LLM judge | 10 | 11 (narration only) | 10 / 10 | "A second AI model, the judge". "LLM judge" on slides 11 and 17 is now "AI judge". |
-| 44 | Narrative points | 10 | Never | Not used | Now "points made in words". |
-| 45 | Evidence quote, verbatim | 11 | 11 | 11 / 11 | Reworded: "Is the passage it quotes really in the filing, word for word?" |
-| 46 | Abstention | 11 | 11 | 11 / 11 | Card title "Abstention (declining)"; narration: "That's called abstaining." |
-| 47 | Confident error | 12 | Never | 12 / 12 | Body line and narration: "a wrong answer delivered as if it were right". |
-| 48 | Completed run | 12 | Never | 12 / 12 | Narration: "every run that finished". Axis title reworded. |
-| 49 | p90 | 13 | 13 (footnote only) | 13 / 13 | Narration: "nine in ten answers came back faster than that". Legend reads "Slow (p90)". |
-| 50 | Latency | Not used on slides | n/a | Not used | The deck says "response time" and "wait". No change needed. |
-| 51 | MD&A, basis of presentation | 14 (data for the website) | Never | Not used | Now "Management's sales commentary", "How the accounts are prepared". |
-| 52 | Upper bound | 15 | Never | 15 / 15 | "a best case (an upper bound)"; narration: "an upper bound, a best case". |
-| 53 | Deploy | 15 | Never | Not used | Now "run for real". |
-| 54 | HTTP 429 | 16 | 16 | 16 / 16 | "Error 429 means too many requests: the cloud service had no capacity for us." Stated as a limit of the service, not a finding about the model. |
-| 55 | Recall | 18 (reveal label) | Never | Not used | Now "check it finds the passage". |
+Terms deliberately not used in visible text: "canonical", "oracle", "frozen filings", "abstention",
+"latency", "schema-valid", "deterministic scorer", "upper bound". The internal IDs (E0 to E4, C01 to X01,
+WF-A to WF-C) stay because the charts and files use them, always next to a plain name.
 
-**Fixes made: 49 of the 55 terms.** Of those, 43 were cases where the term was used before it was
-explained or was never explained, and 6 were explanations that existed but were themselves jargon or were
-only on the slide and not spoken (rows 6, 9, 22, 23, 34, 49). Six rows needed no change or only a trim
-(11, 15, 45, 46, 50, 54).
-
-## Left as they are, on purpose
-
-- **Accounting names inside the question list (slide 8, slide 14):** "gross margin %", "operating income",
-  "net income". These name what each question asks for. The narration tells the viewer that some questions
-  "depend on accounting labels" and the speaker notes say nobody needs the terms. Explaining each would add
-  three definitions to a slide that already carries a table. A viewer can follow the story without them.
-- **Question types "Extraction", "Disclosure", "Cross-company":** ordinary words used as category labels.
-- **"RESOURCE_EXHAUSTED"** was removed from the slide 16 text; "HTTP 429" survives only in the glossary data.
-- **The model's own reply on slide 4** uses the word "context". It is a quotation, and the same slide
-  defines the word.
-
-## Narration rules checked
-
-| Slide | Words | Numbers spoken |
-|---|---|---|
-| 1 | 89 | fiscal 2026; 303 billion dollars |
-| 2 | 88 | none |
-| 3 | 97 | four characters; 54 thousand tokens |
-| 4 | 102 | eight questions |
-| 5 | 91 | three times; 77 thousand tokens; three and a half cents |
-| 6 | 99 | eight chunks; a twentieth |
-| 7 | 86 | four ways; four things |
-| 8 | 108 | two filings; eight questions; three times |
-| 9 | 91 | eight chunks; 104 runs |
-| 10 | 103 | none |
-| 11 | 103 | six things |
-| 12 | 80 | one in eight; 83 percent |
-| 13 | 92 | 95 percent; a fifth; nine in ten |
-| 14 | 96 | two questions; three times |
-| 15 | 95 | 24 out of 24 |
-| 16 | 101 | 24 runs; one; 23 |
-| 17 | 91 | a fifth; eight; eighty |
-| 18 | 76 | five times |
-
-All 18 narrations are between 55 and 120 words and speak at most three quantities. Experiment labels
-(E0 to E4), the error code 429, "10-K" and "p90" are names, not counted as quantities. The exact figures
-stay on the slides.
+Known gaps: the accounting names inside the question list on slide 4 (gross margin, net income) are not
+defined. The "What makes it tricky" column says why each question is hard instead.

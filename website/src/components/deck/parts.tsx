@@ -58,18 +58,34 @@ export function Title({ children, size, className }: { children: ReactNode; size
 
 export function Kicker({ slide }: { slide: DeckSlide }) {
   const k = slide.kicker ?? '';
-  const m = /^(Experiment E\d)\s*·\s*(.*)$/.exec(k);
+  const m = /^([^·]+?)\s*·\s*(.*)$/.exec(k);
   return (
     <p className={s.kicker}>
       <b>{String(slide.n).padStart(2, '0')}</b>
       <span aria-hidden="true"> / </span>
-      {m ? <><b>{m[1]}</b> {m[2]}</> : k}
+      {m ? <><b>{m[1]}</b><span aria-hidden="true"> · </span><span className="sr-only">: </span>{m[2]}</> : k}
     </p>
   );
 }
 
+/** Dark slides: the opening, the two slides over the 3D scene, and the close. Everything else is light. */
+const NIGHT = new Set(['can-ai-answer', 'how-rag-works', 'how-we-built-it', 'conclusion']);
+export const surfaceFor = (id: string): 'night' | 'paper' => (NIGHT.has(id) ? 'night' : 'paper');
+
+/** Kicker, title and lede: the top of most slides. */
+export function Head({ p, size, lede = true, className, style }: { p: SlideProps; size?: 'xl' | 's'; lede?: boolean; className?: string; style?: CSSProperties }) {
+  return (
+    <div className={className} style={style}>
+      <Kicker slide={p.slide} />
+      <Title size={size}>{p.slide.title}</Title>
+      {lede && p.slide.body?.length ? <div className={s.lede}>{p.slide.body.map((b) => <p key={b}>{b}</p>)}</div> : null}
+    </div>
+  );
+}
+
 /** The slide root: surface, footer with provenance and page number. */
-export function Frame({ p, surface, kind, source, className, children }: { p: SlideProps; surface: 'night' | 'paper'; kind?: 'measured' | 'illustration'; source?: boolean; className?: string; children: ReactNode }) {
+export function Frame({ p, kind, source, className, children }: { p: SlideProps; kind?: 'measured' | 'illustration'; source?: boolean; className?: string; children: ReactNode }) {
+  const surface = surfaceFor(p.slide.id);
   return (
     <div className={cx('slide', surface, s.slide, p.live && s.main, className)} data-slide-id={p.slide.id} data-surface={surface} data-visual={p.slide.visual?.type}>
       {children}

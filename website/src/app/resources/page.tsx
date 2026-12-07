@@ -35,19 +35,16 @@ const COMMANDS: [string, string][] = [
   ['Run the website tests.', 'cd website && npm run test:data && npx playwright test'],
 ];
 
-/* Every third-party asset the site ships, with where it appears. Credit lines that the licence requires are
- * printed as given: "Photo: Blogtrepreneur, CC BY 2.0" and "Wellcome Collection, CC BY 4.0". */
+/* Every third-party asset the site ships, with where it appears. Details and licence links: ASSET_CREDITS.md. */
 const LICENCES: [string, string, string][] = [
-  ['Fraunces, Schibsted Grotesk, IBM Plex Mono', 'Typefaces, served from this site via next/font', 'SIL Open Font License 1.1'],
+  ['Instrument Sans, IBM Plex Mono', 'Typefaces, served from this site via next/font', 'SIL Open Font License 1.1'],
   ['Next.js, React, Motion, three.js, React Three Fiber, drei, Tailwind CSS', 'Libraries', 'MIT'],
-  ['Pipeline scene geometry, diagrams, charts, social image', 'Drawn in code for this site', 'Same licence as the repository (MIT)'],
-  ['Poly Haven models: Wooden Table 01 (Ethan Place), Desk Lamp Arm 01 (Yann Kervran, Kuutti Siitonen), Office Notepads (Ulan Cabanilla), Round Spectacles (Sean Buckley), Stationery Supplies (Mateusz Sadek)', 'The still life in the home page hero', 'CC0 1.0'],
-  ['Fireplace HDRI (Greg Zaal, Poly Haven); Dark Wood texture (Poly Haven); Paper 001 and Paper 006 textures (ambientCG)', 'Light and surfaces of the two 3D scenes; paper grain on light sections', 'CC0 1.0'],
-  ['Studio Small 03 HDRI (Greg Zaal, Poly Haven)', 'Kept for the earlier pipeline scene; no longer drawn', 'CC0 1.0'],
-  ['"Legal Contract & Signature - Warm Tones" (Blogtrepreneur), via Wikimedia Commons', 'Experiments page. Photo: Blogtrepreneur, CC BY 2.0', 'CC BY 2.0'],
-  ['"Account-book of Thomas Mister" (1766), image L0050229, via Wikimedia Commons', 'Results page. Wellcome Collection, CC BY 4.0', 'CC BY 4.0'],
-  ['Photographs: "Vintage lamp and books" (Jez Timms), "Boston Public Library" (Sanwal Deen), "Starting line" (Kolleen Gladden), "Getting cozy with a book" (Alice Hampson), "Reading room of the Bibliothèque Sainte-Geneviève" (John Towner), "Archive storage" (Samuel Zeller); via Wikimedia Commons', 'Home, methodology and this page', 'CC0 1.0'],
-  ['Photographs: Minsk Commercial Bank statement of accounts, 1895 (Museum of the National Bank of the Republic of Belarus); Houston Food Bank warehouse (U.S. Department of Agriculture)', 'Home page, "What a 10-K is"', 'Public domain'],
+  ['3D scenes, diagrams, charts, social image', 'Drawn in code for this site', 'Same licence as the repository (MIT)'],
+  ['Studio Small 03 HDRI (Greg Zaal, Poly Haven)', 'Soft reflections in the 3D scenes', 'CC0 1.0'],
+  ['Page previews of the Costco and Nike Form 10-K reports', 'Rendered by us from our saved copies; the amber highlights are ours', 'Public record'],
+  ['Screenshots of our n8n workflows', 'Methodology page and this page', 'Our own work'],
+  ['Photographs: Costco Neihu warehouse (玄史生), "Running shoes display" (MarkBuckawicki), "Starting line" (Kolleen Gladden); via Wikimedia Commons', 'Company context on the home page and in the presentation. Neither company is involved in this project; their marks are trademarks.', 'CC0 1.0'],
+  ['Photograph: Houston Food Bank warehouse (U.S. Department of Agriculture), via Wikimedia Commons', 'Presentation', 'Public domain'],
   ['Lucide icons', 'Interface icons, inlined as SVG', 'ISC'],
   ['Magic UI: Animated Beam, Number Ticker, Border Beam, Magic Card, Text Animate', 'Source adapted for the architecture connections, counting figures and card highlights', 'MIT'],
   ['Simple Icons: n8n, Google Cloud, Google Sheets marks', 'Methodology page, only to name the tools. The marks are trademarks of their owners.', 'CC0 1.0 (files)'],
@@ -67,8 +64,8 @@ export default function ResourcesPage() {
             <p className="lede mt-7">Everything needed to read the full study, rerun the analysis and see where each number comes from.</p>
           </div>
           <figure className="lg:col-span-5 lg:col-start-8">
-            <Photo name="archive-aisle" alt="A long archive aisle between grey shelves of boxes and binders, bright at the far end." ratio={4 / 3} grade="low" sizes="(min-width: 1024px) 38vw, 100vw" position="50% 50%" priority />
-            <figcaption className="caption">Archive storage (Samuel Zeller, CC0).</figcaption>
+            <Photo name="n8n-evaluation" alt="Part of our evaluation workflow in the n8n editor: notes for the automated scoring system and the versioned AI judge, above the nodes that score each run and send the narrative checks to the judge." ratio={820 / 300} sizes="(min-width: 1024px) 38vw, 100vw" priority />
+            <figcaption className="caption">Part of our evaluation workflow in n8n (screenshot of our own editor). The workflow exports are among the files below.</figcaption>
           </figure>
         </div>
       </section>

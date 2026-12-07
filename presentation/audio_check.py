@@ -18,7 +18,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-N = 18
+N = len(json.load(open(os.path.join(HERE, "deck.json"), encoding="utf-8"))["slides"])
 MODEL = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "base.en"
 ASR = "--no-asr" not in sys.argv
 

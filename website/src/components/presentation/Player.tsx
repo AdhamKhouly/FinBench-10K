@@ -8,7 +8,7 @@ import { Icon } from '@/components/icons';
 import { DeskStage } from '@/components/deck/DeskStage';
 import type { SceneFacts, SceneKey } from '@/components/deck/DeskScene';
 import type { DeckFacts } from '@/components/deck/facts';
-import { Slide, SCENES, SLIDE_PHOTO } from '@/components/deck/Slide';
+import { Slide, SCENES, SLIDE_PHOTO, surfaceFor } from '@/components/deck/Slide';
 import st from '@/components/deck/stage.module.css';
 import { useHydrated, useReducedMotionPref, useWebGL } from '@/lib/hooks';
 import { PHOTOS } from '@/lib/photos';
@@ -18,7 +18,7 @@ const RATES = [0.75, 1, 1.25, 1.5];
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /* Slide changes, all under 700 ms and never blocking input (the new slide is live at once):
- * - "desk": both slides sit on the shared 3D desk. Only the words cross-fade; the camera does the travelling.
+ * - "desk": both slides sit on the shared 3D scene. Only the words cross-fade; the camera does the travelling.
  * - "turn": the surface changes (night to paper or back). The new page rises over the old like a sheet.
  * - "wipe": same surface. The new slide wipes in from the side it comes from, led by a lit edge.
  * Reduced motion: a short cross-fade. */
@@ -45,7 +45,6 @@ const VARIANTS: Variants = {
 
 type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> };
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> };
-const surfaceOf = (id: string) => (['why-it-matters', 'research-question', 'our-benchmark', 'how-we-judge', 'efficiency-results', 'oracle-result', 'learned-and-limits'].includes(id) ? 'paper' : 'night');
 
 export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; narration: NarrationEntry[]; facts: DeckFacts; initial?: number }) {
   const slides = deck.slides;
@@ -133,7 +132,7 @@ export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; na
       const from = slides[index]?.id ?? '';
       const to = slides[target]?.id ?? '';
       const desk = Boolean(SCENES[from] && SCENES[to] && glReady && !glFailed);
-      setCut({ dir: target > index ? 1 : -1, kind: desk ? 'desk' : surfaceOf(from) !== surfaceOf(to) ? 'turn' : 'wipe' });
+      setCut({ dir: target > index ? 1 : -1, kind: desk ? 'desk' : surfaceFor(from) !== surfaceFor(to) ? 'turn' : 'wipe' });
       setMoved(true);
       setIndex(target);
       window.history.replaceState(null, '', `?slide=${target + 1}`);
@@ -583,7 +582,7 @@ export function Player({ deck, narration, facts, initial = 0 }: { deck: Deck; na
   );
 }
 
-/** A thumbnail draws its slide only once it comes near the screen, so the 18 miniatures cost nothing at load. */
+/** A thumbnail draws its slide only once it comes near the screen, so the miniatures cost nothing at load. */
 function Thumb({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   const near = useInView(ref, { once: true, margin: '0px 400px 200px 400px' });

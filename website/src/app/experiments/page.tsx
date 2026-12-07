@@ -77,8 +77,8 @@ export default function ExperimentsPage() {
             </p>
           </div>
           <figure className="lg:col-span-4 lg:col-start-9">
-            <Photo name="contract-lamplight" alt="Printed contract pages under a single pool of lamplight, a fountain pen resting on them." ratio={4 / 5} grade="low" position="52% 45%" sizes="(min-width: 1024px) 30vw, 100vw" priority />
-            <figcaption className="caption">Every reply on this page is the saved text of one call. Photo: Blogtrepreneur, CC BY 2.0.</figcaption>
+            <Photo name="report-costco-income-statement" alt="Page 37 of Costco's annual report: the consolidated statements of income for fiscal 2026, 2025 and 2024. The total revenue row, 303,154 million dollars for fiscal 2026, is highlighted." className="photo-doc" ratio={4 / 3} position="50% 30%" sizes="(min-width: 1024px) 30vw, 100vw" priority />
+            <figcaption className="caption">The page behind question C01: Costco&rsquo;s income statement, from our saved copy of the report. Every reply on this page is the saved text of one recorded call. Highlight added by us.</figcaption>
           </figure>
         </div>
       </section>

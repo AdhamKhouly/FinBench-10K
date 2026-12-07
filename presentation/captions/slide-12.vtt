@@ -1,46 +1,46 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.502
-Now the results.
+00:00:00.350 --> 00:00:02.569
+We also hit problems running the tests.
 
 2
-00:00:01.952 --> 00:00:05.216
-With no document, the model got one question in eight.
+00:00:03.019 --> 00:00:07.093
+E2 was meant to try a larger model, Gemini 4 Argon.
 
 3
-00:00:05.666 --> 00:00:08.695
-That's the trap question, where declining was correct.
+00:00:07.543 --> 00:00:11.085
+Out of 24 tests, only one came back with an answer.
 
 4
-00:00:09.145 --> 00:00:11.897
-With the whole filing, it got every answer right.
+00:00:11.535 --> 00:00:16.719
+The other 23 hit Google's capacity limit, an error with the code 429.
 
 5
-00:00:12.347 --> 00:00:15.483
-Retrieval landed in between, at 83 percent.
+00:00:17.169 --> 00:00:18.790
+That's a limit of the service.
 
 6
-00:00:15.933 --> 00:00:17.512
-And the hand-picked passage?
+00:00:19.690 --> 00:00:22.058
+It says nothing about how good the model is.
 
 7
-00:00:18.212 --> 00:00:19.385
-Full marks again.
+00:00:22.508 --> 00:00:25.068
+So we left E2 out of every comparison.
 
 8
-00:00:19.835 --> 00:00:21.457
-Here's the surprising part.
+00:00:25.518 --> 00:00:27.225
+The other problem was ours.
 
 9
-00:00:22.357 --> 00:00:26.581
-Across every run that finished, the model never made a confident error.
+00:00:27.675 --> 00:00:36.613
+Our access token, a kind of short-lived password, kept expiring, and 151 attempts failed with an error called 401.
 
 10
-00:00:27.031 --> 00:00:30.124
-That means a wrong answer delivered as if it were right.
+00:00:37.063 --> 00:00:39.005
+We refreshed it and tried again.
 
 11
-00:00:30.574 --> 00:00:32.942
-When it couldn't find the answer, it said so.
+00:00:39.905 --> 00:00:42.913
+Failed attempts were never counted as wrong answers.
 

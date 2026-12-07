@@ -1,34 +1,42 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.737
-How did we run all this?
+00:00:00.350 --> 00:00:02.505
+Accuracy is only half the picture.
 
 2
-00:00:02.437 --> 00:00:06.533
-With a pipeline, which is just an assembly line of automatic steps.
+00:00:02.955 --> 00:00:04.917
+The other half is cost and speed.
 
 3
-00:00:06.983 --> 00:00:11.633
-It starts from saved copies of the two filings, so the text never changes.
+00:00:05.367 --> 00:00:10.445
+With the entire report, every question carried about 77 thousand tokens.
 
 4
-00:00:12.083 --> 00:00:18.355
-Each question picks up its context: nothing, the full filing, the chunks, or the hand-picked excerpt.
+00:00:10.895 --> 00:00:13.049
+RAG sent 95 percent fewer.
 
 5
-00:00:18.805 --> 00:00:24.608
-Then it goes to Gemini, Google's AI model, through a cloud service called Vertex AI.
+00:00:13.499 --> 00:00:20.027
+So each answer cost about 81 percent less, and the typical wait dropped from about 12 seconds to 8.
 
 6
-00:00:25.058 --> 00:00:30.818
-The model has to answer on a fixed form, in a format called JSON, so a program can read it.
+00:00:20.477 --> 00:00:24.829
+These costs are estimates, from Google's list prices, not invoices.
 
 7
-00:00:31.268 --> 00:00:33.572
-Finally, a scorer marks the answer.
+00:00:25.279 --> 00:00:29.226
+All 81 tests together came to about a dollar thirty-four.
 
 8
-00:00:34.022 --> 00:00:39.099
-We built the whole line in n8n, a tool for chaining automatic steps together.
+00:00:29.676 --> 00:00:31.724
+So RAG was much cheaper and faster.
+
+9
+00:00:32.624 --> 00:00:34.928
+But it got four of 24 fewer right.
+
+10
+00:00:35.378 --> 00:00:36.957
+Let's look at where those went.
 

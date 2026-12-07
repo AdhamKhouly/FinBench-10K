@@ -1,24 +1,23 @@
 'use client';
 
 import { useState } from 'react';
-import { Photo } from '@/components/Photo';
 import type { ExpKey } from '../facts';
-import { arr, cx, fmtInt, fmtPct, fmtSec, fmtUsd, Frame, Kicker, R, s, shown, str, Title, vis, type SlideProps } from '../parts';
+import { arr, cx, fmtInt, fmtPct, fmtSec, fmtUsd, Frame, Head, R, s, shown, str, vis, type SlideProps } from '../parts';
 
-export function S12(p: SlideProps) {
+const COLS: ExpKey[] = ['E0', 'E1', 'E3', 'E4'];
+
+export function SAccuracy(p: SlideProps) {
   const v = vis(p.slide);
+  const call = (v.callout ?? {}) as Record<string, unknown>;
   const [active, setActive] = useState<ExpKey | null>(null);
   const a = p.facts.exps.find((e) => e.id === active);
+  const e3 = p.facts.exps.find((e) => e.id === 'E3');
   const detail = a
-    ? `${a.id} ${a.label}: ${a.correct} of ${a.completed} completed runs right.${a.declined ? ` ${a.declined} answerable ${a.declined === 1 ? 'question' : 'questions'} declined.` : ''}${a.partial ? ` ${a.partial} partly right.` : ''} No confident errors.`
-    : p.live ? 'Each square is one completed run: filled when it was right. Hover or focus a row for its count.' : '';
+    ? `${a.id} ${a.label}: ${a.correct} of ${a.completed} completed tests correct.${a.declined ? ` ${a.declined} answerable ${a.declined === 1 ? 'question' : 'questions'} declined.` : ''}${a.partial ? ` ${a.partial} partially correct.` : ''} No wrong figures stated.`
+    : p.live ? 'Each square is one completed test: filled when it was scored correct. Hover or focus a row for its count.' : '';
   return (
-    <Frame p={p} surface="night" kind="measured" source>
-      <div className={s.s12Head}>
-        <Kicker slide={p.slide} />
-        <Title>{p.slide.title}</Title>
-        <div className={s.lede}>{p.slide.body?.map((b) => <p key={b}>{b}</p>)}</div>
-      </div>
+    <Frame p={p} kind="measured" source>
+      <Head p={p} className={s.s12Head} />
       <div className={s.s12Chart} role="group" aria-label={str(v.axis_title)} onMouseLeave={() => setActive(null)}>
         {p.facts.exps.map((e, i) => {
           const body = (
@@ -56,49 +55,50 @@ export function S12(p: SlideProps) {
       <p className={cx(s.s12Detail, s.small)} id={p.live ? 's12-detail' : undefined} aria-live="polite" data-testid={p.live ? 'accuracy-detail' : undefined}>{detail}</p>
       <R on={shown(p, 4)} className={s.s12Call}>
         <p className={cx(s.numeral, s.good)}>{fmtInt(p.facts.confidentErrors)}</p>
-        <div>
-          <p className={s.small} style={{ color: 'var(--fg)' }}>confident errors in {fmtInt(p.facts.completedFlash)} completed runs</p>
-          <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.6)' }}>E2 is not drawn: only {p.facts.e2.completed} of {p.facts.e2.planned} of its runs completed.</p>
-        </div>
+        <p className={s.small} style={{ color: 'var(--fg)' }}>{str(call.label)}, in {fmtInt(p.facts.completedFlash)} completed tests</p>
+        {e3 ? (
+          <ul className={s.s12Misses}>
+            <li><span className={s.mark} aria-hidden="true">&ndash;</span>{e3.declined} refusals on C03: failed to answer an answerable question</li>
+            <li><span className={s.mark} aria-hidden="true">&frac12;</span>{e3.partial} partially correct (N02): right numbers, wrong label. Counted separately.</li>
+          </ul>
+        ) : null}
+        <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.6)' }}>E2 is not drawn: only {p.facts.e2.completed} of {p.facts.e2.planned} of its tests returned an answer.</p>
       </R>
     </Frame>
   );
 }
 
-export function S13(p: SlideProps) {
+export function SCost(p: SlideProps) {
+  const v = vis(p.slide);
   const ex = p.facts.exps;
   const maxTok = Math.max(...ex.map((e) => e.tokens));
   const maxCost = Math.max(...ex.map((e) => e.cost));
   const maxT = Math.max(...ex.map((e) => e.p90));
   const r = p.facts.reductions;
   return (
-    <Frame p={p} surface="paper" kind="measured" source>
-      <div className={s.s13Head}>
-        <Kicker slide={p.slide} />
-        <Title>{p.slide.title}</Title>
-        <div className={s.lede} style={{ maxWidth: 'none' }}>{p.slide.body?.join(' ')}</div>
-      </div>
+    <Frame p={p} kind="measured" source>
+      <Head p={p} className={s.s13Head} />
       <div className={s.s13Panels}>
         <R on={shown(p, 0)} className={s.s13Panel}>
           <h3>Tokens sent per question, on average</h3>
           <p className={s.tiny}>Each square&rsquo;s area is the amount of text.</p>
           <div className={s.s13Squares}>
             {ex.map((e) => {
-              const side = Math.sqrt(e.tokens / maxTok) * 15;
+              const side = Math.sqrt(e.tokens / maxTok);
               return (
                 <div key={e.id} className={s.s13Sq} data-hot={e.id === 'E3'}>
-                  <span style={{ width: `calc(var(--u) * var(--sq) * ${side / 15})`, height: `calc(var(--u) * var(--sq) * ${side / 15})`, transform: `scale(${shown(p, 0) ? 1 : 0})` }} />
+                  <span style={{ width: `calc(var(--u) * var(--sq) * ${side})`, height: `calc(var(--u) * var(--sq) * ${side})`, transform: `scale(${shown(p, 0) ? 1 : 0})` }} />
                   <span className={cx(s.mono, s.tiny)} style={{ marginTop: 'calc(var(--u) * 0.4)', color: 'var(--fg)' }}>{e.id}</span>
                   <span className={cx(s.mono, s.tiny)}>{fmtInt(e.tokens)}</span>
                 </div>
               );
             })}
           </div>
-          <p className={s.small} style={{ marginTop: 'calc(var(--u) * 0.6)' }}><span className={cx(s.numeral, s.s13Big)}>{fmtPct(r.tokens, 0)}</span> less text with retrieval (E3) than the full filing (E1)</p>
+          <p className={s.small} style={{ marginTop: 'calc(var(--u) * 0.6)' }}><span className={cx(s.numeral, s.s13Big)}>{fmtPct(r.tokens, 0)}</span> fewer tokens with RAG (E3) than the entire report (E1)</p>
         </R>
         <R on={shown(p, 1)} className={s.s13Panel}>
-          <h3>Estimated cost per question</h3>
-          <p className={s.tiny}>Tokens times the published price list. Not an invoice.</p>
+          <h3>Estimated cost per response</h3>
+          <p className={s.tiny}>Tokens times Google&rsquo;s list price. Not an invoice.</p>
           <div className={s.s13Bars}>
             {ex.map((e) => (
               <div key={e.id} className={s.s13Bar} data-hot={e.id === 'E3'}>
@@ -108,11 +108,11 @@ export function S13(p: SlideProps) {
               </div>
             ))}
           </div>
-          <p className={s.small} style={{ marginTop: 'calc(var(--u) * 0.6)' }}><span className={cx(s.numeral, s.s13Big)}>{fmtPct(r.cost, 0)}</span> lower with retrieval</p>
+          <p className={s.small} style={{ marginTop: 'calc(var(--u) * 0.6)' }}><span className={cx(s.numeral, s.s13Big)}>{fmtPct(r.cost, 0)}</span> lower with RAG</p>
         </R>
         <R on={shown(p, 2)} className={s.s13Panel}>
-          <h3>Wait for an answer</h3>
-          <p className={s.tiny}>Dot: typical (median). Tick: slow case (p90), nine in ten were faster.</p>
+          <h3>Response time</h3>
+          <p className={s.tiny}>Dot: median. Tick: p90, the time 90% of responses were faster than.</p>
           <div className={s.s13Bars}>
             {ex.map((e) => (
               <div key={e.id} className={s.s13Bar} data-hot={e.id === 'E3'}>
@@ -126,14 +126,15 @@ export function S13(p: SlideProps) {
               </div>
             ))}
           </div>
-          <p className={s.small} style={{ marginTop: 'calc(var(--u) * 0.6)' }}><span className={cx(s.numeral, s.s13Big)}>{fmtPct(r.latency, 0)}</span> shorter typical wait</p>
+          <p className={s.small} style={{ marginTop: 'calc(var(--u) * 0.6)' }}><span className={cx(s.numeral, s.s13Big)}>{fmtPct(r.latency, 0)}</span> shorter median wait</p>
         </R>
       </div>
+      <p className={cx(s.tiny, s.s13Note)}>{str(v.note)}</p>
     </Frame>
   );
 }
 
-export function S14(p: SlideProps) {
+export function SGrid(p: SlideProps) {
   const v = vis(p.slide);
   const cards = arr(v.cards);
   const total = p.facts.filings.find((f) => f.short === 'costco')?.lines ?? 1;
@@ -147,24 +148,23 @@ export function S14(p: SlideProps) {
     return <><b>{id}{rest ? <span className={s.soft}>, {rest}</span> : null}</b><span className={s.numeral}>{str(c.stat)}</span></>;
   };
   return (
-    <Frame p={p} surface="night" kind="measured" source>
+    <Frame p={p} kind="measured" source>
       <div className={s.s14Left}>
-        <Kicker slide={p.slide} />
-        <Title size="s">{p.slide.title}</Title>
-        <div className={s.lede}>{p.slide.body?.map((b) => <p key={b}>{b}</p>)}</div>
+        <Head p={p} size="s" lede={false} />
         <R on={shown(p, 0)} as="div">
           <table className={s.s14Grid}>
             <caption className={s.tiny} style={{ textAlign: 'left', paddingBottom: 'calc(var(--u) * 0.4)' }}>{str(v.caption)}</caption>
             <thead>
-              <tr><th scope="col">Question</th>{(['E0', 'E1', 'E3', 'E4'] as ExpKey[]).map((e) => <th key={e} scope="col">{e}</th>)}</tr>
+              <tr><th scope="col">Question</th>{COLS.map((e) => <th key={e} scope="col">{e}</th>)}</tr>
             </thead>
             <tbody>
               {p.facts.grid.map((g) => (
                 <tr key={g.qid}>
                   <th scope="row">{g.qid}</th>
-                  {(['E0', 'E1', 'E3', 'E4'] as ExpKey[]).map((e) => {
+                  {COLS.map((e) => {
                     const c = g.cells[e];
-                    return <td key={e} data-miss={e === 'E3' && c.correct < c.completed}>{c.correct}/{c.completed}</td>;
+                    const miss = e === 'E3' && c.correct < c.completed;
+                    return <td key={e} data-miss={miss}>{c.correct}/{c.completed}{miss ? <span className="sr-only"> (RAG lost points here)</span> : null}</td>;
                   })}
                 </tr>
               ))}
@@ -174,18 +174,18 @@ export function S14(p: SlideProps) {
       </div>
       <R on={shown(p, 1)} className={cx(s.s14Case, s.s14Top)}>
         <div className={s.s14CaseHead}>{head(c03)}</div>
-        <div className={s.s14Ruler} role="img" aria-label={`Costco's filing, ${fmtInt(total)} lines. The 8 chunks retrieved for C03 sit between lines ${Math.min(...p.facts.c03.map((c) => c.from))} and ${Math.max(...p.facts.c03.map((c) => c.to))}; the US revenue table at lines ${p.facts.missed.from} to ${p.facts.missed.to} was not retrieved.`}>
+        <p className={s.small}>{p.slide.body?.[0]?.replace(/^C03:\s*(\w)/, (_m: string, c: string) => c.toUpperCase())}</p>
+        <div className={s.s14Ruler} role="img" aria-label={`Costco's report, ${fmtInt(total)} lines. The 8 chunks returned for C03 sit between lines ${Math.min(...p.facts.c03.map((c) => c.from))} and ${Math.max(...p.facts.c03.map((c) => c.to))}; the US revenue table at lines ${p.facts.missed.from} to ${p.facts.missed.to} was not returned.`}>
           {p.facts.c03.map((c) => <span key={c.id} className={s.s14Hit} style={{ left: pos(c.from), width: pos(c.to - c.from + 1) }} />)}
           <span className={s.s14Miss} style={{ left: pos(p.facts.missed.from) }}>
-            <span className={s.s14MissLabel}>Not retrieved: lines {fmtInt(p.facts.missed.from)} to {fmtInt(p.facts.missed.to)}</span>
+            <span className={s.s14MissLabel}>Not returned: lines {fmtInt(p.facts.missed.from)} to {fmtInt(p.facts.missed.to)}</span>
           </span>
         </div>
-        <div className={s.s14Axis}><span>line 1 of Costco&rsquo;s filing</span><span>line {fmtInt(total)}</span></div>
-        <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.3)' }}><span className={s.signal}>Amber</span>: the 8 chunks it retrieved. <span className={s.bad}>Red</span>: the table it needed.</p>
+        <div className={s.s14Axis}><span>line 1 of Costco&rsquo;s report</span><span>line {fmtInt(total)}</span></div>
+        <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.3)' }}>Filled blocks: the 8 chunks the search returned. Red line: the table it needed.</p>
         <p className={s.s14Row}>{missRow}</p>
-        <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.5)' }}>{arr<string>(c03.lines).join(' ')}</p>
       </R>
-      <R on={shown(p, 2)} className={s.s14Case} style={{ bottom: 'calc(var(--u) * 4.6)' }}>
+      <R on={shown(p, 2)} className={cx(s.s14Case, s.s14Bottom)}>
         <div className={s.s14CaseHead}>{head(n02)}</div>
         <div className={s.s14Figs}>
           {p.facts.n02.map((f) => {
@@ -193,97 +193,55 @@ export function S14(p: SlideProps) {
             return (
               <div key={f.label} className={s.s14Fig} data-slip={slip}>
                 <p className={s.numeral}>{sign(f.value)}</p>
-                <p className={s.tiny}>{f.label}{slip ? '. Once tagged non-GAAP' : ''}</p>
+                <p className={s.tiny}>{f.label}{slip ? '. Once labelled non-GAAP' : ''}</p>
               </div>
             );
           })}
         </div>
-        <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.6)' }}>{arr<string>(n02.lines)[0]}</p>
+        <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.6)' }}>{arr<string>(n02.lines).join(' ')} Scored partially correct (0.6).</p>
       </R>
     </Frame>
   );
 }
 
-export function S15(p: SlideProps) {
-  const v = vis(p.slide);
-  const stats = arr(v.stats);
-  const e1 = p.facts.exps.find((e) => e.id === 'E1');
-  const e4 = p.facts.exps.find((e) => e.id === 'E4');
-  const share = e1 && e4 ? e4.tokens / e1.tokens : 0;
-  return (
-    <Frame p={p} surface="paper" kind="measured" source>
-      <div className={s.s15Photo}>
-        <Photo name="glasses-on-page" alt="" fill grade="duotone" sizes="(max-width: 640px) 1px, 480px" />
-      </div>
-      <div className={s.s15Body}>
-        <Kicker slide={p.slide} />
-        <Title size="s">{p.slide.title}</Title>
-        <div className={s.lede}>{p.slide.body?.map((b) => <p key={b}>{b}</p>)}</div>
-        <R on={shown(p, 0)} className={s.bigRow} style={{ marginTop: 'auto' }}>
-          <p className={cx(s.numeral, s.big, s.good)} style={{ fontSize: 'calc(var(--u) * 7.4)' }}>{str(v.value)}</p>
-          <p className={s.bigLabel}>{str(v.label)}</p>
-        </R>
-        <R on={shown(p, 1)} className={s.s15Strip}>
-          <p className={s.tiny}>Tokens sent per question: full filing {e1 ? fmtInt(e1.tokens) : ''}, hand-picked excerpt {e4 ? fmtInt(e4.tokens) : ''}</p>
-          <div className={s.s15Track} aria-hidden="true">
-            <span style={{ width: `${share * 100}%`, minWidth: 3, background: 'var(--color-amber-deep)', transform: `scaleX(${shown(p, 1) ? 1 : 0})` }} />
-            <span style={{ flex: 1, background: 'var(--surface-3)' }} />
-          </div>
-          <div className={cx(s.stats)} style={{ marginTop: 'calc(var(--u) * 1)' }}>
-            {stats.map((x) => (
-              <div key={str(x.value)} className={s.stat}>
-                <p className={cx(s.numeral, s.statV)}>{str(x.value)}</p>
-                <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.3)' }}>{str(x.label)}</p>
-              </div>
-            ))}
-          </div>
-        </R>
-        <R on={shown(p, 2)} className={s.s15Caveat}>{str(v.caveat)}</R>
-      </div>
-    </Frame>
-  );
-}
-
-export function S16(p: SlideProps) {
+export function SProblems(p: SlideProps) {
   const v = vis(p.slide);
   const stats = arr(v.stats);
   const e2 = p.facts.e2;
   return (
-    <Frame p={p} surface="night" kind="measured" source>
+    <Frame p={p} kind="measured" source>
       <div className={s.s16Left}>
-        <Kicker slide={p.slide} />
-        <Title size="s">{p.slide.title}</Title>
-        <div className={s.lede}>{p.slide.body?.map((b) => <p key={b}>{b}</p>)}</div>
+        <Head p={p} size="s" lede={false} />
         <R on={shown(p, 1)} className={s.bigRow}>
-          <p className={cx(s.numeral, s.big)} style={{ fontSize: 'calc(var(--u) * 7.4)' }}>{str(v.value)}</p>
+          <p className={cx(s.numeral, s.big)}>{str(v.value)}</p>
           <p className={s.bigLabel}>{str(v.label)}</p>
         </R>
-      </div>
-      <div className={s.s16Runs}>
-        <p className={cx(s.small, s.s16Cap)}>The {e2.planned} planned runs of E2, one ticket each</p>
-        <div className={s.s16Tickets} role="img" aria-label={`${e2.planned} planned runs: ${e2.completed} completed, ${e2.failed} ended with error ${e2.code}.`}>
+        <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 1.4)' }}>The {e2.planned} planned E2 tests, one ticket each</p>
+        <div className={s.s16Tickets} role="img" aria-label={`${e2.planned} planned tests: ${e2.completed} returned an answer, ${e2.failed} ended with error ${e2.code}.`}>
           {Array.from({ length: e2.planned }, (_, i) => {
             const ok = i < e2.completed;
             const state = ok ? (shown(p, 1) ? 'ok' : 'planned') : shown(p, 2) ? 'fail' : 'planned';
             return (
               <span key={i} className={s.s16Ticket} data-state={state}>
-                <span>run {i + 1}</span>
-                <b>{state === 'ok' ? 'answered' : state === 'fail' ? e2.code : ''}</b>
+                <b>{state === 'ok' ? '✓' : state === 'fail' ? e2.code : ''}</b>
               </span>
             );
           })}
         </div>
-        <R on={shown(p, 2)} className={cx(s.stats, s.stats2, s.s16Stats)}>
-          {stats.map((x) => (
-            <div key={str(x.label)} className={s.stat}>
-              <p className={cx(s.numeral, s.statV)}>{str(x.value)}</p>
-              <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.3)' }}>{str(x.label)}</p>
-            </div>
-          ))}
+      </div>
+      <div className={s.s16Right}>
+        <R on={shown(p, 2)} className={s.s16Item}>
+          <p className={cx(s.numeral, s.statV, s.bad)}>{fmtInt(e2.failed)}</p>
+          <p className={s.small} style={{ color: 'var(--fg)' }}>{str(stats[0]?.label)}</p>
+          <p className={s.small}>{p.slide.body?.[0]}</p>
         </R>
-        <R on={shown(p, 3)} className={s.s16Note}>
-          <p className={s.small} style={{ color: 'var(--fg)' }}>Not an accuracy result: E2 is left out of every comparison.</p>
-          <p className={s.tiny} style={{ marginTop: 'calc(var(--u) * 0.3)' }}>{str(v.caveat)}</p>
+        <R on={shown(p, 3)} className={s.s16Item}>
+          <p className={cx(s.numeral, s.statV)}>{fmtInt(p.facts.expired)}</p>
+          <p className={s.small} style={{ color: 'var(--fg)' }}>{str(stats[1]?.label)}</p>
+          <p className={s.small}>{p.slide.body?.[1]}</p>
+        </R>
+        <R on={shown(p, 2)} className={s.s16Note}>
+          <p className={s.small} style={{ color: 'var(--fg)' }}>{str(v.caveat)}</p>
         </R>
       </div>
     </Frame>

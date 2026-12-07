@@ -25,12 +25,10 @@ const QUESTION = 'What was Costco’s total revenue in fiscal 2026?';
 /** Photographs by role. The first name the registry holds is used; with none, the frame stays an empty grade. */
 const pick = (...names: string[]) => names.find((n) => PHOTOS[n]) ?? names[0] ?? '';
 const PHOTO = {
-  hero: pick('desk-lamp-night'),
-  tenk: pick('printed-accounts-1895', 'archive-aisle'),
-  costco: pick('warehouse-racking'),
-  nike: pick('running-track'),
-  chunks: pick('card-catalogue'),
-  limits: pick('hand-turning-page', 'glasses-on-page'),
+  tenk: pick('report-covers'),
+  costco: pick('costco-warehouse'),
+  nike: pick('running-shoes-wall'),
+  chunks: pick('report-costco-segment-note'),
 };
 
 export default function HomePage() {
@@ -249,8 +247,7 @@ export default function HomePage() {
             className="h-[56svh] min-h-[20rem] lg:absolute lg:inset-0 lg:h-auto"
             fallback={
               <div className="relative h-full w-full" data-testid="hero-fallback">
-                <Photo name={PHOTO.hero} alt="" fill grade="low" priority sizes="100vw" position="62% 40%" />
-                <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_68%_50%,transparent_20%,rgb(12_11_10/0.85)_100%)] lg:bg-[linear-gradient(90deg,rgb(12_11_10/0.92)_0%,rgb(12_11_10/0.75)_38%,transparent_62%)]" aria-hidden="true" />
+                <div className="flow-canvas absolute inset-0 opacity-60 [mask-image:radial-gradient(70%_70%_at_68%_55%,#000_30%,transparent_100%)]" aria-hidden="true" />
                 <div className="wrap relative flex h-full items-center justify-center lg:justify-end">
                   <FilingSheet animate className="w-full max-w-[30rem] rotate-[-1.2deg] lg:mr-[4%] lg:w-[38%]" />
                 </div>
@@ -321,8 +318,8 @@ export default function HomePage() {
               <h2 id="pipeline-h" className="display-l mt-5">From filing to scored answer, in six steps.</h2>
             </div>
             <figure className="lg:col-span-5 lg:col-start-8 lg:row-span-2">
-              <Photo name={PHOTO.chunks} alt="Rows of small wooden drawers with brass pulls in a library card catalogue." grade="low" ratio={16 / 10} sizes="(min-width: 1024px) 40vw, 100vw" position="50% 45%" />
-              <figcaption className="caption">A card catalogue (Boston Public Library; Sanwal Deen, CC0). Retrieval is the same idea: an index says which few drawers to open.</figcaption>
+              <Photo name={PHOTO.chunks} alt="Page 63 of Costco's annual report: Note 11, Segment Reporting, a table of revenue, costs and operating income for the United States, Canada and Other International segments. The United States total revenue row, 219,823, is highlighted." className="photo-doc" ratio={16 / 10} sizes="(min-width: 1024px) 40vw, 100vw" position="50% 80%" />
+              <figcaption className="caption">The table our automatic search never returned: Costco&rsquo;s segment note (page 63 of the saved report). Question C03 needed the highlighted row, so in that experiment the model said it couldn&rsquo;t find the figure. Highlight added by us.</figcaption>
             </figure>
             <p className="lede lg:col-span-6">
               The revenue question, followed through the retrieval experiment. The drawing is an illustration; the chunk text and figures are measured.
@@ -425,7 +422,6 @@ export default function HomePage() {
           <div className="lg:col-span-4">
             <Label n="08">Limits</Label>
             <h2 id="limits-h" className="display-l mt-5">What these numbers do not show.</h2>
-            {PHOTOS[PHOTO.limits] ? <Photo name={PHOTO.limits} alt="" grade="duotone" ratio={4 / 5} className="mt-10 hidden max-w-[22rem] lg:block" sizes="22rem" /> : null}
           </div>
           <ol className="lg:col-span-7 lg:col-start-6">
             {limits.map(([t, d], i) => (

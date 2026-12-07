@@ -4,26 +4,21 @@ import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import type { MotionValue } from 'motion/react';
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { Environment, StageCanvas, useTexture } from '@/components/stage3d/StageCanvas';
+import { Environment, StageCanvas } from '@/components/stage3d/StageCanvas';
 import {
   CARD_CHECK_X, CARD_H, CARD_ROWS, CARD_STAMP, CARD_W,
-  drawAtlas, drawCard, drawCheck, drawGlow, drawMissFrame, drawStamp, drawSweep, readFonts,
+  drawAtlas, drawCard, drawCheck, drawFloor, drawGlow, drawMissFrame, drawStamp, drawSweep, readFonts,
   type SceneFacts,
 } from './sceneTextures';
 
-/* ---------------------------------------------------------------- downloaded assets (see ASSET_CREDITS.md)
-   The reading room: the same CC0 files as the home hero. Fireplace HDRI (Greg Zaal, Poly Haven) as warm,
-   low environment light; the Dark Wood texture (Poly Haven) for the desk under the chunks; Paper 001
-   (ambientCG) roughness and normal maps so each chunk reads as a slip of paper. Every file is optional: the
-   scene is complete without it and gains it when it arrives. */
-const ASSETS = {
-  env: '/assets/redesign/hdri/fireplace-256.hdr',
-  wood: { map: '/assets/redesign/textures/dark-wood-diff-1024.webp', normal: '/assets/redesign/textures/dark-wood-nor-gl-1024.webp', rough: '/assets/redesign/textures/dark-wood-rough-1024.webp' },
-  paper: { normal: '/assets/redesign/textures/paper001-normal-1024.webp', rough: '/assets/redesign/textures/paper001-rough-1024.webp' },
-};
-// The model is an instrument, not a light source: brass and ink rings round a dark lens.
-const BRASS = '#a8844f';
-const INK = '#1c1915';
+/* ---------------------------------------------------------------- the one downloaded file (see ASSET_CREDITS.md)
+   A clean studio: the CC0 Studio Small 03 HDRI (Poly Haven) for soft reflections, a dark floor with a faint
+   grid drawn in code, white pages. The file is optional: the scene is complete without it. */
+const ASSETS = { env: '/assets/3d/studio-small-03-256.hdr' };
+// The model is a node in the flow, not a light source: a dark glossy core with accent rings.
+const CORE = '#19212c';
+const ACCENT = '#6f9bff';
+const RING = '#4f5f74';
 
 /* ---------------------------------------------------------------- layout (world units)
    The story runs left to right: filing, chunk grid, model, answer. The camera follows it. */
@@ -67,12 +62,12 @@ const AXIS_Y = new THREE.Vector3(0, 1, 0);
 const AXIS_Z = new THREE.Vector3(0, 0, 1);
 
 const WHITE = new THREE.Color(1, 1, 1);
-const SELECTED = new THREE.Color(1, 0.86, 0.6);
-const DIMMED = new THREE.Color(0.16, 0.145, 0.125);
-const MISSED = new THREE.Color(0.52, 0.3, 0.24);
-// The model's light is amber; vermilion marks what retrieval missed; green appears only on the verdict.
-const LIGHT = new THREE.Color('#f2a531');
-const MISS_C = new THREE.Color('#ef7d62');
+const SELECTED = new THREE.Color(0.84, 0.9, 1);
+const DIMMED = new THREE.Color(0.13, 0.15, 0.19);
+const MISSED = new THREE.Color(0.55, 0.3, 0.27);
+// The AI flow is the cobalt accent; red marks what retrieval missed; green appears only on the verdict.
+const LIGHT = new THREE.Color(ACCENT);
+const MISS_C = new THREE.Color('#ff8f80');
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -211,7 +206,7 @@ function buildKit(tiles: Tile[], facts: SceneFacts, small: boolean): Kit {
   const glowAttr = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3);
   glowAttr.setUsage(THREE.DynamicDrawUsage);
   tileGeo.setAttribute('aGlow', glowAttr);
-  const tileMat = new THREE.MeshStandardMaterial({ map: tex.atlas, roughness: 0.92, metalness: 0, envMapIntensity: 0.6 });
+  const tileMat = new THREE.MeshStandardMaterial({ map: tex.atlas, roughness: 0.9, metalness: 0, envMapIntensity: 0.5 });
   tileMat.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nattribute vec4 aUv;\nattribute vec3 aGlow;\nvarying vec3 vGlow;')
@@ -283,11 +278,17 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
   const inst = useRef<THREE.InstancedMesh>(null);
   const desk = useRef<THREE.Mesh>(null);
   const keyLight = useRef<THREE.DirectionalLight>(null);
-  const paperNormal = useTexture(ASSETS.paper.normal, { srgb: false, repeat: 1 });
-  const paperRough = useTexture(ASSETS.paper.rough, { srgb: false, repeat: 1 });
-  const woodMap = useTexture(ASSETS.wood.map, { repeat: 9, anisotropy: 8 });
-  const woodNormal = useTexture(ASSETS.wood.normal, { srgb: false, repeat: 9 });
-  const woodRough = useTexture(ASSETS.wood.rough, { srgb: false, repeat: 9 });
+  const floorTex = useMemo(() => {
+    const c = canvas(512, 512);
+    drawFloor(c);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(60, 78);
+    t.anisotropy = 8;
+    return t;
+  }, []);
+  useEffect(() => () => floorTex.dispose(), [floorTex]);
   const sweepG = useRef<THREE.Group>(null);
   const sweepMat = useRef<THREE.MeshBasicMaterial>(null);
   const missMat = useRef<THREE.MeshBasicMaterial>(null);
@@ -342,17 +343,7 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
   }, [kit, facts, invalidate]);
   useEffect(() => () => kit.dispose(), [kit]);
 
-  // Paper relief on every chunk once the maps arrive.
-  useEffect(() => {
-    const m = inst.current?.material as THREE.MeshStandardMaterial | undefined;
-    if (!paperNormal || !paperRough || !m) return;
-    m.normalMap = paperNormal;
-    m.normalScale.set(0.35, 0.35);
-    m.roughnessMap = paperRough;
-    m.needsUpdate = true;
-    invalidate();
-  }, [paperNormal, paperRough, invalidate]);
-  // The key light follows the story along the desk; its target has to be in the scene to be updated.
+  // The key light follows the story along the floor; its target has to be in the scene to be updated.
   useEffect(() => {
     const l = keyLight.current;
     if (!l) return;
@@ -466,8 +457,8 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
 
     if (trailMat.current) trailMat.current.opacity = Math.sin(clamp01(travel) * Math.PI) ** 0.7 * 0.55;
 
-    /* the instrument: two rings turn slowly like a gimbal, faster while the chunks arrive; the lens rim takes a
-       little of the amber light it receives, nothing more */
+    /* the model node: two rings turn slowly, faster while the chunks arrive; the rim brightens a little as
+       the chunks are absorbed */
     if (model.current) model.current.scale.setScalar(1 + absorb * 0.04);
     const spin = time * 0.18 + p * 0.8;
     rings.current.forEach((r, i) => {
@@ -475,7 +466,7 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
       const dir = i % 2 ? -1 : 1;
       r.rotation.set(i ? 1.2 + Math.sin(time * 0.2) * 0.05 : 0.18, spin * dir * (i ? 0.8 : 0.35), i ? 0.5 : 0);
     });
-    if (rimMat.current) rimMat.current.emissiveIntensity = absorb * 0.35;
+    if (rimMat.current) rimMat.current.emissiveIntensity = 0.35 + absorb * 0.65;
     if (lensMat.current) lensMat.current.opacity = 0.62 + absorb * 0.1;
 
     /* answer card */
@@ -505,15 +496,15 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
 
   return (
     <>
-      <fog attach="fog" args={['#0c0b0a', 7, 17]} />
-      <Environment url={ASSETS.env} intensity={0.45} rotation={1.1} />
-      <hemisphereLight args={['#ffe2bd', '#120e0a', 0.55]} />
-      {/* the lamp: one warm key light from the upper left, soft shadows on the desk */}
+      <fog attach="fog" args={['#0b0f14', 7, 17]} />
+      <Environment url={ASSETS.env} intensity={0.55} rotation={0.6} />
+      <hemisphereLight args={['#dfe8f5', '#0b0f14', 0.6]} />
+      {/* one soft, neutral key light from the upper left; soft shadows on the floor */}
       <directionalLight
         ref={keyLight}
         position={[-6, 5.2, 4.2]}
         intensity={2.6}
-        color="#ffd9a8"
+        color="#f4f7fb"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -526,11 +517,12 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
         shadow-bias={-0.0008}
         shadow-radius={8}
       />
-      <pointLight position={[MODEL.x - 0.6, 1.4, 1.6]} intensity={1.2} distance={6} decay={2} color="#ffcf94" />
+      <pointLight position={[MODEL.x - 0.6, 1.4, 1.6]} intensity={0.8} distance={6} decay={2} color="#8fb0ff" />
 
       <mesh ref={desk} rotation-x={-Math.PI / 2} position={[0, FLOOR_Y, 0]} receiveShadow>
         <planeGeometry args={[46, 60]} />
-        <meshStandardMaterial color={woodMap ? '#8a7666' : '#2a1d13'} map={woodMap} normalMap={woodNormal} roughnessMap={woodRough} roughness={woodRough ? 1 : 0.7} metalness={0} envMapIntensity={0.35} />
+        {/* Lambert: no specular sheen, so the floor keeps the night surface's colour under the key light. */}
+        <meshLambertMaterial color="#5c636c" map={floorTex} />
       </mesh>
 
       <instancedMesh ref={inst} args={[kit.tileGeo, kit.tileMat, N]} frustumCulled={false} castShadow receiveShadow onClick={onClick} onPointerMove={onMove} onPointerOut={onOut} />
@@ -538,7 +530,7 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
       <group ref={sweepG} quaternion={GRID_Q} visible={false}>
         <mesh position={[0, 0.2, 0]} renderOrder={3}>
           <planeGeometry args={[GRID_HALF_W * 2 + 0.7, 0.5]} />
-          <meshBasicMaterial ref={sweepMat} map={kit.tex.sweep} color="#f2a531" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <meshBasicMaterial ref={sweepMat} map={kit.tex.sweep} color={ACCENT} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
         </mesh>
       </group>
 
@@ -552,21 +544,21 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
       ) : null}
 
       <lineSegments geometry={kit.trailGeo} renderOrder={1}>
-        <lineBasicMaterial ref={trailMat} color="#f2a531" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <lineBasicMaterial ref={trailMat} color={ACCENT} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </lineSegments>
 
       <group ref={model} position={MODEL}>
-        {/* the lens: dark glass with a brass rim */}
+        {/* the core: a dark glossy disc with an accent rim */}
         <mesh geometry={kit.lensGeo} castShadow>
-          <meshPhysicalMaterial ref={lensMat} color="#15130f" roughness={0.06} metalness={0.1} clearcoat={1} clearcoatRoughness={0.04} envMapIntensity={1.4} transparent opacity={0.62} />
+          <meshPhysicalMaterial ref={lensMat} color={CORE} roughness={0.12} metalness={0.2} clearcoat={1} clearcoatRoughness={0.06} envMapIntensity={1.2} transparent opacity={0.62} />
         </mesh>
         <mesh castShadow>
-          <torusGeometry args={[0.62, 0.028, 16, 128]} />
-          <meshStandardMaterial ref={rimMat} color={BRASS} metalness={1} roughness={0.28} emissive="#f2a531" emissiveIntensity={0} envMapIntensity={1.2} />
+          <torusGeometry args={[0.62, 0.024, 16, 128]} />
+          <meshStandardMaterial ref={rimMat} color={ACCENT} metalness={0.2} roughness={0.35} emissive={ACCENT} emissiveIntensity={0.35} envMapIntensity={1} toneMapped={false} />
         </mesh>
         <mesh>
           <sphereGeometry args={[0.05, 24, 16]} />
-          <meshStandardMaterial color={BRASS} metalness={1} roughness={0.3} />
+          <meshStandardMaterial color={ACCENT} emissive={ACCENT} emissiveIntensity={0.6} roughness={0.4} toneMapped={false} />
         </mesh>
         {[0.86, 1.02].map((r, i) => (
           <mesh
@@ -577,14 +569,14 @@ function Scene({ progress, topK, facts, labels, onPick }: { progress: MotionValu
             }}
           >
             <torusGeometry args={[r, i ? 0.012 : 0.022, 12, 160, i ? Math.PI * 1.7 : Math.PI * 2]} />
-            <meshStandardMaterial color={i ? INK : BRASS} metalness={i ? 0.5 : 1} roughness={i ? 0.45 : 0.3} envMapIntensity={1} />
+            <meshStandardMaterial color={i ? ACCENT : RING} metalness={i ? 0.1 : 0.6} roughness={i ? 0.4 : 0.3} envMapIntensity={1} />
           </mesh>
         ))}
       </group>
 
       <mesh ref={beam} renderOrder={1}>
         <planeGeometry args={[1, 0.02]} />
-        <meshBasicMaterial ref={beamMat} color="#f2a531" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial ref={beamMat} color={ACCENT} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
 
       <group ref={card} position={ANSWER} scale={0.0001}>

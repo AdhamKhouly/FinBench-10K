@@ -1,50 +1,42 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:01.630
-Next, the opposite.
+00:00:00.350 --> 00:00:01.993
+We ran five experiments.
 
 2
-00:00:02.080 --> 00:00:05.109
-We pasted the entire filing in front of the question.
+00:00:02.893 --> 00:00:09.250
+In each one, we changed only the context, meaning the text we give the AI along with the question.
 
 3
-00:00:05.559 --> 00:00:09.591
-Same model, same questions, and we asked each one three times.
+00:00:09.700 --> 00:00:12.921
+E0 gives it no report at all, just the question.
 
 4
-00:00:10.491 --> 00:00:12.411
-Every single answer was correct.
+00:00:13.371 --> 00:00:16.059
+E1 gives it the entire annual report.
 
 5
-00:00:12.861 --> 00:00:15.443
-So the knowledge was never inside the model.
+00:00:16.509 --> 00:00:19.752
+E2 was meant to repeat that with a larger model.
 
 6
-00:00:15.893 --> 00:00:17.343
-It was in the document.
+00:00:20.202 --> 00:00:24.319
+E3 gives it only the sections that a search picks as relevant.
 
 7
-00:00:17.793 --> 00:00:19.031
-But there's a price.
+00:00:24.769 --> 00:00:27.351
+That's called RAG, and we'll explain it next.
 
 8
-00:00:19.481 --> 00:00:23.470
-Each time we asked, we sent about 77 thousand tokens.
+00:00:27.801 --> 00:00:31.257
+E4 gives it one section that a person picked by hand.
 
 9
-00:00:23.920 --> 00:00:25.840
-That's a lot for the model to read.
+00:00:31.707 --> 00:00:35.291
+That's an ideal case, because we already knew where the answer was.
 
 10
-00:00:26.290 --> 00:00:30.279
-It's slower, and each answer cost an estimated three and a half cents.
-
-11
-00:00:30.729 --> 00:00:32.436
-That's fine for one question.
-
-12
-00:00:32.886 --> 00:00:35.659
-For thousands of questions a day, it adds up.
+00:00:35.741 --> 00:00:37.362
+Everything else stayed the same.
 

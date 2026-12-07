@@ -1,90 +1,75 @@
-# FinBench-10K: art direction for the redesign
+# FinBench-10K: art direction
 
-One direction for the site and the presentation. Everyone working on the redesign follows this file.
+One direction for the site and the presentation. It follows the "Visual direction" in
+[CONTENT_GUIDE.md](CONTENT_GUIDE.md) and replaces the earlier "reading room" direction (antique ledgers, archive
+photographs, a desk under a lamp), retired on 6 December 2026. How it is built: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
-## The idea: "The reading room"
+## The idea: a modern university AI and financial-analytics project
 
-A 10-K is paper. The research is about what a model can do with that paper. So the site looks like a
-financial reading room photographed at night: real documents on a desk under a lamp, set in editorial
-type, with the model's work shown as light moving across the page. Not a dashboard, not a neon AI demo.
+Four graduate students explaining their benchmark to their professor and classmates. The site should feel like a
+well-made research project from a good analytics programme: clean, calm, confident and data-forward. Not a SaaS
+landing page, not a startup pitch, not a museum.
 
-References for feel, not for copying: the pacing of an Apple product page (one idea per screen, large
-type, objects that move as you scroll), the density and confidence of Bloomberg Businessweek and the
-Financial Times (serif headlines, hairline rules, big numerals, tables that look typeset), and the calm
-explanatory figures of a DeepMind research post.
+What carries the identity is the material itself: the real pages of the two annual reports, the numbers we
+measured, and diagrams that explain how the pipeline works. Decoration only where it explains something.
 
-## Two rooms
+## Two surfaces
 
-The site alternates between two surfaces. The change of surface is the section break.
+The site alternates two surfaces; the change of surface is the section break.
 
-- **Paper** (light): warm paper `#F3EEE3`, ink text `#14110F`, hairline rules `#CFC6B4`. Used for
-  explanation, reading, tables, the filing explorer, most of results. This is new: the old site was
-  dark everywhere.
-- **Night** (dark): near-black with a warm cast `#0C0B0A`, paper-white text `#F3EEE3`. Used for the
-  cinematic stages: hero, the 3D pipeline, the model, the presentation.
+- **Paper** (light): cool off-white `#F5F7FA`, ink `#0E1621`, hairlines `#D3D9E1`. Reading, tables, charts,
+  the report explorer.
+- **Night** (dark): blue-black `#0B0F14`, text `#E8EDF3`. Heroes, the 3D scenes, the presentation.
+
+No texture on either surface (the paper grain is gone).
 
 ## Colour
 
-- **Signal amber** `#F2A531` is the one accent: the highlight on the evidence row, the light the model
-  casts, the active state. Think the amber of a terminal and of a desk lamp. Use it sparingly.
-- **Ledger green** `#2F7D5B` (on paper) / `#63C79A` (on night) means correct. **Vermilion** `#C8452C` means
-  wrong or missing. These two appear only where a result is being judged.
-- No purple, no blue-to-pink gradients, no glow halos behind headings. Gradients only as light falloff in
-  3D scenes and photographs.
+- **Cobalt** is the one accent: links, focus, the active state, and the AI flow in diagrams and 3D (the search
+  sweep, chunks moving to the model, the model node, the answer value). `#6F9BFF` as a fill and on night,
+  `#2A55C9` as text or a fill on paper.
+- **Amber** `#F5B83D` is only a highlighter on report text: the row that answers a question. Nowhere else.
+- **Green** means correct, **red** means wrong or missing (`#126B42` / `#B03224` on paper, `#5FD0A0` / `#FF8F80`
+  on night). Always with a word or an icon, never colour alone.
+- No purple, no rainbow gradients, no glow halos behind headings.
+
+Every text colour passes 4.5:1 on its surface (DESIGN_SYSTEM.md lists the pairs).
 
 ## Type
 
-Self-hosted through `next/font`, all open licence. Choose and record the exact families in ASSETS.md:
+- **Instrument Sans** for headings and body: a modern, even sans with enough character for large headings.
+  Headings in sentence case, weight about 560, tight tracking; body at 17 px (never below 16 px) with a
+  comfortable line height.
+- **IBM Plex Mono** for figures, JSON, IDs and small labels. Tabular figures where numbers line up.
 
-- **Display serif** with character for headlines and big numerals (for example Instrument Serif, Fraunces
-  or Newsreader Display). Headlines are large (clamp up to about 7rem on desktop), tight, sentence case.
-- **Text grotesk** for body and UI (for example Inter Tight, Geist or IBM Plex Sans).
-- **Mono** for figures taken from filings and for JSON (IBM Plex Mono or JetBrains Mono), tabular numerals.
+## Pictures
 
-Small caps or letterspaced mono labels for section markers ("01 / THE QUESTION"). No pill badges except the
-two that carry meaning: **Measured** and **Illustration**.
+In order of preference:
 
-## Layout
+1. **Report page previews** rendered from our saved copies of the two Form 10-K reports: the page behind a
+   question, with the answer row in the amber highlighter (captions say the highlight is ours).
+2. **Our own screenshots**, such as the n8n workflows.
+3. **Company context** photographs (a Costco warehouse, a wall of running shoes), small, CC0, captioned as context
+   with no implied endorsement.
 
-- A 12-column grid with wide margins. Asymmetry is welcome: a headline spanning 7 columns with a figure
-  hanging off the right edge; a full-bleed photograph; a table that runs the full measure.
-- Sharp corners or a 2px radius. Hairline rules instead of boxed cards. No grids of identical rounded cards.
-- One idea per viewport on the story page. Body copy at most about 60 characters wide. Cut text hard:
-  a sentence and a figure beat a paragraph.
-- Every section has a different composition from the one before it.
+No robots, glowing brains, handshakes, people pointing at screens, or stock pictures that only fill space. If no
+relevant picture fits a slot, the slot stays empty. Pictures are shown as they are, without a colour grade.
 
-## Imagery and 3D
+## 3D and motion
 
-- **Photography** is real and tactile: paper stacks, ledgers, printed tables, a desk lamp, hands turning a
-  page, a reading room, a warehouse aisle or running track only if it helps name the two companies without
-  showing logos. Treated consistently: warm, low-key, slightly desaturated, or duotone ink/paper. No stock
-  photos of robots, glowing brains, handshakes or people pointing at screens.
-- **3D** uses real assets where they exist (CC0 photoscanned props, HDRI lighting, paper textures) lit like
-  a still life: one key light, soft shadows on a surface, shallow depth. The filing pages keep real text
-  from the frozen filings. The model is light and structure, not a robot or brain.
-- 3D must be interactive where that teaches something: drag to turn the filing, click a chunk to read it,
-  click a pipeline stage to inspect it, scrub or replay an animation.
+3D is used only where it explains the pipeline, in a clean studio: a dark floor with a faint measuring grid, white
+pages, one soft neutral key light and a CC0 studio HDRI for reflections.
 
-## Motion
+- **Home hero:** the two reports in a pile, Costco's open at its income statement with the answer row
+  highlighted; chunks lift off the page, become points in an embedding space, the closest points flow into the
+  model node, and a structured answer card comes out. Drag (or the two buttons) to turn it.
+- **Home pipeline:** the same story, step by step as the visitor scrolls, with the real retrieved chunks.
+- **Presentation:** the same objects, changing state with each slide.
 
-- Scroll drives the story; nothing important autoplays out of view. Eased, unhurried, about 400 to 700 ms
-  for interface transitions. Section changes can be cinematic (a page turning, the lamp dimming).
-- Every animation explains: where the answer sits, what retrieval kept and missed, how a score is built.
-- `prefers-reduced-motion`: everything is readable as stills, with the same information.
+Every scene has a static fallback (reduced motion, no WebGL, before it loads), is labelled **Illustration**, and
+pauses off screen. Animations explain or direct attention; loops are slow and quiet.
 
-## Non-negotiables
+## Labels
 
-- Every number comes from `src/data/` (synced from `results/final/`). No invented results. Illustrations
-  are labelled **Illustration**; measured figures **Measured**.
-- E2 (Gemini 4 Argon) is never drawn as an accuracy result: 1 of 24 runs completed, a service-capacity
-  limit.
-- Recorded experiments are labelled as recorded. The only live model call is the chat assistant's AI fallback
-  (CHATBOT.md), which runs after a deterministic layer and is labelled as AI.
-- No private data, emails, spreadsheet links, project ids.
-- Accessibility: contrast AA on both surfaces, keyboard access to every interaction, focus visible, skip
-  link, table fallbacks for charts, captions and transcript for narration.
-- Performance: 3D and photographs lazy-loaded; Lighthouse mobile performance on `/` at least 90,
-  accessibility 100; no layout shift.
-- Existing behaviour and the existing Playwright tests keep working (update selectors only where the
-  markup genuinely changed, never weaken a check).
-- Assets: free and licensed for redistribution in a public repository, recorded in `ASSET_CREDITS.md`.
+Recorded data is labelled **Measured** or **Recorded data**; drawings are **Illustration**. Model answers on the
+site are our recorded runs, never live requests, and the pages say so.

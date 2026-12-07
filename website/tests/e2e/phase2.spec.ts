@@ -163,11 +163,11 @@ test.describe('filing pages on a phone', () => {
   });
 });
 
-test('home: the 1895 statement hangs beside the filing sizes, not behind them', async ({ page }) => {
+test('home: the covers of the two saved reports hang beside the filing sizes, not behind them', async ({ page }) => {
   await page.goto('/');
   await ready(page);
   const section = page.locator('#the-filing');
-  await expect(section.locator('figure figcaption')).toContainText('1895');
+  await expect(section.locator('figure picture')).toHaveAttribute('data-photo', 'report-covers');
   // No photograph is positioned behind the text any more.
   await expect(section.locator('.absolute picture')).toHaveCount(0);
 });

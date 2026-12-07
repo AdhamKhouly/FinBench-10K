@@ -1,15 +1,16 @@
 'use client';
 
-/* The deck's one 3D scene: Costco's filing on a desk under a lamp. The canvas is created once and kept;
+/* The deck's one 3D scene: Costco's annual report in a clean studio. The canvas is created once and kept;
  * each slide that uses it only names a state (SceneKey) and a reveal step, and every value below (camera,
  * the stack, the cut cards, the model's light, the answer form) eases toward that state's target in about
  * half a second. Loaded only through DeskStage with next/dynamic, so three.js is not in the first load.
- * Props, textures and HDRI: CC0 Poly Haven and ambientCG (ASSET_CREDITS.md). Filing text and chunk
- * positions come from src/data through DeckFacts. Units are metres. */
+ * The only file is the CC0 Studio Small 03 HDRI (Poly Haven, ASSET_CREDITS.md); the floor grid, pages and
+ * cards are drawn in code. Report text and chunk positions come from src/data through DeckFacts. The scene
+ * key 'desk' is kept as a name for the opening state. Units are metres. */
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { Environment, StageCanvas, useGLB, useTexture } from '@/components/stage3d/StageCanvas';
+import { Environment, StageCanvas } from '@/components/stage3d/StageCanvas';
 
 export type SceneKey = 'desk' | 'empty' | 'handover' | 'chunks' | 'pipeline';
 export interface SceneFacts {
@@ -24,14 +25,8 @@ export interface SceneFacts {
   answer: { company: string; period: string; value: string; unit: string; basis: string; evidence: string };
 }
 
-const A = {
-  env: '/assets/redesign/hdri/fireplace-256.hdr',
-  table: '/assets/redesign/models/wooden-table.glb',
-  wood: '/assets/redesign/textures/dark-wood-diff-1024.webp',
-  lamp: '/assets/redesign/models/desk-lamp.glb',
-  spectacles: '/assets/redesign/models/round-spectacles.glb',
-  pens: '/assets/redesign/models/stationery-supplies.glb',
-};
+const A = { env: '/assets/3d/studio-small-03-256.hdr' };
+const ACCENT = '#6f9bff';
 
 const PAGE_W = 0.216;
 const PAGE_H = 0.279;
@@ -74,7 +69,8 @@ function fonts() {
     const x = s.getPropertyValue(n).trim();
     return x ? `${x}, ${f}` : f;
   };
-  return { serif: v('--font-fraunces', 'Georgia, serif'), mono: v('--font-plex-mono', 'Menlo, monospace'), sans: v('--font-schibsted', 'system-ui, sans-serif') };
+  const sans = v('--font-instrument', 'system-ui, sans-serif');
+  return { serif: sans, mono: v('--font-plex-mono', 'Menlo, monospace'), sans };
 }
 function makeCanvas(w: number, h: number) {
   const c = document.createElement('canvas');
@@ -92,16 +88,16 @@ function drawStatement(c: HTMLCanvasElement, f: SceneFacts): { y: number; h: num
   const W = c.width;
   const H = c.height;
   const F = fonts();
-  ctx.fillStyle = '#f3eee3';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#14110f';
+  ctx.fillStyle = '#0e1621';
   ctx.textAlign = 'center';
-  ctx.font = `500 44px ${F.serif}`;
+  ctx.font = `600 42px ${F.serif}`;
   ctx.fillText('COSTCO WHOLESALE CORPORATION', W / 2, 130);
-  ctx.font = `400 40px ${F.serif}`;
+  ctx.font = `500 38px ${F.serif}`;
   ctx.fillText(f.heading, W / 2, 190);
   ctx.font = `400 26px ${F.sans}`;
-  ctx.fillStyle = '#5a5246';
+  ctx.fillStyle = '#566270';
   ctx.fillText(f.note, W / 2, 232);
   const L = 80;
   const cols = [600, 790, 960];
@@ -112,7 +108,7 @@ function drawStatement(c: HTMLCanvasElement, f: SceneFacts): { y: number; h: num
     ctx.fillText(a ?? h, cols[i]!, 312);
     ctx.fillText(b ?? '', cols[i]!, 338);
   });
-  ctx.fillStyle = '#14110f';
+  ctx.fillStyle = '#0e1621';
   ctx.fillRect(L, 356, W - 2 * L, 2);
   let y = 410;
   let hit = { y: 0, h: 0 };
@@ -121,7 +117,7 @@ function drawStatement(c: HTMLCanvasElement, f: SceneFacts): { y: number; h: num
     if (r.length === 1) {
       ctx.textAlign = 'left';
       ctx.font = `600 22px ${F.sans}`;
-      ctx.fillStyle = '#5a5246';
+      ctx.fillStyle = '#566270';
       ctx.fillText(r[0]!, L, y + 10);
       y += rowH * 0.85;
       continue;
@@ -129,17 +125,17 @@ function drawStatement(c: HTMLCanvasElement, f: SceneFacts): { y: number; h: num
     if (r[0] === f.target) hit = { y: (y - 20) / H, h: 42 / H };
     ctx.textAlign = 'left';
     ctx.font = `400 28px ${F.sans}`;
-    ctx.fillStyle = '#14110f';
+    ctx.fillStyle = '#0e1621';
     ctx.fillText(r[0]!, L, y + 10);
     ctx.textAlign = 'right';
     ctx.font = `400 28px ${F.mono}`;
     r.slice(1).forEach((v, i) => ctx.fillText(v, cols[i]!, y + 10));
-    ctx.fillStyle = 'rgba(20,17,15,0.14)';
+    ctx.fillStyle = 'rgba(14,22,33,0.12)';
     ctx.fillRect(L, y + 30, W - 2 * L, 1);
     y += rowH;
   }
   // the rest of the page: the prose that continues the statement, drawn as soft lines
-  ctx.fillStyle = 'rgba(20,17,15,0.13)';
+  ctx.fillStyle = 'rgba(14,22,33,0.12)';
   let ry = y + 50;
   let k = 7;
   while (ry < H - 90) {
@@ -166,100 +162,67 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[
 function drawQuestion(c: HTMLCanvasElement, f: SceneFacts) {
   const ctx = c.getContext('2d')!;
   const F = fonts();
-  ctx.fillStyle = '#fbf8f0';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.fillStyle = '#8a5300';
+  ctx.fillStyle = '#2a55c9';
   ctx.font = `500 30px ${F.mono}`;
   ctx.fillText('QUESTION C01', 56, 84);
-  ctx.fillStyle = '#14110f';
-  ctx.font = `400 56px ${F.serif}`;
+  ctx.fillStyle = '#0e1621';
+  ctx.font = `500 54px ${F.serif}`;
   wrap(ctx, f.question, c.width - 112).forEach((l, i) => ctx.fillText(l, 56, 170 + i * 70));
 }
 function drawAnswer(c: HTMLCanvasElement, f: SceneFacts) {
   const ctx = c.getContext('2d')!;
   const F = fonts();
-  ctx.fillStyle = '#fbf8f0';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.fillStyle = '#5a5246';
+  ctx.fillStyle = '#2a55c9';
   ctx.font = `500 30px ${F.mono}`;
   ctx.fillText('ANSWER FORM', 56, 78);
   const rows: [string, string][] = [['company', f.answer.company], ['period', f.answer.period], ['value', f.answer.value], ['unit', f.answer.unit], ['basis', f.answer.basis]];
   rows.forEach(([k, v], i) => {
     const y = 160 + i * 84;
-    ctx.fillStyle = 'rgba(20,17,15,0.15)';
+    ctx.fillStyle = 'rgba(14,22,33,0.12)';
     ctx.fillRect(56, y - 54, c.width - 112, 2);
-    ctx.fillStyle = '#5a5246';
+    ctx.fillStyle = '#566270';
     ctx.font = `400 36px ${F.mono}`;
     ctx.fillText(k, 56, y);
-    ctx.fillStyle = '#14110f';
+    ctx.fillStyle = k === 'value' ? '#2a55c9' : '#0e1621';
     ctx.font = `500 ${k === 'value' ? 52 : 38}px ${F.mono}`;
     ctx.fillText(v, 330, y);
   });
-  ctx.fillStyle = '#5a5246';
+  ctx.fillStyle = '#566270';
   ctx.font = `400 26px ${F.mono}`;
   ctx.fillText('evidence', 56, 600);
-  ctx.fillStyle = '#14110f';
+  ctx.fillStyle = '#0e1621';
   wrap(ctx, f.answer.evidence, c.width - 386).slice(0, 2).forEach((l, i) => ctx.fillText(l, 330, 600 + i * 34));
 }
 
-/* ---------------------------------------------------------------- props */
-function Prop({ url, at, turn = 0, size, by = 'width', tint }: { url: string; at: [number, number]; turn?: number; size: number; by?: 'width' | 'height'; tint?: (m: THREE.MeshStandardMaterial) => void }) {
-  const scene = useGLB(url);
-  const placed = useMemo(() => {
-    if (!scene) return null;
-    scene.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (!m.isMesh) return;
-      m.castShadow = true;
-      m.receiveShadow = true;
-      if (tint) (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => tint(x as THREE.MeshStandardMaterial));
-    });
-    const box = new THREE.Box3().setFromObject(scene);
-    const dim = box.getSize(new THREE.Vector3());
-    const k = size / Math.max(1e-6, by === 'height' ? dim.y : Math.max(dim.x, dim.z));
-    const c = box.getCenter(new THREE.Vector3());
-    return { k, offset: new THREE.Vector3(-c.x * k, -box.min.y * k, -c.z * k) };
-  }, [scene, size, by, tint]);
-  if (!scene || !placed) return null;
+/* ---------------------------------------------------------------- the studio floor */
+/** The night surface with a faint grid, drawn in code. Lambert, so a bright key light leaves no sheen. */
+function Floor() {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = '#10161e';
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillStyle = 'rgba(143,176,255,0.07)';
+    ctx.fillRect(0, 0, 256, 1.5);
+    ctx.fillRect(0, 0, 1.5, 256);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(100, 100);
+    t.anisotropy = 8;
+    return t;
+  }, []);
+  useEffect(() => () => tex.dispose(), [tex]);
   return (
-    <group position={[at[0], 0, at[1]]} rotation-y={turn}>
-      <primitive object={scene} position={placed.offset} scale={placed.k} />
-    </group>
-  );
-}
-function lampTint(m: THREE.MeshStandardMaterial) {
-  if (!m?.isMeshStandardMaterial || m.userData.deckTinted) return;
-  m.userData.deckTinted = true;
-  if (/light/i.test(m.name)) {
-    m.emissive = new THREE.Color('#ffd8a3');
-    m.emissiveIntensity = 2.2;
-    return;
-  }
-  m.color.multiply(new THREE.Color('#3a332b'));
-}
-function Table() {
-  const scene = useGLB(A.table);
-  const map = useTexture(A.wood, { repeat: 2.2, anisotropy: 8 });
-  const placed = useMemo(() => {
-    if (!scene) return null;
-    scene.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (m.isMesh) m.receiveShadow = true;
-    });
-    const box = new THREE.Box3().setFromObject(scene);
-    const dim = box.getSize(new THREE.Vector3());
-    const k = 2.1 / Math.max(dim.x, dim.z);
-    const c = box.getCenter(new THREE.Vector3());
-    return { k, offset: new THREE.Vector3(-c.x * k + 0.25, -box.max.y * k, -c.z * k - 0.05) };
-  }, [scene]);
-  return (
-    <>
-      <mesh rotation-x={-Math.PI / 2} position={[0, -0.0005, 0]} receiveShadow>
-        <planeGeometry args={[5, 5]} />
-        <meshStandardMaterial color={map ? '#ffffff' : '#3a2a1c'} map={map} roughness={0.7} />
-      </mesh>
-      {scene && placed ? <primitive object={scene} position={placed.offset} scale={placed.k} /> : null}
-    </>
+    <mesh rotation-x={-Math.PI / 2} position={[0, -0.0005, 0]} receiveShadow>
+      <planeGeometry args={[5, 5]} />
+      <meshLambertMaterial color="#8a929c" map={tex} />
+    </mesh>
   );
 }
 
@@ -326,13 +289,13 @@ function World({ facts, sceneKey, step, total, active }: { facts: SceneFacts; sc
     return () => { scene.remove(l.target); };
   }, [scene]);
 
-  // Instance colours: paper for every chunk, amber for the ones retrieval returned.
+  // Instance colours: white for every chunk, the accent for the ones retrieval returned.
   useLayoutEffect(() => {
     const m = cards.current;
     if (!m) return;
-    const paper = new THREE.Color('#e9e2d3');
-    const amber = new THREE.Color('#f2a531');
-    for (let i = 0; i < facts.chunks; i++) m.setColorAt(i, litSet.has(i) ? amber : paper);
+    const paper = new THREE.Color('#e9edf2');
+    const lit = new THREE.Color(ACCENT);
+    for (let i = 0; i < facts.chunks; i++) m.setColorAt(i, litSet.has(i) ? lit : paper);
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
   }, [facts.chunks, litSet]);
 
@@ -436,7 +399,7 @@ function World({ facts, sceneKey, step, total, active }: { facts: SceneFacts; sc
       m.instanceMatrix.needsUpdate = true;
     }
 
-    // the model: a column of light
+    // the model: a column of accent light
     if (beam.current) {
       beam.current.visible = c.beam > 0.01;
       beam.current.position.x = c.beamX;
@@ -462,11 +425,11 @@ function World({ facts, sceneKey, step, total, active }: { facts: SceneFacts; sc
 
   return (
     <>
-      <spotLight ref={lamp} position={[-0.2, 0.55, -0.22]} color="#ffd8a3" intensity={1.5} angle={0.62} penumbra={0.85} decay={2} distance={2.4} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-0.0006} shadow-radius={6} />
+      <spotLight ref={lamp} position={[-0.2, 0.55, -0.22]} color="#f4f7fb" intensity={1.5} angle={0.62} penumbra={0.85} decay={2} distance={2.4} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-0.0006} shadow-radius={6} />
       <group ref={stack}>
         <mesh ref={stackBox} castShadow receiveShadow>
           <boxGeometry args={[PAGE_W, STACK, PAGE_H]} />
-          <meshStandardMaterial color="#e6dfd0" roughness={0.95} />
+          <meshStandardMaterial color="#e9edf2" roughness={0.9} />
         </mesh>
         <mesh rotation-x={-Math.PI / 2} position={[0, STACK + 0.0005, 0]} receiveShadow ref={pageMesh}>
           <planeGeometry args={[PAGE_W, PAGE_H]} />
@@ -474,7 +437,7 @@ function World({ facts, sceneKey, step, total, active }: { facts: SceneFacts; sc
         </mesh>
         <mesh ref={mark} rotation-x={-Math.PI / 2} renderOrder={2}>
           <planeGeometry args={[PAGE_W * (1 - 150 / 1024), PAGE_H * (42 / 1323)]} />
-          <meshBasicMaterial color="#f2a531" transparent opacity={0.55} depthWrite={false} blending={THREE.MultiplyBlending} premultipliedAlpha toneMapped={false} />
+          <meshBasicMaterial color="#f5b83d" transparent opacity={0.55} depthWrite={false} blending={THREE.MultiplyBlending} premultipliedAlpha toneMapped={false} />
         </mesh>
       </group>
       <mesh ref={qMesh} rotation-x={-Math.PI / 2} rotation-z={0.06} position={[0.0, 0.0006, 0.02]} castShadow receiveShadow>
@@ -497,11 +460,11 @@ function World({ facts, sceneKey, step, total, active }: { facts: SceneFacts; sc
               side={THREE.DoubleSide}
               uniforms={{ uAmount: { value: 0 }, uTime: { value: 0 } }}
               vertexShader="varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }"
-              fragmentShader="uniform float uAmount; uniform float uTime; varying vec2 vUv; void main(){ float x = 1.0 - abs(vUv.x - 0.5) * 2.0; float core = pow(x, 3.0); float fall = smoothstep(1.0, 0.0, vUv.y) * smoothstep(0.0, 0.08, vUv.y); float flick = 0.9 + 0.1 * sin(uTime * 2.0 + vUv.y * 9.0); gl_FragColor = vec4(vec3(0.95, 0.65, 0.19) * (core * 1.25 + pow(x, 8.0) * 0.8) * fall * flick * uAmount, 1.0); }"
+              fragmentShader="uniform float uAmount; uniform float uTime; varying vec2 vUv; void main(){ float x = 1.0 - abs(vUv.x - 0.5) * 2.0; float core = pow(x, 3.0); float fall = smoothstep(1.0, 0.0, vUv.y) * smoothstep(0.0, 0.08, vUv.y); float flick = 0.9 + 0.1 * sin(uTime * 2.0 + vUv.y * 9.0); gl_FragColor = vec4(vec3(0.44, 0.61, 1.0) * (core * 1.25 + pow(x, 8.0) * 0.8) * fall * flick * uAmount, 1.0); }"
             />
           </mesh>
         ))}
-        <pointLight ref={beamLight} color="#f2a531" intensity={0} distance={0.5} decay={2} position={[0, 0.05, 0]} />
+        <pointLight ref={beamLight} color={ACCENT} intensity={0} distance={0.5} decay={2} position={[0, 0.05, 0]} />
       </group>
       <group ref={card}>
         <mesh rotation-x={-Math.PI / 2} castShadow receiveShadow>
@@ -510,12 +473,9 @@ function World({ facts, sceneKey, step, total, active }: { facts: SceneFacts; sc
         </mesh>
         <mesh ref={tick} rotation-x={-Math.PI / 2} position={[0.085, 0.001, -0.055]}>
           <circleGeometry args={[0.014, 32]} />
-          <meshBasicMaterial color="#63c79a" toneMapped={false} />
+          <meshBasicMaterial color="#3fb883" toneMapped={false} />
         </mesh>
       </group>
-      <Prop url={A.lamp} at={[-0.36, -0.3]} turn={0.9} size={0.62} by="height" tint={lampTint} />
-      <Prop url={A.spectacles} at={[-0.2, 0.14]} turn={0.6} size={0.13} />
-      <Prop url={A.pens} at={[-0.5, -0.06]} turn={0.3} size={0.3} />
     </>
   );
 }
@@ -531,10 +491,10 @@ export default function DeskScene({ facts, sceneKey, step, total, active, onRead
       gl={{ toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.95 }}
       data-testid="deck-3d"
     >
-      <fog attach="fog" args={['#0c0b0a', 1.45, 3.4]} />
-      <Environment url={A.env} intensity={0.07} rotation={1.1} />
-      <hemisphereLight args={['#ffe2bd', '#120e0a', 0.06]} />
-      <Table />
+      <fog attach="fog" args={['#0b0f14', 1.45, 3.4]} />
+      <Environment url={A.env} intensity={0.3} rotation={0.6} />
+      <hemisphereLight args={['#dfe8f5', '#0b0f14', 0.35]} />
+      <Floor />
       <World facts={facts} sceneKey={sceneKey} step={step} total={total} active={active} />
     </StageCanvas>
   );

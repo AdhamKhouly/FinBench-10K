@@ -26,12 +26,11 @@ LEAD, GAP, KEY_GAP, Q_GAP, TAIL = 0.35, 0.45, 0.90, 0.70, 0.60
 
 # A longer pause is placed before sentences that carry a key finding.
 KEY_CUES = [
-    "The answer is printed", "A wrong answer given with confidence", "Somewhere in there", "It didn't make up",
-    "Every single answer was correct", "If the right chunk isn't picked", "Only the context changes",
-    "It asks for a figure Costco doesn't publish", "E4 is what researchers call", "The number alone isn't enough",
-    "Across every run that finished", "But the saving wasn't free", "It didn't guess", "Right numbers, wrong label",
-    "That means retrieval lost", "It tells us nothing about", "We simply can't say", "But let's be honest",
-    "And last,",
+    "The answer is printed", "Only one answers the question", "A wrong pick looks", "Both reports were also published",
+    "That's 104 planned tests", "In each one, we changed only", "The risk is simple", "Because everything is saved",
+    "The number alone isn't enough", "No answer stated a wrong figure", "But it got four of 24 fewer",
+    "It didn't guess", "Right numbers, wrong label", "It says nothing about how good", "Failed attempts were never",
+    "Third, its misses", "So treat these results", "In our tests, yes",
 ]
 
 # Spoken forms used only for the TTS input. Transcripts and captions keep the written form.
@@ -49,10 +48,14 @@ SPOKEN = [
     ("SEC", "S E C"),              # "SEC" alone is read "seck"
     ("Nike", "Nikey"),             # "Nike" alone is read "nyke"
     ("429", "four twenty-nine"),
+    ("401", "four oh one"),
+    ("C03", "C oh three"), ("N02", "N oh two"), ("C04", "C oh four"),
     ("p90", "P ninety"),
     ("E0", "E zero"), ("E1", "E one"), ("E2", "E two"), ("E3", "E three"), ("E4", "E four"),
     ("Xiaoquan", "Shao chuwen"),   # placeholder spelling; the phonemes are replaced below
 ]
+# Slides whose narration is joined into audio/review_sample.mp3 for a quick listening check.
+REVIEW_SAMPLE = [1, 6, 9, 12]
 # Names espeak-ng gets wrong whatever the spelling: replace the phonemes it produced.
 PHONEME_FIX = [
     ("ʃˈaʊ tʃˈuːwən", "ʃjˈaʊ tʃwˈɛn"),   # Xiaoquan, roughly "shyow-chwen"
@@ -168,6 +171,26 @@ def main():
     }
     json.dump(out, open(os.path.join(HERE, "narration_manifest.json"), "w"), indent=2, ensure_ascii=False)
     print("total", total, "s")
+    # Files left over from slides that no longer exist.
+    count = len(DECK["slides"])
+    for d, ext in (("audio", ".mp3"), ("transcripts", ".txt"), ("captions", ".vtt"), ("audio/_work", ".wav"), ("audio/_work", ".tts.txt")):
+        for f in os.listdir(os.path.join(HERE, d)):
+            m = re.fullmatch(r"slide-(\d+)" + re.escape(ext), f)
+            if m and int(m.group(1)) > count:
+                os.remove(os.path.join(HERE, d, f))
+                print("removed stale", d + "/" + f)
+    # A short sample for a listening check: a few slides joined with one second of silence.
+    inputs, filt = [], []
+    for i, n in enumerate(REVIEW_SAMPLE):
+        inputs += ["-i", os.path.join(HERE, "audio", f"slide-{n:02d}.mp3")]
+    k = len(REVIEW_SAMPLE)
+    for i in range(k):
+        filt.append(f"[{i}:a]apad=pad_dur=1[a{i}]" if i < k - 1 else f"[{i}:a]anull[a{i}]")
+    filt.append("".join(f"[a{i}]" for i in range(k)) + f"concat=n={k}:v=0:a=1[out]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filt), "-map", "[out]",
+                    "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "112k",
+                    os.path.join(HERE, "audio", "review_sample.mp3")], check=True)
+    print("review sample: slides", REVIEW_SAMPLE)
 
 
 if __name__ == "__main__":

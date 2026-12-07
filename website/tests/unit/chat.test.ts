@@ -30,31 +30,31 @@ test('recognises the eight questions by id and topic', () => {
 });
 
 test('answers accuracy from metrics.json', () => {
-  const r = ask('How accurate was retrieval?');
+  const r = ask('How accurate was RAG?');
   assert.equal(r?.kind, 'answer');
   const s = m.by_experiment.E3;
   assert.match(r!.text, new RegExp(`${s.n_correct} of ${s.n_completed} correct \\(83\\.3%\\)`));
 });
 
 test('compares retrieval and the full filing with the published reductions', () => {
-  const r = ask('Retrieval vs full filing cost');
+  const r = ask('RAG vs entire report cost');
   assert.equal(r?.topic, 'compare');
   assert.match(r!.text, /95% fewer input tokens/);
-  assert.match(r!.text, /81% less per call/);
+  assert.match(r!.text, /81% lower estimated cost per response/);
 });
 
 test('gives the expected answer for a question', () => {
   const r = ask("What was Costco's total revenue?");
   assert.match(r!.text, /\$303,154 million/);
   const c04 = ask('Costco e-commerce operating income');
-  assert.match(c04!.text, /does not disclose/);
+  assert.match(c04!.text, /does not give this figure/);
 });
 
 test('explains Argon as a capacity problem, not an accuracy result', () => {
   const r = ask('Why did the Argon runs fail?');
   assert.equal(r?.topic, 'argon');
   assert.match(r!.text, /HTTP 429/);
-  assert.match(r!.text, /left out of every accuracy comparison/);
+  assert.match(r!.text, /left E2 out of every accuracy comparison/);
 });
 
 test('refuses investment advice and prompt-injection attempts', () => {
@@ -69,7 +69,7 @@ test('leaves open-ended questions to the language model', () => {
 
 test('every figure in a deterministic answer appears in the fact sheet', () => {
   const facts = factSheet(m);
-  for (const q of ['How accurate was retrieval?', 'Retrieval vs full filing cost', "What was Costco's total revenue?",
+  for (const q of ['How accurate was RAG?', 'RAG vs entire report cost', "What was Costco's total revenue?",
     'Why did the Argon runs fail?', 'Which is cheapest?', 'How fast was each experiment?', 'Nike Greater China revenue']) {
     const r = ask(q);
     assert.ok(r, q);

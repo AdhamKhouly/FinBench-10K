@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.569
+We also hit problems running the tests.
+
+2
+00:00:03.019 --> 00:00:07.093
+E2 was meant to try a larger model, Gemini 4 Argon.
+
+3
+00:00:07.543 --> 00:00:11.085
+Out of 24 tests, only one came back with an answer.
+
+4
+00:00:11.535 --> 00:00:16.719
+The other 23 hit Google's capacity limit, an error with the code 429.
+
+5
+00:00:17.169 --> 00:00:18.790
+That's a limit of the service.
+
+6
+00:00:19.690 --> 00:00:22.058
+It says nothing about how good the model is.
+
+7
+00:00:22.508 --> 00:00:25.068
+So we left E2 out of every comparison.
+
+8
+00:00:25.518 --> 00:00:27.225
+The other problem was ours.
+
+9
+00:00:27.675 --> 00:00:36.613
+Our access token, a kind of short-lived password, kept expiring, and 151 attempts failed with an error called 401.
+
+10
+00:00:37.063 --> 00:00:39.005
+We refreshed it and tried again.
+
+11
+00:00:39.905 --> 00:00:42.913
+Failed attempts were never counted as wrong answers.
+

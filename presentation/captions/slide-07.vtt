@@ -1,62 +1,38 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.462
-That brings us to our research question.
+00:00:00.350 --> 00:00:01.822
+How did we run all of this?
 
 2
-00:00:02.912 --> 00:00:07.371
-Does the way we hand a model a company's 10-K change the answers it gives?
+00:00:02.522 --> 00:00:09.349
+We built it in n8n, a tool where you build automated workflows by connecting boxes on a canvas.
 
 3
-00:00:08.071 --> 00:00:09.436
-We compare four ways.
+00:00:09.799 --> 00:00:11.292
+We used three workflows.
 
 4
-00:00:09.886 --> 00:00:10.931
-Give it nothing.
+00:00:11.742 --> 00:00:13.406
+The first prepares the data.
 
 5
-00:00:11.381 --> 00:00:12.811
-Give it the whole filing.
+00:00:13.856 --> 00:00:20.704
+It checks our saved copies of the reports, cuts them into chunks, and finds the closest ones for each question.
 
 6
-00:00:13.261 --> 00:00:14.946
-Give it retrieved passages.
+00:00:21.154 --> 00:00:22.775
+The second runs the tests.
 
 7
-00:00:15.396 --> 00:00:17.316
-Or give it one hand-picked excerpt.
+00:00:23.225 --> 00:00:34.873
+It sends each question to Gemini through Vertex AI, Google Cloud's AI service, and saves every answer as a row in Google Sheets, with its tokens and response time.
 
 8
-00:00:17.766 --> 00:00:19.323
-And we measure four things.
+00:00:35.323 --> 00:00:37.051
+The third scores those rows.
 
 9
-00:00:19.773 --> 00:00:21.821
-Accuracy: is the answer right?
-
-10
-00:00:22.521 --> 00:00:26.276
-Evidence: can the model quote the lines in the filing that back it up?
-
-11
-00:00:26.976 --> 00:00:27.893
-Then cost.
-
-12
-00:00:28.343 --> 00:00:29.261
-And speed.
-
-13
-00:00:29.711 --> 00:00:31.204
-The model stays the same.
-
-14
-00:00:31.654 --> 00:00:33.211
-The questions stay the same.
-
-15
-00:00:34.111 --> 00:00:35.882
-Only the context changes.
+00:00:37.951 --> 00:00:42.325
+Because everything is saved, we can re-score without asking the model again.
 

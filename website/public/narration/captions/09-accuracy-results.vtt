@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:01.502
+Now the results.
+
+2
+00:00:01.952 --> 00:00:05.067
+Without the report, the model declined every question.
+
+3
+00:00:05.517 --> 00:00:10.935
+It got one in eight right, and that was the question with no answer, where declining was correct.
+
+4
+00:00:11.385 --> 00:00:14.457
+With the entire report, it got all 24 right.
+
+5
+00:00:14.907 --> 00:00:16.827
+With RAG, 20 of 24.
+
+6
+00:00:17.277 --> 00:00:20.200
+And with the hand-picked section, all 24 again.
+
+7
+00:00:20.650 --> 00:00:22.015
+That last one matters.
+
+8
+00:00:22.465 --> 00:00:27.393
+It means the model can answer from a short passage, as long as it's the right passage.
+
+9
+00:00:27.843 --> 00:00:28.867
+One more thing.
+
+10
+00:00:29.767 --> 00:00:31.709
+No answer stated a wrong figure.
+
+11
+00:00:32.159 --> 00:00:38.495
+The four misses were three refusals and one answer with the right numbers but the wrong accounting label.
+

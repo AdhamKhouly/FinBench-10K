@@ -1,46 +1,42 @@
 WEBVTT
 
 1
-00:00:00.350 --> 00:00:02.121
-Accuracy is half the story.
+00:00:00.350 --> 00:00:01.609
+So what did we learn?
 
 2
-00:00:02.571 --> 00:00:04.000
-The other half is cost.
+00:00:02.309 --> 00:00:06.383
+First, the answers came from the report, not from the model's memory.
 
 3
-00:00:04.450 --> 00:00:09.655
-Compared with the whole filing, retrieval sent 95 percent less text to the model.
+00:00:06.833 --> 00:00:08.817
+Without the report it got one in eight.
 
 4
-00:00:10.105 --> 00:00:12.751
-So each question cost about a fifth as much.
+00:00:09.267 --> 00:00:10.483
+With it, every one.
 
 5
-00:00:13.201 --> 00:00:15.846
-That's an estimate, based on published prices.
+00:00:10.933 --> 00:00:15.051
+Second, RAG kept most of the accuracy for about a fifth of the cost.
 
 6
-00:00:16.296 --> 00:00:18.237
-Answers came back faster, too.
+00:00:15.951 --> 00:00:22.969
+Third, its misses came from the search step, because when a person picked the right section, the model got everything right.
 
 7
-00:00:18.687 --> 00:00:23.466
-The chart on the right shows a typical wait, and a slow one, labelled p90.
+00:00:23.419 --> 00:00:26.193
+Fourth, the label matters as much as the number.
 
 8
-00:00:23.916 --> 00:00:27.628
-That just means nine in ten answers came back faster than that.
+00:00:26.643 --> 00:00:31.379
+GAAP versus non-GAAP is exactly where a good-looking answer can still be wrong.
 
 9
-00:00:28.528 --> 00:00:30.149
-But the saving wasn't free.
+00:00:31.829 --> 00:00:35.498
+And finally, running the tests reliably is part of the work.
 
 10
-00:00:30.599 --> 00:00:34.077
-Retrieval missed some answers that the full filing got right.
-
-11
-00:00:34.527 --> 00:00:35.849
-So where did those go?
+00:00:35.948 --> 00:00:38.743
+A capacity limit cost us a whole experiment.
 

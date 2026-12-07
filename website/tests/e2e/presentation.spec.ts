@@ -4,7 +4,7 @@ import { ready, watchErrors } from './helpers';
 
 interface Entry { slide: number; audio: string | null; cues: { text: string }[] }
 const narration = JSON.parse(readFileSync(new URL('../../src/data/narration.json', import.meta.url), 'utf8')) as Entry[];
-const deck = JSON.parse(readFileSync(new URL('../../src/data/deck.json', import.meta.url), 'utf8')) as { slides: { n: number; title: string }[] };
+const deck = JSON.parse(readFileSync(new URL('../../src/data/deck.json', import.meta.url), 'utf8')) as { slides: { n: number; title: string; chapter: string }[] };
 const N = deck.slides.length;
 const hasAudio = narration.length > 0 && narration.every((e) => e.audio);
 
@@ -21,8 +21,15 @@ async function open(page: Page, query = '') {
 }
 
 test.describe('presentation', () => {
-  test('there are slides to show', () => {
+  test('there are slides to show, and every slide has narration, captions and a transcript', () => {
     expect(N).toBeGreaterThan(0);
+    for (const sl of deck.slides) {
+      const e = narration.find((x) => x.slide === sl.n) as (Entry & { transcript?: string }) | undefined;
+      expect(e, `slide ${sl.n} narration entry`).toBeTruthy();
+      expect(e!.cues.length, `slide ${sl.n} captions`).toBeGreaterThan(0);
+      expect((e!.transcript ?? '').length, `slide ${sl.n} transcript`).toBeGreaterThan(0);
+    }
+    expect(narration.length).toBe(N);
   });
 
   test('next, previous, counter, progress and thumbnails', async ({ page }) => {
@@ -41,7 +48,7 @@ test.describe('presentation', () => {
     await page.getByTestId('thumbs').getByRole('button', { name: /^Slide 5 / }).click();
     await expect(stage(page)).toHaveAttribute('data-slide', '5');
     await page.getByRole('navigation', { name: 'Chapters' }).getByRole('button', { name: 'Results' }).click();
-    await expect(stage(page)).toContainText(deck.slides.find((s) => s.n === 12)?.title ?? '');
+    await expect(stage(page)).toContainText(deck.slides.find((s) => s.chapter === 'Results')?.title ?? '');
     expect(errors, errors.join('\n')).toEqual([]);
   });
 

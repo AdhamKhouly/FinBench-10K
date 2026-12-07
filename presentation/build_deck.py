@@ -28,14 +28,20 @@ M = json.load(open(os.path.join(ROOT, "results", "final", "metrics.json"), encod
 OUT = os.path.join(HERE, "FinBench-10K.pptx")
 
 # ---------------------------------------------------------------- identity
-PAPER, CARD, INK, INK2, RULE = "F5F0E6", "FCFAF5", "14213D", "5A6072", "D8D0BF"
-ACCENT, MUTE, MID, SOFT = "B4472B", "A39D8F", "5C6F91", "EBE4D5"
-SERIF, SANS, MONO = "Georgia", "Avenir Next", "Menlo"
+# Cool, restrained neutrals; one blue accent for the AI flow; amber only as a highlighter on report text;
+# green and red only for verdicts, always next to a word or a mark.
+PAPER, CARD, INK, INK2, RULE = "F5F7FA", "FFFFFF", "111827", "4B5563", "D6DCE4"
+ACCENT, MUTE, MID, SOFT = "2952C4", "9AA3AF", "0F7B74", "E9EEF5"
+AMBER, GOOD, BAD = "F2B33D", "1E7A4C", "B3372A"
+DARK_FG2, DARK_RULE, DARK_ACCENT = "AEB8C8", "334155", "8FB0FF"
+SERIF, SANS, MONO = "Avenir Next", "Avenir Next", "Menlo"   # SERIF kept as a name: headings use the sans
 FLASH = ["E0", "E1", "E3", "E4"]
 EXP_COLOR = {"E0": MUTE, "E1": INK, "E3": ACCENT, "E4": MID}
-DATA_SLIDES = {4, 5, 6, 12, 13, 14, 15, 16}
-DARK_SLIDES = {1, 7, 18}
-PUSH_SLIDES = {4, 7, 12, 17}  # first slide of a new chapter
+SLIDE = {sd["id"]: sd for sd in DECK["slides"]}
+DATA_SLIDES = {"accuracy-results", "cost-and-time", "where-rag-missed", "running-problems"}
+DARK_SLIDES = {"can-ai-answer", "conclusion"}
+# first slide of each chapter gets a push transition
+PUSH_SLIDES = {sd["id"] for i, sd in enumerate(DECK["slides"]) if i and sd["chapter"] != DECK["slides"][i - 1]["chapter"]}
 
 P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -54,12 +60,11 @@ def fmt_pct(x):
 
 def check_numbers():
     be = M["by_experiment"]
-    s = {x["n"]: x for x in DECK["slides"]}
-    acc = {x["label"][:2]: x for x in s[12]["visual"]["series"]}
+    acc = {x["label"][:2]: x for x in SLIDE["accuracy-results"]["visual"]["series"]}
     for e in FLASH:
         assert abs(acc[e]["value"] - round(be[e]["accuracy"] * 100, 1)) < 1e-9, ("accuracy", e)
         assert acc[e]["detail"] == f'{be[e]["n_correct"]} of {be[e]["n_completed"]}', ("detail", e)
-    tok, cost, lat = s[13]["visual"]["panels"]
+    tok, cost, lat = SLIDE["cost-and-time"]["visual"]["panels"]
     for row in tok["series"]:
         assert row["value"] == be[row["label"]]["mean_input_tokens"], ("tokens", row)
     for row in cost["series"]:
@@ -68,17 +73,43 @@ def check_numbers():
         b = be[row["label"]]
         assert abs(row["value"] - round(b["latency_median_ms"] / 1000, 1)) < 1e-9, ("median", row)
         assert abs(row["p90"] - round(b["latency_p90_ms"] / 1000, 1)) < 1e-9, ("p90", row)
-    for row in s[14]["visual"]["rows"]:
+    for row in SLIDE["where-rag-missed"]["visual"]["rows"]:
         q = row[0].split()[0]
         for e, cell in zip(FLASH, row[1:]):
             b = M["by_experiment_question"][e][q]
             assert cell == f'{b["n_correct"]}/{b["n_completed"]}', ("grid", q, e)
+    cn = M["counts"]
     assert be["E2"]["n_completed"] == 1 and be["E2"]["n_planned"] == 24
-    assert M["counts"]["planned_runs"] == 104 and M["counts"]["completed_flash_runs"] == 80
+    assert cn["planned_runs"] == 104 and cn["completed_flash_runs"] == 80 and cn["completed_runs"] == 81
+    assert cn["questions"] == 8 and cn["companies"] == 2
+    tm = SLIDE["what-we-measured"]["visual"]["test_math"]
+    assert tm["total"] == cn["planned_runs"] == sum(p["value"] for p in tm["parts"])
+    assert [r[0] for r in SLIDE["what-we-measured"]["visual"]["rows"]] == list(M["questions"].keys())
+    assert [k for k, q in M["questions"].items() if not q["answerable"]] == SLIDE["what-we-measured"]["visual"]["highlight_rows"]
+    pe = cn["planned_by_experiment"]
+    for card in SLIDE["five-experiments"]["visual"]["cards"]:
+        assert card["stat"] == f'{pe[card["id"]]} tests', ("planned", card)
     c = M["comparisons"]
     assert fmt_pct(c["e3_vs_e1_input_token_reduction"]) == "95" and fmt_pct(c["e3_vs_e1_cost_per_call_reduction"]) == "81"
-    assert fmt_pct(c["e4_vs_e1_input_token_reduction"]) == "97.6"
+    assert fmt_pct(c["e3_vs_e1_median_latency_reduction"]) == "35.1"
     assert sum(be[e]["confident_error_rate"] for e in FLASH) == 0
+    assert be["E3"]["outcomes"].get("FALSE_ABSTAIN") == 3 and be["E3"]["outcomes"].get("PARTIAL") == 1
+    rel = M["reliability"]
+    assert rel["E2"]["final_error_of_unresolved_runs"] == {"HTTP 429": 23}
+    assert sum(r["attempts_by_result"].get("HTTP 401", 0) for r in rel.values()) == 151
+    assert M["pricing"]["judge_calls"] == 18 and round(M["pricing"]["benchmark_est_cost_total_usd"], 2) == 1.34
+    r1 = M["retrieval"]["C01"]
+    assert r1["top_k"] == 8 and r1["chunk_size"] == 1000 and r1["chunks_indexed"] == "costco:281; nike:504"
+    assert M["answer_key_status"].startswith("PENDING_VERIFICATION")
+    nk = SLIDE["why-reports-are-hard"]["visual"]["nike"]
+    ebit = M["questions"]["N01"]["expected"][0]
+    assert ebit["label"] == "EBIT" and nk["stat"] == f'${ebit["value"]:,} M' and ebit["basis"] == "non_GAAP"
+    man = json.load(open(os.path.join(ROOT, "frozen", "MANIFEST.json"), encoding="utf-8"))["filings"]
+    for f, src in zip(SLIDE["our-data"]["visual"]["filings"], man):
+        assert f["company"].split()[0].upper().rstrip(",") in src["company"].upper(), (f["company"], src["company"])
+        assert f'~{round(src["text"]["approx_tokens_chars_div_4"], -3):,} tokens' == f["tokens"], ("tokens", f["company"])
+        assert f'~{round(src["text"]["chars"], -3):,} characters' == f["characters"], ("chars", f["company"])
+        assert src["period_end"] == {"30 August 2026": "2026-08-30", "31 May 2026": "2026-05-31"}[f["fiscal_year_end"]]
 
 
 # ---------------------------------------------------------------- drawing helpers
@@ -88,7 +119,7 @@ class Ctx:
     def __init__(self, slide, dark):
         self.s, self.dark, self.groups = slide, dark, []
         self.fg = PAPER if dark else INK
-        self.fg2 = "B9C0D0" if dark else INK2
+        self.fg2 = DARK_FG2 if dark else INK2
 
     def reveal(self, *shapes):
         g = [x for x in shapes if x is not None]
@@ -185,13 +216,13 @@ def line(c, x1, y1, x2, y2, color=RULE, lw=1.0, arrow=False):
 
 def header(c, sd):
     text(c, 0.7, 0.52, 9, 0.3, sd["kicker"].upper(), size=11.5, color=ACCENT, bold=True, spc=160, name="Kicker")
-    text(c, 0.7, 0.88, 11.9, 1.35, sd["title"], font=SERIF, size=30, spacing=1.04, name="Title")
+    text(c, 0.7, 0.86, 11.9, 1.35, sd["title"], font=SANS, size=28, bold=True, spacing=1.02, name="Title")
 
 
 def footer(c, sd):
     n = sd["n"]
-    line(c, 0.7, 6.86, 12.63, 6.86, color=("31405F" if c.dark else RULE), lw=0.75)
-    if n in DATA_SLIDES:
+    line(c, 0.7, 6.86, 12.63, 6.86, color=(DARK_RULE if c.dark else RULE), lw=0.75)
+    if sd["id"] in DATA_SLIDES:
         text(c, 0.7, 6.97, 8.6, 0.25, DECK["source_line"], size=9, color=c.fg2, name="Source")
     else:
         text(c, 0.7, 6.97, 8.6, 0.25, f'FinBench-10K  ·  {sd["chapter"]}', size=9, color=c.fg2, name="Footer")
@@ -331,326 +362,281 @@ def table(c, x, y, w, col_w, rows, header_row, row_h=0.42, size=13, hi_rows=(), 
     return gf
 
 
-# ---------------------------------------------------------------- slide builders
+# ---------------------------------------------------------------- slide builders (one per visual.type)
+PLAIN = {x["label"][:2]: x["label"][3:] for x in SLIDE["accuracy-results"]["visual"]["series"]}
+
+
+def mark(c, x, y, good, size=15):
+    """A verdict mark that does not rely on colour: a tick or a cross, in green or red."""
+    return text(c, x, y, 0.35, 0.35, "✓" if good else "✕", font=SANS, bold=True, size=size, color=(GOOD if good else BAD))
+
+
 def s_title(c, sd):
     v = sd["visual"]
-    text(c, 0.7, 0.55, 8, 0.3, "FINBENCH-10K", size=12, color="E0A08C", bold=True, spc=200, name="Kicker")
-    text(c, 0.7, 0.9, 8, 0.4, sd["title"], font=SERIF, size=20, color="B9C0D0", italic=True, name="Title")
-    q = text(c, 0.7, 1.75, 11.6, 1.9, "“" + v["question"] + "”", font=SERIF, size=46, spacing=1.05, name="Question")
-    a1 = text(c, 0.7, 3.95, 7, 0.9, v["answer"], font=SANS, bold=True, size=46, color="E8876B", name="Answer")
-    a2 = text(c, 0.72, 4.9, 9, 0.3, v["answer_source"], size=13, color=c.fg2, name="Answer source")
-    line(c, 0.7, 5.65, 12.63, 5.65, color="31405F", lw=0.75)
-    text(c, 0.7, 5.82, 7.6, 0.75, ["  ·  ".join(v["team"])], size=13.5, color=PAPER, name="Team")
-    text(c, 0.7, 6.2, 9, 0.5, f'{v["course"]}  ·  {v["school"]}  ·  {v["date"]}', size=11.5, color=c.fg2,
+    text(c, 0.7, 0.6, 9, 0.3, sd["kicker"].upper(), size=11.5, color=DARK_ACCENT, bold=True, spc=180, name="Kicker")
+    text(c, 0.7, 0.98, 11.9, 1.2, sd["title"], font=SANS, size=40, bold=True, spacing=1.0, name="Title")
+    text(c, 0.7, 2.0, 11.6, 0.8, sd["body"], size=15.5, color=DARK_FG2, after=2, name="Body")
+    box(c, 0.7, 3.0, 11.93, 1.5, fill="1C2638", line=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(c, 1.0, 3.18, 9, 0.3, "A QUESTION WE ASKED", size=10.5, bold=True, spc=160, color=DARK_FG2)
+    text(c, 1.0, 3.5, 11.3, 0.8, "“" + v["question"] + "”", font=SANS, size=27, color=PAPER, name="Question")
+    a1 = text(c, 0.7, 4.75, 7, 0.7, v["answer"], font=SANS, bold=True, size=36, color=AMBER, name="Answer")
+    a2 = text(c, 0.72, 5.42, 11, 0.3, "Printed in " + v["answer_source"] + ".", size=12.5, color=DARK_FG2, name="Answer source")
+    line(c, 0.7, 5.9, 12.63, 5.9, color=DARK_RULE, lw=0.75)
+    text(c, 0.7, 6.02, 11.9, 0.3, "  ·  ".join(v["team"]), size=13, color=PAPER, name="Team")
+    text(c, 0.7, 6.38, 11.9, 0.3, f'{v["course"]}  ·  {v["school"]}  ·  {v["date"]}', size=11, color=c.fg2,
          name="Course")
     c.reveal(a1, a2)
 
 
-def s_why(c, sd):
+def s_hard(c, sd):
     header(c, sd)
     v = sd["visual"]
-    body_lines(c, sd, 0.7, 2.2, 11.5, size=17, gap=4)
-    w, gap, y, h = 3.78, 0.29, 3.35, 2.75
-    for i, card in enumerate(v["cards"]):
-        x = 0.7 + i * (w + gap)
+    co, nk = v["costco"], v["nike"]
+    text(c, 0.7, 2.2, 7.3, 0.3, co["title"].upper(), size=10.5, bold=True, spc=120, color=INK2)
+    for i, card in enumerate(co["cards"]):
+        y = 2.58 + i * 1.18
         good = card.get("tone") == "good"
-        b = box(c, x, y, w, h, fill=CARD, line=(ACCENT if good else RULE), lw=(1.75 if good else 0.75))
-        bar = box(c, x, y, w, 0.09, fill=(ACCENT if good else MUTE), line=None)
-        t1 = text(c, x + 0.3, y + 0.35, w - 0.6, 0.3, card["title"].upper(), size=11.5, bold=True, spc=120,
-                  color=(ACCENT if good else INK2))
-        t2 = text(c, x + 0.3, y + 0.8, w - 0.6, 0.75, card["stat"], font=SANS, bold=True, size=33)
-        t3 = text(c, x + 0.3, y + 1.7, w - 0.6, 0.9, card["lines"], size=14.5, color=INK2, after=3)
+        b = box(c, 0.7, y, 7.3, 1.04, fill=CARD, line=(GOOD if good else RULE), lw=(1.5 if good else 0.75))
+        m = mark(c, 0.92, y + 0.17, good, size=17)
+        t1 = text(c, 1.35, y + 0.15, 3.3, 0.35, card["title"], size=16, bold=True)
+        t2 = text(c, 1.35, y + 0.5, 3.6, 0.5, card["lines"], size=11, color=INK2, spacing=1.05)
+        t3 = text(c, 4.9, y + 0.2, 2.9, 0.6, card["stat"], font=SANS, bold=True, size=26, align="r",
+                  color=(GOOD if good else INK), anchor="m")
         if i:
-            c.reveal(b, bar, t1, t2, t3)
-    text(c, 0.7, 6.3, 11, 0.3, v["note"], size=11, color=INK2)
+            c.reveal(b, m, t1, t2, t3)
+    x, w = 8.4, 4.23
+    g = [text(c, x, 2.2, w, 0.3, nk["title"].upper(), size=10.5, bold=True, spc=120, color=INK2)]
+    g.append(box(c, x, 2.58, w, 1.12, fill=SOFT, line=None))
+    g.append(text(c, x + 0.25, 2.68, w - 0.5, 0.25, "THE QUESTION ASKS FOR", size=9.5, bold=True, spc=100, color=INK2))
+    g.append(mark(c, x + 0.25, 2.98, False, size=17))
+    g.append(text(c, x + 0.65, 2.98, w - 0.9, 0.35, nk["asked"], size=17, bold=True))
+    g.append(text(c, x + 0.65, 3.33, w - 0.9, 0.3, nk["asked_note"], size=11, color=INK2))
+    g.append(line(c, x + w / 2, 3.74, x + w / 2, 4.04, color=INK2, lw=1.25, arrow=True))
+    g.append(box(c, x, 4.08, w, 1.62, fill=CARD, line=ACCENT, lw=1.25))
+    g.append(text(c, x + 0.25, 4.18, w - 0.5, 0.25, "THE REPORT HAS INSTEAD", size=9.5, bold=True, spc=100, color=ACCENT))
+    g.append(text(c, x + 0.25, 4.45, 1.6, 0.5, nk["found"], size=24, bold=True))
+    g.append(text(c, x + 1.7, 4.47, w - 1.95, 0.5, nk["stat"], size=24, bold=True, align="r"))
+    g.append(text(c, x + 0.25, 4.98, w - 0.5, 0.3, nk["found_long"], size=11.5, color=INK2))
+    g.append(text(c, x + 0.25, 5.27, w - 0.5, 0.3, nk["basis"], size=11.5, bold=True, color=ACCENT))
+    g.append(text(c, x, 5.82, w, 0.6, nk["good_answer"], size=11.5, color=INK, spacing=1.08))
+    c.reveal(*g)
+    text(c, 0.7, 6.42, 7.3, 0.3, v["note"], size=10.5, color=INK2)
 
 
 def s_document(c, sd):
     header(c, sd)
     v = sd["visual"]
-    # the "page"
-    px, py, pw, ph = 0.7, 2.45, 3.6, 4.15
+    px, py, pw, ph = 0.7, 2.4, 3.6, 4.2
     box(c, px + 0.1, py + 0.1, pw, ph, fill=SOFT, line=None)
     box(c, px, py, pw, ph, fill="FFFFFF", line=RULE)
     text(c, px + 0.3, py + 0.22, pw - 0.6, 0.3, v["document"].upper(), size=11, bold=True, spc=160, color=INK)
     text(c, px + 0.3, py + 0.5, pw - 0.6, 0.45, v["what"], size=9.5, color=INK2)
     import random
     rnd = random.Random(7)
-    yy = py + 1.08
-    k = 0
+    yy, k = py + 1.08, 0
     while yy < py + ph - 0.25:
-        if 13 <= k <= 14:
-            yy += 0.155
-            k += 1
-            continue
-        box(c, px + 0.3, yy, (pw - 0.6) * rnd.uniform(0.62, 1.0), 0.055, fill="E3DED2", line=None)
+        if k not in (13, 14):
+            box(c, px + 0.3, yy, (pw - 0.6) * rnd.uniform(0.62, 1.0), 0.055, fill="DDE2E9", line=None)
         yy += 0.155
         k += 1
     ny = py + 1.08 + 13 * 0.155 - 0.07
-    nb = box(c, px - 0.12, ny, 5.05, 0.42, fill=ACCENT, line=None, name="Needle")
-    nt = text(c, px + 0.02, ny, 4.9, 0.42, v["needle"], font=MONO, size=11.5, color="FFFFFF", anchor="m")
-    nl = text(c, px + 5.05, ny + 0.02, 6.5, 0.4, "← " + v["needle_label"], size=12.5, color=ACCENT, bold=True, anchor="m")
-    # right column
+    nb = box(c, px - 0.12, ny, 5.05, 0.42, fill=AMBER, line=None, name="Needle")
+    nt = text(c, px + 0.02, ny, 4.9, 0.42, v["needle"], font=MONO, size=11.5, color=INK, anchor="m")
+    nl = text(c, px + 5.05, ny + 0.02, 6.6, 0.4, "← " + v["needle_label"], size=12.5, color=INK, bold=True, anchor="m")
     rx = 5.75
-    body_lines(c, sd, rx, 2.4, 6.85, size=15, gap=5)
+    body_lines(c, sd, rx, 2.35, 6.85, size=14.5, gap=5)
     mx = 95000.0
     groups = []
     for i, f in enumerate(v["filings"]):
-        y = 3.68 + i * 0.85
+        y = 3.72 + i * 0.84
         tokens = float(f["tokens"].replace("~", "").replace(",", "").split()[0])
-        t = text(c, rx, y, 6.8, 0.3, [[(f["company"], {"bold": True}),
-                                        (f"   fiscal year ended {f['fiscal_year_end']}", {"color": INK2, "size": 11.5})]],
-                 size=14)
-        b = box(c, rx, y + 0.36, 6.85 * tokens / mx * 0.5, 0.3, fill=(INK if i else MID), line=None)
-        l = text(c, rx + 6.85 * tokens / mx * 0.5 + 0.15, y + 0.33, 4.2, 0.36,
-                 [[(f["tokens"], {"bold": True}), ("  ·  " + f["characters"], {"color": INK2})]], size=13, anchor="m")
+        t = text(c, rx, y, 6.85, 0.3, [[(f["company"], {"bold": True}), (f'  ·  {f["kind"]}', {}),
+                                        (f'   year ended {f["fiscal_year_end"]}, filed {f["filed"]}',
+                                         {"color": INK2, "size": 10.5})]], size=13.5)
+        bw = 6.85 * tokens / mx * 0.48
+        b = box(c, rx, y + 0.36, bw, 0.28, fill=(INK if i else ACCENT), line=None)
+        l = text(c, rx + bw + 0.15, y + 0.33, 4.4, 0.34,
+                 [[(f["tokens"], {"bold": True}), ("  ·  " + f["characters"], {"color": INK2})]], size=12.5, anchor="m")
         groups.append([t, b, l])
+    tn = text(c, rx, 6.2, 6.85, 0.4, v["token_note"], size=11, color=INK2)
     c.reveal(*groups[0])
-    c.reveal(*groups[1])
+    c.reveal(*groups[1], tn)
     c.reveal(nb, nt, nl)
 
 
-def s_bignumber(c, sd):
+def s_questions(c, sd):
     header(c, sd)
     v = sd["visual"]
-    n = sd["n"]
-    big = v["value"]
-    size = 150 if len(big) <= 2 else 84
-    num = text(c, 0.7, 2.45 if size == 150 else 2.75, 5.6, 2.5, big, font=SANS, bold=True, size=size * 0.9, color=ACCENT,
-               spacing=0.95, name="Big number")
-    lab = text(c, 0.72, 4.75 if size == 150 else 4.25, 4.9, 0.8, v["label"], size=17, color=INK, spacing=1.1)
-    rx, rw = 6.4, 6.23
-    extra = []
-    y = 2.5
-    quote = None
-    if v.get("quote"):
-        qb = box(c, rx, y, rw, 1.7, fill=CARD, line=RULE)
-        qbar = box(c, rx, y, 0.07, 1.7, fill=INK, line=None)
-        qt = text(c, rx + 0.35, y + 0.2, rw - 0.65, 1.05, "“" + v["quote"] + "”", font=SERIF, size=14.5,
-                  italic=True, spacing=1.15)
-        qs = text(c, rx + 0.35, y + 1.33, rw - 0.65, 0.3, v["quote_source"].upper(), size=9.5, color=INK2, bold=True,
-                  spc=100)
-        quote = [qb, qbar, qt, qs]
-        y += 1.95
-    if v.get("grid"):
-        g = v["grid"]
-        gs = []
-        for i in range(g["total"]):
-            r_, col = divmod(i, 12)
-            done = i < g["completed"]
-            gs.append(box(c, rx + col * 0.5, y + r_ * 0.5, 0.4, 0.4, fill=(ACCENT if done else None),
-                          line=(ACCENT if done else MUTE), lw=1))
-        gl = text(c, rx, y + 1.02, rw, 0.3, "Each square is one planned run. Filled: returned an answer.", size=11.5,
-                  color=INK2)
-        extra = gs + [gl]
-        y += 1.55
-    sts = v.get("stats", [])
-    sw = rw / max(len(sts), 1)
-    stat_shapes = []
-    for i, st in enumerate(sts):
-        stat_shapes += stat(c, rx + i * sw, y, sw - 0.25, st["value"], st["label"], vsize=(26 if len(sts) == 3 else 30))
-    cav = None
-    if v.get("caveat"):
-        cav = text(c, rx, y + 1.45, rw, 0.4, v["caveat"], font=SERIF, size=15, italic=True, color=ACCENT)
-    bl = body_lines(c, sd, 0.72, 5.45, 5.2, size=14, gap=4, color=INK2)
-    if n in (4, 5):
-        c.reveal(num, lab, bl)
-        c.reveal(*stat_shapes)
-    elif n == 15:
-        c.reveal(*stat_shapes)
-        c.reveal(cav, bl)
-    else:
-        c.reveal(*stat_shapes)
-        c.reveal(cav)
-
-
-def s_chunks(c, sd):
-    header(c, sd)
-    v = sd["visual"]
-    gx, gy, cw, chh, g = 0.7, 2.75, 0.52, 0.36, 0.08
-    sel = {3, 8, 14, 17, 21, 26, 32, 37}
-    text(c, gx, 2.35, 6.2, 0.3, "THE FILING, CUT INTO CHUNKS", size=10.5, bold=True, spc=120, color=INK2)
-    hi = []
-    for i in range(v["total_chunks_shown"]):
-        r_, col = divmod(i, 10)
-        b = box(c, gx + col * (cw + g), gy + r_ * (chh + g), cw, chh, fill="FFFFFF", line=RULE)
-        if i in sel:
-            hi.append(box(c, gx + col * (cw + g), gy + r_ * (chh + g), cw, chh, fill=ACCENT, line=ACCENT))
-    text(c, gx, gy + 4 * (chh + g) + 0.02, 6.0, 0.3, "40 shown for illustration. Costco's filing has 281, Nike's 504.",
-         size=11, color=INK2)
-    a1 = line(c, 6.85, 3.6, 7.6, 3.6, color=INK, lw=1.5, arrow=True)
-    t8 = text(c, 7.8, 2.35, 2.4, 0.3, "8 CLOSEST IN MEANING", size=10.5, bold=True, spc=120, color=ACCENT)
-    top = []
-    for i in range(8):
-        r_, col = divmod(i, 2)
-        top.append(box(c, 7.8 + col * 0.95, gy + r_ * (chh + g), 0.87, chh, fill=ACCENT, line=ACCENT))
-    a2 = line(c, 9.85, 3.6, 10.6, 3.6, color=INK, lw=1.5, arrow=True)
-    mb = box(c, 10.8, 2.95, 1.83, 1.3, fill=INK, line=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-    mt = text(c, 10.8, 2.95, 1.83, 1.3, ["Model", [("sees only these", {"size": 10.5, "color": "B9C0D0"})]], size=17,
-              color=PAPER, align="c", anchor="m", bold=True)
-    sw = 2.9
-    steps = []
-    for i, st in enumerate(v["steps"]):
-        x = 0.7 + i * (sw + 0.11)
-        ln = line(c, x, 4.98, x + sw - 0.15, 4.98, color=(ACCENT if i == 2 else INK), lw=1.5)
-        a = text(c, x, 5.08, sw - 0.2, 0.3, st["label"], font=SERIF, size=18)
-        b = text(c, x, 5.48, sw - 0.3, 0.7, st["detail"], size=12.5, color=INK2, spacing=1.1)
-        steps.append([ln, a, b])
-    stt = text(c, 0.7, 6.32, 11.9, 0.4,
-               [[(v["stat"]["value"], {"bold": True, "color": ACCENT}), ("  " + v["stat"]["label"] + ".  ", {}),
-                 (v["note"], {"color": INK2, "size": 11})]], size=13)
-    c.reveal(*hi, *steps[1])
-    c.reveal(a1, t8, *top, *steps[2])
-    c.reveal(a2, mb, mt, *steps[3], stt)
-
-
-def s_quote(c, sd):
-    v = sd["visual"]
-    text(c, 0.7, 0.55, 9, 0.3, sd["title"].upper(), size=12, color="E0A08C", bold=True, spc=200, name="Title")
-    q = v["quote"]
-    runs, rest = [], q
-    for em in v["emphasis"]:
-        pre, rest = rest.split(em, 1)
-        runs += [(pre, {}), (em, {"color": "E8876B"})]
-    runs.append((rest, {}))
-    text(c, 0.7, 1.35, 11.9, 3.7, [runs], font=SERIF, size=32, spacing=1.16, name="Research question")
-    line(c, 0.7, 5.35, 12.63, 5.35, color="31405F", lw=0.75)
-    text(c, 0.7, 5.55, 3, 0.3, "WHAT WE MEASURE", size=10.5, color=c.fg2, bold=True, spc=160)
-    ms = []
-    for i, m_ in enumerate(v["measures"]):
-        ms.append(text(c, 0.7 + i * 2.6, 5.85, 2.5, 0.5, m_, font=SERIF, size=24, color=PAPER))
-    for i, note in enumerate(v.get("measure_notes", [])):  # optional one-line plain-words gloss per measure
-        ms.append(text(c, 0.7 + i * 2.6, 6.38, 2.5, 0.3, note, size=11, color=c.fg2))
-    c.reveal(*ms)
-
-
-def s_benchmark(c, sd):
-    header(c, sd)
-    v = sd["visual"]
-    y = 2.45
-    sts = []
-    for st in v["stats"]:
-        sts.append(stat(c, 0.7, y, 3.2, st["value"], st["label"], vsize=44, vcolor=ACCENT, lsize=13))
-        y += 1.38
     hi = [i for i, r in enumerate(v["rows"]) if r[0] in v["highlight_rows"]]
-    tb = table(c, 4.3, 2.4, 8.33, [0.85, 5.6, 1.88], v["rows"], v["columns"], row_h=0.385, size=12.5, hi_rows=hi)
-    note = text(c, 4.3, 5.98, 8.3, 0.75, sd["body"], size=12.5, color=INK2, after=2)
-    c.reveal(tb, note)
-    c.reveal(*sts[2])
+    tb = table(c, 0.7, 2.2, 8.1, [0.75, 4.25, 3.1], v["rows"], v["columns"], row_h=0.41, size=12, hi_rows=hi)
+    text(c, 0.7, 6.0, 8.1, 0.7, sd["body"], size=11.5, color=INK2, after=2)
+    tm = v["test_math"]
+    rx, rw = 9.3, 3.33
+    s0 = stat(c, rx, 2.2, rw, "8", "different questions", vsize=40, vcolor=INK, lsize=12.5)
+    g = list(s0)
+    y = 3.45
+    for p_ in tm["parts"]:
+        g.append(text(c, rx, y, rw, 0.3, p_["label"], size=11.5, color=INK2, spacing=1.05))
+        g.append(text(c, rx, y + 0.42, rw, 0.32, f'{p_["calc"]} = {p_["value"]}', font=MONO, size=14, bold=True))
+        y += 0.95
+    g.append(line(c, rx, y + 0.02, rx + rw, y + 0.02, color=INK, lw=1.25))
+    g += stat(c, rx, y + 0.12, rw, str(tm["total"]), tm["label"] + ": repeats, not new questions", vsize=40,
+              vcolor=ACCENT, lsize=12.5)
+    c.reveal(*g)
 
 
 def s_experiments(c, sd):
     header(c, sd)
     v = sd["visual"]
-    body_lines(c, sd, 0.7, 2.15, 11.5, size=16, gap=3)
-    w, g, y, h = 2.2, 0.23, 3.3, 2.75
+    body_lines(c, sd, 0.7, 2.1, 11.9, size=14.5, gap=3)
+    w, g, y, h = 2.2, 0.23, 3.25, 2.85
     for i, card in enumerate(v["cards"]):
         x = 0.7 + i * (w + g)
         big = card["id"] == "E2"
         b = box(c, x, y, w, h, fill=(PAPER if big else CARD), line=(INK2 if big else RULE), lw=1, dash=big)
-        t0 = text(c, x + 0.22, y + 0.2, 1.2, 0.6, card["id"], font=SANS, bold=True, size=30, color=EXP_COLOR.get(card["id"], INK2))
-        t1 = text(c, x + 0.22, y + 0.98, w - 0.4, 0.62, card["title"], size=14.5, bold=True, spacing=1.05)
-        t2 = text(c, x + 0.22, y + 1.6, w - 0.4, 0.6, card["lines"], size=12, color=INK2, spacing=1.08)
-        ln = line(c, x + 0.22, y + 2.18, x + w - 0.22, y + 2.18, color=RULE)
-        t3 = text(c, x + 0.22, y + 2.27, w - 0.4, 0.3,
+        t0 = text(c, x + 0.22, y + 0.18, 1.2, 0.55, card["id"], font=MONO, bold=True, size=24,
+                  color=EXP_COLOR.get(card["id"], INK2))
+        t1 = text(c, x + 0.22, y + 0.8, w - 0.4, 0.62, card["title"], size=14, bold=True, spacing=1.03)
+        t2 = text(c, x + 0.22, y + 1.45, w - 0.4, 0.75, card["lines"], size=11.5, color=INK2, spacing=1.06, after=2)
+        ln = line(c, x + 0.22, y + 2.3, x + w - 0.22, y + 2.3, color=RULE)
+        t3 = text(c, x + 0.22, y + 2.4, w - 0.4, 0.3,
                   [[(card["model"], {"bold": big, "color": (INK if big else INK2)}),
-                    ("  ·  " + card["stat"], {"color": INK2})]], size=10)
+                    ("  ·  " + card["stat"], {"color": INK2})]], size=9.5)
         if i:
             c.reveal(b, t0, t1, t2, ln, t3)
-    text(c, 0.7, 6.3, 11, 0.3, v["note"], size=11, color=INK2)
+    text(c, 0.7, 6.35, 11, 0.3, v["note"], size=10.5, color=INK2)
+
+
+def s_chunks(c, sd):
+    header(c, sd)
+    v = sd["visual"]
+    gx, gy, cw, chh, g = 0.7, 2.7, 0.52, 0.34, 0.08
+    sel = {3, 8, 14, 17, 21, 26, 32, 37}
+    text(c, gx, 2.3, 6.2, 0.3, "THE REPORT, CUT INTO CHUNKS", size=10.5, bold=True, spc=120, color=INK2)
+    hi = []
+    for i in range(v["total_chunks_shown"]):
+        r_, col = divmod(i, 10)
+        box(c, gx + col * (cw + g), gy + r_ * (chh + g), cw, chh, fill="FFFFFF", line=RULE)
+        if i in sel:
+            hi.append(box(c, gx + col * (cw + g), gy + r_ * (chh + g), cw, chh, fill=ACCENT, line=ACCENT))
+    text(c, gx, gy + 4 * (chh + g) + 0.02, 6.0, 0.3, "40 shown for illustration. Costco's report has 281, Nike's 504.",
+         size=10.5, color=INK2)
+    a1 = line(c, 6.85, 3.5, 7.6, 3.5, color=INK, lw=1.5, arrow=True)
+    t8 = text(c, 7.8, 2.3, 2.4, 0.3, "8 CLOSEST IN MEANING", size=10.5, bold=True, spc=120, color=ACCENT)
+    top = []
+    for i in range(8):
+        r_, col = divmod(i, 2)
+        top.append(box(c, 7.8 + col * 0.95, gy + r_ * (chh + g), 0.87, chh, fill=ACCENT, line=ACCENT))
+    a2 = line(c, 9.85, 3.5, 10.6, 3.5, color=INK, lw=1.5, arrow=True)
+    mb = box(c, 10.8, 2.85, 1.83, 1.3, fill=INK, line=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    mt = text(c, 10.8, 2.85, 1.83, 1.3, ["The AI", [("sees only these", {"size": 10.5, "color": DARK_FG2})]], size=17,
+              color=PAPER, align="c", anchor="m", bold=True)
+    sw = 2.9
+    steps = []
+    for i, st in enumerate(v["steps"]):
+        x = 0.7 + i * (sw + 0.11)
+        ln = line(c, x, 4.72, x + sw - 0.15, 4.72, color=(ACCENT if i == 2 else INK), lw=1.5)
+        a = text(c, x, 4.8, sw - 0.2, 0.3, st["label"], size=15, bold=True)
+        b = text(c, x, 5.15, sw - 0.3, 0.7, st["detail"], size=11.5, color=INK2, spacing=1.06)
+        steps.append([ln, a, b])
+    rk = v["risk"]
+    rb = box(c, 0.7, 5.92, 11.93, 0.52, fill=SOFT, line=None)
+    rbar = box(c, 0.7, 5.92, 0.06, 0.52, fill=BAD, line=None)
+    rt = text(c, 0.95, 5.92, 11.5, 0.52, [[(rk["title"] + ".  ", {"bold": True}), (rk["text"], {})]], size=11.5,
+              anchor="m")
+    stt = text(c, 0.7, 6.52, 11.9, 0.3, [[(v["stat"]["value"], {"bold": True, "color": ACCENT}),
+                                          ("  " + v["stat"]["label"] + ".  ", {}), (v["note"], {"color": INK2})]],
+               size=10.5)
+    c.reveal(*hi, *steps[1])
+    c.reveal(a1, t8, *top, *steps[2])
+    c.reveal(a2, mb, mt, *steps[3], stt)
+    c.reveal(rb, rbar, rt)
 
 
 def s_pipeline(c, sd):
     header(c, sd)
     v = sd["visual"]
-    shots = sorted(glob.glob(os.path.join(ROOT, "docs", "screenshots", "n8n-*.png")))
-    n = len(v["steps"])
-    w, g, y, h = 1.83, 0.19, 2.5, 1.55
+    w, g, y, h = 1.83, 0.19, 2.35, 1.6
     groups = []
     for i, st in enumerate(v["steps"]):
         x = 0.7 + i * (w + g)
         dark = i == 3
         b = box(c, x, y, w, h, fill=(INK if dark else CARD), line=(None if dark else RULE),
                 shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-        nn = text(c, x + 0.15, y + 0.12, 0.5, 0.25, f"{i + 1}", size=10, bold=True, color=(ACCENT if not dark else "E8876B"))
-        t = text(c, x + 0.15, y + 0.38, w - 0.3, 0.35, st["label"], size=11.5, bold=True, color=(PAPER if dark else INK))
-        d = text(c, x + 0.15, y + 0.75, w - 0.28, 0.75, st["detail"], size=10, color=("B9C0D0" if dark else INK2),
-                 spacing=1.08)
+        nn = text(c, x + 0.15, y + 0.12, 0.5, 0.25, f"{i + 1}", font=MONO, size=10, bold=True,
+                  color=(DARK_ACCENT if dark else ACCENT))
+        t = text(c, x + 0.15, y + 0.38, w - 0.3, 0.35, st["label"], size=12, bold=True, color=(PAPER if dark else INK))
+        d = text(c, x + 0.15, y + 0.9, w - 0.28, 0.68, st["detail"], size=10, color=(DARK_FG2 if dark else INK2),
+                 spacing=1.06)
         grp = [b, nn, t, d]
         if i:
             grp.append(line(c, x - g + 0.03, y + h / 2, x - 0.03, y + h / 2, color=INK, lw=1.25, arrow=True))
         groups.append(grp)
     wf = []
-    if shots:
-        from PIL import Image
-        iw, ih = Image.open(shots[0]).size
-        maxw, maxh = 11.93, 2.15
-        sc = min(maxw / iw, maxh / ih)
-        pic = c.s.shapes.add_picture(shots[0], Inches(0.7), Inches(4.3), Inches(iw * sc), Inches(ih * sc))
-        pic.name = "n8n screenshot"
-        cap = text(c, 0.7 + iw * sc + 0.2, 4.3, max(11.93 - iw * sc - 0.2, 0.1), 1.2,
-                   "Screenshot of the n8n workflow: " + os.path.basename(shots[0]), size=10.5, color=INK2)
-        wf = [pic, cap]
-    else:
-        for k, wfl in enumerate(v["workflows"]):
-            a, b_ = wfl["covers"][0], wfl["covers"][-1]
-            x1 = 0.7 + a * (w + g)
-            x2 = 0.7 + b_ * (w + g) + w
-            yy = 4.4 + (0.0 if k != 1 else 0.95)
-            ln = line(c, x1, yy, x2, yy, color=ACCENT, lw=2)
-            al = "l"
-            if k == 2:
-                x1, al = 0.7 + 4 * (w + g), "r"
-            t1 = text(c, x1, yy + 0.1, x2 - x1, 0.3, align=al, paras=
-                      [[(wfl["id"], {"bold": True, "color": ACCENT, "font": MONO, "size": 12}),
-                        ("   " + wfl["name"], {"bold": True})]], size=13)
-            t2 = text(c, x1, yy + 0.42, x2 - x1, 0.5, wfl["detail"], size=11, color=INK2, spacing=1.08, align=al)
-            wf += [ln, t1, t2]
-    bl = text(c, 0.7, 6.22, 11.9, 0.5, "  ".join(sd["body"]), size=12, color=INK2)
+    for k, wfl in enumerate(v["workflows"]):
+        a, b_ = wfl["covers"][0], wfl["covers"][-1]
+        x1 = 0.7 + a * (w + g)
+        x2 = 0.7 + b_ * (w + g) + w
+        yy = 4.25 + (0.0 if k != 1 else 0.92)
+        ln = line(c, x1, yy, x2, yy, color=ACCENT, lw=2)
+        al = "l"
+        if k == 2:
+            x1, al = 0.7 + 4 * (w + g), "r"
+        t1 = text(c, x1, yy + 0.1, x2 - x1, 0.3, align=al, paras=[[(wfl["id"], {"bold": True, "color": ACCENT, "font": MONO, "size": 12}),
+                                                               ("   " + wfl["name"], {"bold": True})]], size=13)
+        t2 = text(c, x1, yy + 0.42, x2 - x1, 0.45, wfl["detail"], size=11, color=INK2, spacing=1.06, align=al)
+        wf += [ln, t1, t2]
+    bl = text(c, 0.7, 6.15, 11.9, 0.6, sd["body"], size=11.5, color=INK2, after=2)
     c.reveal(*groups[1], *groups[2])
     c.reveal(*groups[3], *groups[4])
     c.reveal(*groups[5])
     c.reveal(*wf, bl)
 
 
-def s_judge(c, sd):
+def s_checks(c, sd):
     header(c, sd)
     v = sd["visual"]
-    w, g, h = 3.78, 0.29, 1.5
+    w, g, h = 3.78, 0.29, 1.42
     for i, card in enumerate(v["cards"]):
         r_, col = divmod(i, 3)
-        x, y = 0.7 + col * (w + g), 2.3 + r_ * (h + 0.2)
-        b = box(c, x, y, w, h, fill=CARD, line=RULE)
-        t0 = text(c, x + 0.25, y + 0.16, 0.4, 0.3, str(i + 1), font=SANS, bold=True, size=14, color=ACCENT)
-        t1 = text(c, x + 0.6, y + 0.16, w - 0.8, 0.3, card["title"], size=15, bold=True)
-        t2 = text(c, x + 0.6, y + 0.5, w - 0.8, 0.55, card["lines"], size=11.5, color=INK2, spacing=1.08)
-        t3 = text(c, x + 0.6, y + 1.08, w - 0.8, 0.3, card["stat"], font=MONO, size=12, color=ACCENT, bold=True)
+        x, y = 0.7 + col * (w + g), 2.2 + r_ * (h + 0.18)
+        decides = i < 4
+        b = box(c, x, y, w, h, fill=CARD, line=(INK2 if decides else RULE), dash=not decides)
+        t0 = text(c, x + 0.25, y + 0.15, 0.4, 0.3, str(i + 1), font=MONO, bold=True, size=13, color=ACCENT)
+        t1 = text(c, x + 0.6, y + 0.15, w - 0.8, 0.3, card["title"], size=15, bold=True)
+        t2 = text(c, x + 0.6, y + 0.5, w - 0.8, 0.5, card["lines"], size=11, color=INK2, spacing=1.05)
+        t3 = text(c, x + 0.6, y + 1.02, w - 0.8, 0.3, card["stat"], font=MONO, size=11.5, color=ACCENT, bold=True)
         if i:
             c.reveal(b, t0, t1, t2, t3)
-    bl = text(c, 0.7, 5.78, 11.9, 0.3, "  ".join(sd["body"]), size=13.5, bold=False)
-    text(c, 0.7, 6.3, 11.9, 0.3, v["note"], size=11, color=INK2)
+    text(c, 0.7, 5.4, 11.9, 0.3, [[("Solid border: ", {"bold": True}), ("decides whether an answer is correct.   ", {}),
+                                   ("Dashed: ", {"bold": True}), ("measured and reported separately.", {})]], size=10.5,
+         color=INK2)
+    text(c, 0.7, 5.7, 11.9, 0.65, sd["body"], size=11.5, after=1)
+    text(c, 0.7, 6.5, 11.9, 0.3, v["note"], size=9.5, color=INK2)
 
 
 def s_accuracy(c, sd):
     header(c, sd)
     v = sd["visual"]
     be = M["by_experiment"]
-    cats = [f'{e}  {M["experiments"][e]["label"]}\n{be[e]["n_correct"]} of {be[e]["n_completed"]}' for e in FLASH]
+    cats = [f'{e}  {PLAIN[e]}\n{be[e]["n_correct"]} of {be[e]["n_completed"]}' for e in FLASH]
     vals = [round(be[e]["accuracy"] * 100, 1) for e in FLASH]
-    text(c, 0.7, 2.35, 6, 0.3, v["axis_title"].upper(), size=10.5, bold=True, spc=120, color=INK2)
-    ch = column_chart(c, 0.55, 2.6, 8.1, 4.1, cats, [("Accuracy", vals)], '[=100]0"%";0.0"%"',
-                      colors=[EXP_COLOR[e] for e in FLASH], gap=55, label_size=20, size=12.5, vmax=118)
+    text(c, 0.7, 2.3, 8, 0.3, (v["axis_title"] + " · " + v["note"].split(". ")[0]).upper(), size=9.5, bold=True,
+         spc=80, color=INK2)
+    ch = column_chart(c, 0.55, 2.55, 8.1, 4.15, cats, [("Accuracy", vals)], '[=100]0"%";0.0"%"',
+                      colors=[EXP_COLOR[e] for e in FLASH], gap=55, label_size=20, size=11.5, vmax=118)
     ch.name = "Accuracy chart"
-    rx = 9.05
-    s1 = stat(c, rx, 2.5, 3.5, v["callout"]["value"], v["callout"]["label"], vsize=66, vcolor=ACCENT, lsize=14)
-    bl = body_lines(c, sd, rx, 4.3, 3.55, size=13, gap=6)
+    rx, rw = 9.05, 3.58
+    s1 = stat(c, rx, 2.3, rw, v["callout"]["value"], v["callout"]["label"], vsize=60, vcolor=GOOD, lsize=13)
+    s2 = text(c, rx, 3.95, rw, 0.85, v["callout"]["detail"], size=11.5, color=INK, spacing=1.08)
+    bl = text(c, rx, 4.85, rw, 0.6, sd["body"][0], size=11, color=INK2, spacing=1.06)
     e2 = be["E2"]
-    nb = box(c, rx, 5.5, 3.58, 1.05, fill=None, line=INK2, dash=True)
-    nt = text(c, rx + 0.18, 5.58, 3.25, 0.9,
+    nb = box(c, rx, 5.5, rw, 1.1, fill=None, line=INK2, dash=True)
+    nt = text(c, rx + 0.18, 5.58, rw - 0.33, 0.95,
               [[("E2 larger model: ", {"bold": True}),
-                (f'{e2["n_completed"]} of {e2["n_planned"]} runs completed. Not an accuracy bar; excluded from comparisons.', {})]],
-              size=11.5, color=INK2, spacing=1.1)
-    c.reveal(*s1)
+                (f'{e2["n_completed"]} of {e2["n_planned"]} tests returned an answer. No bar: one answer isn\'t a sample.', {})]],
+              size=11, color=INK2, spacing=1.08)
+    c.reveal(*s1, s2)
     c.reveal(bl, nb, nt)
 
 
@@ -659,35 +645,32 @@ def s_efficiency(c, sd):
     v = sd["visual"]
     be = M["by_experiment"]
     cols = [EXP_COLOR[e] for e in FLASH]
-    pw, g, y, h = 3.78, 0.29, 2.75, 3.0
+    pw, g, y, h = 3.78, 0.29, 2.6, 3.0
     specs = [
         ("Average tokens sent per question", [("Tokens sent", [be[e]["mean_input_tokens"] for e in FLASH])], "#,##0", cols, False),
-        ("Estimated cost per question (USD)", [("Estimated cost", [round(be[e]["est_cost_per_call_usd"], 4) for e in FLASH])],
+        ("Estimated cost per response (USD)", [("Estimated cost", [round(be[e]["est_cost_per_call_usd"], 4) for e in FLASH])],
          '"$"0.0000', cols, False),
-        ("Response time in seconds", [("Typical (median)", [round(be[e]["latency_median_ms"] / 1000, 1) for e in FLASH]),
-                                      ("Slow (p90)", [round(be[e]["latency_p90_ms"] / 1000, 1) for e in FLASH])],
+        ("Response time in seconds", [("Median", [round(be[e]["latency_median_ms"] / 1000, 1) for e in FLASH]),
+                                      ("p90", [round(be[e]["latency_p90_ms"] / 1000, 1) for e in FLASH])],
          "0.0", [INK, MUTE], True),
     ]
     charts = []
     for i, (title, series, fmt_, colors, legend) in enumerate(specs):
         x = 0.7 + i * (pw + g)
-        t = text(c, x, 2.35, pw, 0.3, title.upper(), size=10.5, bold=True, spc=100, color=INK2)
+        t = text(c, x, 2.25, pw, 0.3, title.upper(), size=10, bold=True, spc=80, color=INK2)
         ch = column_chart(c, x - 0.12, y, pw + 0.2, h, FLASH, series, fmt_, colors=colors, gap=(60 if not legend else 50),
                           label_size=(11.5 if not legend else 10), legend=legend, size=11.5,
                           overlap=(-5 if legend else None))
         ch.name = f"Efficiency chart {i + 1}"
         charts.append([t, ch])
-    key = text(c, 0.7, 5.82, 11.9, 0.3,
-               [[(f'{e} {M["experiments"][e]["label"]}', {"bold": True, "color": EXP_COLOR[e]}), ("      ", {})] for e in FLASH][0:1]
-               , size=11)
-    key.text_frame.clear()
+    key = text(c, 0.7, 5.66, 11.9, 0.3, "", size=10.5)
     p = key.text_frame.paragraphs[0]
     for e in FLASH:
         r = p.add_run()
-        r.text = f'■ {e} {M["experiments"][e]["label"]}      '
-        _apply_run(r, SANS, 11, EXP_COLOR[e], bold=True)
-    bl = text(c, 0.7, 6.13, 11.9, 0.3, "  ".join(sd["body"]), size=13.5)
-    text(c, 0.7, 6.48, 11.9, 0.3, v["note"], size=10.5, color=INK2)
+        r.text = f'■ {e} {PLAIN[e]}      '
+        _apply_run(r, SANS, 10.5, EXP_COLOR[e], bold=True)
+    bl = text(c, 0.7, 5.98, 11.9, 0.5, sd["body"], size=11.5, after=1)
+    text(c, 0.7, 6.52, 11.9, 0.3, v["note"], size=10, color=INK2)
     c.reveal(*charts[1])
     c.reveal(*charts[2], bl)
 
@@ -705,60 +688,99 @@ def s_grid(c, sd):
             row.append(f'{b["n_correct"]}/{b["n_completed"]}')
         rows.append(row)
     hi = {(qids.index(q), 1 + FLASH.index(e)) for q, e in v["highlight_cells"]}
-    text(c, 0.7, 2.35, 6.6, 0.3, v["caption"].upper(), size=10.5, bold=True, spc=100, color=INK2)
-    table(c, 0.7, 2.68, 6.5, [3.5, 0.75, 0.75, 0.75, 0.75], rows, v["columns"], row_h=0.415, size=12, hi_cells=hi,
+    text(c, 0.7, 2.3, 6.6, 0.3, v["caption"].upper(), size=10, bold=True, spc=80, color=INK2)
+    table(c, 0.7, 2.62, 6.5, [3.5, 0.75, 0.75, 0.75, 0.75], rows, v["columns"], row_h=0.415, size=12, hi_cells=hi,
           align=["l", "c", "c", "c", "c"], name="Per-question grid")
+    text(c, 0.7, 6.42, 6.5, 0.3, "Highlighted: the two questions where RAG (E3) lost points.", size=10, color=INK2)
     rx, rw = 7.6, 5.03
     for i, card in enumerate(v["cards"]):
-        y = 2.4 + i * 2.13
-        b = box(c, rx, y, rw, 1.98, fill=CARD, line=RULE)
-        bar = box(c, rx, y, 0.07, 1.98, fill=ACCENT, line=None)
-        t1 = text(c, rx + 0.3, y + 0.17, 3.4, 0.3, card["title"].upper(), size=11, bold=True, spc=100, color=ACCENT)
-        t2 = text(c, rx + rw - 1.5, y + 0.1, 1.3, 0.45, card["stat"], font=SANS, bold=True, size=20, align="r")
-        t3 = text(c, rx + 0.3, y + 0.58, rw - 0.55, 1.35, card["lines"], size=12, color=INK, spacing=1.1, after=5)
+        y = 2.3 + i * 2.2
+        b = box(c, rx, y, rw, 2.05, fill=CARD, line=RULE)
+        bar = box(c, rx, y, 0.07, 2.05, fill=(BAD if i == 0 else AMBER), line=None)
+        t1 = text(c, rx + 0.3, y + 0.17, 3.6, 0.3, card["title"].upper(), size=10.5, bold=True, spc=80, color=INK)
+        t2 = text(c, rx + rw - 1.4, y + 0.1, 1.2, 0.45, card["stat"], font=SANS, bold=True, size=20, align="r")
+        t3 = text(c, rx + 0.3, y + 0.6, rw - 0.55, 1.4, card["lines"], size=11.5, color=INK, spacing=1.08, after=5)
         c.reveal(b, bar, t1, t2, t3)
 
 
-def s_takeaways2(c, sd):
+def s_problems(c, sd):
     header(c, sd)
     v = sd["visual"]
-    cw = 5.75
-    for k, grp in enumerate(v["groups"]):
-        x = 0.7 + k * (cw + 0.43)
-        col = ACCENT if k == 0 else INK2
-        shapes = [line(c, x, 2.4, x + cw, 2.4, color=col, lw=2),
-                  text(c, x, 2.52, cw, 0.3, grp["title"].upper(), size=11.5, bold=True, spc=160, color=col)]
-        for i, it in enumerate(grp["items"]):
-            y = 3.02 + i * 0.9
-            shapes.append(text(c, x, y, 0.45, 0.4, f"{i + 1}", font=SANS, bold=True, size=17, color=col))
-            shapes.append(text(c, x + 0.5, y + 0.02, cw - 0.55, 0.8, it, size=15, spacing=1.12))
-        if k:
-            c.reveal(*shapes)
+    num = text(c, 0.7, 2.3, 5.4, 1.1, v["value"], font=SANS, bold=True, size=66, color=INK, name="Big number")
+    lab = text(c, 0.72, 3.45, 5.2, 0.4, v["label"], size=15, color=INK)
+    g = v["grid"]
+    gs = []
+    for i in range(g["total"]):
+        r_, col = divmod(i, 12)
+        done = i < g["completed"]
+        gs.append(box(c, 0.7 + col * 0.44, 4.1 + r_ * 0.44, 0.36, 0.36, fill=(GOOD if done else SOFT),
+                      line=(GOOD if done else MUTE), lw=1))
+    gl = text(c, 0.7, 5.05, 5.4, 0.5, "Each square is one planned E2 test. Filled green: returned an answer. "
+              "Grey: ended with error 429.", size=10.5, color=INK2, spacing=1.06)
+    cav = text(c, 0.7, 5.72, 5.3, 0.8, v["caveat"], size=12.5, bold=True, color=INK, spacing=1.08)
+    rx, rw = 6.75, 5.88
+    sts = v["stats"]
+    a = stat(c, rx, 2.3, rw, sts[0]["value"], sts[0]["label"], vsize=36, vcolor=BAD, lsize=12.5)
+    a2 = text(c, rx, 3.55, rw, 1.0, sd["body"][0], size=12, color=INK2, spacing=1.08)
+    line(c, rx, 4.55, rx + rw, 4.55, color=RULE)
+    b = stat(c, rx, 4.7, rw, sts[1]["value"], sts[1]["label"], vsize=36, vcolor=INK, lsize=12.5)
+    b2 = text(c, rx, 5.95, rw, 0.8, sd["body"][1], size=12, color=INK2, spacing=1.08)
+    c.reveal(*gs[g["completed"]:], gl)
+    c.reveal(*a, a2, cav)
+    c.reveal(*b, b2)
+
+
+def s_takeaways(c, sd):
+    header(c, sd)
+    v = sd["visual"]
+    if v.get("groups"):
+        cw = 5.75
+        for k, grp in enumerate(v["groups"]):
+            x = 0.7 + k * (cw + 0.43)
+            col = INK2 if k == 0 else ACCENT
+            shapes = [line(c, x, 2.3, x + cw, 2.3, color=col, lw=2),
+                      text(c, x, 2.42, cw, 0.3, grp["title"].upper(), size=11, bold=True, spc=120, color=col)]
+            for i, it in enumerate(grp["items"]):
+                y = 2.95 + i * 0.92
+                shapes.append(text(c, x, y, 0.45, 0.4, f"{i + 1}", font=MONO, bold=True, size=15, color=col))
+                shapes.append(text(c, x + 0.5, y + 0.02, cw - 0.55, 0.8, it, size=15, spacing=1.1))
+            if k:
+                c.reveal(*shapes)
+        return
+    for i, it in enumerate(v["items"]):
+        y = 2.25 + i * 0.86
+        ln = line(c, 0.7, y - 0.08, 12.63, y - 0.08, color=RULE, lw=0.75)
+        a = text(c, 0.7, y, 0.6, 0.4, f"0{i + 1}", font=MONO, bold=True, size=14, color=ACCENT)
+        b = text(c, 1.4, y - 0.02, 11.2, 0.4, it["text"], size=18, bold=True)
+        e = text(c, 1.4, y + 0.38, 11.2, 0.3, it["evidence"], size=12, color=INK2)
+        if i:
+            c.reveal(ln, a, b, e)
 
 
 def s_final(c, sd):
     v = sd["visual"]
-    text(c, 0.7, 0.55, 9, 0.3, sd["kicker"].upper(), size=12, color="E0A08C", bold=True, spc=200, name="Kicker")
-    text(c, 0.7, 0.92, 11.9, 1.3, sd["title"], font=SERIF, size=31, spacing=1.05, name="Title")
+    text(c, 0.7, 0.6, 9, 0.3, sd["kicker"].upper(), size=11.5, color=DARK_ACCENT, bold=True, spc=180, name="Kicker")
+    text(c, 0.7, 0.98, 11.9, 1.3, sd["title"], font=SANS, size=32, bold=True, spacing=1.02, name="Title")
     for i, it in enumerate(v["items"]):
-        y = 2.55 + i * 0.82
-        ln = line(c, 0.7, y - 0.12, 12.63, y - 0.12, color="31405F", lw=0.75)
-        a = text(c, 0.7, y, 0.7, 0.5, f"0{i + 1}", font=MONO, size=14, color="E8876B", anchor="m")
-        b = text(c, 1.5, y, 11, 0.5, it, font=SERIF, size=21, color=PAPER, anchor="m")
+        y = 2.6 + i * 0.8
+        ln = line(c, 0.7, y - 0.12, 12.63, y - 0.12, color=DARK_RULE, lw=0.75)
+        a = text(c, 0.7, y, 0.7, 0.5, f"0{i + 1}", font=MONO, size=14, color=DARK_ACCENT, anchor="m")
+        b = text(c, 1.5, y, 11, 0.5, it, size=20, color=PAPER, anchor="m")
         if i:
             c.reveal(ln, a, b)
-    text(c, 0.7, 6.02, 5, 0.4, v["closing"], font=SERIF, size=17, italic=True, color="E8876B")
-    text(c, 0.7, 6.42, 11.9, 0.3, "  ·  ".join(v["team"]), size=11.5, color=c.fg2)
+    text(c, 0.7, 5.95, 6, 0.4, v["closing"], size=18, bold=True, color=AMBER)
+    text(c, 0.7, 6.4, 11.9, 0.3, "  ·  ".join(v["team"]), size=11.5, color=c.fg2)
 
 
-BUILDERS = {1: s_title, 2: s_why, 3: s_document, 4: s_bignumber, 5: s_bignumber, 6: s_chunks, 7: s_quote,
-            8: s_benchmark, 9: s_experiments, 10: s_pipeline, 11: s_judge, 12: s_accuracy, 13: s_efficiency,
-            14: s_grid, 15: s_bignumber, 16: s_bignumber, 17: s_takeaways2, 18: s_final}
+BUILDERS = {"title": s_title, "hard-cases": s_hard, "document": s_document, "questions": s_questions,
+            "experiment-grid": s_experiments, "chunks": s_chunks, "pipeline": s_pipeline, "checks": s_checks,
+            "accuracy-chart": s_accuracy, "efficiency-panels": s_efficiency, "question-grid": s_grid,
+            "big-number": s_problems, "takeaways": s_takeaways, "conclusion": s_final}
 
 
 # ---------------------------------------------------------------- motion + media XML
-def add_transition(slide, n):
-    kind = '<p:push dir="l"/>' if n in PUSH_SLIDES else "<p:fade/>"
+def add_transition(slide, sid):
+    kind = '<p:push dir="l"/>' if sid in PUSH_SLIDES else "<p:fade/>"
     el = etree.fromstring(f'<p:transition {NSDECL} spd="med">{kind}</p:transition>')
     sld = slide._element
     for old in sld.findall(qn("p:transition")):
@@ -843,7 +865,7 @@ def speaker_icon(path, dark):
     S = 256
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    bg, fg = ((245, 240, 230, 255), (20, 33, 61, 255)) if dark else ((20, 33, 61, 255), (245, 240, 230, 255))
+    bg, fg = ((245, 247, 250, 255), (17, 24, 39, 255)) if dark else ((17, 24, 39, 255), (245, 247, 250, 255))
     d.ellipse((4, 4, S - 4, S - 4), fill=bg)
     d.polygon([(70, 106), (104, 106), (142, 72), (142, 184), (104, 150), (70, 150)], fill=fg)
     d.arc((120, 88, 184, 168), -50, 50, fill=fg, width=11)
@@ -889,18 +911,18 @@ def main():
     for sd in DECK["slides"]:
         n = sd["n"]
         slide = prs.slides.add_slide(blank)
-        dark = n in DARK_SLIDES
+        dark = sd["id"] in DARK_SLIDES
         bg = slide.background.fill
         bg.solid()
         bg.fore_color.rgb = rgb(INK if dark else PAPER)
         c = Ctx(slide, dark)
-        BUILDERS[n](c, sd)
+        BUILDERS[sd["visual"]["type"]](c, sd)
         footer(c, sd)
         slide.notes_slide.notes_text_frame.text = sd["notes"]
         spid = add_audio(slide, n, dark)
-        add_transition(slide, n)
+        add_transition(slide, sd["id"])
         add_timing(slide, c.groups, spid)
-        summary.append((n, sd["id"], "push" if n in PUSH_SLIDES else "fade", len(c.groups), spid is not None))
+        summary.append((n, sd["id"], "push" if sd["id"] in PUSH_SLIDES else "fade", len(c.groups), spid is not None))
     prs.save(OUT)
     print("saved", OUT)
     for row in summary:

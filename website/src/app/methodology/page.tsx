@@ -384,19 +384,19 @@ export default function MethodologyPage() {
       {/* ================================================================ night: the building */}
       <section className="night relative isolate overflow-hidden" aria-labelledby="method-h">
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[46%] lg:block" aria-hidden="true">
-          <Photo name="reading-room-arches" alt="" fill grade="low" sizes="46vw" position="50% 55%" priority />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-night)_0%,rgb(12_11_10/0.55)_35%,rgb(12_11_10/0.2)_100%)]" />
+          <Photo name="n8n-benchmark-runner" alt="" fill className="photo-contain !rounded-none !bg-[#171717]" sizes="46vw" priority />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-night)_0%,transparent_16%)]" />
         </div>
         <div className="wrap grid-12 gap-y-8 pb-16 pt-14 lg:min-h-[34rem] lg:pb-24 lg:pt-24">
           <div className="lg:col-span-6 lg:self-center">
             <Label>The method</Label>
             <h1 id="method-h" className="display-l mt-6">How a filing becomes a scored answer.</h1>
             <p className="lede mt-7">Frozen inputs, three n8n workflows, one model service, one spreadsheet log, and an offline rebuild that produces every number on this site. Open any part to see the real thing.</p>
-            <p className="caption mt-10 hidden lg:block">Right: the reading room of the Biblioth&egrave;que Sainte-Genevi&egrave;ve, Paris (John Towner, CC0). Iron arches, a structure you can read.</p>
+            <p className="caption mt-10 hidden lg:block">Right: part of our benchmark runner workflow in n8n (screenshot of our own editor). Each test goes through Start Timer, Call Vertex AI, Parse &amp; Validate Response and Save Benchmark Results.</p>
           </div>
           <figure className="lg:hidden">
-            <Photo name="reading-room-arches" alt="" ratio={16 / 9} grade="low" sizes="100vw" position="50% 55%" />
-            <figcaption className="caption">The reading room of the Biblioth&egrave;que Sainte-Genevi&egrave;ve, Paris (John Towner, CC0).</figcaption>
+            <Photo name="n8n-benchmark-runner" alt="Part of our benchmark runner workflow in the n8n editor: a loop that runs one request at a time through Start Timer, Call Vertex AI, Parse and Validate Response, Save Benchmark Results and Wait." ratio={1160 / 440} sizes="100vw" />
+            <figcaption className="caption">Part of our benchmark runner workflow in n8n (screenshot of our own editor).</figcaption>
           </figure>
         </div>
       </section>

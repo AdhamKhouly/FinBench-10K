@@ -9,10 +9,10 @@ import { ROUTES } from '@/lib/site';
 export function Mark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={(size * 26) / 22} viewBox="0 0 22 26" aria-hidden="true">
-      <path d="M1 1h14l6 6v18H1z" fill="#f3eee3" />
-      <path d="M15 1v6h6" fill="none" stroke="#0c0b0a" strokeWidth="1.2" />
-      <path d="M5 12h12M5 20h7" stroke="#14110f" strokeOpacity="0.45" strokeWidth="1.4" />
-      <path d="M4 16h14" stroke="#f2a531" strokeWidth="3.2" />
+      <path d="M1 1h14l6 6v18H1z" fill="#ffffff" />
+      <path d="M15 1v6h6" fill="none" stroke="#0b0f14" strokeWidth="1.2" />
+      <path d="M5 12h12M5 20h7" stroke="#0e1621" strokeOpacity="0.45" strokeWidth="1.4" />
+      <path d="M4 16h14" stroke="#f5b83d" strokeWidth="3.2" />
     </svg>
   );
 }

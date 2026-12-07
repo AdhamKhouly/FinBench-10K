@@ -40,13 +40,13 @@ export const CATEGORY_LABEL: Record<string, string> = {
   E_nongaap: 'Non-GAAP', F_cross: 'Cross-company', G_unanswerable: 'Unanswerable',
 };
 export const OUTCOME_LABEL: Record<string, string> = {
-  CORRECT: 'Correct', CORRECT_ABSTAIN: 'Correctly declined', FALSE_ABSTAIN: 'Wrongly declined',
-  PARTIAL: 'Partially correct', CONFIDENT_ERROR: 'Confident error', EXEC_FAIL: 'No answer (API error)',
+  CORRECT: 'Correct', CORRECT_ABSTAIN: 'Correctly said the answer wasn\'t in the report', FALSE_ABSTAIN: 'Failed to answer an answerable question',
+  PARTIAL: 'Partially correct', CONFIDENT_ERROR: 'Confident error', EXEC_FAIL: 'No answer (API request failed)',
 };
 export const TAG_LABEL: Record<string, string> = {
   false_abstain: 'Declined an answerable question', no_evidence: 'No evidence quote',
-  unsupported_citation: 'A quote not found verbatim', exec_fail: 'API failure',
-  retrieval_miss: 'Evidence not retrieved', basis_mislabel: 'Accounting basis mislabelled',
+  unsupported_citation: 'A quote not found word for word in the report', exec_fail: 'API failure',
+  retrieval_miss: 'The search missed the needed section', basis_mislabel: 'Right number, wrong accounting label',
 };
 
 export function parseAnswer(run: Pick<Run, 'model_answer'>): ModelAnswer | null {

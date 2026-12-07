@@ -2,11 +2,17 @@ import { chromium, expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { ready, watchErrors } from './helpers';
 
-/* The web deck's own behaviour: the shared 3D canvas, and the interactive slides (6, 11, 12). */
-const deck = JSON.parse(readFileSync(new URL('../../src/data/deck.json', import.meta.url), 'utf8')) as { slides: { n: number; id: string; title: string }[] };
+/* The web deck's own behaviour: the shared 3D canvas, and the interactive slides (RAG chunks, scoring checks,
+ * accuracy chart). Slide numbers are looked up by id so the deck can be reordered. */
+const deck = JSON.parse(readFileSync(new URL('../../src/data/deck.json', import.meta.url), 'utf8')) as { slides: { n: number; id: string; title: string; chapter?: string }[] };
 const chunks = JSON.parse(readFileSync(new URL('../../src/data/retrieval_chunks.json', import.meta.url), 'utf8')) as { chunks: Record<string, { rank: number; id: string; lines: string; text: string }[]> };
 const metrics = JSON.parse(readFileSync(new URL('../../src/data/metrics.json', import.meta.url), 'utf8')) as { by_experiment: Record<string, { n_correct: number; n_completed: number }> };
 const N = deck.slides.length;
+const at = (id: string) => deck.slides.findIndex((s) => s.id === id) + 1;
+const RAG = at('how-rag-works');
+const CHECKS = at('how-we-checked');
+const ACC = at('accuracy-results');
+const PIPE = at('how-we-built-it');
 const stage = (page: Page) => page.getByTestId('stage');
 
 async function open(page: Page, query = '') {
@@ -15,10 +21,10 @@ async function open(page: Page, query = '') {
   await expect(page.getByTestId('player')).toHaveAttribute('data-ready', 'true');
 }
 
-test.describe('slide 6: read a retrieved chunk', () => {
+test.describe('RAG slide: read a retrieved chunk', () => {
   test('a card opens the chunk text, Escape closes it, and navigation still works', async ({ page }) => {
     const errors = watchErrors(page);
-    await open(page, '?slide=6');
+    await open(page, `?slide=${RAG}`);
     const first = chunks.chunks.C01!;
     const answer = first.find((c) => c.text.includes('| Total revenue | 303,154'))!;
     const card = stage(page).locator(`[data-chunk="${answer.rank}"]`);
@@ -36,16 +42,16 @@ test.describe('slide 6: read a retrieved chunk', () => {
     await expect(reader).toContainText(other.id);
     await page.keyboard.press('Escape');
     await expect(reader).toHaveCount(0);
-    await expect(page.getByTestId('counter')).toHaveText(`6 / ${N}`);
+    await expect(page.getByTestId('counter')).toHaveText(`${RAG} / ${N}`);
     await page.getByTestId('next').click();
-    await expect(stage(page)).toHaveAttribute('data-slide', '7');
+    await expect(stage(page)).toHaveAttribute('data-slide', String(RAG + 1));
     expect(errors, errors.join('\n')).toEqual([]);
   });
 });
 
-test.describe('slide 11: step through the six checks', () => {
+test.describe('scoring slide: step through the six checks', () => {
   test('choosing a check highlights its field on the answer form', async ({ page }) => {
-    await open(page, '?slide=11');
+    await open(page, `?slide=${CHECKS}`);
     const checks = page.getByTestId('six-checks');
     await expect(checks.locator('[data-check]')).toHaveCount(6);
     await checks.locator('[data-check="3"]').click();
@@ -55,16 +61,16 @@ test.describe('slide 11: step through the six checks', () => {
     await expect(now).toHaveCount(1);
     await expect(now).toContainText('basis');
     await checks.locator('[data-check="6"]').click();
-    await expect(now).toContainText('answerable');
+    await expect(now).toContainText('format');
     // The choice sticks: it is not overwritten by the timed build.
     await page.waitForTimeout(2500);
     await expect(checks).toHaveAttribute('data-current', '5');
   });
 });
 
-test.describe('slide 12: the accuracy chart', () => {
+test.describe('accuracy slide: the accuracy chart', () => {
   test('hovering or focusing a row gives its count, and E2 never gets a bar', async ({ page, isMobile }) => {
-    await open(page, '?slide=12');
+    await open(page, `?slide=${ACC}`);
     const e3 = metrics.by_experiment.E3!;
     const row = stage(page).locator('[data-exp="E3"]');
     await expect(row).toBeVisible();
@@ -93,14 +99,19 @@ test.describe('shared 3D canvas', () => {
     await expect(s.locator('canvas')).toHaveCount(1);
     await s.locator('canvas').evaluate((c) => { (c as HTMLCanvasElement & { __deck?: number }).__deck = 1; });
 
-    // Desk slide to desk slide, desk to a flat slide, and back, without waiting for camera moves to finish.
-    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowRight']) {
-      await page.keyboard.press(key);
-    }
-    await expect(page.getByTestId('counter')).toHaveText(`7 / ${N}`);
+    // Through flat slides to the RAG scene and on to the pipeline scene, without waiting for camera moves.
+    for (let i = 1; i < RAG; i++) await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByTestId('counter')).toHaveText(`${PIPE} / ${N}`);
+    await expect(s).toHaveAttribute('data-scene', 'pipeline');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByTestId('counter')).toHaveText(`${PIPE + 1} / ${N}`);
     await expect(s).toHaveAttribute('data-scene', 'none');
     await expect(s).toHaveAttribute('data-gl', 'off');
     await expect(s.locator('.slide')).toHaveCount(1, { timeout: 4000 });
+    await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
     await expect(s).toHaveAttribute('data-scene', 'chunks');
     await expect(s).toHaveAttribute('data-gl', 'on');
@@ -111,8 +122,9 @@ test.describe('shared 3D canvas', () => {
     await s.locator('[data-chunk="1"]').click();
     await expect(page.getByTestId('chunk-reader')).toBeVisible();
     await page.keyboard.press('Escape');
+    const study = deck.slides.findIndex((x) => x.chapter === 'Our study') + 1;
     await page.getByRole('navigation', { name: 'Chapters' }).getByRole('button', { name: 'Our study' }).click();
-    await expect(page.getByTestId('counter')).toHaveText(`7 / ${N}`);
+    await expect(page.getByTestId('counter')).toHaveText(`${study} / ${N}`);
     await page.keyboard.press('Home');
     await expect(s).toHaveAttribute('data-scene', 'desk');
     await expect(s.locator('canvas')).toHaveCount(1);

@@ -3,12 +3,14 @@ import { PHOTOS } from '@/lib/photos';
 
 /** A photograph from the registry in src/lib/photos.ts: AVIF and WebP sources at several widths, the
  *  picture's own width and height so nothing shifts, a blurred placeholder behind it while it loads, lazy by
- *  default, and the site's one colour grade (see .photo in globals.css).
+ *  default. Pictures are shown as they are (see .photo in globals.css); add className="photo-doc" for a report
+ *  page preview and "photo-contain" to letterbox a wide screenshot.
  *
- *  - `grade`: "warm" (default), "low" (darker, for night sections under text) or "duotone" (ink on paper).
+ *  - `grade`: "warm" (default: no change, the name is kept), "low" (slightly dimmed, for night sections) or
+ *    "duotone" (greys).
  *  - `priority`: only for a picture in the first viewport; it is then fetched eagerly at high priority.
  *  - The frame takes the picture's aspect ratio unless `fill` is set, in which case it fills its parent.
- *  A name that is not in the registry renders an empty graded frame of the requested ratio. */
+ *  A name that is not in the registry renders an empty frame of the requested ratio. */
 export function Photo({
   name, alt, sizes = '100vw', priority = false, grade = 'warm', fill = false, ratio, className = '', position, drift = false,
 }: {

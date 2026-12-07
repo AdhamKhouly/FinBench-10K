@@ -1,67 +1,51 @@
 # Web deck notes: how `/presentation/` differs from the PowerPoint
 
-The website's presentation (`website/src/components/deck/`, played by
-`website/src/components/presentation/Player.tsx`) was rebuilt in the site's "reading room" design
-(`website/DESIGN_DIRECTION.md`). The PowerPoint (`FinBench-10K.pptx`) and its PDF were **not** changed. This
-file lists where the two now differ, so the team can bring them together later. Both still use the same
-`deck.json` (18 slides, same ids, order, titles, chapters, narration and reveal steps) and the same 18
-narration clips; every number on the web slides is read from `website/src/data/` (deck.json, metrics.json,
-filing_excerpt.json, filing_explorer.json, retrieval_chunks.json, filings.json).
+Both versions come from the same `deck.json` (15 slides, same ids, order, titles, chapters, body text,
+speaker notes, narration, captions and reveal steps). The web slides live in `website/src/components/deck/`
+and are played by `website/src/components/presentation/Player.tsx`. Every number on a web slide is read from
+`website/src/data/` (deck.json, metrics.json, filings.json, filing_excerpt.json, filing_explorer.json,
+retrieval_chunks.json) through `facts.ts`; nothing is typed into a component.
 
-## What stayed the same
+## Shared
 
-- Slide order, ids, titles (verbatim), chapters, speaker notes, narration audio, captions, transcripts.
-- The reveal steps of each slide (`reveal` in deck.json); on the web they are timed, or follow the
-  narration while it plays.
-- Every figure. Nothing was recomputed by hand.
+- Slide order, titles, chapters, speaker notes, narration audio, captions and transcripts.
+- Each slide's reveal steps (`reveal`). On the web they build on a timer, or follow the narration while it
+  plays; with reduced motion the slide is complete at once.
+- Every figure.
 
-## Design system
+## Design
 
 | | PowerPoint | Web deck |
 |---|---|---|
-| Surfaces | Warm paper on almost every slide, a navy title slide | Alternates night (`#0c0b0a`) and paper (`#f3eee3`); the change of surface marks a new idea. Paper: slides 2, 7, 8, 11, 13, 15, 17 |
-| Accent | Terracotta for emphasis and "right", navy and slate for data | Amber `#f2a531` for emphasis only; green and vermilion only where a result is judged |
-| Type | Serif headlines, bold sans figures | Fraunces (display serif, big numerals), Schibsted Grotesk (text), IBM Plex Mono (filing figures, labels) |
-| Cards | Bordered cards on slides 2, 9, 11 and others | No card grids; hairline rules, ledgers and typeset tables |
-| Imagery | None (a speaker icon for the audio) | Licensed photographs (CC0 / public domain / two CC BY with visible credit) and a CC0 3D desk |
+| Surfaces | Light slides, dark opening and closing slides | The same, from `surfaceFor()` in `parts.tsx`; the two slides over the 3D scene (RAG, pipeline) are dark too |
+| Colour | Fixed hex values in `build_deck.py` (cool neutrals, cobalt accent, amber highlighter) | Only the site's tokens from `globals.css`: surface variables, `--color-accent`, `--color-highlight`, `--good`, `--bad` |
+| Type | Avenir Next and Menlo | The site's fonts (`--font-display`, `--font-sans`, `--font-mono`) |
+| Imagery | None besides the speaker icon | The Costco statement page as a typeset sheet; two licensed company-context photos on slide 3 (warehouse racking, running track; neither shows a logo); the shared 3D scene behind slides 1, 6 and 7 when WebGL is available and motion is allowed |
 
 ## Slide by slide
 
-| # | id | PowerPoint composition | Web composition |
+Compositions are chosen by `visual.type` (`Slide.tsx`), not by slide number.
+
+| # | id | PowerPoint | Web, in addition |
 |---|---|---|---|
-| 1 | one-simple-question | Question, answer, team | 3D desk under a lamp; the filing open at the income statement (real rows from `filing_excerpt.json`); amber light draws across "Total revenue" when the answer is revealed. Fallback: `desk-lamp-night` photo + typeset statement sheet |
-| 2 | why-it-matters | Three compare cards | Paper ledger: the three figures as filing lines (line 753, 751, 1,506 from `filing_explorer.json`) with tick or cross |
-| 3 | meet-the-filing | Document sketch + token bars | `printed-accounts-1895` photo strip; token bars; a column of 1,732 hairlines with the needle at line 753 |
-| 4 | no-information | Quote, big 0, stats | Same content; the 3D desk empties (the filing's pages fall away), only the question card is left |
-| 5 | give-everything | Quote, 24 of 24, stats | Same content; the whole filing slides into the model's column of light. Fallback: `hand-turning-page` |
-| 6 | relevant-part | 40-square illustration grid, 8 closest, "Model" box, 4 steps | All 281 Costco chunks in filing order with the 8 retrieved for C01 lit at their real positions (3D cards, or an HTML grid); 8 index cards you can open to read the exact chunk text, with the answer row marked |
-| 7 | research-question | Quote with highlighted phrases | Same quote on paper; `contract-lamplight` strip with credit "Photo: Blogtrepreneur, CC BY 2.0" |
-| 8 | our-benchmark | Table + three stats | Two columns, Costco and Nike, headed by `warehouse-racking` and `running-track`; X01 spans both; C04 hatched as the no-answer question |
-| 9 | five-experiments | Five cards | A specification matrix: only the "context" row changes across E0 to E4 (with small glyphs), the instructions row is one shared rule |
-| 10 | how-it-works | Six boxes + workflow bars | Six-step rail with WF-A/B/C brackets; above it the 3D desk acts the pipeline: filing, cut into chunks, 8 travel into the light, an answer form comes out and gets a green mark |
-| 11 | how-we-judge | Six cards | An answer form (N02 example values) beside a six-step list; each check highlights its field; click any check |
-| 12 | accuracy-results | Vertical bars with an E2 note box | Unit chart: one square per completed run, filled when right; hover or focus a row for its count; "0 confident errors" callout; note that E2 is not drawn |
-| 13 | efficiency-results | Three bar panels | Tokens as area-proportional squares, cost bars, response time as median dot and p90 tick |
-| 14 | where-rag-struggled | Grid table + two cards | Grid table; C03 case file with a 1,732-line ruler showing where the 8 retrieved chunks sit and the missed table (lines 1,503 to 1,509); N02 case file with the four figures and the two lines once tagged non-GAAP |
-| 15 | oracle-result | 24 of 24 + stats + caveat | Same, plus a strip comparing 77,439 and 1,885 tokens; `glasses-on-page` photo |
-| 16 | capacity-limitation | 1 of 24 + a 24-square grid | 24 run "tickets": 1 answered, 23 marked 429; never drawn as accuracy |
-| 17 | learned-and-limits | Two lists | Same lists on paper; `account-book-1766` strip with credit "Wellcome Collection, CC BY 4.0" |
-| 18 | final-takeaway | Four takeaways | `library-hall-night` photo; title large, four recommendations, thanks and team |
+| 1 | can-ai-answer | Question card, answer, team | The income statement with the answer row highlighted; 3D scene `desk` |
+| 2 | why-reports-are-hard | Costco cards, Nike panel | Line numbers of each revenue line in Costco's saved report |
+| 3 | our-data | Page sketch with the answer line, token bars | Company photos; a ruler of Costco's 1,732 lines with the answer line marked |
+| 4 | what-we-measured | Question table, 8 × 1 + 8 × 3 × 4 = 104 | A unit chart of the 104 planned tests by experiment |
+| 5 | five-experiments | Five cards | A comparison grid (context, instructions, model, planned tests) |
+| 6 | how-rag-works | Chunk illustration, four steps, C03 risk | All 281 Costco chunks with the 8 returned for C01 lit; open any of the 8 to read its exact text; 3D scene `chunks` |
+| 7 | how-we-built-it | Six steps, WF-A/B/C brackets | 3D scene `pipeline` (an SVG figure without WebGL) |
+| 8 | how-we-checked | Six check cards | Click a check to highlight its field on N02's answer form |
+| 9 | accuracy-results | Native column chart | One square per completed test; hover or focus a row for its count |
+| 10 | cost-and-time | Three native charts | Area squares for tokens, bars for cost, median-to-p90 ranges for time |
+| 11 | where-rag-missed | Grid and two cards | Where the 8 C03 chunks sit in Costco's report, and the table they missed |
+| 12 | running-problems | 24 squares, two figures | 24 tickets marked answered or 429 |
+| 13 | what-we-learned | Five takeaways with evidence | Same |
+| 14 | limits-and-next | Two columns | Same |
+| 15 | conclusion | Four lines, thanks | Same |
 
-## Wording tightened on screen (narration unchanged)
+## Accessibility
 
-- Slide 1 shows the title as a small heading and the question as the headline.
-- Slide 4 shows only the first body line; the second (8 declined, 1 correct) is in the stats.
-- Slide 5 drops the body lines; the cost is in the three stats.
-- Slide 9 shows only the first body line; the model names are in the matrix.
-- Slide 11 shows the card note as the lead and the two body lines under the checks.
-- Slide 16 adds "Not an accuracy result: E2 is left out of every comparison." next to the run tickets.
-
-## To align the PowerPoint later
-
-1. Move to the alternating paper/night surfaces and the amber accent; drop the rounded cards.
-2. Replace the slide 6 illustration grid (40 squares) with the real 281-chunk map, and add the chunk text as
-   a backup slide.
-3. Use the unit chart for slide 12 and the run tickets for slide 16.
-4. Add the photographs with the same credits (the two CC BY credits must be visible on the slide).
-5. The 3D scenes cannot go into PowerPoint; use rendered stills from the web deck (or the fallback photos).
+Captions (C), transcript (T), speaker notes (N), keyboard navigation, swipe, reduced motion (no canvas, no
+timed build) and a glossary under each slide. No meaning by colour alone: verdicts carry a tick, a cross, a
+hatch or a word. On a phone held upright each slide becomes one column that scrolls inside the stage.

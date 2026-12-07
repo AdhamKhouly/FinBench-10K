@@ -12,7 +12,7 @@ test.describe('chat assistant', () => {
     await page.getByTestId('chat-open').click();
     const panel = page.getByRole('dialog', { name: 'Ask about the study' });
     await expect(panel).toBeVisible();
-    await panel.getByRole('button', { name: 'How accurate was retrieval?' }).click();
+    await panel.getByRole('button', { name: 'How accurate was RAG?' }).click();
     const reply = panel.locator('[data-source="data"]').last();
     await expect(reply).toContainText('From the study data');
     await expect(reply).toContainText('20 of 24 correct (83.3%)');

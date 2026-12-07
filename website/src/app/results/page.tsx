@@ -18,8 +18,8 @@ export default function ResultsPage() {
       <section className="night relative overflow-hidden" aria-labelledby="results-h">
         <div className="wrap grid-12 gap-y-10 pb-14 pt-14 lg:pb-20 lg:pt-20">
           <figure className="order-2 lg:order-1 lg:col-span-3">
-            <Photo name="account-book-1766" alt="A handwritten account book from 1766: two pages of dated entries with pounds, shillings and pence in ruled columns." ratio={3 / 4} grade="low" position="80% 40%" sizes="(min-width: 1024px) 22vw, 60vw" className="max-w-[18rem]" />
-            <figcaption className="caption">A ledger of 1766. The runs below are kept the same way: one line each. Wellcome Collection, CC BY 4.0.</figcaption>
+            <Photo name="report-nike-ebit" alt="Page 34 of Nike's annual report: the reconciliation of net income to EBIT for fiscal 2026, 2025 and 2024. The rows for net income, interest, income tax expense and EBIT are highlighted." className="photo-doc max-w-[18rem]" ratio={3 / 4} position="50% 0%" sizes="(min-width: 1024px) 22vw, 60vw" />
+            <figcaption className="caption">Nike&rsquo;s EBIT reconciliation (question N02). In one attempt the model gave every number right but labelled two lines non-GAAP instead of GAAP, so we scored it as partially correct. Highlight added by us.</figcaption>
           </figure>
           <div className="order-1 lg:order-2 lg:col-span-8 lg:col-start-5 lg:self-center">
             <Label>The results</Label>

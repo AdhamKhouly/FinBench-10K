@@ -4,8 +4,8 @@ import { Reveal } from '@/components/Reveal';
 import { longDate, int } from '@/lib/format';
 import type { Filing } from '@/lib/types';
 
-/** "What a 10-K is": the two filings' real sizes set as a ledger on the plain night surface, with the 1895
- *  printed statement hung beside them as a figure (not behind them), so the figures keep their contrast.
+/** "What a 10-K is": the two filings' real sizes on the plain night surface, with the covers of the two saved
+ *  reports beside them as a figure (not behind them), so the figures keep their contrast.
  *  The thickness of each stack is drawn to scale (characters). */
 export function TenK({ filings, photo, thumbs = {} }: { filings: Filing[]; photo: string; thumbs?: Record<string, string> }) {
   const max = Math.max(...filings.map((f) => f.text_chars));
@@ -25,7 +25,7 @@ export function TenK({ filings, photo, thumbs = {} }: { filings: Filing[]; photo
               {filings.map((f) => (
                 <div key={f.ticker} className="border-t border-[var(--line-strong)] py-6 first:border-t-[var(--fg)]">
                   <dt className="flex items-center gap-4">
-                    {thumbs[f.ticker] ? <Photo name={thumbs[f.ticker]!} alt="" grade="low" ratio={4 / 3} className="w-14 shrink-0 sm:w-[4.5rem]" sizes="72px" /> : null}
+                    {thumbs[f.ticker] ? <Photo name={thumbs[f.ticker]!} alt="" ratio={4 / 3} className="w-14 shrink-0 sm:w-[4.5rem]" sizes="72px" /> : null}
                     <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <span className="display-s">{f.company}</span>
                       <span className="small">Form {f.form}, fiscal {f.fiscal_year}, filed {longDate(f.filing_date)}</span>
@@ -62,10 +62,10 @@ export function TenK({ filings, photo, thumbs = {} }: { filings: Filing[]; photo
         </div>
         <figure className="lg:col-span-4 lg:col-start-9 lg:self-center">
           <div className="relative">
-            <Photo name={photo} alt="A printed statement of accounts from a provincial gazette, 1895: assets and liabilities in ruled columns." grade="low" ratio={4 / 5} sizes="(min-width: 1024px) 28vw, 80vw" position="30% 25%" className="mx-auto max-w-[22rem] lg:max-w-none" />
+            <Photo name={photo} alt="The first pages of the two annual reports we saved: Costco Wholesale Corporation's Form 10-K for the fiscal year ended August 30, 2026, and NIKE, Inc.'s Form 10-K for the fiscal year ended May 31, 2026." sizes="(min-width: 1024px) 28vw, 80vw" className="mx-auto max-w-[22rem] lg:max-w-none" />
           </div>
           <figcaption className="caption mx-auto max-w-[22rem] lg:max-w-none">
-            <b>The same idea in 1895:</b> a bank&rsquo;s printed statement of accounts, public domain. Beside each filing: a warehouse aisle (USDA, public domain) and a running track (Kolleen Gladden, CC0).
+            <b>The two reports we used:</b> the cover pages of our saved copies, downloaded from SEC EDGAR. Beside each company: a Costco warehouse (玄史生, CC0) and a wall of running shoes (MarkBuckawicki, CC0), as context only; neither company is involved in this project.
           </figcaption>
         </figure>
         </div>

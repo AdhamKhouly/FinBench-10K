@@ -40,15 +40,20 @@ export interface DeckFacts {
   grid: { qid: string; cells: Record<ExpKey, { correct: number; completed: number }> }[];
   reductions: { tokens: number; cost: number; latency: number; tokensOracle: number; points: number };
   completedFlash: number;
+  /** Planned tests per experiment (E0 to E4) and in total. */
+  planned: Record<string, number>;
+  plannedTotal: number;
+  /** HTTP 401 attempts (expired access token) across all experiments. */
+  expired: number;
   confidentErrors: number;
-  /** The answer key for N02, the example on slides 11 and 14. */
+  /** The answer key for N02, the example on the scoring slide and the RAG-misses slide. */
   n02: { label: string; value: number; basis: string; company: string; period: string; unit: string }[];
   n02Answerable: boolean;
   /** The answer key for C01, drawn on the answer form in the 3D scene. */
   c01Key: { label: string; value: number; basis: string; company: string; period: string; unit: string } | null;
 }
 
-const LABEL: Record<ExpKey, string> = { E0: 'No context', E1: 'Full filing', E3: 'Retrieval', E4: 'Oracle excerpt' };
+const LABEL: Record<ExpKey, string> = { E0: 'Without the report', E1: 'Entire report', E3: 'Relevant sections (RAG)', E4: 'Manually selected section' };
 const COLS: ExpKey[] = ['E0', 'E1', 'E3', 'E4'];
 
 function chunk(c: { rank: number; id: string; lines: string; score: number; text?: string }, withText: boolean): Chunk {
@@ -137,6 +142,9 @@ export function deckFacts(): DeckFacts {
       points: Math.round(((b.E1.accuracy ?? 0) - (b.E3.accuracy ?? 0)) * 1000) / 10,
     },
     completedFlash: metrics.counts.completed_flash_runs,
+    planned: { ...metrics.counts.planned_by_experiment },
+    plannedTotal: metrics.counts.planned_runs,
+    expired: Object.values(metrics.reliability).reduce((n, r) => n + ((r.attempts_by_result as Record<string, number>)['HTTP 401'] ?? 0), 0),
     confidentErrors: exps.reduce((s, e) => s + e.confident, 0),
     n02: qN02.expected.map((e) => ({ label: e.label, value: e.value, basis: e.basis, company: e.company, period: e.period, unit: e.unit })),
     n02Answerable: qN02.answerable,
