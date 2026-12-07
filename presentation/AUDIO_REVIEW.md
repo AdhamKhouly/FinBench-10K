@@ -21,14 +21,14 @@ Reproduce with `.venv-tts/bin/python audio_check.py` (raw results in `audio/_wor
 
 | Check | Tool | Pass rule | Result |
 |---|---|---|---|
-| Duration | `ffprobe` | every file over 5 s | 30.66 to 53.60 s; total 646.27 s (10 min 46 s) |
-| Loudness | `ffmpeg ebur128` | within 1 LU of each other | -16.9 to -16.4 LUFS integrated |
+| Duration | `ffprobe` | every file over 5 s | 29.36 to 53.60 s; total 639.48 s (10 min 39 s) |
+| Loudness | `ffmpeg ebur128` | within 1 LU of each other | -16.9 to -16.5 LUFS integrated |
 | Peaks | `ffmpeg ebur128` true peak | below -1 dBFS (no clipping) | -1.9 to -1.6 dBFS |
 | Start not clipped | `ffmpeg silencedetect` (-45 dB) | silence before the first word | 0.37 to 0.42 s on every file |
 | End not clipped | same | silence after the last word | 0.65 to 0.74 s on every file |
 | No dead air | same | no gap inside the speech over 1.5 s | longest gap 1.12 s (slide 2); 0 gaps over 1.5 s |
-| Pace | words in the transcript / file duration | 135 to 165 words per minute | 135 to 164; mean 150 |
-| Intelligibility | Whisper speech recognition (base.en), word error rate against the transcript | no misheard key term | 2.22% (37 of 1,668 words) |
+| Pace | words in the transcript / file duration | 135 to 165 words per minute | 135 to 164; mean 151 |
+| Intelligibility | Whisper speech recognition (base.en), word error rate against the transcript | no misheard key term | 2.18% (36 of 1,655 words) |
 
 Per slide:
 
@@ -48,8 +48,8 @@ Per slide:
 | 12 | 38.22 | 96 | 151 | 155 | -16.7 | -1.8 | 0.38 | 0.74 | 1.06 | 5.9% | 6 / 101 |
 | 13 | 43.51 | 103 | 142 | 146 | -16.7 | -1.6 | 0.41 | 0.66 | 1.06 | 0.0% | 0 / 107 |
 | 14 | 39.34 | 105 | 160 | 165 | -16.8 | -1.8 | 0.39 | 0.66 | 1.01 | 3.8% | 4 / 106 |
-| 15 | 36.51 | 96 | 158 | 163 | -16.7 | -1.7 | 0.41 | 0.67 | 1.00 | 0.0% | 0 / 98 |
-| 16 | 30.66 | 81 | 159 | 164 | -16.4 | -1.9 | 0.37 | 0.70 | 1.02 | 4.7% | 4 / 86 |
+| 15 | 31.02 | 85 | 164 | 171 | -16.7 | -1.8 | 0.41 | 0.71 | 0.61 | 1.1% | 1 / 87 |
+| 16 | 29.36 | 79 | 161 | 168 | -16.5 | -1.9 | 0.37 | 0.70 | 1.02 | 2.4% | 2 / 84 |
 
 What Whisper heard differently. Most are the intended spoken forms ("gap" for GAAP), numbers it writes as
 digits, or the team names; none changes a figure or a finding:
@@ -86,9 +86,9 @@ digits, or the team names; none changes a figure or a finding:
 | 14 | substitute | every 12nd | everyone 2nd |
 | 14 | delete | gaap | - |
 | 14 | substitute | gaap | gap |
+| 15 | delete | would | - |
 | 16 | insert | - | it |
 | 16 | substitute | its | is |
-| 16 | delete | we are | - |
 
 Pronunciation inputs were also checked by printing the phonemes the synthesizer's front end (espeak-ng)
 produces, before any audio was made. That check caught four errors in the previous narration set-up:

@@ -45,7 +45,6 @@ time on each page (a tooltip/`<Term>` or a short clause).
 | Implicit caching | Automatic caching |
 | Upper bound | Ideal-case comparison |
 | SD across repeats | Variation between attempts |
-| Human sign-off | Manual verification |
 | HTTP 429 RESOURCE_EXHAUSTED | API usage or capacity limit (the code 429 can appear in detail panels) |
 | Filing (alone) | Annual report (say "Form 10-K annual report" when introducing it) |
 
@@ -112,8 +111,6 @@ writing prose and checking; code reads the data files.
 - E2: 1 of 24 runs returned an answer; 23 hit Google's capacity limit. Excluded from every comparison because
   one answer isn't a sample. It says nothing about whether a larger model is better.
 - Costs are **estimates** (tokens × list price), not invoices. Total ≈ $1.34 for 81 calls + ≈ $0.08 judge.
-- Results are **provisional**: the answer key has not yet had manual verification by a second person, and
-  the AI judge (used for 18 narrative checks) wasn't checked against human labels.
 
 ### Integrity note: "confident errors" and the N02 partial answer
 
@@ -172,7 +169,7 @@ narration, reduced-motion stills, mobile layouts at 375px without sideways scrol
 - `<Term k="rag">RAG</Term>` (`src/components/Term.tsx`): inline tooltip with the plain-English explanation from
   `src/lib/glossary.ts` (keys: 10-K, token, rag, embedding, chunk, json, gaap, non-gaap, ebit, temperature,
   caching, median, p90, response-format, exact-quotes, answer-key, ai-judge, n8n, vertex-ai, fiscal-year,
-  ideal-case, capacity-limit, provisional). Use it at a term's first appearance on a page; add new keys to
+  ideal-case, capacity-limit). Use it at a term's first appearance on a page; add new keys to
   the glossary rather than writing one-off text.
 - `<Advanced title="…" hint="…">…</Advanced>` (`src/components/Advanced.tsx`): expandable panel for secondary
   metrics, implementation detail and definitions.

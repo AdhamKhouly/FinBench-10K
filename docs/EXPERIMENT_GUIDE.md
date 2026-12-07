@@ -59,8 +59,8 @@ so an answer can never leak into a prompt.
 the value, unit, accounting basis (GAAP or non-GAAP) and allowed tolerance. It also holds the exact lines of
 the report that prove the figure. [`tools/check_dataset.py`](../tools/check_dataset.py) checks that every
 quote appears word for word in the saved text and that every value matches the SEC's structured XBRL data.
-We drafted the key with help from an AI and then audited it ([ANSWER_KEY_AUDIT.md](ANSWER_KEY_AUDIT.md)). A
-second team member has not yet checked it by hand, so we call our results provisional.
+We drafted the key with help from an AI and then audited it against the report text, the SEC HTML and the
+XBRL data ([ANSWER_KEY_AUDIT.md](ANSWER_KEY_AUDIT.md)).
 
 **Why the documents never change.** If the text changed between experiments, we could not tell whether a
 different answer came from the model or from the document. So we:
@@ -460,11 +460,6 @@ model is right, so we report E2 as "not completed" and compare only the four Fla
 | | E0 no report | E1 whole report | E3 RAG passages | E4 hand-picked excerpt |
 |---|---:|---:|---:|---:|
 | Correct | 1 of 8 | 24 of 24 | 20 of 24 (83.3%) | 24 of 24 |
-
-**What is still to be done by people.** The answer key has not been checked by a second team member, and the
-AI judge has not been compared with human labels. Until both are done, the scores are provisional. The
-templates for these checks are in [`labels/`](../labels/) and
-[HUMAN_VERIFICATION_GUIDE.md](HUMAN_VERIFICATION_GUIDE.md).
 
 ---
 

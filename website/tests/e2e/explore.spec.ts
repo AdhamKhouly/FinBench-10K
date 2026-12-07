@@ -38,7 +38,6 @@ test.describe('results dashboard', () => {
     const caveat = page.getByTestId('caveat');
     await expect(caveat).toContainText('8 questions, not 80 independent questions');
     await expect(caveat).toContainText('We planned 104 tests and 81 completed: 80 with Gemini 3.8 Flash and 1 with the larger Gemini 4 Argon');
-    await expect(caveat).toContainText('provisional');
     const short = page.getByTestId('short-answer');
     await expect(short.locator('[data-compare="accuracy"]')).toContainText('24 of 24');
     await expect(short.locator('[data-compare="accuracy"]')).toContainText('20 of 24');

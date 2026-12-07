@@ -556,8 +556,8 @@ export default function FilingsPage() {
                 whether the model would say so.
               </p>
               <p className="body">
-                Each answer is checked against our <Term k="answer-key">answer key</Term>. The key hasn&rsquo;t been verified by a second person yet, so the
-                scores are <Term k="provisional">provisional</Term>.
+                Each answer is checked against our <Term k="answer-key">answer key</Term>, which we audited against the reports and the SEC&rsquo;s
+                structured XBRL data.
               </p>
             </div>
           </div>

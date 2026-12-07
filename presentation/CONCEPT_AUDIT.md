@@ -54,7 +54,6 @@ the slide. The PowerPoint draws the on-slide lines, not the glossary.
 | 36 | Failed to answer an answerable question | 10 | 12 | Accuracy slide legend; slide 12 explains the C03 refusals |
 | 37 | API capacity limit (429) | 5 | 13 | Slide 5: "capacity limit"; slide 13: "the service had no room for our requests" |
 | 38 | Access token (401) | 13 | 13 | "a kind of short-lived password", not a text token |
-| 39 | Manual verification / provisional | 10 (footer) | 15 | "hasn't had manual verification by a second person yet" |
 
 Terms deliberately not used in visible text: "canonical", "oracle", "frozen filings", "abstention",
 "latency", "schema-valid", "deterministic scorer", "upper bound". The internal IDs (E0 to E4, C01 to X01,

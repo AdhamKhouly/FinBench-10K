@@ -95,8 +95,7 @@ all 32 cells of the per-question grid, 104 planned / 81 completed / 80 Flash tes
 experiment, the question list and the unanswerable question, the 95% / 81% / 35% comparisons, zero confident
 errors, 3 false abstentions and 1 partial on E3, E2's 23 HTTP 429 endings, the 151 HTTP 401 attempts, 18
 judge calls, the $1.34 total, the retrieval settings, Nike's EBIT, the filings' token and character counts
-and year-ends, the 8 questions and 104 planned tests on the step-by-step slide, and that the answer key is
-still pending manual verification.
+and year-ends, and the 8 questions and 104 planned tests on the step-by-step slide.
 
 The pipeline slide is drawn with native shapes. The rendered n8n workflow diagrams
 (`docs/diagrams/WF-*.png`) are too wide to read on a slide; they are on the website's How It Works page.
@@ -120,7 +119,7 @@ The pipeline slide is drawn with native shapes. The rendered n8n workflow diagra
   "C oh three" and "N oh two" for question IDs, numbers in words).
   Two names have their phonemes set directly (Adham, Xiaoquan). Each form was checked against the phonemes
   the engine produces. The transcripts and captions keep the normal written form.
-- **Total runtime:** 646.27 seconds (10 min 46 s) across 16 slides, 30.7 to 53.6 seconds per slide.
+- **Total runtime:** 639.47 seconds (10 min 39 s) across 16 slides, 29.4 to 53.6 seconds per slide.
 - **Checked by measurement, not by ear.** Nobody has listened to it. `AUDIO_REVIEW.md` has the numbers and a
   checklist for a person to fill in. Start with `audio/review_sample.mp3`.
 

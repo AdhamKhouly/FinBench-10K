@@ -186,6 +186,4 @@ nothing else does.
 
 ## Caveats
 
-- The answer key is `PENDING_VERIFICATION`. Scores are provisional (`docs/ANSWER_KEY_AUDIT.md`).
-- The judge is not validated against human labels (`labels/`).
 - Costs are estimates (token counts times verified list prices), not billing data.

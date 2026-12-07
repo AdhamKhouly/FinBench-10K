@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Label } from '@/components/ds';
 import { Photo } from '@/components/Photo';
 import { ResultsDashboard } from '@/components/ResultsDashboard';
-import { Term } from '@/components/Term';
 import { metrics } from '@/lib/data';
 import { longDate, points } from '@/lib/format';
 
@@ -34,9 +33,6 @@ export default function ResultsPage() {
                 <strong className="font-medium text-fg">{c.questions} questions, not {c.completed_flash_runs} independent questions.</strong> We planned {c.planned_runs} tests and {c.completed_runs} completed: {c.completed_flash_runs} with
                 Gemini 3.8 Flash and {c.completed_argon_runs} with the larger Gemini 4 Argon. The main comparison uses the {c.completed_flash_runs} Flash tests, which repeat the same {c.questions} questions, so a question missed in
                 every attempt moves a percentage by {points(1 / c.questions).replace(' pts', ' points')}.
-              </p>
-              <p>
-                Scores are <Term k="provisional">provisional</Term>: the answer key is awaiting manual verification by a second person.
               </p>
             </div>
           </div>

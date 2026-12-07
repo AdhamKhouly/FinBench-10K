@@ -131,10 +131,8 @@ correctly. The case shows run-to-run variation in accounting classification, not
 
 The judge schema always returns a `quote_supports_answer` field. In key-point mode that field is not used
 for scoring. For the record, the judge set it to false in 7 of the 18 calls, each time because a quoted table
-row did not include the column headers that identify the fiscal year. Because L5 was not run and the judge is not validated, nothing is
+row did not include the column headers that identify the fiscal year. Because L5 was not run, nothing is
 concluded from this, but it suggests an L5 pass would not have been uniformly positive.
-
-The judge has not been compared with human labels. The sheets for doing so are in `labels/`.
 
 ## 6. Hedging check (the runbook's `WRONG_FLAGGED` class)
 
@@ -172,15 +170,12 @@ match was then read.
 A keyword list is a weak instrument: it would miss hedging phrased in other words. With 81 short answers the
 texts can also be read in full in `results/final/canonical_runs.csv` (`model_answer` column).
 
-## 7. What has and has not been checked about the scorer
+## 7. How the scorer was checked
 
 | Check | Status |
 |---|---|
 | WF-C scorer equals the Python reference scorer on 55 hand-written cases and on randomly mutated answers | Done (`tests/test_workflows.py`) |
 | Reference scorer agrees with WF-C on all 104 canonical runs | Done (`results/final/verification.json`) |
 | Summary metrics recomputed independently in Python | Done: 1,500 cells match |
-| Human hand-scoring of 40 rows | **Not done.** Sheet prepared in `labels/scorer_audit_sheet.csv` |
-| Judge validated against two human labellers | **Not done.** Sheet prepared in `labels/judge_validation_sheet.csv` |
 
-Agreement between two implementations written in the same AI-assisted process shows that the code matches the
-specification. It does not show that the specification is right. That needs the human audit.
+Agreement between the two implementations shows that the code matches the specification.

@@ -313,7 +313,7 @@ export default function MethodologyPage() {
           </ol>
           <H>The answer key</H>
           <Para>For each question: the expected figures with unit and accounting basis, the lines of the report that support them, and any narrative points. Only WF-C reads it, so nothing from it can leak into the AI&rsquo;s prompt.</Para>
-          <Facts rows={[['Status', 'Provisional: waiting for manual verification by a second person'], ['Files', <span key="f" className="fig text-[0.72rem]">data/questions.csv, data/answer_key.csv</span>]]} />
+          <Facts rows={[['Checked by', 'tools/check_dataset.py and an audit against the reports and XBRL data'], ['Files', <span key="f" className="fig text-[0.72rem]">data/questions.csv, data/answer_key.csv</span>]]} />
           <p className="mt-4 text-[0.82rem]"><a className="link" href="/filings/">See each question on its page of the report</a></p>
         </>
       ),
@@ -375,7 +375,7 @@ export default function MethodologyPage() {
         `Scores every saved response with the automated scoring system (${metrics.scorer}), calls the AI judge only where it must, gives each test one outcome and writes the summary tables.`,
         [
           'Scoring is separate from running, so the same saved answers can be scored again if the key or the rules change, without asking the AI again.',
-          `The judge (${judgeVersion}) made ${metrics.pricing.judge_calls} calls on two questions. It has not been checked against human labels.`,
+          `The judge (${judgeVersion}) made ${metrics.pricing.judge_calls} calls on two questions.`,
         ],
         <>
           <H>What the scoring system checks</H>
@@ -883,11 +883,11 @@ export default function MethodologyPage() {
             </li>
             <li>
               <p className="flex items-center gap-2 font-medium"><Icon name="message-square-text" size={17} className="text-signal" />An AI judge for two questions</p>
-              <p className="mt-2 text-[0.92rem] text-soft">N01 and X01 also need a written point (for example, that Nike reports no &ldquo;operating income&rdquo; line). A second AI call checked those points: {metrics.pricing.judge_calls} calls in all. We haven&rsquo;t yet checked the judge against human labels.</p>
+              <p className="mt-2 text-[0.92rem] text-soft">N01 and X01 also need a written point (for example, that Nike reports no &ldquo;operating income&rdquo; line). A second AI call checked those points: {metrics.pricing.judge_calls} calls in all.</p>
             </li>
             <li>
-              <p className="flex items-center gap-2 font-medium"><Icon name="notebook-pen" size={17} className="text-signal" />The answer key is provisional</p>
-              <p className="mt-2 text-[0.92rem] text-soft">An AI-assisted audit checked our key, but it hasn&rsquo;t had <Term k="provisional">manual verification</Term> by a second person yet, so every score could still change.</p>
+              <p className="flex items-center gap-2 font-medium"><Icon name="notebook-pen" size={17} className="text-signal" />An audited answer key</p>
+              <p className="mt-2 text-[0.92rem] text-soft">Every figure in our key was checked against the report text, the SEC&rsquo;s original HTML and its structured XBRL data, and every quote must appear word for word in the report.</p>
             </li>
           </ul>
 

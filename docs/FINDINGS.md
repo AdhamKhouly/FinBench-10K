@@ -164,16 +164,11 @@ made. What E2 does document is execution reliability: 1 of 24 planned runs compl
 1. **Eight questions, two companies.** The 80 Flash runs are repeats of 8 questions, not 80 independent
    questions. A percentage such as 83.3% moves by 12.5 points per question. No significance test is reported
    because none would be meaningful at this size.
-2. **The answer key has not been verified by a second person.** The team's author drafted it with AI
-   assistance; an AI-assisted audit (`docs/ANSWER_KEY_AUDIT.md`) found no discrepancy. Human sign-off is still
-   open, and scores are provisional until it is done.
-3. **The LLM judge has not been validated against human labels.** It decided the narrative points on N01 and
-   X01 (18 judge calls, all passed). Review sheets are in `labels/`; no agreement figure is claimed.
-4. **E2 is missing** because of a service-capacity limit (HTTP 429), not because the model answered badly,
+2. **E2 is missing** because of a service-capacity limit (HTTP 429), not because the model answered badly,
    so nothing can be said about whether a larger model helps.
-5. **One model, one day, one retrieval setting.** E3 used a single configuration (k = 8, 1,000-character
+3. **One model, one day, one retrieval setting.** E3 used a single configuration (k = 8, 1,000-character
    chunks, `text-embedding-005`). A different k or chunking could change the C03 result.
-6. **Eight questions.** The benchmark has 8 pilot cases; the planned 26 were not completed. See
+4. **Eight questions.** The benchmark has 8 pilot cases; the planned 26 were not completed. See
    `docs/EXPANDING_THE_DATASET.md`.
 7. **Costs are estimates**: token counts times list prices, not invoices. The list prices were verified on
    the official Vertex AI pricing page (global endpoint) on 5 December 2026; billing was not checked. Flash

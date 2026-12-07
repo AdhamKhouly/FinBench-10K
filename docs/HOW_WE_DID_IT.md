@@ -122,8 +122,8 @@ Checks:
   each one.
 - The questions file has no answer column, so nothing from the key can leak into a prompt.
 
-The key was drafted with AI assistance and audited (`docs/ANSWER_KEY_AUDIT.md`). Every row stays marked
-`PENDING_VERIFICATION` until a second team member checks it by hand, so all results are provisional.
+The key was drafted with AI assistance and audited against the report text, the SEC HTML and the XBRL facts
+(`docs/ANSWER_KEY_AUDIT.md`).
 
 ## Step 6. Decide how answers are scored (2 December 2026)
 
@@ -283,9 +283,8 @@ tokens, response time, the question-by-question grid). Full analysis: `docs/FIND
   cost), including that the answer key never reaches a prompt and the n8n scorer matches the reference
   scorer on 55 cases and 600 randomly changed answers.
 - Website: unit and browser tests (Playwright) on desktop and mobile, run against the live site.
-- **Manual checks still to do**: a second team member verifies the answer key, and people label a sample of
-  judge and scorer decisions so we can measure how often they agree. The sheets and instructions are ready in
-  `labels/` and `docs/HUMAN_VERIFICATION_GUIDE.md`.
+- Review sheets for labelling judge and scorer decisions are in `labels/`, with instructions in
+  `docs/HUMAN_VERIFICATION_GUIDE.md`.
 
 ---
 

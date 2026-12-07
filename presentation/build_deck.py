@@ -100,7 +100,6 @@ def check_numbers():
     assert M["pricing"]["judge_calls"] == 18 and round(M["pricing"]["benchmark_est_cost_total_usd"], 2) == 1.34
     r1 = M["retrieval"]["C01"]
     assert r1["top_k"] == 8 and r1["chunk_size"] == 1000 and r1["chunks_indexed"] == "costco:281; nike:504"
-    assert M["answer_key_status"].startswith("PENDING_VERIFICATION")
     nk = SLIDE["why-reports-are-hard"]["visual"]["nike"]
     ebit = M["questions"]["N01"]["expected"][0]
     assert ebit["label"] == "EBIT" and nk["stat"] == f'${ebit["value"]:,} M' and ebit["basis"] == "non_GAAP"

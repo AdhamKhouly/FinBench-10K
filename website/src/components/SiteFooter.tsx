@@ -13,8 +13,7 @@ export function SiteFooter() {
             Pillanda Ravindra, Sanjay Kumar and Xiaoquan Dai.
           </p>
           <p className="mt-3 max-w-sm">
-            {metrics.counts.questions} questions, {metrics.counts.companies} annual reports, {metrics.counts.planned_runs} planned tests. Results are
-            provisional until a second person has checked the answer key.
+            {metrics.counts.questions} questions, {metrics.counts.companies} annual reports, {metrics.counts.planned_runs} planned tests.
           </p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3">

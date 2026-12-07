@@ -5,6 +5,6 @@
  "speed": 0.93,
  "licence": "Apache-2.0 (Kokoro-82M model weights); kokoro-onnx library MIT",
  "audio_format": "MP3, mono, 44.1 kHz, 112 kbps, loudness-normalized (ffmpeg loudnorm I=-16 LUFS, TP=-1.5 dB)",
- "total_duration_seconds": 646.27,
- "total_duration_readable": "10 min 46 s"
+ "total_duration_seconds": 639.48,
+ "total_duration_readable": "10 min 39 s"
 }

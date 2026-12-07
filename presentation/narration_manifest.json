@@ -12,8 +12,8 @@
     "after_question": 0.7,
     "tail": 0.6
   },
-  "total_duration_seconds": 646.27,
-  "total_duration_readable": "10 min 46 s",
+  "total_duration_seconds": 639.48,
+  "total_duration_readable": "10 min 39 s",
   "slides": [
     {
       "slide": 1,
@@ -190,10 +190,10 @@
       "audio": "audio/slide-15.mp3",
       "transcript": "transcripts/slide-15.txt",
       "captions": "captions/slide-15.vtt",
-      "duration_seconds": 36.51,
-      "sentences": 9,
-      "words": 96,
-      "words_per_minute": 158
+      "duration_seconds": 31.02,
+      "sentences": 7,
+      "words": 85,
+      "words_per_minute": 164
     },
     {
       "slide": 16,
@@ -202,10 +202,10 @@
       "audio": "audio/slide-16.mp3",
       "transcript": "transcripts/slide-16.txt",
       "captions": "captions/slide-16.vtt",
-      "duration_seconds": 30.66,
+      "duration_seconds": 29.36,
       "sentences": 8,
-      "words": 81,
-      "words_per_minute": 159
+      "words": 79,
+      "words_per_minute": 161
     }
   ]
 }

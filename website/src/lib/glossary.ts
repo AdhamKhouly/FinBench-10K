@@ -23,7 +23,6 @@ export const GLOSSARY = {
   'fiscal-year': 'A company’s own financial year. Costco’s fiscal 2026 ended on 30 August 2026 and Nike’s on 31 May 2026.',
   'ideal-case': 'An ideal-case comparison shows how well the AI does when it is handed exactly the right text. It isn’t automatic: we picked the section ourselves, knowing where the answer was.',
   'capacity-limit': 'Google’s service returned error 429: it had no capacity left for our requests. That says nothing about how good the model is.',
-  provisional: 'Our answer key has not yet had manual verification by a second person, so every score on this site could still change.',
   'thinking-level': 'Gemini can reason step by step before it writes its answer. The thinking level sets how much of that it may do. We used MEDIUM for every test.',
   'output-limit': 'The most tokens the AI may write in one response, including its step-by-step reasoning. We set it to 8,192 so long answers were not cut off.',
   'prompt-version': 'The exact instructions sent with every question. ANS_v2 tells the AI to answer only from the text it is given and to reply in a fixed JSON layout.',

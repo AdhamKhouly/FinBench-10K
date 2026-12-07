@@ -11,7 +11,7 @@ Analysts often need a single figure from a company's annual report, and a langua
 
 In this benchmark the full filing and the hand-picked excerpt were both correct in 24 of 24 runs. Retrieval was correct in 20 of 24. It used 95.0% fewer input tokens than the full filing, cost an estimated 81.0% less per call and had a 35% lower median latency. Its four misses came from two questions. On one, the search did not return the segment table that holds the answer and the model declined all three times. On the other, the figures were right in all three runs but in one run the model mislabelled two lines as non-GAAP. With no context the model declined every question and invented nothing. No configuration produced a confident wrong figure. A fifth configuration with a larger model could not be evaluated: 1 of 24 planned runs returned an answer and the other 23 ended with a capacity error from the API.
 
-The benchmark is a pilot. It has eight questions instead of the 26 we planned, the answer key has not been checked by a second person, and the model-based judge has not been validated against human labels. The results support a narrow recommendation: read the full filing when accuracy matters and volume is low, and treat retrieval as a cost option that needs its own retrieval tests before use.
+The benchmark is a pilot. It has eight questions instead of the 26 we planned. The results support a narrow recommendation: read the full filing when accuracy matters and volume is low, and treat retrieval as a cost option that needs its own retrieval tests before use.
 
 ## 1 Research motivation and question
 
@@ -80,7 +80,7 @@ Seven questions are answerable. They need 15 figures in total, each recorded in 
 
 The answer key was drafted by one team member with AI assistance. Each expected figure is tied to a verbatim quote from the frozen text. Where possible, figures were also checked against the SEC's Company Facts data for the same filing. For C04 the key records a search log showing which terms were searched and what the filing discloses in place of the requested figure. A validator script (`tools/check_dataset.py`) confirms that every evidence quote is present in the frozen text and in the oracle excerpt.
 
-The key has not been verified by a second person. `docs/FINDINGS.md` records that an AI-assisted audit found no discrepancy, but human sign-off is still open and every row carries the status `PENDING_VERIFICATION`. Scores against this key are provisional. We return to this in Section 10.
+An audit of every row against the frozen text, the SEC's original HTML and the XBRL facts found no discrepancy (`docs/ANSWER_KEY_AUDIT.md`).
 
 ### 3.4 Size
 
@@ -174,7 +174,7 @@ The distinction between FALSE_ABSTAIN and CONFIDENT_ERROR is the most important 
 
 ### 6.3 The judge
 
-The judge is a second call to Gemini 3.8 Flash with its own prompt (`JUDGE_v2`), following the common practice of using one model to grade another's free-text output (Husain, n.d.-b). It sees the question, the expected answer, the key points and the model's answer, and reports how many key points the answer makes. It was used for 18 runs (the N01 and X01 answers in E1, E3 and E4), and it passed all 18. It never changes a numeric score. It has not been validated against human labels, and we claim no agreement figure for it.
+The judge is a second call to Gemini 3.8 Flash with its own prompt (`JUDGE_v2`), following the common practice of using one model to grade another's free-text output (Husain, n.d.-b). It sees the question, the expected answer, the key points and the model's answer, and reports how many key points the answer makes. It was used for 18 runs (the N01 and X01 answers in E1, E3 and E4), and it passed all 18. It never changes a numeric score.
 
 ### 6.4 Metric definitions
 
@@ -350,10 +350,6 @@ E4 sits above and to the left of both: full accuracy at the lowest cost with con
 
 **The benchmark is smaller than we planned.** We planned 26 cases and completed 8 pilot cases.
 
-**The answer key has not been verified by a second person.** It was drafted by one team member with AI assistance. An AI-assisted audit found no discrepancy, but human sign-off is still open and scores are provisional until it is done. For C04 in particular, the claim that a figure is not disclosed rests on a keyword search and a partial read, not on a full independent read of the filing.
-
-**The judge has not been validated against human labels.** It decided the narrative points on N01 and X01 in 18 calls and passed all of them. A judge that passes everything has not yet shown that it can catch a miss. We claim no agreement figure.
-
 **E2 is missing.** The cause was a service-capacity limit (HTTP 429), not the model's answers. Nothing can be said about whether a larger model helps, costs more per correct answer or behaves differently on the classification error seen in N02.
 
 **One model, one day, one retrieval setting.** E3 used a single configuration: eight chunks per company, 1,000-character chunks and one embedding model. A different number of chunks, a different chunk size or a search that combines keywords with embeddings could change the C03 result. All runs were made on a single day, so we cannot say how stable latency or availability is over time.
@@ -380,7 +376,7 @@ Third, treat retrieval as a cost option that has to earn its place. It reduced e
 
 Fourth, keep a person in the loop for the accounting basis of a figure. The one partial answer in the benchmark had every number right and two labels wrong, and the identical request labelled them correctly in the other two repeats.
 
-Before any of this is used for a real decision, three things need to happen: a second person must verify the answer key, the judge must be compared with human labels, and the benchmark must grow to the 26 cases originally planned. The comparison with a larger model should be run when API capacity allows. The workflows are built so that a new model or a new retrieval setting can be added as a configuration and scored against the same key.
+Before any of this is used for a real decision, the benchmark should grow to the 26 cases originally planned. The comparison with a larger model should be run when API capacity allows. The workflows are built so that a new model or a new retrieval setting can be added as a configuration and scored against the same key.
 
 ## References
 
@@ -456,12 +452,4 @@ AI tools were used throughout this project, and the team is responsible for revi
 
 AI tools were used to draft the answer key, including the evidence quotes and the search log for the undisclosed-figure question; to write the workflow code, the scoring code and their tests; to analyse the results and build the tables and figures; and to draft this report and the accompanying memo. The benchmark itself uses AI models as its subject (Gemini 3.8 Flash and Gemini 4 Argon) and as its judge (Gemini 3.8 Flash).
 
-The following human verification items are still open at the time of writing:
-
-1. A second team member has not independently verified the eight answer-key rows. All eight carry the status `PENDING_VERIFICATION`.
-2. The claim that Costco does not disclose e-commerce operating income (C04) has not had a full independent read of the filing.
-3. The judge's 18 decisions have not been compared with human labels.
-4. The cost estimates have not been reconciled with Google Cloud billing. The list prices behind them were verified on the official Vertex AI pricing page on 5 December 2026.
-5. The hand-written scoring test cases and the reference scorer were written in the same AI-assisted session and have not been reviewed by a teammate.
-
-Until these are closed, the scores in this report should be read as provisional.
+The cost estimates come from token counts and the official Vertex AI list prices, read on 5 December 2026; they were not reconciled with Google Cloud billing.

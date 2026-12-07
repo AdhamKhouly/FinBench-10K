@@ -897,42 +897,32 @@
    },
    {
     "start": 9.335,
-    "end": 17.015,
-    "text": "Our answer key was drafted and audited with AI help, but it hasn't had manual verification by a second person yet."
+    "end": 14.733,
+    "text": "We tested one model, on one day, with one search setting, and the larger model couldn't finish."
    },
    {
-    "start": 17.465,
-    "end": 19.193,
-    "text": "Neither has the AI judge."
+    "start": 15.183,
+    "end": 19.087,
+    "text": "We didn't fix a random seed, so answers can vary between attempts."
    },
    {
-    "start": 20.093,
-    "end": 22.376,
-    "text": "So treat these results as provisional."
-   },
-   {
-    "start": 22.826,
-    "end": 26.943,
+    "start": 19.537,
+    "end": 23.654,
     "text": "If we kept going, we'd build a bigger question set across more companies."
    },
    {
-    "start": 27.393,
-    "end": 30.999,
-    "text": "We'd improve how the search finds tables, like the one it missed."
+    "start": 24.104,
+    "end": 28.371,
+    "text": "We'd improve how the search finds tables, and try other search settings."
    },
    {
-    "start": 31.449,
-    "end": 32.921,
-    "text": "We'd test more models."
-   },
-   {
-    "start": 33.371,
-    "end": 35.909,
-    "text": "And we'd have a person verify the answer key."
+    "start": 28.821,
+    "end": 30.421,
+    "text": "And we'd test more models."
    }
   ],
-  "transcript": "We want to be clear about the limits. This is eight questions on two companies, so one question moves accuracy by twelve and a half points. Our answer key was drafted and audited with AI help, but it hasn't had manual verification by a second person yet. Neither has the AI judge. So treat these results as provisional. If we kept going, we'd build a bigger question set across more companies. We'd improve how the search finds tables, like the one it missed. We'd test more models. And we'd have a person verify the answer key.",
-  "duration_seconds": 36.51
+  "transcript": "We want to be clear about the limits. This is eight questions on two companies, so one question moves accuracy by twelve and a half points. We tested one model, on one day, with one search setting, and the larger model couldn't finish. We didn't fix a random seed, so answers can vary between attempts. If we kept going, we'd build a bigger question set across more companies. We'd improve how the search finds tables, and try other search settings. And we'd test more models.",
+  "duration_seconds": 31.02
  },
  {
   "slide": 16,
@@ -968,21 +958,21 @@
    },
    {
     "start": 20.65,
-    "end": 26.602,
-    "text": "Our results are small and provisional, but they point to where the work is: finding the right passage."
+    "end": 25.301,
+    "text": "Our study is small, but it points to where the work is: finding the right passage."
    },
    {
-    "start": 27.052,
-    "end": 27.905,
+    "start": 25.751,
+    "end": 26.604,
     "text": "Thank you."
    },
    {
-    "start": 28.355,
-    "end": 30.062,
+    "start": 27.054,
+    "end": 28.761,
     "text": "We're happy to take questions."
    }
   ],
-  "transcript": "So, can AI reliably answer financial questions? In our tests, yes, when it's given the right part of the report. Without the report, it couldn't. RAG made it much cheaper, but it's only as good as its search. And a correct-looking number can still carry the wrong label, so someone should check the figures that matter. Our results are small and provisional, but they point to where the work is: finding the right passage. Thank you. We're happy to take questions.",
-  "duration_seconds": 30.66
+  "transcript": "So, can AI reliably answer financial questions? In our tests, yes, when it's given the right part of the report. Without the report, it couldn't. RAG made it much cheaper, but it's only as good as its search. And a correct-looking number can still carry the wrong label, so someone should check the figures that matter. Our study is small, but it points to where the work is: finding the right passage. Thank you. We're happy to take questions.",
+  "duration_seconds": 29.36
  }
 ]

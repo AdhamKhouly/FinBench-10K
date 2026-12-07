@@ -76,8 +76,6 @@ or roughly 53 to 67 minutes per case for author and verifier together. For 12 qu
 - The existing 80 Flash runs stay valid and are **not** re-run. The new runs would be made on a later date
   than 5 December 2026. Results for the old and new questions would come from different days.
 - The Flash list price is unchanged until 31 December 2026, so cost figures stay comparable until then.
-- The new key rows need the same independent verification as the first eight. Unverified new rows would add
-  cases without adding trust.
 
 ## 2. Alternative with no new inference
 

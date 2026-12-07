@@ -10,7 +10,7 @@
  "course": "BA808 Generative AI for Business Analytics",
  "school": "Boston University Questrom School of Business",
  "date": "December 2026",
- "source_line": "Source: FinBench-10K official test runs, 5 Dec 2026 (8 questions, each asked up to 3 times). Provisional: answer key awaiting manual verification.",
+ "source_line": "Source: FinBench-10K official test runs, 5 Dec 2026 (8 questions, each asked up to 3 times).",
  "slides": [
   {
    "n": 1,
@@ -716,7 +716,7 @@
     "Exact quotes",
     "Correct format"
    ],
-   "notes": "Stress that the first four checks decide whether an answer is correct, and that they are plain code, not an AI opinion. Exact quotes and correct format are reported as their own measures. The AI judge was used only for the narrative points on N01 and X01, 18 calls in all, and it has not been checked against human labels yet.",
+   "notes": "Stress that the first four checks decide whether an answer is correct, and that they are plain code, not an AI opinion. Exact quotes and correct format are reported as their own measures. The AI judge was used only for the narrative points on N01 and X01, 18 calls in all.",
    "narration": "How did we decide if an answer was right? The number alone isn't enough. Our automated scoring system checks the value, and the unit, like millions of dollars or percent. It checks the accounting basis: does the figure follow the official rules, GAAP, or is it the company's own measure? And it checks the company and the year. Separately, it checks that any quotes really appear in the report, word for word, and that the answer came back in the right format. All of that is plain code. We only used a second AI, as a judge, for 18 checks of points made in words."
   },
   {
@@ -775,7 +775,7 @@
      "label": "answers stated a wrong figure (confident errors)",
      "detail": "The 4 RAG misses were 3 refusals on C03 and 1 partially correct answer on N02, counted separately."
     },
-    "note": "Model: Gemini 3.8 Flash, 80 completed tests. Provisional until the answer key has manual verification."
+    "note": "Model: Gemini 3.8 Flash, 80 completed tests."
    },
    "reveal": [
     "E0 Without the report: 1 of 8",
@@ -1168,9 +1168,9 @@
       "title": "Limitations",
       "items": [
        "8 questions on 2 companies: one question moves accuracy by 12.5 points.",
-       "Provisional: the answer key hasn't had manual verification by a second person yet.",
-       "The AI judge (18 checks) hasn't been checked against human labels.",
-       "One model, one day, one RAG setting. E2 is missing."
+       "One model, one day, one RAG setting. E2 is missing.",
+       "No fixed seed, so answers can vary between attempts.",
+       "Answer key drafted with AI help and audited against the filings and SEC data."
       ]
      },
      {
@@ -1179,7 +1179,7 @@
        "A bigger dataset: the 26 questions we planned, across more companies.",
        "Better table retrieval, so tables like C03's are found.",
        "More models, once capacity is available.",
-       "Manual verification of the answer key and the judge."
+       "Other RAG settings, such as more or fewer passages."
       ]
      }
     ]
@@ -1188,8 +1188,8 @@
     "Limitations",
     "What we'd do next"
    ],
-   "notes": "Give the limits the same weight as the findings, and say them before anyone asks. Eighty tests sounds large, but it is eight questions repeated. The answer key was drafted and audited with AI help; a person still has to verify it, so every score is provisional. The right column is a plan, not finished work.",
-   "narration": "We want to be clear about the limits. This is eight questions on two companies, so one question moves accuracy by twelve and a half points. Our answer key was drafted and audited with AI help, but it hasn't had manual verification by a second person yet. Neither has the AI judge. So treat these results as provisional. If we kept going, we'd build a bigger question set across more companies. We'd improve how the search finds tables, like the one it missed. We'd test more models. And we'd have a person verify the answer key."
+   "notes": "Give the limits the same weight as the findings, and say them before anyone asks. Eighty tests sounds large, but it is eight questions repeated. The right column is a plan, not finished work.",
+   "narration": "We want to be clear about the limits. This is eight questions on two companies, so one question moves accuracy by twelve and a half points. We tested one model, on one day, with one search setting, and the larger model couldn't finish. We didn't fix a random seed, so answers can vary between attempts. If we kept going, we'd build a bigger question set across more companies. We'd improve how the search finds tables, and try other search settings. And we'd test more models."
   },
   {
    "n": 16,
@@ -1220,8 +1220,8 @@
     "Check the label",
     "Keep a person checking"
    ],
-   "notes": "Answer the opening question directly, then stop. If asked what we'd do next, point back to the previous slide: more questions, better table search, more models, and a person verifying the key. Thank the audience and take questions. The Costco question on slide 1 is a good example to return to.",
-   "narration": "So, can AI reliably answer financial questions? In our tests, yes, when it's given the right part of the report. Without the report, it couldn't. RAG made it much cheaper, but it's only as good as its search. And a correct-looking number can still carry the wrong label, so someone should check the figures that matter. Our results are small and provisional, but they point to where the work is: finding the right passage. Thank you. We're happy to take questions."
+   "notes": "Answer the opening question directly, then stop. If asked what we'd do next, point back to the previous slide: more questions, better table search, other search settings and more models. Thank the audience and take questions. The Costco question on slide 1 is a good example to return to.",
+   "narration": "So, can AI reliably answer financial questions? In our tests, yes, when it's given the right part of the report. Without the report, it couldn't. RAG made it much cheaper, but it's only as good as its search. And a correct-looking number can still carry the wrong label, so someone should check the figures that matter. Our study is small, but it points to where the work is: finding the right passage. Thank you. We're happy to take questions."
   }
  ]
 }

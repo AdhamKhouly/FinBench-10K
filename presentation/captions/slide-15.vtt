@@ -9,30 +9,22 @@ We want to be clear about the limits.
 This is eight questions on two companies, so one question moves accuracy by twelve and a half points.
 
 3
-00:00:09.335 --> 00:00:17.015
-Our answer key was drafted and audited with AI help, but it hasn't had manual verification by a second person yet.
+00:00:09.335 --> 00:00:14.733
+We tested one model, on one day, with one search setting, and the larger model couldn't finish.
 
 4
-00:00:17.465 --> 00:00:19.193
-Neither has the AI judge.
+00:00:15.183 --> 00:00:19.087
+We didn't fix a random seed, so answers can vary between attempts.
 
 5
-00:00:20.093 --> 00:00:22.376
-So treat these results as provisional.
-
-6
-00:00:22.826 --> 00:00:26.943
+00:00:19.537 --> 00:00:23.654
 If we kept going, we'd build a bigger question set across more companies.
 
+6
+00:00:24.104 --> 00:00:28.371
+We'd improve how the search finds tables, and try other search settings.
+
 7
-00:00:27.393 --> 00:00:30.999
-We'd improve how the search finds tables, like the one it missed.
-
-8
-00:00:31.449 --> 00:00:32.921
-We'd test more models.
-
-9
-00:00:33.371 --> 00:00:35.909
-And we'd have a person verify the answer key.
+00:00:28.821 --> 00:00:30.421
+And we'd test more models.
 

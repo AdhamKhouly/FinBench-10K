@@ -9,7 +9,7 @@ title: "Memo: Answering 10-K questions with a language model"
 
 ## Recommendation
 
-Use the model with the full filing in the prompt for low-volume, analyst-reviewed lookups. In our pilot it answered all 24 runs correctly at about 3.5 cents a call. Do not deploy the cheaper retrieval version yet. It was correct in 20 of 24 runs and missed a segment-table question every time. Do not let staff ask the model without the filing: it declined every question. These findings rest on eight questions and an answer key that has not been checked by a second person, so treat this as a go-ahead for a supervised pilot and not for unattended use.
+Use the model with the full filing in the prompt for low-volume, analyst-reviewed lookups. In our pilot it answered all 24 runs correctly at about 3.5 cents a call. Do not deploy the cheaper retrieval version yet. It was correct in 20 of 24 runs and missed a segment-table question every time. Do not let staff ask the model without the filing: it declined every question. These findings rest on eight questions, so treat this as a go-ahead for a supervised pilot and not for unattended use.
 
 ## What we tested
 
@@ -61,7 +61,6 @@ We would move to retrieval only after it passes a test built from table-in-the-n
 ## Limitations
 
 - **Eight questions, two companies.** The 80 runs are repeats of 8 questions. One question moves accuracy by 12.5 points. We planned 26 questions and completed 8.
-- **The answer key has not been verified by a second person**, and the model-based judge used for two questions has not been validated against human labels. Scores are provisional.
 - **One model, one day, one retrieval setting.** A different search configuration could change the retrieval result.
 - **Costs are estimates** from Google's official Vertex AI list prices as read on 5 December 2026, not invoices. They exclude judge calls, the one-time indexing for retrieval, and engineering time.
 

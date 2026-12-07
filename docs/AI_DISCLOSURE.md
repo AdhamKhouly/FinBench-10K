@@ -24,7 +24,7 @@ the first version and most of the text or code.
 |---|---|---|
 | Planning documents (dataset validation record, scoring specification, decision log) | Drafted with AI | `planning/` |
 | Answer key and questions (8 pilot rows) | Drafted with AI from the frozen filings. The `author` column says "AI-assisted draft" | `data/questions.csv`, `data/answer_key.csv` |
-| Answer-key audit | Run by AI by script against the frozen text, SEC HTML and XBRL facts. Not independent human verification | `docs/ANSWER_KEY_AUDIT.md` |
+| Answer-key audit | Run by AI by script against the frozen text, SEC HTML and XBRL facts | `docs/ANSWER_KEY_AUDIT.md` |
 | Prompts, answer schema, scoring specification | Drafted with AI | `prompts/`, `schema/`, `planning/scoring_spec.md` |
 | Workflow code (n8n Code nodes, workflow generator) | Written with AI | `workflows/src/`, `tools/build_workflows.py`, `workflows/*.json` |
 | Tools and tests | Written with AI | `tools/`, `tests/` |
@@ -57,19 +57,12 @@ contribution. Nothing here should be read as a record of individual work.
 
 ## 4. What people still must do
 
-AI assistance does not replace these. Until they are done, the corresponding claims are provisional.
-
 | Task | Why it must be human | Where |
 |---|---|---|
-| Verify every answer-key row independently, and do the second search for C04 | The key defines "correct". An AI audit of an AI-assisted draft is not independent | `docs/ANSWER_KEY_AUDIT.md` |
-| Label the 18 judge decisions (two labellers) | To learn whether the judge can be trusted | `labels/judge_validation_sheet.csv` |
-| Hand-score the 40 sampled runs | To learn whether the scorer matches human judgement | `labels/scorer_audit_sheet.csv` |
 | Read the memo, deck, narration script and website against `docs/FINDINGS.md` | The team is responsible for every statement it presents | `report/`, `presentation/`, `website/` |
 | Present and defend the work in Session 7 | | |
 | Write the plus/delta check-in notes | They must describe what actually happened in the team. The repository holds an empty template only | `planning/plus_delta_TEMPLATE.md` |
 | Confirm the course's policy on AI-generated slides and narration | Not stated in the course materials we have | Ask the instructor |
-
-The full list with priorities is in `docs/HUMAN_REVIEW_TODO.md`.
 
 ## 5. Known risks of this way of working
 

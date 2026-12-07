@@ -21,7 +21,9 @@ Three kinds of evidence are kept apart below:
   except slide 8 ("How we built it"), whose opening now links back to slide 7 and was re-synthesized
   (41.69 s). The review sample now uses slides 1, 6, 10 and 13 (the same content as before).
 - Limits slide: "the 26 questions we planned" (the planned target), instead of "20 to 30".
-- Total narration 646.27 s (10 min 46 s). `verify_deck.py` output below is from this build; the rest of
+- Slides 15 and 16: the limits and closing narration were rewritten and re-synthesized (31.02 s and 29.36 s),
+  and the data-slide footer now gives only the source.
+- Total narration 639.47 s (10 min 39 s). `verify_deck.py` output below is from this build; the rest of
   this file describes the 15-slide revision, with slide numbers from 7 on now one higher.
 - The 3D-canvas Playwright test no longer assumes the pipeline slide directly follows the RAG slide.
 
@@ -36,8 +38,7 @@ Three kinds of evidence are kept apart below:
   "canonical", "oracle", "frozen", "upper bound", "abstention" or "latency" in visible text.
 - Integrity: "no confident errors" now appears only as "no answer stated a wrong figure", always with the
   misses spelled out: three refusals on C03 and one partially correct answer on N02 (right numbers, wrong
-  accounting label, scored 0.6), counted separately. Results are called provisional on every data slide
-  (footer) and on the accuracy and limits slides.
+  accounting label, scored 0.6), counted separately.
 - `deck.json` rewritten; `visual.type` now selects the drawing function in both `build_deck.py` and the
   web deck, so slides are no longer tied to slide numbers.
 - Narration regenerated with Kokoro (local). Slides 16 to 18 removed: their audio, transcripts and captions
@@ -55,7 +56,7 @@ Three kinds of evidence are kept apart below:
    question IDs and the unanswerable one; 95% / 81% / 35% reductions; 0 confident errors; E3's 3 false
    abstentions and 1 partial; E2's 23 final HTTP 429s; 151 HTTP 401 attempts; 18 judge calls; $1.34
    total; k = 8, 1,000-character chunks, 281 / 504 chunks; Nike EBIT 3,850 non-GAAP; both filings' token
-   and character counts and year-ends; answer key status pending verification.
+   and character counts and year-ends.
    Checked by hand against `docs/FINDINGS.md` (not automated): 16.7 points; "about a fifth" of the cost
    ($0.0066 / $0.0350 = 0.19); "about a twentieth of the text" (3,902 / 77,439 = 0.050); about $0.08 for
    judge calls; net sales 297,247 + membership fees 5,907 = total revenue 303,154; the N02 figures 3,108;
@@ -69,7 +70,7 @@ Three kinds of evidence are kept apart below:
    entries, each with audio, captions and a transcript; a Playwright test now checks this.
 5. **Audio measurements.** In `AUDIO_REVIEW.md`: -16.9 to -16.4 LUFS, true peak at most -1.6 dBFS, 0.37 s
    or more of silence before the first word and 0.65 s or more after the last, no gap longer than 1.12 s,
-   135 to 164 words per minute, word error rate 2.50% (Whisper base.en), mostly intended spoken forms.
+   135 to 164 words per minute, word error rate 2.18% (Whisper base.en), mostly intended spoken forms.
 6. **Downloads.** `website/public/downloads/FinBench-10K.pptx` and `FinBench-10K-Slides.pdf` are
    byte-identical to `FinBench-10K.pptx` and `FinBench-10K.pdf` here (copied by `npm run sync`).
 
@@ -89,16 +90,16 @@ slides: 16; size 13.333 x 7.500 in
 | 6 | fade spd=med | 4 | 34 | 0 | 0 | 116 | media6.mp3 | audio | media | 53.60 | -17.4 | -1.8 |
 | 7 | fade spd=med | 3 | 24 | 0 | 0 | 58 | media7.mp3 | audio | media | 39.96 | -17.3 | -1.8 |
 | 8 | fade spd=med | 4 | 35 | 0 | 0 | 84 | media8.mp3 | audio | media | 50.65 | -17.2 | -1.8 |
-| 9 | fade spd=med | 5 | 25 | 0 | 0 | 61 | media9.mp3 | audio | media | 38.36 | -17.3 | -1.9 |
+| 9 | fade spd=med | 5 | 25 | 0 | 0 | 51 | media9.mp3 | audio | media | 38.36 | -17.3 | -1.9 |
 | 10 | push/l spd=med | 2 | 6 | 1 | 0 | 57 | media10.mp3 | audio | media | 39.09 | -17.2 | -1.7 |
 | 11 | fade spd=med | 2 | 5 | 3 | 0 | 56 | media11.mp3 | audio | media | 37.56 | -17.4 | -1.9 |
 | 12 | fade spd=med | 2 | 10 | 0 | 1 | 59 | media12.mp3 | audio | media | 38.22 | -17.5 | -1.9 |
 | 13 | fade spd=med | 3 | 31 | 0 | 0 | 64 | media13.mp3 | audio | media | 43.51 | -17.3 | -1.6 |
 | 14 | push/l spd=med | 4 | 16 | 0 | 0 | 45 | media14.mp3 | audio | media | 39.34 | -17.4 | -1.8 |
-| 15 | fade spd=med | 1 | 10 | 0 | 0 | 56 | media15.mp3 | audio | media | 36.51 | -17.1 | -1.7 |
-| 16 | fade spd=med | 3 | 9 | 0 | 0 | 51 | media16.mp3 | audio | media | 30.66 | -17.0 | -1.9 |
+| 15 | fade spd=med | 1 | 10 | 0 | 0 | 34 | media15.mp3 | audio | media | 31.02 | -17.1 | -1.8 |
+| 16 | fade spd=med | 3 | 9 | 0 | 0 | 49 | media16.mp3 | audio | media | 29.36 | -17.1 | -1.9 |
 
-total narration: 646.26 s (10 min 46 s)
+total narration: 639.47 s (10 min 39 s)
 checks: all passed
 
 ## Looked at
@@ -124,8 +125,8 @@ checks: all passed
 - **The 3D scene with the new slides.** The scene (`DeskScene.tsx`) belongs to another workstream. The web
   deck uses it behind slides 1, 6 and 8 (`desk`, `chunks`, `pipeline`); the Playwright test with software
   WebGL checks that one canvas survives navigation, not how it looks.
-- **The underlying results.** The limits in `docs/FINDINGS.md` still apply: 8 questions, an answer key
-  awaiting manual verification, an AI judge not validated against human labels.
+- **The underlying results.** The limits in `docs/FINDINGS.md` still apply: 8 questions on two companies,
+  one model and one RAG setting.
 
 ## Things the team should look at
 

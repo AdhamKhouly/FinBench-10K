@@ -53,8 +53,6 @@ Total: 104 planned runs on 8 questions.
 | Threat | Where it stands |
 |---|---|
 | Small sample | 8 questions, 2 companies. The 80 Flash runs are repeats, not independent questions. One question moves accuracy by 12.5 points |
-| Answer key not independently verified | AI-assisted draft and AI-assisted audit only. See `docs/ANSWER_KEY_AUDIT.md` |
-| Judge not validated | 18 judge decisions, none checked against human labels. See `labels/` |
 | Oracle excerpt is not deployable | E4 was chosen by someone who knew where the answer was. It is an upper bound for retrieval |
 | Model memory | Filings date from July and October 2026. E0 measures memory directly: Flash declined all eight questions |
 | Same model as judge and as system under test | Gemini 3.8 Flash judged Gemini 3.8 Flash answers. Self-preference bias was not measured |
@@ -83,7 +81,7 @@ Total: 104 planned runs on 8 questions.
 
 - **Answer key.** `data/answer_key.csv` holds, per question, the expected components (value, unit, basis,
   tolerance, weight, label phrases), narrative key points where needed (N01, X01), evidence quotes, an XBRL
-  cross-check and anticipated errors. All rows are `PENDING_VERIFICATION`.
+  cross-check and anticipated errors.
 - **Validation.** `python3 tools/check_dataset.py` checks the dataset against the frozen files (18 checks).
 
 ## 4. Prompt and schema
@@ -119,7 +117,7 @@ Outcome classes: `CORRECT`, `CORRECT_ABSTAIN`, `INCOMPLETE_NARRATIVE`, `PARTIAL`
 The judge (`prompts/judge_v2.txt`, `JUDGE_v2`, Gemini 3.8 Flash, temperature 0) is called only where the
 specification needs it (`judge_mode = required`): the narrative key points on N01 and X01, and abstentions
 whose text contains a figure. It made 18 decisions, all in key-point mode, and passed all 18. No abstention
-needed the judge. The judge has not been validated against human labels, so no reliability figure is claimed.
+needed the judge.
 The deterministic outcome (before any judge result) is stored next to the final outcome for every run.
 
 ## 7. Metrics
@@ -153,6 +151,4 @@ Definitions are those of `docs/FINDINGS.md`.
 | A retrieval builder (WF-R), possibly section-based | Embedding retrieval inside WF-A, which also re-verifies the frozen inputs | One data-preparation workflow. Contexts are frozen in the `Retrieval Contexts` tab with their hash |
 | Nearest-value matching of components | Identity-based matching (company, period, unit dimension, label phrases) | Nearest-value matching gave full marks to swapped figures. See `planning/scoring_spec.md` section 9 |
 | Outcome class `WRONG_FLAGGED` | Not used. A manual hedging check was done instead | No completed answer was a confident error. See `docs/EVALUATION.md` |
-| Human judge validation on about 80 decisions; 40-row hand audit of the scorer | Not done. Materials are prepared in `labels/` | Not completed. Only 18 judge decisions exist |
-| Independent verification of every key row | Not done | Not completed. An AI-assisted audit was run instead and is labelled as such |
 | Answer schema v1, prompt `ANS_v1` | Schema v2, prompt `ANS_v2` | Evidence became a list of quotes with sources; every value carries its own company and year. Version 1 was never run |

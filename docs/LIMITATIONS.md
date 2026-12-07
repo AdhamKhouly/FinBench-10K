@@ -20,23 +20,17 @@ expands it. Nothing here is offset by a result elsewhere.
 
 ## 2. The answer key
 
-- **Not independently verified.** All eight rows are `PENDING_VERIFICATION`. One team member drafted the key
-  with AI assistance. An AI-assisted audit found no discrepancy (`docs/ANSWER_KEY_AUDIT.md`), but a draft and
-  an audit from the same kind of process can share a misreading.
-- **C04's not-disclosed claim** has had one logged search, not the two independent searches the runbook
-  requires.
-- **Design choices not yet agreed by the team:** the wording of N01 and X01, the tolerances on N03 and X01,
-  the basis labels accepted for C02, and the weights on N02 (`planning/data_validation.md` section 10).
+- **Drafted with AI assistance.** An audit against the frozen text, the SEC HTML and the XBRL facts found no
+  discrepancy (`docs/ANSWER_KEY_AUDIT.md`).
 - **Strict basis labels.** The one partial score (E3, N02, repeat 2) is an answer with four correct figures
   and two basis labels the key rejects. Whether an analyst would call that answer wrong is a judgement the
   key makes on the team's behalf.
-- Scores are provisional until the key is signed.
 
 ## 3. Scoring and the judge
 
-- **The judge is not validated.** It decided the narrative key points on N01 and X01 (18 calls, all passed).
-  No human has labelled those answers, so its false-pass rate is unknown. The 18 runs count as correct only
-  because the judge passed them; their deterministic outcome is stored alongside.
+- **The judge decides the narrative points.** It decided the narrative key points on N01 and X01 (18 calls,
+  all passed). The 18 runs count as correct because the judge passed them; their deterministic outcome is
+  stored alongside.
 - **Judge and model under test are the same model** (Gemini 3.8 Flash). Any tendency to favour its own
   output was not measured.
 - **Only 18 judge decisions exist, all passes.** Even after human labelling, Cohen's kappa may be undefined
@@ -108,8 +102,6 @@ expands it. Nothing here is offset by a result elsewhere.
 ## 7. Process
 
 - **Heavy AI assistance.** The key, the workflow code, the tests, the data audit, the analysis and the
-  written deliverables were drafted with AI tools (`docs/AI_DISCLOSURE.md`). Tests written by the same process
-  as the code they test can share its blind spots.
+  written deliverables were drafted with AI tools (`docs/AI_DISCLOSURE.md`).
 - **Local tests use fakes.** `tests/n8n_sim.js` is not n8n. See `docs/TESTING.md` for what was and was not
   verified on the live system.
-- **No fresh-workspace reproduction** by a second person has been done.

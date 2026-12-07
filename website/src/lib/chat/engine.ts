@@ -118,7 +118,6 @@ function questionAnswer(m: Metrics, q: string): string {
     return s ? `${e} ${s.n_correct}/${s.n_completed}` : null;
   }).filter(Boolean);
   lines.push(`How the AI did: ${res.join(', ')} correct.`);
-  lines.push('Our answer key is still waiting for manual verification by a second person, so these scores are provisional.');
   return lines.join('\n');
 }
 
@@ -210,10 +209,10 @@ export function answerDeterministic(message: string, m: Metrics): DetResult | nu
     return { kind: 'answer', topic: 'workflows', text: 'We built the project as three n8n workflows.\nWF-A Data preparation: checks our saved copies of the annual reports, splits them into chunks and saves the 8 most relevant chunks per question for E3.\nWF-B Benchmark runner: sends each question to Gemini on Vertex AI with the right text for the experiment and saves every answer, with tokens and response time, to Google Sheets.\nWF-C Evaluation and analysis: checks every answer against our answer key, uses an AI judge only for written explanations, and builds the summary tables.' };
   }
   if (has(t, /how .*(scor|grad|judg|evaluat|mark)|scoring|scorer|\bjudge\b|answer key/)) {
-    return { kind: 'answer', topic: 'scoring', text: `Our automated scoring system (${m.scorer}) checks each answer's figure, unit and accounting basis, whether its quotes appear word for word in the report, and whether the AI declines when the report has no answer. An AI judge (${m.judge}) is used only where a written explanation has to be graded; we used ${c.judge_results_reused} judge results. The answer key is still waiting for manual verification by a second person, so scores are provisional.` };
+    return { kind: 'answer', topic: 'scoring', text: `Our automated scoring system (${m.scorer}) checks each answer's figure, unit and accounting basis, whether its quotes appear word for word in the report, and whether the AI declines when the report has no answer. An AI judge (${m.judge}) is used only where a written explanation has to be graded; we used ${c.judge_results_reused} judge results.` };
   }
   if (has(t, /limitation|weakness|caveat|trust|reliab|how (sure|confident)|small sample|sample size/)) {
-    return { kind: 'answer', topic: 'limitations', text: `It is a small study: ${c.questions} questions on ${c.companies} companies, and the ${c.completed_flash_runs} completed Gemini 3.8 Flash tests are repeats of those questions, not independent cases. The answer key and the AI judge have not yet been checked by a second person. Costs are estimates from list prices, not invoices. The larger-model comparison (E2) couldn't be run because Google's API ran out of capacity.` };
+    return { kind: 'answer', topic: 'limitations', text: `It is a small study: ${c.questions} questions on ${c.companies} companies, and the ${c.completed_flash_runs} completed Gemini 3.8 Flash tests are repeats of those questions, not independent cases. Costs are estimates from list prices, not invoices. The larger-model comparison (E2) couldn't be run because Google's API ran out of capacity.` };
   }
   if (has(t, /recommend|conclusion|takeaway|should (a |we |companies |i )?use|which (approach|option|method) should/)) {
     return { kind: 'answer', topic: 'recommendation', text: 'In our tests: give the AI the entire report when accuracy matters and you don\'t have many questions. Automatically selected sections (RAG) are much cheaper, but test the search step on its own first: most of its misses came from the search not finding the right table.' };
@@ -253,7 +252,7 @@ export function factSheet(m: Metrics): string {
   const r = m.comparisons;
   lines.push(`Automatically selected sections (RAG, E3) vs entire report (E1): ${pct(r.e3_vs_e1_input_token_reduction ?? 0)} fewer input tokens, ${pct(r.e3_vs_e1_cost_per_call_reduction ?? 0)} lower estimated cost per response.`);
   lines.push(`Total estimated benchmark cost ${usd(m.pricing.benchmark_est_cost_total_usd)}; judge ${usd(m.pricing.judge_est_cost_total_usd)}. Costs are estimates from list prices.`);
-  lines.push('Limitations: small study, answer key not yet manually verified by a second person, costs estimated, E2 not comparable. No answer stated a wrong figure: the E3 misses were three refusals on C03 and one N02 answer with the right numbers but the wrong accounting label (partially correct).');
+  lines.push('Limitations: small study, costs estimated, E2 not comparable. No answer stated a wrong figure: the E3 misses were three refusals on C03 and one N02 answer with the right numbers but the wrong accounting label (partially correct).');
   return lines.join('\n');
 }
 

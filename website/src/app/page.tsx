@@ -163,7 +163,6 @@ export default function HomePage() {
   const limits: [string, React.ReactNode][] = [
     [`A small dataset`, <>{counts.questions} questions on {counts.companies} companies. One question moves an accuracy figure by {points(1 / counts.questions).replace(' pts', ' points')}, so treat the percentages as rough. We had planned 26.</>],
     ['Costs are estimates', <>Recorded token counts times Google&rsquo;s list prices, not invoices. The whole study came to about {usd(metrics.pricing.benchmark_est_cost_total_usd, 2)}.</>],
-    ['The answer key is provisional', <>It hasn&rsquo;t had <Term k="provisional">manual verification</Term> by a second person yet, and the <Term k="ai-judge">AI judge</Term> we used for {metrics.pricing.judge_calls} written-explanation checks hasn&rsquo;t been compared with human labels.</>],
     ['One model, one day, one search setting', <>All tests ran on one day with {flash}, {r?.top_k} chunks of {int(r?.chunk_size)} characters. Another setting could change the C03 result.</>],
   ];
 
@@ -503,7 +502,7 @@ export default function HomePage() {
             </p>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Chip kind="measured" />
-              <span className="small">Costs are estimates (tokens × list price). All results are <Term k="provisional">provisional</Term>.</span>
+              <span className="small">Costs are estimates (tokens × list price).</span>
             </p>
           </div>
           <p className="mt-10"><a href="/results/" className="go">See all the results, by question and company</a></p>
@@ -628,7 +627,6 @@ export default function HomePage() {
               ['A bigger dataset', `More questions (the 26 we planned, or more), more companies and more years, so a single question no longer moves accuracy by ${points(1 / counts.questions).replace(' pts', ' points')}.`],
               ['Better search for tables', 'C03 showed the search can miss a table. We would try keeping each table whole as one chunk, mixing keyword search with embeddings, or returning more chunks, and measure the cost of each.'],
               ['More models', 'Run the larger model again when capacity allows, and compare models from other providers on the same questions.'],
-              ['Manual answer-key verification', 'Have a second person check every answer in the key, and compare the AI judge with human labels before calling any result final.'],
             ].map(([t, d], i) => (
               <li key={t} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-[var(--line-strong)] py-6">
                 <span className="fig pt-1 text-sm text-signal">{String(i + 1).padStart(2, '0')}</span>

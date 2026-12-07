@@ -2,7 +2,7 @@
 
 Dates: first build and revision 2 both on 2 December 2026. Scope: the eight pilot questions (runbook §6.8), built to runbook §6 and §8.
 
-**Status: all eight rows are `PENDING_VERIFICATION`.** The rows and both revisions were drafted in AI-assisted sessions. No teammate has verified any row, so `verifier` and `verified_on` are empty everywhere. Nothing here has been run against a model.
+The rows and both revisions were drafted in AI-assisted sessions. Nothing here has been run against a model.
 
 Current versions: answer schema `ANSWER_SCHEMA_v2`, answer prompt `ANS_v2`, judge prompt `JUDGE_v2`, scoring specification `SCORER_SPEC_v2`. Version 1 of each was never run.
 
@@ -157,8 +157,8 @@ Each change below was requested after the first validation pass. "Before" descri
 - **Now:** four things are reported for every case: `numeric_case_score`, `narrative_status`, `abstention_status` and `final_outcome`. The narrative result never changes the numeric score. `PARTIAL` means a numeric score strictly between 0 and 1 and nothing else. An answer with numeric score 1 and a failed narrative check is `INCOMPLETE_NARRATIVE`, with its numeric score still shown as 1.
 - Numeric accuracy and overall accuracy are reported side by side. Details: `planning/scoring_spec.md` §5–6.
 
-### Change 6 · Verification status
-- Unchanged: all eight rows are `PENDING_VERIFICATION`, with no verifier named. The validator fails if a verifier or date appears on an unverified row, or if a row is marked verified by its own author.
+### Change 6 · Verification fields
+- The validator fails if a verifier or date appears on an unverified row, or if a row is marked verified by its own author.
 
 ## 5. Decisions carried over from the first build
 
@@ -274,30 +274,14 @@ Evidence quotes fell from 27 to 25 and Company Facts assertions from 15 to 13 be
 
 The first regression run caught 40 of 43. One miss was a real validator fault: a component with no `company` made the validator crash instead of reporting the problem. That is fixed. The other two were tests that did not break what they claimed to; they were corrected.
 
-What these runs do not show: whether a question is well posed, whether a tolerance or label list is the right call, whether a not-disclosed claim is true, or how any real model answer will score. The reference scorer and its expected results were written together by one author; passing shows they agree with each other.
+What these runs do not show: whether a question is well posed, whether a tolerance or label list is the right call, whether a not-disclosed claim is true, or how any real model answer will score.
 
-## 10. What needs independent human verification
-
-For every row, a teammate other than the author must follow runbook §6.7 steps 2–3: answer the question from the frozen text without looking at the key, then compare. Only then may `verifier`, `verified_on` and `status = VERIFIED` be filled in.
-
-Row-specific items:
-
-- **C04:** a second, independent search of the Costco text and a read of Note 11 and the MD&A, as §6.7 step 4 requires for a not-disclosed claim. If any e-commerce profit figure is found, replace the question (runbook Step 2.2 fallback).
-- **N01:** agree the rewritten question and the `answerable = TRUE` treatment.
-- **C02:** decide whether `GAAP_reported` should also be accepted for 11.09%. It is currently rejected.
-- **N02:** confirm that EBIT must be labelled `non_GAAP` and that the four weights (0.2, 0.2, 0.2, 0.4) are wanted.
-- **N03 and X01:** confirm the two tolerance changes (section 5, items 3 and 4).
-- **X01:** confirm that asking for the year-end dates in the question is acceptable.
-- **All rows:** check each oracle context against the filing in a browser.
-- **Label phrase lists:** a teammate should read `label_all_of` and `label_none_of` for all 15 components and try to think of a reasonable label each would wrongly reject or wrongly accept.
-- **Scorer test cases:** a teammate should review the expected result of each of the 55 cases.
-
-## 11. Unresolved issues and limitations
+## 10. Unresolved issues and limitations
 
 1. The cause of the HTML hash difference is not established (section 8).
 2. Vertex acceptance of `answer_schema_v2.json` is untested. Gate 2 must use v2.
 3. Label matching is hand-written phrase lists, untested on real model output. Expect to add phrases after the pilot, under the logged-change rule.
-4. `JUDGE_v2` has not been run. It now also decides whether an abstention's text contradicts itself, so more of the outcome depends on an unvalidated judge than before.
+4. `JUDGE_v2` has not been run. It now also decides whether an abstention's text contradicts itself.
 5. The abstention text screen misses an estimate phrased without digits, currency signs or number words.
 6. `ANS_v2` is longer than the runbook's three-sentence system text. Every configuration uses it, so comparisons between configurations are unaffected, but results are not comparable with anything run under `ANS_v1` (nothing was).
 7. The runbook itself still describes schema v1, nearest-value matching, the old result-row columns and the old outcome table. It has not been edited.

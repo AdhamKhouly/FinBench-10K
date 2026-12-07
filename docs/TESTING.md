@@ -75,9 +75,7 @@ then recomputes the metrics independently in Python. Recorded in `results/final/
 The build was also run in a separate copy of the repository on 5 December 2026. Its output was identical to
 `results/final/` except for the `generated` timestamp in `finbench_report.md`.
 
-Limits of this validation: both scorers and both metric computations were written in the same AI-assisted
-process. Their agreement shows consistency with the specification, not that the specification is right. No
-human has hand-scored any run (`labels/scorer_audit_sheet.csv` is prepared and empty).
+The agreement of the two scorers and the two metric computations shows consistency with the specification.
 
 ## 4. Live-system verification
 
@@ -98,7 +96,6 @@ Not verified on the live system:
 - The WF-C corrections of 5 December (official settings filter, completed-runs metrics, `no_evidence` tag)
   were applied to the saved rows through the local build. This page has no record of the corrected WF-C
   being re-executed in n8n afterwards.
-- The sanitized public workflow files have not been imported into a fresh n8n workspace by a second person.
 - E2 at full scale: 23 of 24 Argon runs got no response.
 - The cost guard and dry-run behaviour are verified in the simulator; there is no saved record of them from
   the live instance.

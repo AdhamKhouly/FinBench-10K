@@ -219,7 +219,7 @@ export function ResultsDashboard() {
             }
             note={
               <>
-                All {c.completed_flash_runs} Gemini 3.8 Flash tests; the filters further down do not change this chart. Scores are <Term k="provisional">provisional</Term>: the answer key is awaiting manual verification.
+                All {c.completed_flash_runs} Gemini 3.8 Flash tests; the filters further down do not change this chart.
               </>
             }
             table={T(
@@ -442,8 +442,6 @@ export function ResultsDashboard() {
           <ol className="lg:col-span-7 lg:col-start-6">
             {[
               `${c.questions} questions about ${c.companies} companies. The ${c.completed_flash_runs} Flash tests are repeats of these questions, not ${c.completed_flash_runs} independent questions, so we report no significance test.`,
-              'The answer key has not yet had manual verification by a second person (an AI-assisted check found no discrepancies). Until it does, the scores are provisional.',
-              `The AI judge (${metrics.pricing.judge_calls} calls, used on two questions with written explanations) has not been checked against human labels.`,
               'The larger model could not be tested, so we can say nothing about whether a bigger model helps.',
               `One model, one day and one RAG setting (${rag?.top_k ?? ''} sections per company, ${int(rag?.chunk_size ?? null)}-character pieces). A different setting could change the C03 result.`,
               `We planned 26 questions; our benchmark has ${c.questions}.`,

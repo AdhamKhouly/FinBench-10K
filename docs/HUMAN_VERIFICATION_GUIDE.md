@@ -59,7 +59,6 @@ Then:
    lists. Nothing else in that file changes.
 2. Run the commands the script printed (`tools/check_dataset.py`, `tools/build_final_results.py`).
 3. Only now open the two `_key.csv` files and look into every mismatch the script listed.
-4. Update the "not verified" statements listed at the end of `docs/HUMAN_REVIEW_TODO.md`.
 
 If a person and the answer key disagree on a figure, do not sign that row. Open the filing with the author
 and settle it first (`docs/ANSWER_KEY_AUDIT.md` section 3).

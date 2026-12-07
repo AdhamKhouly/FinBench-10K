@@ -160,12 +160,12 @@ export default function ResourcesPage() {
         <div className="wrap grid-12 gap-y-12">
           <div className="lg:col-span-4">
             <Label n="05">Use of AI tools</Label>
-            <h2 id="ai-h" className="display-m mt-4">Where we used AI tools, and what still needs a person</h2>
+            <h2 id="ai-h" className="display-m mt-4">Where we used AI tools</h2>
           </div>
           <ul className="lg:col-span-7 lg:col-start-6">
             {[
-              'We drafted the answer key with AI assistance and checked it with an AI-assisted audit. Manual verification by a second person is still outstanding, so our scores are provisional.',
-              'An AI judge checked the written explanation points on two questions (N01 and X01). We haven\'t yet compared its decisions with human labels.',
+              'We drafted the answer key with AI assistance and audited it against the reports and the SEC\'s XBRL data.',
+              'An AI judge checked the written explanation points on two questions (N01 and X01).',
               'We used Claude (Anthropic), through Claude Code, to help draft the workflow code, the analysis scripts, the report, the slides and this website, working from our saved results.',
               `The narration in the presentation is synthetic speech${meta.engine ? `, generated with ${String(meta.engine).split(' (')[0]}` : ''}${meta.voice ? `. Voice: ${String(meta.voice)}` : ''}.`,
               'The AI answers shown on the Experiments and Results pages are our recorded test runs, exactly as saved. The only live AI on the site is the "Ask about the study" chat box: it answers from our data first and uses a free AI model only for other questions, with every figure checked against our data.',

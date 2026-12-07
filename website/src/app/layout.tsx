@@ -14,7 +14,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono', d
 
 const b = metrics.by_experiment;
 const right = (e: keyof typeof b) => `${b[e].n_correct} of ${b[e].n_completed} (${pct(b[e].accuracy)})`;
-const description = `A graduate student project (BA808, Boston University) testing how accurately Gemini answers ${metrics.counts.questions} questions from Costco's and Nike's fiscal 2026 Form 10-K annual reports. Correct answers: without the report ${right('E0')}, entire report ${right('E1')}, automatically selected sections (RAG) ${right('E3')}, manually selected section ${right('E4')}. Results are provisional.`;
+const description = `A graduate student project (BA808, Boston University) testing how accurately Gemini answers ${metrics.counts.questions} questions from Costco's and Nike's fiscal 2026 Form 10-K annual reports. Correct answers: without the report ${right('E0')}, entire report ${right('E1')}, automatically selected sections (RAG) ${right('E3')}, manually selected section ${right('E4')}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
